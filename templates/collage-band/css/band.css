@@ -481,3 +481,4 @@ h2 {
 
 /* Narrow phones (360px): the track list stays inside the page */
 .tracks > *, .track > * { min-width: 0; }
+@media (max-width: 480px) { .tour__grid, .record__grid, .live__grid, .band__head, .letters__grid { column-gap: 0.5rem; } }
