@@ -219,7 +219,7 @@ function processMap() {
     });
     const active = Math.min(3, Math.floor(prog * 4));
     labels.forEach((l) => l.classList.toggle("is-on", Number(l.dataset.flight) <= active));
-    items.forEach((it, i) => it.style.setProperty("--lit", i === active ? "1" : "0.35"));
+    items.forEach((it, i) => it.style.setProperty("--lit", i === active ? "1" : "0.68"));
   };
   if (!M || reduce) { light(1); items.forEach((it) => it.style.setProperty("--lit", "1")); return; }
   M.scroll((p) => light(Math.min(0.999, Math.max(0, p))), { target: list, offset: ["start 60%", "end 60%"] });
