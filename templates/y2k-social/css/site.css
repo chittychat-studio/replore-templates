@@ -143,7 +143,7 @@ body {
 .gp-group summary::before { content: ""; width: 0; height: 0; border-left: 6px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; transition: transform 180ms var(--ease-out); }
 .gp-group[open] summary::before { transform: rotate(90deg); }
 .gp-group summary small { margin-left: auto; font-size: .75rem; text-transform: none; letter-spacing: 0; }
-.gp-friend { display: grid; grid-template-columns: auto 1fr auto; column-gap: .65rem; align-items: center; width: 100%; text-align: left; padding: .7rem .8rem; border-radius: 14px; border: 1.5px solid transparent; background: none; }
+.gp-friend { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; min-width: 0; column-gap: .65rem; align-items: center; width: 100%; text-align: left; padding: .7rem .8rem; border-radius: 14px; border: 1.5px solid transparent; background: none; }
 .gp-friend:hover { background: var(--surface-2); }
 .gp-friend[aria-pressed="true"] { background: var(--panel); border-color: var(--ink); box-shadow: 0 2px 0 var(--ink); }
 .gp-friend__name { font-weight: 700; }

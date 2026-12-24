@@ -13,7 +13,7 @@ export function Compare() {
           <table className="w-full min-w-[40rem] text-left">
             <thead>
               <tr>
-                <th scope="col" className="sticky left-0 bg-surface px-5 py-4 font-medium text-muted">
+                <th scope="col" className="sticky left-0 bg-surface px-4 py-4 font-medium text-muted sm:px-5">
                   <span className="sr-only">Feature</span>
                 </th>
                 {names.map((n, i) => (
@@ -27,7 +27,7 @@ export function Compare() {
             <tbody>
               {pricing.compare.map((row) => (
                 <tr key={row.label} className="[&>*]:border-t [&>*]:border-line">
-                  <th scope="row" className="sticky left-0 bg-surface px-5 py-3.5 font-medium">
+                  <th scope="row" className="sticky left-0 w-40 bg-surface py-3.5 pl-4 pr-3 font-medium sm:w-auto sm:px-5">
                     {row.label}
                   </th>
                   {row.values.map((v, i) => (
