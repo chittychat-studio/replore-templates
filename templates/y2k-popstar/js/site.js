@@ -142,11 +142,11 @@ if (presave) presave.addEventListener("click", (e) => {
 const fmt = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short" }).replace(",", "");
 const row = (d) => `<li class="date" data-region="${d.region}"><p class="date__when">${fmt(d.date)}</p><p class="date__city">${d.city}</p><p class="date__venue">${d.venue}</p>
   <span class="pill pill--${d.status}">${STATUS[d.status]}</span>
-  ${d.status === "sold" ? `<button type="button" class="gloss gloss--small gloss--silver" data-wait>Join waitlist</button>` : `<a class="gloss gloss--small" href="#" data-tix>Tickets</a>`}</li>`;
+  ${d.status === "sold" ? `<button type="button" class="gloss gloss--small gloss--silver" data-wait>Join waitlist</button>` : d.tickets ? `<a class="gloss gloss--small" href="${d.tickets}">Tickets</a>` : `<button type="button" class="gloss gloss--small" data-tix>Tickets</button>`}</li>`;
 const dates = $("[data-dates]");
 if (dates) {
   dates.innerHTML = TOUR.map(row).join("");
-  $$("[data-tix]", dates).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); a.textContent = "Sample link"; }));
+  $$("[data-tix]", dates).forEach((a) => a.addEventListener("click", () => { a.textContent = "Sample date"; a.disabled = true; }));
   $$("[data-wait]", dates).forEach((b) => b.addEventListener("click", () => { b.textContent = "On the waitlist"; b.disabled = true; }));
   const tabs = $$("[data-region] .tab");
   const pick = (t, focus) => {

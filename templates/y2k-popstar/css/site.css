@@ -287,3 +287,23 @@ main, .footer { overflow-x: clip; }
   .venue summary { grid-template-columns: 1fr auto; }
   .venue summary .date__venue { display: none; }
 }
+
+/* Pointer feedback, touch sizes and tidying ------------------------------------------------------ */
+.venue summary { grid-template-columns: 8rem 1fr auto 1.2rem; }
+.venue summary .date__venue { text-align: right; }
+.date__city { padding-top: 0.12em; }
+.bag { white-space: nowrap; }
+.date .gloss:disabled { opacity: 0.6; }
+@media (hover: hover) {
+  .wordmark:hover { color: var(--cobalt); }
+  .theme-toggle:hover, .menu-button:hover, .venue summary:hover { background: var(--lime); color: #0B0C0E; }
+  .venue summary:hover .date__venue { color: inherit; }
+  .venue summary { border-radius: 12px; }
+  .tab:not([aria-selected="true"]):hover { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+}
+@media (max-width: 720px) {
+  .masthead__actions { margin-inline-start: auto; }
+  .venue summary { grid-template-columns: 1fr auto; }
+  .wordmark, .tour__more, .infobar a { display: inline-flex; align-items: center; min-height: 44px; }
+  .tab { min-height: 44px; padding-inline: 0.8rem; }
+}
