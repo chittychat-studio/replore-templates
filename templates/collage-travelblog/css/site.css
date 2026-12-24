@@ -41,7 +41,7 @@ main, .fm-top, .fm-foot { position: relative; z-index: 1; }
 .fm-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; }
 
 /* ---------- top bar ---------- */
-.fm-top { padding-block: 1.1rem; }
+.fm-top { position: relative; z-index: 30; padding-block: 1.1rem; }
 .fm-top__row { display: flex; align-items: center; gap: 1.5rem; }
 .fm-brand { font-family: var(--font-display); font-size: 1.75rem; line-height: 1; text-decoration: none; margin-right: auto; }
 .fm-nav { display: flex; gap: 1.75rem; align-items: center; font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; }
@@ -277,7 +277,6 @@ main, .fm-top, .fm-foot { position: relative; z-index: 1; }
   .fm-nav.is-open { display: flex; }
   .fm-nav a { padding: .8rem 0; width: 100%; }
   .fm-nav__cta { border: 0; padding: .8rem 0; }
-  .fm-top { position: relative; }
   .fm-entry { grid-template-columns: 1fr 6.5rem; gap: .6rem 1rem; }
   .fm-entry__date { grid-column: 1 / -1; }
   .fm-entry__img { grid-row: 2; grid-column: 2; }
@@ -288,8 +287,18 @@ main, .fm-top, .fm-foot { position: relative; z-index: 1; }
   .fm-postcard__stamp { width: 22%; }
   .fm-postmark--card { width: 46%; right: 26%; }
   .fm-slip { width: 94%; padding-inline: 1rem; }
+  .fm-ticket { width: 46%; top: 74%; padding: .55rem .8rem; letter-spacing: 0; }
   .fm-ticket__route { font-size: 1.05rem; }
-  .fm-tag { padding: 1.8rem .6rem .7rem; }
+  .fm-ticket > :last-child { flex-wrap: wrap; justify-content: flex-start; gap: 0 .6rem; }
+  .fm-tag { right: 0; width: 31%; padding: 1.9rem .6rem .7rem; }
   .fm-tag__name { font-size: 1rem; }
+  .fm-brand, .fm-foot a { display: inline-flex; align-items: center; min-height: 40px; }
+  .fm-brand { gap: .25em; }
   .fm-stamp figcaption { font-size: 0.75rem; }
+}
+.fm-tag { right: 1.5%; }
+@media (max-width: 760px) {
+  .fm-stamp figcaption span + span { display: none; }
+  .fm-ticket { top: 79%; width: 44%; }
+  .fm-tag { right: 1%; }
 }
