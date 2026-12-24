@@ -20,19 +20,21 @@
 [data-reveal="mask"][data-reveal-state="pending"] {
   opacity: 1;
   transform: none;
-  clip-path: inset(0 0 100% 0);
+  /* leave a 1px sliver: a fully clipped element never intersects in Chrome, so the observer and lazy images never fire */
+  clip-path: inset(0 0 calc(100% - 1px) 0);
 }
 
 [data-reveal-state="in"] {
   opacity: 1;
   transform: none;
-  clip-path: inset(0);
   transition:
     opacity calc(var(--dur-reveal) * 0.8) var(--ease-out),
     transform var(--dur-reveal) var(--ease-out),
     clip-path var(--dur-open) var(--ease-out);
   transition-delay: calc(var(--reveal-i, 0) * var(--stagger-item) + var(--reveal-delay, 0ms));
 }
+/* only a masked arrival is clipped, so shadows, outlines and marks outside other boxes stay whole */
+[data-reveal="mask"][data-reveal-state="in"] { clip-path: inset(0); }
 [data-reveal="mask"][data-reveal-state="in"] > img,
 [data-reveal="mask"][data-reveal-state="in"] > picture,
 [data-reveal="mask"][data-reveal-state="in"] > video {

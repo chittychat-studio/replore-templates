@@ -46,13 +46,18 @@ export function reveal(target = "[data-reveal], [data-reveal-scrub]", options = 
     for (const child of group.querySelectorAll("[data-reveal]")) child.style.setProperty("--reveal-i", String(i++));
   }
 
-  const io = new IntersectionObserver((entries) => {
+  const arrive = (entries, observer) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
       show(e.target);
-      io.unobserve(e.target);
+      observer.unobserve(e.target);
     }
-  }, { rootMargin, threshold });
+  };
+  const io = new IntersectionObserver(arrive, { rootMargin, threshold });
+  // A masked box is clipped to a 1px sliver at its top, so it can never reach the threshold. Any part of
+  // the sliver counts, and one already above the screen (after a jump) counts too.
+  const [, right = "0px", bottom = "0px", left = right] = rootMargin.trim().split(/\s+/);
+  const ioMask = new IntersectionObserver(arrive, { rootMargin: `99999px ${right} ${bottom} ${left}`, threshold: 0 });
 
   const touched = [];
   for (const el of els) {
@@ -68,7 +73,7 @@ export function reveal(target = "[data-reveal], [data-reveal-scrub]", options = 
     if (onScreen && !animateVisible) continue;
     el.setAttribute("data-reveal-state", "pending");
     touched.push(el);
-    io.observe(el);
+    (el.dataset.reveal === "mask" ? ioMask : io).observe(el);
   }
 
   function show(el) {
@@ -78,6 +83,7 @@ export function reveal(target = "[data-reveal], [data-reveal-scrub]", options = 
 
   return reg.add(() => {
     io.disconnect();
+    ioMask.disconnect();
     for (const el of touched) {
       el.removeAttribute("data-reveal-state");
       el.classList.remove("is-scrubbed");
