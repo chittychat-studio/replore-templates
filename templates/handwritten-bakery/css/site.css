@@ -322,3 +322,4 @@ main { min-height: 100vh; }
   .slip__head { gap: 4px 14px; }
   .mi__ring { inset: -8px -12px; width: calc(100% + 24px); height: calc(100% + 16px); }
 }
+@media (max-width: 560px) { .mi__ring { inset: -8px -7px; width: calc(100% + 14px); } }
