@@ -56,7 +56,7 @@ export default function create(canvas, opts = {}) {
       group = new THREE.Group(); ctx.scene.add(group);
       const geo = new THREE.IcosahedronGeometry(1.25, 1);
       rimU = { uBase: { value: new THREE.Color() }, uRim: { value: new THREE.Color() }, uPulse: { value: 0 } };
-      core = new THREE.Mesh(geo, new THREE.ShaderMaterial({ vertexShader: RIM_VERT, fragmentShader: RIM_FRAG, uniforms: rimU, flatShading: true }));
+      core = new THREE.Mesh(geo, new THREE.ShaderMaterial({ vertexShader: RIM_VERT, fragmentShader: RIM_FRAG, uniforms: rimU }));
       group.add(core);
       wireMat = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.85 });
       wire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.32, 1)), wireMat);
