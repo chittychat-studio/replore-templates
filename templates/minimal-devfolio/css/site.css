@@ -314,3 +314,20 @@ a.row__link .row__cta { color: var(--accent-text); }
 .toc .note-list a { width: max-content; max-width: 100%; color: var(--muted); }
 .page-title--note { font-size: clamp(2.5rem, 1rem + 5vw, 6rem); max-width: 16ch; line-height: 0.98; }
 @media (max-width: 760px) { .email { font-size: 7.2vw; letter-spacing: -0.04em; overflow-wrap: normal; } }
+
+.prose pre code { font-size: 0.8125rem; }
+@media (hover: hover) and (pointer: fine) {
+  .mark:hover { color: var(--accent-text); }
+  .toggle:hover svg { transform: rotate(90deg); }
+  .copy:hover { opacity: 0.86; }
+}
+@media (max-width: 760px) {
+  .nav { gap: 0.9rem; }
+  .nav a, .nav a:nth-child(2) { display: inline-flex; align-items: center; }
+  .mark { min-width: 2.75rem; align-items: center; }
+  .mark, .nav a, .hero__links a, .lost a { min-height: 2.75rem; }
+  .hero__links a, .lost a { display: inline-flex; align-items: center; }
+  .foot a { display: inline-flex; align-items: center; min-height: 2.5rem; }
+}
+@media (max-width: 380px) { .nav a:nth-child(2) { display: none; } }
+@media (max-width: 760px) { .nav a.link-slide::after, .hero__links a.link-slide::after, .lost a.link-slide::after, .foot a.link-slide::after { bottom: 0.6rem; } }
