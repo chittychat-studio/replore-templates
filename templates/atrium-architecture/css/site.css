@@ -498,6 +498,8 @@ main { flex: 1 0 auto; }
   .hero__caption { grid-column: 1 / -1; grid-row: 4; justify-self: start; text-align: left; }
 }
 
+/* rows that slide in from the side never widen the page */
+main { overflow-x: clip; }
 .numbers { padding-block: var(--space-2xl) 0; }
 .numbers__list {
   display: grid;
