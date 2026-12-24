@@ -38,9 +38,9 @@ Pinned in `package.json`, downloaded by `npm install`, each under its own licenc
 
 | Package | Version | Licence | Source |
 | --- | --- | --- | --- |
-| astro | 5.13.0 | MIT | https://www.npmjs.com/package/astro |
-| typescript (dev) | 5.8.3 | Apache-2.0 | https://www.npmjs.com/package/typescript |
-| @astrojs/check (dev) | 0.9.4 | MIT | https://www.npmjs.com/package/@astrojs/check |
+| astro | 5.18.2 | MIT | https://www.npmjs.com/package/astro |
+| typescript (dev) | 5.9.3 | Apache-2.0 | https://www.npmjs.com/package/typescript |
+| @astrojs/check (dev) | 0.9.12 | MIT | https://www.npmjs.com/package/@astrojs/check |
 
 The built site contains Astro's small runtime only where a page uses it; no other third-party
 code is shipped.

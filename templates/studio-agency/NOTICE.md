@@ -68,8 +68,8 @@ licences allow.
 
 | Package | Version | Licence | Source |
 | --- | --- | --- | --- |
-| astro | 5.16.0 | MIT | https://www.npmjs.com/package/astro |
-| @astrojs/check | 0.9.5 | MIT | https://www.npmjs.com/package/@astrojs/check |
+| astro | 5.18.2 | MIT | https://www.npmjs.com/package/astro |
+| @astrojs/check | 0.9.12 | MIT | https://www.npmjs.com/package/@astrojs/check |
 | typescript | 5.9.3 | Apache-2.0 | https://www.npmjs.com/package/typescript |
 
 ## Images

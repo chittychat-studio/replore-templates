@@ -20,9 +20,10 @@ const slugs = process.argv.slice(2), KEEP = new Set(["node_modules", "package.js
 const srcOf = (slug) => path.resolve("../templates", slug), pkg = (dir) => JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8"));
 const groups = { next: slugs.filter((s) => fs.existsSync(path.join(srcOf(s), "next.config.ts"))) };
 groups.astro = slugs.filter((s) => !groups.next.includes(s));
+// the real temp path matters: with a short Windows name (NAME~1) Astro builds the pages without their styles
 for (const [kind, list] of Object.entries(groups)) {
   if (!list.length) continue;
-  const work = path.join(os.tmpdir(), "rt-" + kind), deps = {};
+  const work = path.join(fs.realpathSync.native(os.tmpdir()), "rt-" + kind), deps = {};
   for (const s of list) for (const [n, v] of Object.entries({ ...pkg(srcOf(s)).dependencies, ...pkg(srcOf(s)).devDependencies })) {
     if (/^eslint/.test(n)) continue;
     if (deps[n] && deps[n] !== v) throw new Error(`${s} wants ${n} ${v}, another template wants ${deps[n]}: build it on its own`);
@@ -51,6 +52,7 @@ for (const [kind, list] of Object.entries(groups)) {
         await run(kind === "next" ? "npx next build" : `npx astro build --base ${base}`, 600000, base);
         const made = ["out", "dist", ".next-demo"].map((d) => path.join(work, d)).find((d) => fs.existsSync(path.join(d, "index.html")));
         if (!made) throw new Error("no index.html in the build");
+        if (!/<style|rel="stylesheet"/.test(fs.readFileSync(path.join(made, "index.html"), "utf8"))) throw new Error("the home page has no styles");
         fs.rmSync(out, { recursive: true, force: true });
         fs.cpSync(made, out, { recursive: true, filter: (f) => !/\.map$|[\\/](cache|server|types)$/.test(f) });
         rebase(out, base);
