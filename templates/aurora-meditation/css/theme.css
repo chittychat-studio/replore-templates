@@ -3,7 +3,7 @@
   Template-local, on the engine's colour roles (see engine/tokens/themes/ for the pattern).
   The boot script in each page's <head> always sets data-theme="light" or "dark" (remembered
   choice first, then the OS), so the two blocks below are all the page needs.
-  Aurora style: soft flowing light gradients are allowed here (owner's style list).
+  Aurora style: soft flowing light gradients are allowed here.
 */
 
 @font-face {

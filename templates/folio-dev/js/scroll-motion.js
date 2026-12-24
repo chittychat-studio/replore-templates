@@ -1,6 +1,6 @@
 /*
   scroll-motion.js: scroll-driven motion with Motion (motion.dev, MIT, vendored UMD as window.Motion).
-  Owner rule 2026-10-24: every section reveals once with Motion's inView, and each section gets one
+  Scroll pattern: every section reveals once with Motion's inView, and each section gets one
   purposeful scroll-linked behaviour with Motion's scroll(). Transform and opacity only. Nothing
   scroll-jacks. With reduced motion (or without Motion) every helper returns early and the page shows
   its final state.

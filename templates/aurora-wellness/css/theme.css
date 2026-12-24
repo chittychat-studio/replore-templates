@@ -2,7 +2,7 @@
   theme.css: the Solenne palette (light "morning room" and dark "night garden") and the type pairing.
   Template-local, on the engine's colour roles. The boot script in each page's <head> sets
   data-theme="light" or "dark" (remembered choice first, then the OS).
-  Aurora style: soft fields of light are allowed here (owner's style list). Never purple, never pink, never neon.
+  Aurora style: soft fields of light are allowed here. Never purple, never pink, never neon.
 */
 @font-face {
   font-family: "Gloock";
