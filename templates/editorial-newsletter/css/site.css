@@ -246,3 +246,15 @@ mark.mk.is-split { background: none; color: inherit; padding: 0; }
 /* the stroke runs on through the space to the next word */
 .mk__w:not(:last-child)::before { right: -0.32em; }
 .iprose p.meta { font-size: 0.75rem; line-height: 1.4; }
+.topline__in > span { white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  .toggle:hover { background: var(--rule-soft); }
+  .foot__nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+}
+@media (max-width: 680px) {
+  .topline__in { gap: 0.9rem; }
+  .topnav a:not(.btn):not([href="#about"]):not([href="issue.html"]), .foot__nav a { display: inline-grid; align-items: center; min-height: 2.75rem; }
+  .foot__nav { row-gap: 0; }
+  .readon { padding-top: 0.8rem; }
+}
+@media (hover: hover) and (pointer: fine) { .tabs button:not([aria-pressed="true"]):hover { background: var(--accent); color: #141414; } }
