@@ -3,7 +3,7 @@
   capitals stacked in mixed sizes, thin rules and double rules, corner pieces, "Fig." and "Plate" numbering, italic
   captions under every image, prices in small capitals, hatched line engraving in soot with flat copper.
 */
-body { background: var(--bg); color: var(--ink); overflow-x: hidden; }
+body { background: var(--bg); color: var(--ink); overflow-x: clip; }
 .shell { width: min(100% - 2 * var(--gutter), 80rem); margin-inline: auto; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 60; background: var(--ink); color: var(--bg); padding: 0.6rem 1rem; }

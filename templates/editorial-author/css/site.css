@@ -216,3 +216,6 @@ a { text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
   .toggle:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
   .textbtn:hover, .sub__row button:hover { color: var(--ink); }
 }
+
+/* Narrow phones (360px): the letter form stays inside the page */
+.letter__grid > *, .sub__row input { min-width: 0; }
