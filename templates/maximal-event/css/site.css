@@ -55,7 +55,7 @@ a { text-decoration-thickness: 2px; }
 .nav a { font-family: var(--font-display); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.02em; text-decoration: none; padding-block: 0.2rem; border-bottom: 3px solid transparent; }
 .nav a:hover, .nav a[aria-current="true"] { border-bottom-color: var(--magenta); }
 .bar__end { display: flex; align-items: center; gap: 0.75rem; }
-.toggle { display: inline-flex; align-items: center; gap: 0.45rem; background: var(--paper); border: var(--o) solid var(--line); padding: 0.45rem 0.65rem; color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 0.6875rem; text-transform: uppercase; border-radius: 999px; }
+.toggle { display: inline-flex; align-items: center; gap: 0.45rem; background: var(--paper); border: var(--o) solid var(--line); padding: 0.45rem 0.65rem; color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border-radius: 999px; }
 .toggle__moon { width: 14px; height: 14px; border-radius: 50%; background: var(--butter); border: 2px solid var(--plum); }
 .toggle[aria-pressed="true"] .toggle__moon { background: var(--plum); box-shadow: inset -4px 0 0 var(--butter); }
 
@@ -76,7 +76,7 @@ a { text-decoration-thickness: 2px; }
 .date:nth-child(2) { background: var(--cyan); transform: rotate(2deg); }
 .date:nth-child(3) { background: var(--paper); color: var(--ink); transform: rotate(-1deg); }
 .date:nth-child(4) { background: var(--tangerine); transform: rotate(3deg); }
-.date small { display: block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.date small { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .date b { font-family: var(--font-display); font-weight: 900; font-size: 1.25rem; text-transform: uppercase; letter-spacing: -0.02em; }
 .date.is-next { outline: 3px dashed var(--magenta); outline-offset: 5px; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 2.25rem; }
@@ -89,7 +89,7 @@ a { text-decoration-thickness: 2px; }
 .cut--scallop img { transform: scale(0.94); clip-path: url(#clip-scallop); }
 .sticker { border: var(--o) solid var(--plum); box-shadow: 5px 5px 0 var(--shc); font-family: var(--font-display); font-weight: 900; text-transform: uppercase; color: var(--on-solid); }
 .sticker--level { background: var(--butter); left: 6%; top: 0; transform: rotate(-9deg); padding: 0.5rem 0.9rem; font-size: clamp(1.4rem, 1rem + 1.2vw, 2.2rem); line-height: 1; }
-.sticker--level small { display: block; font-size: 0.65rem; letter-spacing: 0.04em; }
+.sticker--level small { display: block; font-size: 0.75rem; letter-spacing: 0.04em; }
 .sticker--burst { border: 0; box-shadow: none; width: 34%; aspect-ratio: 1; right: -2%; bottom: 0; display: grid; place-items: center; text-align: center; font-size: clamp(0.9rem, 0.6rem + 0.8vw, 1.35rem); line-height: 1.05; }
 .sticker--burst svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .sticker--burst path { fill: var(--magenta); stroke: var(--plum); stroke-width: 6; stroke-linejoin: round; }
@@ -150,7 +150,7 @@ a { text-decoration-thickness: 2px; }
 .card__name { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: 1.15rem; line-height: 1; margin-top: 0.9rem; letter-spacing: -0.02em; }
 .card__text { font-size: 0.9375rem; line-height: 1.4; margin-top: 0.4rem; }
 .card__meta { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.75rem; align-items: center; }
-.pill { font-size: 0.6875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.15rem 0.45rem; border: 2px solid currentColor; border-radius: 999px; }
+.pill { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.15rem 0.45rem; border: 2px solid currentColor; border-radius: 999px; }
 .price { font-family: var(--font-display); font-weight: 900; font-size: 0.8rem; background: var(--plum); color: var(--butter); padding: 0.2rem 0.45rem; }
 .save { position: absolute; top: -0.9rem; right: -0.9rem; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: var(--o) solid var(--plum); background: #FFF9EE; box-shadow: 3px 3px 0 var(--shc); display: grid; place-items: center; cursor: pointer; transition: transform 140ms var(--ease-out); z-index: 2; color: var(--plum); }
 .save:active { transform: scale(0.9); }
@@ -164,7 +164,7 @@ a { text-decoration-thickness: 2px; }
 .lineup { padding-block: var(--space-2xl); }
 .fridays { grid-column: 8 / span 5; justify-self: end; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end; }
 .friday { border: var(--o) solid var(--line); background: var(--paper); color: var(--ink); padding: 0.45rem 0.7rem; font-family: var(--font-display); font-weight: 800; font-size: 0.75rem; text-transform: uppercase; cursor: pointer; text-align: left; line-height: 1.2; }
-.friday small { display: block; font-family: var(--font-text); font-size: 0.6875rem; font-weight: 600; text-transform: none; }
+.friday small { display: block; font-family: var(--font-text); font-size: 0.75rem; font-weight: 600; text-transform: none; }
 .friday[aria-selected="true"] { background: var(--magenta); color: #fff; border-color: var(--plum); box-shadow: 4px 4px 0 var(--shc); transform: rotate(-2deg); }
 .bands { display: grid; gap: 0.9rem; }
 .band { display: grid; grid-template-columns: 7rem 1fr auto; align-items: center; gap: 1.25rem; border: var(--o) solid var(--plum); box-shadow: 6px 6px 0 var(--shc); padding: 0.85rem 1rem 0.85rem 0.85rem; color: var(--on-solid); }
@@ -173,7 +173,7 @@ a { text-decoration-thickness: 2px; }
 .band__t { font-family: var(--font-display); font-weight: 900; font-size: 1.35rem; background: var(--plum); color: var(--butter); text-align: center; padding: 0.4rem 0; letter-spacing: -0.02em; }
 .band__act { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(1rem, 0.8rem + 0.8vw, 1.5rem); line-height: 1.05; letter-spacing: -0.02em; }
 .band__where { display: block; font-family: var(--font-text); font-size: 0.9375rem; text-transform: none; letter-spacing: 0; font-weight: 500; margin-top: 0.2rem; }
-.heart { display: inline-flex; align-items: center; gap: 0.4rem; border: var(--o) solid var(--plum); background: #FFF9EE; color: var(--plum); padding: 0.45rem 0.7rem; font-family: var(--font-display); font-weight: 800; font-size: 0.6875rem; text-transform: uppercase; cursor: pointer; box-shadow: 3px 3px 0 var(--shc); transition: transform 140ms var(--ease-out); }
+.heart { display: inline-flex; align-items: center; gap: 0.4rem; border: var(--o) solid var(--plum); background: #FFF9EE; color: var(--plum); padding: 0.45rem 0.7rem; font-family: var(--font-display); font-weight: 800; font-size: 0.75rem; text-transform: uppercase; cursor: pointer; box-shadow: 3px 3px 0 var(--shc); transition: transform 140ms var(--ease-out); }
 .heart:active { transform: translate(3px, 3px); box-shadow: none; }
 .heart svg { width: 1rem; height: 1rem; }
 .heart path { fill: transparent; stroke: var(--plum); stroke-width: 2.5; }
@@ -223,7 +223,7 @@ a { text-decoration-thickness: 2px; }
 .level b { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: 1rem; display: block; }
 .level span { font-size: 0.9375rem; }
 .level.is-here { background: var(--tangerine); color: var(--plum); }
-.level.is-here b::after { content: "You are here"; margin-left: 0.6rem; font-size: 0.6875rem; background: var(--plum); color: var(--butter); padding: 0.15rem 0.4rem; vertical-align: middle; }
+.level.is-here b::after { content: "You are here"; margin-left: 0.6rem; font-size: 0.75rem; background: var(--plum); color: var(--butter); padding: 0.15rem 0.4rem; vertical-align: middle; }
 .lift { position: absolute; right: 0; top: 0; bottom: 0; width: 3.25rem; border: var(--o) solid var(--plum); background: repeating-linear-gradient(0deg, var(--surface-2) 0 2px, transparent 2px 22px); }
 .lift__car { position: absolute; left: 4px; right: 4px; height: 3rem; display: grid; place-items: center; background: var(--cyan); border: var(--o) solid var(--plum); font-family: var(--font-display); font-weight: 900; color: var(--plum); will-change: transform; }
 .faq { grid-column: 9 / span 4; display: grid; gap: 0.9rem; }

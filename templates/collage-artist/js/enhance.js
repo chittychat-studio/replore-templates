@@ -94,14 +94,14 @@ function scrollStory() {
   const lost = document.querySelector(".lost");
   if (lost) linked(".lost__art", { y: [0, 48] }, { target: lost, offset: ["start start", "end start"] });
   tilted(".work__art > .scrap", (r, i) => ({ y: i % 2 ? [-14, 14] : [16, -16], rotate: [r, r] }));
-  tilted(".step", (r) => ({ y: [28, 0], rotate: [r * 3, r] }), { offset: ["start end", "center center"] });
-  linked(".ticket__stub", { x: [36, 0], opacity: [0.4, 1] }, { target: ".ticket", offset: ["start end", "center center"] });
+  tilted(".step", (r) => ({ y: [28, 0], rotate: [r * 3, r] }), { offset: ["start end", "center 72%"] });
+  linked(".ticket__stub", { x: [36, 0], opacity: [0.4, 1] }, { target: ".ticket", offset: ["start end", "center 72%"] });
   document.querySelectorAll(".tags .tag").forEach((el, i) => {
     el.style.transformOrigin = "50% 0";
     linked(el, { rotate: i % 2 ? [-3, 2] : [3, -2] }, { each: true });
   });
   tilted(".about__frame > .scrap", (r, i) => ({ y: [12 + i * 10, -(12 + i * 10)], rotate: [r, r] }));
-  linked(".envelope__stamp", { scale: [1.25, 1], rotate: [-10, 4] }, { target: ".envelope", offset: ["start end", "center center"] });
+  linked(".envelope__stamp", { scale: [1.25, 1], rotate: [-10, 4] }, { target: ".envelope", offset: ["start end", "center 72%"] });
 }
 
 if (!reduced) {

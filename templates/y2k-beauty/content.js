@@ -123,7 +123,7 @@ window.GLOSSLAB = {
   footer: {
     columns: [
       { title: "Shop", links: [{ label: "Gloss", href: "shop.html" }, { label: "Mists", href: "shop.html" }, { label: "Balms", href: "shop.html" }] },
-      { title: "Help", links: [{ label: "Shipping", href: "#" }, { label: "Returns", href: "#" }, { label: "hi@glosslab.example", href: "mailto:hi@glosslab.example" }] },
+      { title: "Help", links: [{ label: "Shipping", href: "https://example.com/shipping" }, { label: "Returns", href: "https://example.com/returns" }, { label: "hi@glosslab.example", href: "mailto:hi@glosslab.example" }] },
     ],
   },
 

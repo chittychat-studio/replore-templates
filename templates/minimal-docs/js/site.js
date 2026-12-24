@@ -462,11 +462,11 @@ function scrollStory() {
     linked(".hero__text", { y: [0, -60], opacity: [1, 0.4] }, { target: hero, offset: ["start start", "end start"] });
     linked(".life", { y: [0, 40] }, { target: hero, offset: ["start start", "end start"] });
   }
-  linked(".start__code", { y: [60, 0] }, { target: ".start", offset: ["start end", "center center"] });
-  linked(".part ul", { y: [36, 0] }, { each: true, offset: ["start end", "center center"] });
-  linked(".feature .codebox", { y: [50, 0] }, { offset: ["start end", "center center"] });
-  linked(".rel li", { x: [32, 0], opacity: [0.35, 1] }, { each: true, offset: ["start end", "center center"] });
-  linked(".help__links", { y: [40, 0] }, { target: ".help", offset: ["start end", "center center"] });
+  linked(".start__code", { y: [60, 0] }, { target: ".start", offset: ["start end", "center 72%"] });
+  linked(".part ul", { y: [36, 0] }, { each: true, offset: ["start end", "center 72%"] });
+  linked(".feature .codebox", { y: [50, 0] }, { offset: ["start end", "center 72%"] });
+  linked(".rel li", { x: [32, 0], opacity: [0.35, 1] }, { each: true, offset: ["start end", "center 72%"] });
+  linked(".help__links", { y: [40, 0] }, { target: ".help", offset: ["start end", "center 72%"] });
   /* Doc page and 404 */
   rise(".prose > h2, .prose > .callout, .prose > .codebox, .prose > .tablewrap", { y: 18 });
   linked(".pager", { y: [40, 0] }, { offset: ["start end", "end end"] });

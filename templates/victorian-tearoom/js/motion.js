@@ -76,7 +76,7 @@ if (!reduced) {
    of as a whole, the entrances (the grids, the tins) or the steam already move. */
 function scrollStory() {
   const leave = (sel) => ({ target: sel, offset: ["start start", "end start"] });
-  const arrive = (sel) => ({ target: sel, offset: ["start end", "center center"] });
+  const arrive = (sel) => ({ target: sel, offset: ["start end", "center 72%"] });
   if (document.querySelector(".hero")) {
     linked(".hero__teapot", { y: [0, -40] }, leave(".hero"));
     linked(".sprig--l", { rotate: [-8, -16], y: [0, 24] }, leave(".hero"));

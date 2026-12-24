@@ -90,7 +90,7 @@ if (M && !reduce) {
 
 // scroll story (Motion): one behaviour per section, never on a tilted paper itself (an inline transform would
 // straighten it) and never on an anime.js ink stroke; their containers or children move instead
-const settle = { offset: ["start end", "center center"] };
+const settle = { offset: ["start end", "center 72%"] };
 rise(".head", { y: 20 });
 linked(".hero__side", { y: [0, -70] }, { target: ".hero", offset: ["start start", "end start"] });
 linked(".set__t", { x: [-28, 0] }, { each: true, ...settle });

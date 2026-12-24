@@ -24,7 +24,7 @@ a { color: inherit; }
 .copper-fill { fill: color-mix(in srgb, var(--copper) 26%, transparent); }
 .bead { fill: var(--line); }
 .etch { font-family: var(--font-text); font-weight: 700; font-size: 15px; fill: var(--line); }
-.etch--s { font-size: 11px; font-weight: 400; }
+.etch--s { font-size: 0.75rem; font-weight: 400; }
 .art { display: block; width: 100%; height: auto; overflow: visible; }
 .cf { position: absolute; width: 30px; height: 30px; pointer-events: none; }
 .cf svg { width: 100%; height: 100%; display: block; }
@@ -116,7 +116,7 @@ a { color: inherit; }
 .thermo { width: 7rem; height: 7rem; }
 .thermo__needle { transform-box: view-box; transform-origin: 70px 70px; }
 .run__temp { margin: 0; font-family: var(--font-display); font-size: 2.6rem; line-height: 1; }
-.run__temp .sc { display: block; font-family: var(--font-text); font-size: 0.72rem; color: var(--muted); margin-top: 0.3rem; }
+.run__temp .sc { display: block; font-family: var(--font-text); font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; }
 .cuts { list-style: none; margin: 0; padding: 0; border-top: 3px double var(--line); }
 .cut { display: grid; grid-template-columns: 2.4rem 1fr auto; gap: 0.2rem 1rem; padding: 0.8rem 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 30%, transparent); opacity: 0.4; transition: opacity 240ms var(--ease-out); }
 .cut.is-on { opacity: 1; }
@@ -124,7 +124,7 @@ a { color: inherit; }
 .cut h3 { font-size: 1.2rem; text-transform: uppercase; margin: 0; }
 .cut__t { font-style: italic; font-size: 0.9rem; color: var(--muted); }
 .cut p { grid-column: 2 / 4; margin: 0; font-size: 0.98rem; color: var(--muted); }
-.cut__keep { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.15rem 0.4rem; border: 1.5px solid currentColor; align-self: start; }
+.cut__keep { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.15rem 0.4rem; border: 1.5px solid currentColor; align-self: start; }
 .cut__keep--yes { color: var(--accent); } .cut__keep--no { color: var(--stamp); }
 [data-theme="dark"] .cut__keep--no { color: #E07A6A; }
 .run__now { margin: 0; font-style: italic; font-size: 1.15rem; }
@@ -184,11 +184,11 @@ section { scroll-margin-top: 5rem; }
 path.label { stroke: #1C1A17; stroke-width: 1; }
 .label__rule { fill: none; stroke: #1C1A17; stroke-width: 0.6; }
 .ink--green .label__rule { stroke: #1F3A2E; } .ink--red .label__rule { stroke: #8E2F25; } .ink--copper .label__rule { stroke: #B8733D; }
-.label__n { font-family: var(--font-text); font-weight: 700; font-size: 9px; letter-spacing: 0.2em; fill: #5B5449; }
+.label__n { font-family: var(--font-text); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.2em; fill: #5B5449; }
 .label__name { font-family: "Ultra", serif; font-size: 15px; fill: #1C1A17; }
 .ink--green .label__name { fill: #1F3A2E; } .ink--red .label__name { fill: #8E2F25; } .ink--copper .label__name { fill: #8A4F22; }
-.label__name--2 { font-size: 11px; }
-.label__small { font-family: var(--font-text); font-size: 8px; letter-spacing: 0.1em; fill: #5B5449; }
+.label__name--2 { font-size: 0.75rem; }
+.label__small { font-family: var(--font-text); font-size: 0.75rem; letter-spacing: 0.1em; fill: #5B5449; }
 .bottles .caption { text-align: center; margin-top: 2.5rem; }
 
 /* Tours. */

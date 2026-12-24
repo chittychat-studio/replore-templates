@@ -19,8 +19,8 @@
   function statusHtml(d) {
     var where = d.venue + ", " + d.city + " on " + d.day + " " + d.date + " " + d.month;
     if (d.status === "sold-out") return '<span class="soldout">Sold out</span>';
-    if (d.status === "few-left") return '<a class="tix tix--few" href="#" aria-label="Tickets, few left: ' + esc(where) + '">Few left</a>';
-    return '<a class="tix" href="#" aria-label="Tickets: ' + esc(where) + '">Tickets</a>';
+    if (d.status === "few-left") return '<a class="tix tix--few" href="https://example.com/tickets" aria-label="Tickets, few left: ' + esc(where) + '">Few left</a>';
+    return '<a class="tix" href="https://example.com/tickets" aria-label="Tickets: ' + esc(where) + '">Tickets</a>';
   }
   function dateHtml(d, i) {
     return '<li class="date ' + tears[i % 4] + '" data-status="' + d.status + '" data-kind="' + d.kind + '">' +

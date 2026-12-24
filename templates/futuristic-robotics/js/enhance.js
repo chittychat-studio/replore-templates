@@ -125,9 +125,9 @@ function scrollStory() {
   rise(".sect-head, .sees__text, .visit__text > :not(.card), .fine", { y: 20 });
   linked(".cell__photo", { y: [50, -20] }, { target: ".cell__grid" });
   linked(".night__bg", { y: [-50, 50], scale: [1.18, 1.18] }, { target: ".night" });
-  linked("[data-track]", { x: [70, 0] }, { target: ".install", offset: ["start end", "center center"] });
+  linked("[data-track]", { x: [70, 0] }, { target: ".install", offset: ["start end", "center 72%"] });
   linked(".faq__grid > div:first-child", { y: [0, 40] }, { target: ".faq" });
-  linked(".visit .card", { rotate: [-2.5, 0], y: [30, 0] }, { target: ".visit", offset: ["start end", "center center"] });
+  linked(".visit .card", { rotate: [-2.5, 0], y: [30, 0] }, { target: ".visit", offset: ["start end", "center 72%"] });
   linked(".foot__word", { x: [-80, 0] }, { target: ".foot", offset: ["start end", "end end"] });
   const head = document.querySelector(".page-head");
   if (head) linked(".page-title", { y: [0, -50], opacity: [1, 0.3] }, { target: head, offset: ["start start", "end start"] });

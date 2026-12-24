@@ -43,6 +43,9 @@ function header() {
     menu.setAttribute("aria-expanded", String(open));
     el.classList.toggle("is-open", open);
   });
+  const shut = () => { menu.setAttribute("aria-expanded", "false"); el.classList.remove("is-open"); };
+  el.querySelectorAll(".mast__nav a").forEach((a) => a.addEventListener("click", shut));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && el.classList.contains("is-open")) { shut(); menu.focus(); } });
   const onScroll = () => el.classList.toggle("is-scrolled", window.scrollY > 8);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -107,7 +110,7 @@ function scrollStory() {
   rise("#works-h, #next-h, #visit-h, #members-h, .letter__h, .letter__form, .foot__lead", { y: 20 });
   if (matchMedia("(min-width: 900px)").matches) linked(".hang .work:nth-child(even) > a", { y: [70, -40] }, { each: true });
   linked(".scene-band__img", { scale: [1.15, 1] }, { target: ".scene-band" });
-  linked(".map circle", { y: [-60, 0] }, { target: ".map", offset: ["start end", "center center"] });
+  linked(".map circle", { y: [-60, 0] }, { target: ".map", offset: ["start end", "center 72%"] });
   linked(".room__text", { y: [40, -20] }, { each: true });
   const lost = document.querySelector(".lost");
   if (lost) {

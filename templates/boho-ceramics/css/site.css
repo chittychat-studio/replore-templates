@@ -65,6 +65,11 @@ h2 { font-size: var(--text-heading); line-height: 0.98; max-width: 18ch; }
   .hero__br { bottom: 6.5rem; }
   .cap--tr { top: auto; bottom: 14rem; right: var(--gutter); }
   .cap--bl { display: none; }
+  /* A phone only sees the middle of the collage, so both photographs move in to meet it. */
+  .place--vase { transform: translate(186px, 92px) scale(0.62); }
+  .place--wheel { transform: translate(431px, 178px) scale(0.58); }
+  .place--olive { transform: translate(-150px, 300px); }
+  .place--leaf { display: none; }
 }
 
 /* section head */
@@ -103,7 +108,7 @@ h2 { font-size: var(--text-heading); line-height: 0.98; max-width: 18ch; }
 .making__copy { display: grid; gap: var(--space-m); }
 .making h2 { color: var(--clay-ink); }
 .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
-.step { display: grid; grid-template-columns: 3.2rem 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid color-mix(in srgb, var(--clay-ink) 30%, transparent); opacity: 0.45; transition: opacity var(--dur-ui) var(--ease-out); }
+.step { display: grid; grid-template-columns: 3.2rem 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid color-mix(in srgb, var(--clay-ink) 30%, transparent); opacity: 0.8; transition: opacity var(--dur-ui) var(--ease-out); }
 .step.is-on { opacity: 1; }
 .step__n { font-family: var(--font-display); letter-spacing: 0.08em; }
 .step strong { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.12em; display: block; font-weight: 600; }
@@ -175,13 +180,22 @@ h2 { font-size: var(--text-heading); line-height: 0.98; max-width: 18ch; }
 .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-block: var(--space-l); }
 .filters legend { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; margin-bottom: 10px; }
 .filters fieldset { border: 0; padding: 0; margin: 0 var(--space-l) 0 0; }
-.opt { position: relative; display: inline-block; margin: 0 6px 6px 0; }
+.opt { position: relative; display: inline-block; vertical-align: top; margin: 0 6px 6px 0; }
 .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .opt span { display: inline-flex; align-items: center; gap: 8px; min-height: 2.75rem; padding: 0 1.1em; border: 1.5px solid var(--ink); border-radius: 999px; cursor: pointer; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.78rem; font-weight: 600; }
 .opt input:checked + span { background: var(--ink); color: var(--bg); }
 .opt input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
 .opt i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
-.grid-shop { display: grid; gap: var(--space-2xl) var(--space-l); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); padding-bottom: var(--space-3xl); }
+.grid-shop { display: grid; gap: var(--space-2xl) var(--space-l); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); padding-bottom: var(--space-3xl); }
+@media (max-width: 700px) {
+  .chips > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .chips > :last-child:nth-child(odd) .chip { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; column-gap: var(--space-m); }
+  .chips > :last-child:nth-child(odd) .chip__dot { grid-row: span 2; }
+  .chips > :last-child:nth-child(odd) .chip__name { align-self: end; }
+  .piece:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: 50%; }
+  .link-slide { padding-block: 10px; }
+}
+.grid-shop:empty { min-height: 100svh; }
 .card { display: grid; gap: 8px; }
 .card img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 .card .piece__buy { justify-content: space-between; border-top: 1px solid var(--border); padding-top: 8px; }
@@ -196,3 +210,4 @@ h2 { font-size: var(--text-heading); line-height: 0.98; max-width: 18ch; }
 .lost svg { position: absolute; right: -4%; top: 10%; width: min(520px, 60vw); height: auto; }
 .mast__brand { white-space: nowrap; }
 @media (max-width: 520px) { .mast__brand { letter-spacing: 0.12em; font-size: 0.85rem; } .pill--basket .pill__word { display: none; } }
+.letter .cap { max-width: 44ch; }

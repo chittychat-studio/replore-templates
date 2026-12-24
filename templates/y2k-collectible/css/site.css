@@ -33,7 +33,7 @@ a { color: inherit; }
 .spark--b .sparkle path, .spark--d .sparkle path { fill: var(--orange); }
 
 /* Vertical running text up both margins. */
-.rail { position: fixed; top: 50%; z-index: 1; margin: 0; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.3em; color: var(--muted); white-space: pre; pointer-events: none; }
+.rail { position: fixed; top: 50%; z-index: 1; margin: 0; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.3em; color: var(--muted); white-space: pre; pointer-events: none; }
 .rail--l { left: 0.9rem; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; }
 .rail--r { right: 0.9rem; transform: translateY(-50%); writing-mode: vertical-rl; }
 @media (max-width: 760px) { .rail { display: none; } }
@@ -100,7 +100,7 @@ a { color: inherit; }
 .spark--d { left: 26%; bottom: 14%; width: 18px; height: 18px; }
 .infobar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; background: var(--bar); color: var(--bar-ink); margin-top: 1rem; border: 2px solid #0B0C0E; }
 .infobar__cell { display: grid; gap: 0.3rem; padding: 0.9rem 1.1rem; border-right: 1px solid rgba(255,255,255,.18); }
-.infobar__k { color: var(--lime); font-size: 0.7rem; }
+.infobar__k { color: var(--lime); font-size: 0.75rem; }
 .infobar__v { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 600; }
 .infobar__cell--go { border: 0; place-items: center; }
 @media (max-width: 860px) { .infobar { grid-template-columns: 1fr 1fr; } .infobar__cell--go { grid-column: 1 / -1; } .poster__lead { position: relative; left: auto; bottom: auto; margin: 1rem; max-width: none; } .poster__stage { display: flex; flex-direction: column; align-items: center; padding-top: 2rem; } .poster__globe { top: 1rem; } }
@@ -124,7 +124,7 @@ section { scroll-margin-top: 5rem; }
 .cell { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 0.4rem; background: var(--card); border: 2px solid var(--ink); padding: 0.8rem; text-align: left; color: var(--ink); font: inherit; cursor: pointer; transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
 .cell:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
 .cell:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.cell__top { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.cell__top { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
 .cell__art { display: grid; place-items: center; padding: 0.6rem; }
 .cell .charm { width: 72%; height: auto; }
 .cell__name { font-family: var(--font-display); font-size: 1.1rem; text-transform: uppercase; line-height: 1; }
@@ -170,7 +170,7 @@ section { scroll-margin-top: 5rem; }
 .reveal-card__name { margin: 0; font-family: var(--font-display); font-size: 1.4rem; text-transform: uppercase; line-height: 1.05; }
 .reveal-card__name small { display: block; font-family: var(--font-text); font-size: 0.95rem; text-transform: none; color: var(--muted); margin-top: 0.4rem; }
 .history { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.history li { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; border: 1.5px solid var(--ink); border-radius: 999px; padding: 0.2rem 0.6rem; background: var(--card); }
+.history li { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; border: 1.5px solid var(--ink); border-radius: 999px; padding: 0.2rem 0.6rem; background: var(--card); }
 
 /* Band. */
 .band { margin: 0; position: relative; border-block: 2px solid var(--ink); }
@@ -235,7 +235,7 @@ section { scroll-margin-top: 5rem; }
 .price__calc { font-weight: 600; }
 .ptable { width: 100%; border-collapse: collapse; background: var(--card); border: 2px solid var(--ink); }
 .ptable th, .ptable td { text-align: left; padding: 0.6rem 0.8rem; border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); font-size: 0.92rem; }
-.ptable thead th { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; background: #0B0C0E; color: #fff; }
+.ptable thead th { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; background: #0B0C0E; color: #fff; }
 .ptable td:nth-child(2), .ptable td:nth-child(3), .ptable th:nth-child(2), .ptable th:nth-child(3) { text-align: right; font-family: var(--font-mono); }
 .ptable__note { color: var(--muted); margin-top: 0.6rem; }
 

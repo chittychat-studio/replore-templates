@@ -160,7 +160,7 @@ body {
 .wrow:nth-child(odd) .wrow__c { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.045em; }
 .wrow:nth-child(even) .wrow__c { font-family: var(--font-serif); font-weight: 900; font-variation-settings: "opsz" 144, "SOFT" 100; letter-spacing: -0.03em; }
 .wrow__meta { grid-column: 2 / -1; display: flex; justify-content: space-between; gap: var(--space-s); font-size: 0.9375rem; font-weight: 600; padding-bottom: 0.4rem; }
-.wrow__meta em { font-style: normal; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; border: 2px solid currentColor; border-radius: 999px; padding: 0.05rem 0.5rem; margin-left: 0.5rem; }
+.wrow__meta em { font-style: normal; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; border: 2px solid currentColor; border-radius: 999px; padding: 0.05rem 0.5rem; margin-left: 0.5rem; }
 .wrow a:hover .wrow__c, .wrow a:focus-visible .wrow__c { transform: translateX(14px) rotate(-1.5deg); }
 .peek {
   position: absolute; right: 0; top: 50%; width: min(32%, 26rem); margin: 0; translate: 0 -40%;

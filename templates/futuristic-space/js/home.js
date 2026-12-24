@@ -190,7 +190,7 @@ function scrollStory() {
   linked("#manifest tbody tr", { opacity: [0.3, 1] }, { each: true, offset: ["start end", "start 75%"] });
   linked(".track__text", { y: [50, -20] }, { target: ".track" });
   linked(".disp__svg", { rotate: [-12, 12] }, { target: "#dispenser" });
-  linked("#reserve .h2", { x: [-50, 0] }, { target: "#reserve", offset: ["start end", "center center"] });
+  linked("#reserve .h2", { x: [-50, 0] }, { target: "#reserve", offset: ["start end", "center 72%"] });
 }
 
 intro();

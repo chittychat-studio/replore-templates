@@ -67,9 +67,9 @@ function scrollStory() {
   linked(".ask__stage", { y: [64, -16] }, { target: "#ask" });
   rise(".tabs", { children: true, y: 18, stagger: 0.06 });
   linked(".private__media video", { scale: [1.18, 1.06], y: [-36, 36] }, { target: ".private" });
-  linked(".ledger__num", { x: [-28, 0], opacity: [0.3, 1] }, { each: true, offset: ["start end", "center center"] });
+  linked(".ledger__num", { x: [-28, 0], opacity: [0.3, 1] }, { each: true, offset: ["start end", "center 72%"] });
   rise(".compare tbody", { children: true, y: 16, stagger: 0.04 });
-  linked(".asker__chips", { y: [56, 0] }, { target: ".closing", offset: ["start end", "center center"] });
+  linked(".asker__chips", { y: [56, 0] }, { target: ".closing", offset: ["start end", "center 72%"] });
   parallax(".doc__photo img", { y: [18, -18] });
 }
 scrollStory();
@@ -288,11 +288,11 @@ if (wipe) {
   sw.addEventListener("click", () => {
     const on = sw.getAttribute("aria-checked") === "true";
     sw.setAttribute("aria-checked", String(!on));
-    confirm.hidden = on;
-    st.textContent = on ? "Memory is on." : "Turn it off? Morrow will forget everything on every device.";
+    confirm.hidden = !on;
+    st.textContent = on ? "Turn it off? Morrow will forget everything on every device." : "Memory is on.";
   });
-  $("[data-wipe-yes]", wipe).addEventListener("click", () => { confirm.hidden = true; st.textContent = "Cleared. (Sample: nothing was deleted.)"; });
-  $("[data-wipe-no]", wipe).addEventListener("click", () => { confirm.hidden = true; sw.setAttribute("aria-checked", "false"); st.textContent = "Memory is on."; });
+  $("[data-wipe-yes]", wipe).addEventListener("click", () => { confirm.hidden = true; st.textContent = "Memory is off and cleared. (Sample: nothing was deleted.)"; sw.focus(); });
+  $("[data-wipe-no]", wipe).addEventListener("click", () => { confirm.hidden = true; sw.setAttribute("aria-checked", "true"); st.textContent = "Memory is on."; sw.focus(); });
 }
 
 /* 404: the curtains still drift; the answer streams. */

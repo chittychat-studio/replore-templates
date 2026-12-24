@@ -46,7 +46,7 @@
 .statement__text { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.6rem); line-height: 1.25; max-width: 30ch; margin: 0; }
 .facts { margin: 0; display: grid; gap: var(--space-s); }
 .facts div { display: grid; gap: 2px; padding-top: var(--space-xs); border-top: 1px solid var(--rule); }
-.facts dt { font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.facts dt { font-size: 0.75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 .facts dd { margin: 0; }
 
 /* works: an uneven hang */
@@ -139,7 +139,7 @@
 .room__text { display: grid; gap: var(--space-s); align-content: center; max-width: 30rem; }
 .room__text h2 { font-style: italic; font-size: clamp(2rem, 1.4rem + 2vw, 3.2rem); }
 .room__text dl { display: grid; grid-template-columns: auto 1fr; gap: 6px var(--space-s); margin: 0; font-size: .92rem; }
-.room__text dt { color: var(--muted); font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; padding-top: .2em; }
+.room__text dt { color: var(--muted); font-size: 0.75rem; letter-spacing: .16em; text-transform: uppercase; padding-top: .2em; }
 .room__text dd { margin: 0; }
 
 /* 404 */

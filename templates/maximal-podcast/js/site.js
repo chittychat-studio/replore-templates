@@ -317,9 +317,9 @@ function scrollStory() {
   linked(".marquee", { rotate: [-3.5, 0] }, { target: ".marquee", offset: ["start end", "end start"] });
   linked(".map__card", { scale: [0.94, 1] }, { target: "[data-map]", offset: ["start end", "start 30%"] });
   linked(".ep__art svg", { y: [-10, 10], scale: [1.08, 1.08] }, { each: true });
-  linked(".hosts__stk", { rotate: [-24, 12] }, { target: ".hosts__stk", offset: ["start end", "center center"] });
+  linked(".hosts__stk", { rotate: [-24, 12] }, { target: ".hosts__stk", offset: ["start end", "center 72%"] });
   linked(".live__photo img", { y: [-40, 40], scale: [1.14, 1.14] }, { target: ".live" });
-  linked(".write__panel", { rotate: [-3, 0], y: [40, 0] }, { target: ".write__panel", offset: ["start end", "center center"] });
+  linked(".write__panel", { rotate: [-3, 0], y: [40, 0] }, { target: ".write__panel", offset: ["start end", "center 72%"] });
   linked(".foot__word", { x: ["-10%", "0%"] }, { target: ".foot", offset: ["start end", "end end"] });
   linked(".epi__cover", { rotate: [-3, -9], y: [0, 40] }, { target: ".epi__top", offset: ["start start", "end start"] });
   linked(".nf__art", { y: [0, -40] }, { target: ".nf", offset: ["start start", "end start"] });

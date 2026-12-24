@@ -70,7 +70,7 @@ window.SITE = {
     line: "Picture books to read aloud, one at a time. Sample brand.",
     columns: [
       { title: "The book", links: [{ label: "Look inside", href: "index.html#inside" }, { label: "Characters", href: "index.html#characters" }, { label: "Colour in", href: "colour.html" }, { label: "Order", href: "index.html#order" }] },
-      { title: "Little Lantern", links: [{ label: "About", href: "#" }, { label: "For schools", href: "#" }, { label: "Contact", href: "#" }] }
+      { title: "Little Lantern", links: [{ label: "About", href: "https://example.com/about" }, { label: "For schools", href: "https://example.com/schools" }, { label: "Contact", href: "https://example.com/contact" }] }
     ],
     small: "Little Lantern Books is a sample brand. The story, names, dates and prices are sample content."
   }

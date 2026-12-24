@@ -67,7 +67,9 @@
   --radius-control: 999px;
 }
 
+:root { --cta: var(--ink); --cta-ink: var(--bg); }
 :root[data-theme="dark"] {
+  --cta: var(--lamp); --cta-ink: #1B140C;
   color-scheme: dark;
   --bg: #12141A;
   --surface: #191C23;
@@ -89,6 +91,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --cta: var(--lamp); --cta-ink: #1B140C;
     color-scheme: dark;
     --bg: #12141A;
     --surface: #191C23;

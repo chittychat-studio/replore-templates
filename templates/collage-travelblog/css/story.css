@@ -7,7 +7,7 @@
 .fm-story__dek { font-size: var(--text-lead); line-height: 1.4; max-width: 44ch; }
 .fm-story__facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 2.5rem; border-top: 1.5px solid var(--ink); max-width: 56rem; }
 .fm-story__facts div { padding: .9rem 1rem .9rem 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
-.fm-story__facts dt { font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.fm-story__facts dt { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .fm-story__facts dd { margin: .2rem 0 0; font-family: var(--font-display); font-size: clamp(1.4rem, 1rem + 1vw, 2rem); }
 .fm-story__lead { margin-bottom: 4rem; }
 .fm-story__lead img { width: 100%; aspect-ratio: 18 / 9; object-fit: cover; }
@@ -23,7 +23,7 @@
 .fm-days__list li.is-rest { background: var(--kraft); }
 .fm-days__d { font-family: var(--font-display); font-size: 2rem; line-height: 1; color: var(--red-ink); }
 .fm-days__list strong { font-weight: 600; font-size: .875rem; line-height: 1.25; }
-.fm-days__list span:last-child { font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .06em; text-transform: uppercase; color: var(--paper-muted); }
+.fm-days__list span:last-child { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--paper-muted); }
 
 .fm-story__body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
 .fm-prose { font-size: 1.1875rem; line-height: 1.7; }
@@ -65,4 +65,5 @@
 }
 @media (max-width: 560px) {
   .fm-days__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fm-days__list > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }

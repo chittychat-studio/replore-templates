@@ -27,3 +27,9 @@ menuBtn?.addEventListener("click", () => {
 });
 $$("#dn-nav a").forEach((a) => a.addEventListener("click", () => { menuBtn?.setAttribute("aria-expanded", "false"); $(".dn-head")?.classList.remove("is-open"); }));
 
+/* Esc closes the open phone menu and gives focus back to its button. */
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "Escape") return;
+  var b = document.querySelector('header button[aria-expanded="true"]');
+  if (b) { b.click(); b.focus(); }
+});

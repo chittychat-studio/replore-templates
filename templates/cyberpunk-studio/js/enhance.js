@@ -20,7 +20,7 @@
   Original work for Cardzo. MIT licence.
 */
 import { mountScene } from "../engine/three/runner.js";
-import { createTimeline } from "../engine/vendor/anime/anime.esm.min.js";
+import { createTimeline, steps } from "../engine/vendor/anime/anime.esm.min.js";
 import { inView } from "./motion.js";
 import { rise, linked, sceneProgress } from "./scroll-motion.js";
 import { scrollState } from "./scroll-state.js";
@@ -42,7 +42,7 @@ function boot() {
   // the sweep ends hidden, which its CSS already is: hand it back to the stylesheet when the boot is done
   const tl = createTimeline({ defaults: { ease: "outCubic" }, onComplete: () => { if (sweep) { sweep.style.opacity = ""; sweep.style.transform = ""; } } });
   tl.add(sweep, { opacity: [0, 1, 1, 0], translateY: ["-100%", "460%"], duration: 1100, ease: "inOutSine" }, 0);
-  tl.add(word, { opacity: [0, 1], translateX: [-18, 8, -4, 0], duration: 520, ease: "steps(4)" }, 120);
+  tl.add(word, { opacity: [0, 1], translateX: [-18, 8, -4, 0], duration: 520, ease: steps(4) }, 120);
   tl.add(bits, { opacity: [0, 1], translateY: [10, 0], duration: 420, delay: (_, i) => i * 90 }, 520);
 }
 
@@ -58,7 +58,7 @@ function arrivals() {
 /* Scroll story: one purposeful scroll behaviour per section (Motion). Never on an element anime.js, a
    [data-arrive] arrival or a hover transition moves: the image inside the band, the title inside the card. */
 function scrollStory() {
-  const mid = ["start end", "center center"];
+  const mid = ["start end", "center 72%"];
   const hero = document.querySelector(".hero");
   if (hero && document.querySelector("[data-mask]")) sceneProgress((p) => { scrollState.hero = p; }, hero);
   rise(".head", { children: true, y: 20, stagger: 0.06 });

@@ -78,7 +78,7 @@ html:not(.js) .tick::after { transform: scale(1); opacity: 1; }
 .files { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 1rem 1.1rem; }
 .file { position: relative; display: inline-flex; align-items: center; gap: .7rem; padding: .85rem 1.1rem .85rem .85rem; background: var(--surface); border: 3px solid var(--border); border-radius: 4px 14px 14px 14px; box-shadow: var(--hard-s); font-weight: 600; }
 .file::before { content: ""; position: absolute; left: -3px; top: -14px; width: 46%; height: 14px; background: var(--surface); border: 3px solid var(--border); border-bottom: 0; border-radius: 8px 8px 0 0; }
-.file__kind { width: 30px; height: 36px; flex: none; border: 2.5px solid var(--border); border-radius: 4px; display: grid; place-items: center; font: 800 .6rem var(--font-text); color: #1E1B18; }
+.file__kind { width: 30px; height: 36px; flex: none; border: 2.5px solid var(--border); border-radius: 4px; display: grid; place-items: center; font: 800 0.75rem var(--font-text); color: #1E1B18; }
 .file__kind--doc { background: var(--sky); } .file__kind--sheet { background: var(--mint); } .file__kind--pdf { background: var(--blush); } .file__kind--mail { background: var(--marigold); }
 .file__name { position: relative; }
 .file__strike { position: absolute; left: -4px; right: -4px; top: 50%; height: 4px; margin-top: -2px; background: var(--cobalt); border-radius: 2px; transform-origin: left center; }
@@ -163,11 +163,11 @@ html.js .step { opacity: .62; }
 .pcard.is-dim { opacity: .3; }
 .pcard__name { font-weight: 700; line-height: 1.15; font-size: .98rem; }
 .pcard__role { font-size: .82rem; color: inherit; opacity: .78; line-height: 1.2; }
-.pcard__new { position: absolute; top: -12px; right: -10px; background: var(--cobalt); color: #FFF; font: 800 .7rem var(--font-text); letter-spacing: .08em; text-transform: uppercase; border: 2.5px solid var(--border); border-radius: 999px; padding: .15rem .5rem; }
+.pcard__new { position: absolute; top: -12px; right: -10px; background: var(--cobalt); color: #FFF; font: 800 0.75rem var(--font-text); letter-spacing: .08em; text-transform: uppercase; border: 2.5px solid var(--border); border-radius: 999px; padding: .15rem .5rem; }
 .avatar { width: 52px; height: 52px; }
 .person { margin: var(--space-xl) auto 0; max-width: 34rem; padding: 1.1rem 1.3rem; display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.2rem; align-items: center; }
 .person dl { display: grid; grid-template-columns: repeat(3, auto); gap: .2rem 1.4rem; margin: 0; }
-.person dt { font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.person dt { font-size: 0.75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .person dd { margin: 0; font-weight: 600; }
 .person__name { font: 800 1.35rem var(--font-display); }
 @media (max-width: 1000px) {
@@ -191,7 +191,7 @@ html.js .step { opacity: .62; }
 .slip td { padding: .38rem 0; border-bottom: 2px dashed rgba(30,27,24,.2); }
 .slip td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .slip tr.net td { border-bottom: 0; padding-top: .8rem; font: 800 1.35rem var(--font-display); }
-.slip__k { font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #57514A; }
+.slip__k { font-size: 0.75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #57514A; }
 .run { list-style: none; padding: 0; margin: var(--space-l) 0; display: grid; gap: .7rem; }
 .run li { display: flex; align-items: center; gap: .9rem; padding: .7rem .9rem; border: 3px solid var(--border); border-radius: 12px; background: var(--surface); transition: transform .25s var(--ease-out); }
 .run li div { display: grid; }
@@ -308,3 +308,5 @@ html.js .step { opacity: .62; }
 @keyframes chair-drift { 0%, 100% { transform: translateX(0) rotate(0deg); } 50% { transform: translateX(-10px) rotate(-4deg); } }
 @media (prefers-reduced-motion: reduce) { .lost__chair { animation: none; } }
 @media (max-width: 700px) { .close__grid { grid-template-columns: 1fr; } .close .door { width: min(220px, 60vw); justify-self: center; } }
+
+@media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }

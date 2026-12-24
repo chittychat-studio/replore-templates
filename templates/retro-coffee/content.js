@@ -120,7 +120,7 @@ window.MARIGOLD = {
 
   footer: {
     columns: [
-      { title: "Shop", links: [{ label: "Menu", href: "menu.html" }, { label: "Beans", href: "index.html#beans" }, { label: "Gift cards", href: "#" }] },
+      { title: "Shop", links: [{ label: "Menu", href: "menu.html" }, { label: "Beans", href: "index.html#beans" }, { label: "Gift cards", href: "https://example.com/gift-cards" }] },
       { title: "Visit", links: [{ label: "418 Juniper Street", href: "index.html#visit" }, { label: "hello@marigold.example", href: "mailto:hello@marigold.example" }, { label: "(555) 014 1972", href: "tel:5550141972" }] },
     ],
     line: "Roasted with care in the Old Mill District.",

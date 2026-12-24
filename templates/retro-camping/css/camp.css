@@ -73,7 +73,7 @@ h1, h2 { position: relative; z-index: 0; }
 .stamp__rays { fill: var(--rust); transform-origin: 100px 100px; }
 .stamp__disc { fill: var(--pine); }
 .stamp__ring { fill: none; stroke: var(--oat); stroke-width: 2; stroke-dasharray: 4 5; }
-.stamp text { fill: var(--oat); font-family: var(--font-label); font-weight: 800; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+.stamp text { fill: var(--oat); font-family: var(--font-label); font-weight: 800; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
 .scene { position: absolute; z-index: 1; left: 0; bottom: 0; display: block; width: 100%; height: 42%; overflow: visible; }
 .scene__sun { fill: var(--mustard); }
 .scene__stripes path { fill: none; stroke-width: 26; }
@@ -195,7 +195,7 @@ h1, h2 { position: relative; z-index: 0; }
 .map__pin text { fill: #FFF4E2; font-family: var(--font-display); font-size: 15px; pointer-events: none; }
 .map__pin.is-on circle { stroke-width: 4; }
 .map__key rect { fill: var(--oat); stroke: var(--dusk); stroke-width: 1.5; }
-.map__key text { font-family: var(--font-label); font-weight: 800; font-size: 11px; letter-spacing: 0.1em; fill: #2A1A10; text-transform: uppercase; }
+.map__key text { font-family: var(--font-label); font-weight: 800; font-size: 0.75rem; letter-spacing: 0.1em; fill: #2A1A10; text-transform: uppercase; }
 .sites { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
 .site button { width: 100%; text-align: left; display: grid; grid-template-columns: 2.4rem 1fr auto; gap: 0.2rem 0.9rem; align-items: start; padding: 0.85rem 1rem; border: 2px solid rgba(58, 36, 24, 0.6); border-radius: 0.7rem; background: #FBF2DE; color: #2A1A10; transition: background-color 160ms var(--ease-out), transform 140ms var(--ease-out); }
 .site button:active { transform: scale(0.99); }

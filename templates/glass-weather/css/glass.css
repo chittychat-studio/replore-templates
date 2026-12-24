@@ -108,7 +108,7 @@ main, .foot { overflow-x: clip; }
 .hr--now { background: rgba(255, 255, 255, 0.24); }
 .hr__t { color: var(--glass-muted); font-variant-numeric: tabular-nums; }
 .hr__deg { font-size: 1.05rem; font-weight: 500; }
-.hr__c { font-size: 0.6875rem; color: var(--glass-muted); text-align: center; line-height: 1.2; }
+.hr__c { font-size: 0.75rem; color: var(--glass-muted); text-align: center; line-height: 1.2; }
 .play-hour { justify-self: start; }
 
 /* Blocks and panels */

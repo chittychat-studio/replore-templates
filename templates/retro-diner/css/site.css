@@ -167,8 +167,8 @@ body { font-family: var(--font-text); font-size: var(--text-body); background: v
 .dn-item button:hover { background: color-mix(in srgb, var(--butter) 30%, transparent); }
 .dn-item button:active .dn-item__plus { transform: scale(.9); }
 .dn-item__name { grid-area: n; font-weight: 700; font-size: 1.125rem; }
-.dn-item__name em { font-style: normal; font: 600 .6875rem/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; background: var(--cherry); color: var(--cream); padding: 4px 7px 3px; border-radius: 99px; vertical-align: 3px; margin-left: 4px; }
-.dn-item__name abbr { text-decoration: none; font: 700 .6875rem/1 var(--font-text); border: 1.5px solid var(--seafoam-deep); color: var(--seafoam-deep); border-radius: 50%; width: 20px; height: 20px; display: inline-grid; place-items: center; vertical-align: 2px; margin-left: 4px; }
+.dn-item__name em { font-style: normal; font: 600 0.75rem/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; background: var(--cherry); color: var(--cream); padding: 4px 7px 3px; border-radius: 99px; vertical-align: 3px; margin-left: 4px; }
+.dn-item__name abbr { text-decoration: none; font: 700 0.75rem/1 var(--font-text); border: 1.5px solid var(--seafoam-deep); color: var(--seafoam-deep); border-radius: 50%; width: 20px; height: 20px; display: inline-grid; place-items: center; vertical-align: 2px; margin-left: 4px; }
 .dn-item__dots { grid-area: d; border-bottom: 3px dotted var(--chrome-dark); transform: translateY(-5px); }
 .dn-item__price { grid-area: p; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 1.125rem; }
 .dn-item__desc { grid-area: x; color: var(--muted); font-size: .9375rem; }
@@ -254,7 +254,7 @@ body { font-family: var(--font-text); font-size: var(--text-body); background: v
 .dn-table th, .dn-table td { text-align: left; padding: 16px 8px 16px 0; border-bottom: 2px dotted #4A5D70; }
 .dn-table thead th { font: 600 .75rem/1 var(--font-text); letter-spacing: .1em; text-transform: uppercase; color: var(--seafoam); }
 .dn-table tbody th { font-weight: 700; }
-.dn-table small { font: 700 .6875rem/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; background: var(--cherry); color: var(--cream); padding: 4px 8px; border-radius: 99px; margin-left: 8px; vertical-align: 2px; }
+.dn-table small { font: 700 0.75rem/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; background: var(--cherry); color: var(--cream); padding: 4px 8px; border-radius: 99px; margin-left: 8px; vertical-align: 2px; }
 .dn-table tr.is-today th, .dn-table tr.is-today td { color: var(--butter); }
 
 /* 10. No. 05 Postcard ---------------------------------------------------------------------- */

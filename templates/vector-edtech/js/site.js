@@ -42,6 +42,9 @@ function header() {
     menu.setAttribute("aria-expanded", String(open));
     el.classList.toggle("is-open", open);
   });
+  const shut = () => { menu.setAttribute("aria-expanded", "false"); el.classList.remove("is-open"); };
+  el.querySelectorAll(".mast__nav a").forEach((a) => a.addEventListener("click", shut));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && el.classList.contains("is-open")) { shut(); menu.focus(); } });
   const onScroll = () => el.classList.toggle("is-scrolled", window.scrollY > 8);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -116,12 +119,12 @@ function scrollStory() {
   const hero = document.querySelector(".hero");
   if (hero) linked(".hero__art", { y: [0, -70] }, { target: hero, offset: ["start start", "end start"] });
   linked(".step__art", { y: [26, -26] }, { each: true });
-  linked(".tile__art svg", { scale: [0.88, 1] }, { each: true, offset: ["start end", "center center"] });
-  linked(".lessonband .lesson", { y: [60, 0] }, { target: ".lessonband", offset: ["start end", "center center"] });
-  linked(".report", { rotate: [4, 0], y: [40, 0] }, { target: "#parents", offset: ["start end", "center center"] });
-  linked(".plans", { scale: [0.95, 1] }, { target: "#pricing", offset: ["start end", "center center"] });
+  linked(".tile__art svg", { scale: [0.88, 1] }, { each: true, offset: ["start end", "center 72%"] });
+  linked(".lessonband .lesson", { y: [60, 0] }, { target: ".lessonband", offset: ["start end", "center 72%"] });
+  linked(".report", { rotate: [4, 0], y: [40, 0] }, { target: "#parents", offset: ["start end", "center 72%"] });
+  linked(".plans", { scale: [0.95, 1] }, { target: "#pricing", offset: ["start end", "center 72%"] });
   linked(".closing__grid > div", { x: [-60, 0] }, { target: ".closing", offset: ["start end", "end end"] });
-  linked(".lstep figure.panel", { y: [50, 0] }, { each: true, offset: ["start end", "center center"] });
+  linked(".lstep figure.panel", { y: [50, 0] }, { each: true, offset: ["start end", "center 72%"] });
   progressBar(".toc__progress", ".lsteps", ["start 30%", "end end"]);
   linked(".lost svg", { y: [0, -40] }, { target: ".lost", offset: ["start start", "end start"] });
   linked(".foot__lead svg", { x: [-60, 0] }, { target: ".footer", offset: ["start end", "end end"] });

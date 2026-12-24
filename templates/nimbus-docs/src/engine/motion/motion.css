@@ -134,7 +134,7 @@
     transform var(--dur-reveal) var(--ease-expo);
 }
 .is-pinned-ready .pinned__steps > [data-step] {
-  opacity: 0.38;
+  opacity: 0.66;
   transition: opacity var(--dur-ui) ease;
 }
 .is-pinned-ready .pinned__steps > [data-step][data-active] { opacity: 1; }

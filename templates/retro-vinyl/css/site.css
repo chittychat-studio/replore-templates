@@ -178,7 +178,7 @@ body::before {
 .booths__body > p { max-width: 44ch; margin-bottom: var(--space-l); }
 .booth-list { display: grid; gap: var(--space-s); }
 .booth { display: grid; grid-template-columns: 1fr auto; gap: var(--space-s) var(--space-m); align-items: center; padding: var(--space-s) var(--space-m); border: 2px solid var(--ink); border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow-hard); }
-.booth__tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: var(--teal); color: var(--cream); padding: 0.15em 0.55em; border-radius: 4px; }
+.booth__tag { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: var(--teal); color: var(--cream); padding: 0.15em 0.55em; border-radius: 4px; }
 [data-theme="dark"] .booth__tag { background: #1F5E5B; }
 .booth h3 { font-size: 1.45rem; line-height: 1.05; margin-top: 0.35rem; }
 .booth p { color: var(--muted); font-size: 0.95rem; margin-top: 0.2rem; }

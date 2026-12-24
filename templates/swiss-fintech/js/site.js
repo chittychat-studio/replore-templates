@@ -299,14 +299,14 @@ function boot() {
 function scrollStory() {
   const hero = $(".hero");
   if (hero) linked(".poster", { y: [0, -50] }, { target: hero, offset: ["start start", "end start"] });
-  linked("main .label", { x: [-32, 0] }, { each: true, offset: ["start end", "center center"] });
+  linked("main .label", { x: [-32, 0] }, { each: true, offset: ["start end", "center 72%"] });
   rise(".accts__title, .rates__title, .app__title, .price__title, .open__title, #alert-title, .open__form, .open__small", { y: 20 });
-  linked(".acct__code", { y: [40, 0] }, { each: true, offset: ["start end", "center center"] });
+  linked(".acct__code", { y: [40, 0] }, { each: true, offset: ["start end", "center 72%"] });
   rise(".rtable tbody, .ptable tbody", { children: true, y: 12, stagger: 0.05 });
   linked(".say__quote", { y: [60, -20] }, { target: ".say" });
-  linked(".stmt", { y: [60, 0] }, { target: ".app__in", offset: ["start end", "center center"] });
+  linked(".stmt", { y: [60, 0] }, { target: ".app__in", offset: ["start end", "center 72%"] });
   linked(".foot__word", { x: [-60, 0] }, { target: ".foot", offset: ["start end", "end end"] });
-  linked(".alert form", { y: [40, 0] }, { target: ".alert", offset: ["start end", "center center"] });
+  linked(".alert form", { y: [40, 0] }, { target: ".alert", offset: ["start end", "center 72%"] });
   linked(".lost__code", { y: [0, 50] }, { target: ".lost", offset: ["start start", "end start"] });
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

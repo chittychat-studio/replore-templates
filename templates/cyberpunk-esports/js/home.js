@@ -268,7 +268,7 @@ function arrivals() {
   M.scroll(M.animate(".jsy", { transform: ["perspective(900px) rotateY(-14deg) translateY(30px)", "perspective(900px) rotateY(10deg) translateY(-30px)"] }, { ease: "linear" }), { target: document.querySelector(".jersey"), offset: ["start end", "end start"] });
   // footer: the outline wordmark slides across with the last part of the page
   M.scroll(M.animate(".foot__mark", { transform: ["translateX(6%)", "translateX(-4%)"] }, { ease: "linear" }), { target: document.querySelector(".foot"), offset: ["start end", "end end"] });
-  const settle = ["start end", "center center"];
+  const settle = ["start end", "center 72%"];
   const link = (el, transform, target, offset = settle) => { if (el) M.scroll(M.animate(el, { transform }, { ease: "linear" }), { target: target || el, offset }); };
   // replay: the kill feed panel docks beside the map as the replay reaches the middle of the screen
   link(document.querySelector(".replay__side"), ["translateX(48px)", "translateX(0px)"], document.querySelector("#replay"));

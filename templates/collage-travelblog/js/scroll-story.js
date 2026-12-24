@@ -18,7 +18,7 @@ import { rise, linked } from "./scroll-motion.js";
 
 const $$ = (s) => [...document.querySelectorAll(s)];
 const tiltOf = (el) => { const t = getComputedStyle(el).transform; if (!t || t === "none") return 0; const m = new DOMMatrix(t); return Math.atan2(m.b, m.a) * 180 / Math.PI; };
-const mid = ["start end", "center center"];
+const mid = ["start end", "center 72%"];
 
 function home() {
   const hero = document.querySelector(".fm-hero");

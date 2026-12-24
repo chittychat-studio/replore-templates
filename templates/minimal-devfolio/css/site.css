@@ -90,7 +90,7 @@ h2 { font-size: clamp(2rem, 1.5rem + 1.9vw, 2.875rem); }
 }
 .rail a {
   display: block; writing-mode: vertical-rl; transform: rotate(180deg);
-  font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--muted); text-decoration: none; padding: 0.35rem 0.6rem;
   transition: color var(--dur-hover) var(--ease-out);
 }

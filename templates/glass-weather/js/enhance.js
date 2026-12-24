@@ -86,8 +86,8 @@ function scrollStory() {
   }
   rise(".panel__head, .block__head, .scrub__body", { y: 20 });
   linked(".day .range i", { scaleX: [0.15, 1] }, { each: true, offset: ["start end", "start 75%"] });
-  linked(".scrub__window", { scale: [0.92, 1] }, { target: "#hours", offset: ["start end", "center center"] });
-  linked("#radar .panel__title", { x: [-40, 0] }, { target: "#radar", offset: ["start end", "center center"] });
+  linked(".scrub__window", { scale: [0.92, 1] }, { target: "#hours", offset: ["start end", "center 72%"] });
+  linked("#radar .panel__title", { x: [-40, 0] }, { target: "#radar", offset: ["start end", "center 72%"] });
   linked(".get__bg", { y: [-50, 50], scale: [1.16, 1.16] }, { target: ".get" });
 }
 

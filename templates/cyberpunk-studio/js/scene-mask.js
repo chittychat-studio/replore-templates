@@ -12,7 +12,7 @@ import { sceneBase, roomEnvironment, THREE, clamp01, ease } from "../engine/thre
 import { scrollState } from "./scroll-state.js";
 
 function shell() {
-  const g = new THREE.IcosahedronGeometry(1, 2).toNonIndexed();
+  const g = new THREE.IcosahedronGeometry(1, 2);
   const p = g.attributes.position;
   const v = new THREE.Vector3();
   for (let i = 0; i < p.count; i++) {

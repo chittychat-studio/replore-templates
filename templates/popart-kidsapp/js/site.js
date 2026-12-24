@@ -145,11 +145,11 @@ function scrollStory() {
   document.querySelectorAll(".tiles li").forEach((li, i) => linked(li, { y: [i % 2 ? 70 : 40, 0] }, { target: ".tiles", offset: ["start end", "center 60%"] }));
   linked(".motif--halves, .motif--rings", { y: [24, -24] }, { each: true });
   linked(".tablet", { y: [50, -30] }, { target: ".corner" });
-  linked(".plan--family", { y: [60, 0] }, { target: ".plans", offset: ["start end", "center center"] });
-  linked(".band__t", { x: [-60, 0] }, { target: ".band", offset: ["start end", "center center"] });
+  linked(".plan--family", { y: [60, 0] }, { target: ".plans", offset: ["start end", "center 72%"] });
+  linked(".band__t", { x: [-60, 0] }, { target: ".band", offset: ["start end", "center 72%"] });
   linked(".foot .brand__bubble", { rotate: [-10, 0] }, { target: ".foot", offset: ["start end", "end end"] });
   linked(".phead__in", { y: [0, -40] }, { target: ".phead", offset: ["start start", "end start"] });
-  linked(".order", { x: [-40, 0] }, { target: ".order", offset: ["start end", "center center"] });
+  linked(".order", { x: [-40, 0] }, { target: ".order", offset: ["start end", "center 72%"] });
   linked(".lost__blocks", { y: [0, -50] }, { target: ".lost", offset: ["start start", "end start"] });
 }
 

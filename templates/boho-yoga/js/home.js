@@ -67,7 +67,7 @@ function scrollStory() {
   rise(".weekgrid", { children: true, y: 24, stagger: 0.06 });
   linked(".arch--a img", { scale: [1.12, 1.12], y: [-28, 28] }, { target: ".room" });
   linked(".arch--b img", { scale: [1.12, 1.12], y: [28, -28] }, { target: ".room" });
-  linked(".teacher .arch img", { scale: [1.14, 1] }, { each: true, offset: ["start end", "center center"] });
-  linked(".map", { y: [36, 0], rotate: [-2, 0] }, { target: ".visit", offset: ["start end", "center center"] });
+  linked(".teacher .arch img", { scale: [1.14, 1] }, { each: true, offset: ["start end", "center 72%"] });
+  linked(".map", { y: [36, 0], rotate: [-2, 0] }, { target: ".visit", offset: ["start end", "center 72%"] });
 }
 scrollStory();

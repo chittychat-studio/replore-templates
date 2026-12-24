@@ -298,7 +298,7 @@ function prints() {
   addEventListener("resize", layout);
   if (live) {
     M.scroll((p) => { const k = lerp(0.9, 1.04, smooth(0, 1, p)); wallIn.dataset.k = k; wallIn.style.transform = `scale(${k})`; },
-      { target: $("[data-wall]", root), offset: ["start end", "center center"] });
+      { target: $("[data-wall]", root), offset: ["start end", "center 72%"] });
   }
 }
 

@@ -176,16 +176,16 @@ function scrollStory() {
     linked(".hero__in", { y: [0, 70], opacity: [1, 0.35] }, { target: hero, offset: ["start start", "end start"] });
     linked(".rail", { y: [0, -50] }, { target: hero, offset: ["start start", "end start"] });
   }
-  linked(".row__n", { x: [16, 0], opacity: [0.3, 1] }, { each: true, offset: ["start end", "center center"] });
+  linked(".row__n", { x: [16, 0], opacity: [0.3, 1] }, { each: true, offset: ["start end", "center 72%"] });
   parallax(".principles li > .mono", { y: [24, -24] });
-  linked(".posts", { x: [40, 0] }, { target: ".writing", offset: ["start end", "center center"] });
+  linked(".posts", { x: [40, 0] }, { target: ".writing", offset: ["start end", "center 72%"] });
   parallax(".about__text", { y: [40, -24], target: ".about" });
   rise(".contact__title");
-  linked(".email", { x: [-60, 0] }, { target: ".contact", offset: ["start end", "center center"] });
+  linked(".email", { x: [-60, 0] }, { target: ".contact", offset: ["start end", "center 72%"] });
   /* Inner pages */
   linked(".page-head", { y: [0, -40], opacity: [1, 0.4] }, { offset: ["start start", "end start"], each: true });
   rise(".prose > h2, .prose blockquote, .outcome", { y: 18 });
-  linked(".next .wrap", { x: [60, 0] }, { target: ".next", offset: ["start end", "center center"] });
+  linked(".next .wrap", { x: [60, 0] }, { target: ".next", offset: ["start end", "center 72%"] });
   linked(".lost__code", { y: [0, -36] }, { target: ".lost", offset: ["start start", "end start"] });
 }
 

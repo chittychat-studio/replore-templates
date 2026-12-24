@@ -92,7 +92,7 @@ function panPhotos() {
 // Scroll story: one behaviour per section, never on a [data-reveal] element, a deck card, a split
 // heading or the meter; their lists, columns and inner parts move instead.
 function scrollStory() {
-  const settle = { offset: ["start end", "center center"] };
+  const settle = { offset: ["start end", "center 72%"] };
   const leave = (t) => ({ target: t, offset: ["start start", "end start"] });
   const hero = document.querySelector(".hero");
   if (hero) {

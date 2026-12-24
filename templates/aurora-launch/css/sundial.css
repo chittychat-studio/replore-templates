@@ -45,11 +45,15 @@ main, .foot, .topbar { position: relative; z-index: 1; }
 }
 .btn:active { transform: scale(0.97); }
 .btn--lamp { background: var(--lamp); color: #1B140C; box-shadow: 0 0 0 0 transparent, 0 8px 28px -10px var(--lamp); }
+/* In daylight the lamp colour is close to the page, so the light theme's main button is ink. */
+.btn--lamp:not(.btn--wide) { background: var(--cta); color: var(--cta-ink); box-shadow: 0 10px 28px -14px var(--cta); }
 .btn--ghost { border-color: var(--border); color: var(--ink); background: transparent; min-height: 2.6rem; padding-block: 0.4rem; }
 .btn--wide { width: 100%; }
 @media (hover: hover) and (pointer: fine) {
   .btn--lamp:hover { box-shadow: 0 0 0 4px color-mix(in srgb, var(--lamp) 25%, transparent), 0 10px 34px -8px var(--lamp); }
-  .btn--ghost:hover { background: var(--panel); }
+  .btn--lamp:not(.btn--wide):hover { box-shadow: 0 0 0 4px color-mix(in srgb, var(--cta) 20%, transparent), 0 12px 30px -12px var(--cta); }
+  .btn--ghost:hover, .icon-btn:hover { background: var(--panel); border-color: var(--ink); }
+  .qty__btn:not(:disabled):hover { background: color-mix(in srgb, var(--ink) 14%, var(--surface-2)); }
 }
 .icon-btn { display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--ink); transition: transform 140ms var(--ease-out); }
 .icon-btn:active { transform: scale(0.95); }
@@ -141,9 +145,9 @@ main, .foot, .topbar { position: relative; z-index: 1; }
 .track__range::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: var(--lamp); border: 3px solid var(--bg); box-shadow: 0 0 24px 4px var(--lamp); }
 .track__range:focus-visible { outline: none; }
 .track__range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--focus), 0 0 24px 4px var(--lamp); }
-.track__hours { list-style: none; margin: 0.6rem 0 0; padding: 0; display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
-.track__hours li { display: grid; justify-items: center; gap: 0.2rem; width: 0; white-space: nowrap; }
-.track__hours li span:last-child { opacity: 0.75; }
+/* Each hour sits exactly under its place on the track (the thumb is 30px wide). */
+.track__hours { position: relative; list-style: none; margin: 0.6rem 0 0; padding: 0; height: 2.6rem; font-size: 0.75rem; color: var(--muted); }
+.track__hours li { position: absolute; left: calc(15px + var(--at, 0) * (100% - 30px)); transform: translateX(-50%); display: grid; justify-items: center; gap: 0.2rem; white-space: nowrap; }
 .track__hours li.is-near { color: var(--ink); }
 .day__note { margin-top: 2rem; font-size: 0.75rem; color: var(--muted); max-width: none; }
 
@@ -176,7 +180,7 @@ main, .foot, .topbar { position: relative; z-index: 1; }
 .plan h3 { font-family: var(--font-display); font-weight: 300; font-size: 1.7rem; line-height: 1.1; margin-bottom: 0.6rem; }
 .plan li.is-now h3 { color: var(--accent-text); }
 .plan li p:last-child { color: var(--muted); font-size: 0.975rem; }
-.plan__state { display: inline-block; margin-left: 0.5rem; padding: 0.05rem 0.5rem; border-radius: 999px; border: 1px solid currentColor; font-size: 0.6875rem; }
+.plan__state { display: inline-block; margin-left: 0.5rem; padding: 0.05rem 0.5rem; border-radius: 999px; border: 1px solid currentColor; font-size: 0.75rem; }
 
 /* 05 reserve */
 .reserve { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
@@ -205,7 +209,7 @@ main, .foot, .topbar { position: relative; z-index: 1; }
 .qty { display: flex; align-items: center; justify-content: space-between; padding-block: 1rem; border-block: 1px solid var(--panel-line); }
 .qty .k { margin: 0; }
 .qty__ctl { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem; border-radius: 999px; border: 1px solid var(--panel-line); }
-.qty__btn { width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 0; background: var(--surface-2); color: var(--ink); font-size: 1.2rem; transition: transform 140ms var(--ease-out); }
+.qty__btn { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 0; background: var(--surface-2); color: var(--ink); font-size: 1.2rem; transition: transform 140ms var(--ease-out); }
 .qty__btn:active { transform: scale(0.94); }
 .qty__btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .qty output { min-width: 2rem; text-align: center; font-size: 1.1rem; }
@@ -282,7 +286,7 @@ main, .foot, .topbar { position: relative; z-index: 1; }
   .readout { grid-template-columns: 1fr 1fr; }
   .readout > div:nth-child(3) { border-left: 0; }
   .readout > div:nth-child(n+3) { border-top: 1px solid var(--panel-line); }
-  .track__hours li:nth-child(even) { visibility: hidden; }
+  .track__hours li:nth-child(even), .track__hours li:nth-child(7) { visibility: hidden; }
   .idea, .idea--flip { min-height: 0; padding-block: 2.5rem; row-gap: 1.6rem; }
   .idea__photo, .idea--flip .idea__photo { grid-column: 1 / -1; grid-row: 1; }
   .idea__text, .idea--flip .idea__text { grid-column: 1 / -1; grid-row: 2; }
@@ -292,8 +296,11 @@ main, .foot, .topbar { position: relative; z-index: 1; }
   .launchbar__row p:first-child { display: none; }
 }
 @media (max-width: 600px) {
-  .topbar__cta { display: none; }
-  .menu-btn { margin-left: auto; }
+  .topbar__cta, .launchbar__more { display: none; }
+  .topbar__row { gap: 0.6rem; }
+  .topbar__row [data-theme-toggle] { margin-left: auto; }
+  .launchbar__go, .foot__nav a, .wordmark { display: inline-flex; align-items: center; min-height: 40px; }
+  .foot__nav { row-gap: 0; }
   .hero { padding-top: 2rem; min-height: 0; }
   .hero__title { font-size: clamp(2.7rem, 1rem + 9vw, 3.6rem); }
   .wait { border-radius: 1.4rem; }

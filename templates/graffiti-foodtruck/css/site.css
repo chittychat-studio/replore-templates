@@ -228,7 +228,7 @@ main > section { overflow-x: clip; }
   .nr-posters { columns: 1; }
   .nr-days button { font-size: 1rem; min-height: 2.75rem; }
   .nr-form { grid-template-columns: 1fr; padding: 1.2rem; }
-  .nr-sticker { width: 7.2rem; font-size: .6875rem; }
+  .nr-sticker { width: 7.2rem; font-size: 0.75rem; }
   .nr-sticker strong { font-size: 1.2rem; }
   .nr-sticker--today { right: 2%; top: -14%; }
 }

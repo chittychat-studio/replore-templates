@@ -97,7 +97,7 @@ if (!reduced && M) {
    loop, and anime.js tilts the club card and runs the shade tube. */
 function scrollStory() {
   const leave = (t) => ({ target: t, offset: ["start start", "end start"] });
-  const arrive = (t) => ({ target: t, offset: ["start end", "center center"] });
+  const arrive = (t) => ({ target: t, offset: ["start end", "center 72%"] });
   rise(".best .head, .reviews .head", { children: true, y: 20, stagger: 0.07 });
   if (document.querySelector(".hero")) linked(".hero__copy", { y: [0, -60] }, leave(".hero"));
   linked(".best__grid .card__stage", { y: [24, -24] }, { each: true });

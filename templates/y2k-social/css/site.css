@@ -239,7 +239,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .gp-posterbox .gp-cells { grid-column: 1 / -1; border-top: 1.5px solid rgb(237 240 244 / .18); position: relative; }
 .gp-cells > div { padding: 1.1rem 1.4rem 1.3rem; border-left: 1.5px solid rgb(237 240 244 / .18); }
 .gp-cells > div:first-child { border-left: 0; }
-.gp-cells dt { font: 600 .6875rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--butter); }
+.gp-cells dt { font: 600 0.75rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--butter); }
 .gp-cells dd { margin: .5rem 0 0; font-weight: 600; }
 
 /* 8. Rooms --------------------------------------------------------------------------------- */

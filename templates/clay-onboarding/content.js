@@ -77,7 +77,7 @@ window.SITE = {
     line: "Shared homes, fewer awkward notes on the fridge. Sample brand.",
     columns: [
       { title: "Hearth", links: [{ label: "Set up a home", href: "setup.html" }, { label: "Chores", href: "index.html#chores" }, { label: "Bills", href: "index.html#bills" }, { label: "Pricing", href: "index.html#pricing" }] },
-      { title: "Help", links: [{ label: "Moving out", href: "#" }, { label: "Privacy", href: "#" }, { label: "Contact", href: "#" }] }
+      { title: "Help", links: [{ label: "Moving out", href: "index.html#faq-title" }, { label: "Privacy", href: "https://example.com/privacy" }, { label: "Contact", href: "mailto:hello@hearth.example" }] }
     ],
     small: "Hearth is a sample brand. Names, prices and dates are sample content."
   }

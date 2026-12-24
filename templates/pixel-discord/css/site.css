@@ -80,7 +80,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-text); 
 .facts li { display: grid; justify-items: center; padding: .6rem .9rem; border: 3px solid var(--line); background: var(--surface); box-shadow: 3px 3px 0 var(--shadow); min-width: 7.5rem; }
 .facts b { font: 400 1.25rem var(--font-pixel); color: var(--teal); }
 .facts li:nth-child(2) b { color: var(--coral); } .facts li:nth-child(3) b { color: var(--moss); }
-.facts span { font: 400 .72rem var(--font-pixel); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.facts span { font: 400 0.75rem var(--font-pixel); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 @media (max-width: 960px) { .hero__grid { grid-template-columns: 1fr; } }
 
 /* chat window */
@@ -139,7 +139,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-text); 
 .day__what { font-weight: 650; line-height: 1.3; }
 .day.is-today { background: var(--sun); color: #2A2433; box-shadow: 4px 4px 0 var(--shadow); }
 .day.is-today .day__d time { color: #4A3F2A; }
-.day__now { justify-self: start; font: 400 .7rem var(--font-pixel); background: var(--coral); color: #FFFDF5; padding: .15rem .35rem; }
+.day__now { justify-self: start; font: 400 0.75rem var(--font-pixel); background: var(--coral); color: #FFFDF5; padding: .15rem .35rem; }
 .remind { margin-top: auto; justify-self: start; border: 3px solid var(--line); background: var(--surface); color: var(--ink); font: 400 .78rem var(--font-pixel); padding: .35rem .5rem; cursor: pointer; }
 .remind[aria-pressed="true"] { background: var(--moss); color: #FFFDF5; }
 @media (max-width: 1000px) { .week { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -246,3 +246,5 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-text); 
 .blink { animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
+
+@media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }

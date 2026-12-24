@@ -90,11 +90,11 @@ function scrollStory() {
   const leaving = { offset: ["start start", "end start"] };
   linked(".hero__art .stripes--arch", { y: [0, 48] }, { target: ".hero", ...leaving });
   linked(".hero .badge", { rotate: [-8, -26], y: [0, -64] }, { target: ".hero", ...leaving });
-  linked("[data-board]", { y: [56, 0], rotate: [-1.2, 0] }, { target: ".board-band", offset: ["start end", "center center"] });
+  linked("[data-board]", { y: [56, 0], rotate: [-1.2, 0] }, { target: ".board-band", offset: ["start end", "center 72%"] });
   linked(".bag__fold", { scaleX: [0.3, 1] }, { each: true, offset: ["start end", "start 55%"] });
   linked(".story__media img", { y: [-28, 28], scale: [1.12, 1.12] }, { target: ".story__media" });
-  linked(".map__pin", { y: [-44, 0] }, { target: ".visit__map", offset: ["start end", "center center"] });
-  linked(".letter h2", { x: [-44, 0] }, { target: ".letter", offset: ["start end", "center center"] });
+  linked(".map__pin", { y: [-44, 0] }, { target: ".visit__map", offset: ["start end", "center 72%"] });
+  linked(".letter h2", { x: [-44, 0] }, { target: ".letter", offset: ["start end", "center 72%"] });
   progressBar(".footer .stripes--band", ".footer", ["start end", "end end"]);
   linked(".menu-hero__media img", { y: [0, 40], scale: [1.12, 1.12] }, { target: ".menu-hero", ...leaving });
   linked(".lost__code", { y: [0, 36] }, { target: ".lost", ...leaving });

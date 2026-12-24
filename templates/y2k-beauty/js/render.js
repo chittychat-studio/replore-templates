@@ -310,3 +310,10 @@
 
   document.dispatchEvent(new CustomEvent("glosslab:rendered"));
 })();
+
+/* Esc closes the open phone menu and gives focus back to its button. */
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "Escape") return;
+  var b = document.querySelector('header button[aria-expanded="true"]');
+  if (b) { b.click(); b.focus(); }
+});

@@ -97,7 +97,7 @@ $("[data-get-charm]").innerHTML = charm("star", { label: "The star charm" });
 $("[data-pin]").innerHTML = charm("heart", { label: "The heart as an enamel pin" });
 if (M && M.scroll && !reduced) {
   M.scroll(M.animate($("[data-get-charm] .charm"), { rotate: [-14, 14], y: [20, -20] }, { ease: "linear" }), { target: $(".get"), offset: ["start end", "end start"] });
-  M.scroll(M.animate($(".cert"), { rotate: [8, 3] }, { ease: "linear" }), { target: $(".get"), offset: ["start end", "center center"] });
+  M.scroll(M.animate($(".cert"), { rotate: [8, 3] }, { ease: "linear" }), { target: $(".get"), offset: ["start end", "center 72%"] });
 }
 
 /* ---------- how the drop works ---------- */

@@ -123,7 +123,7 @@ h3 { font-family: var(--font-display); text-transform: uppercase; font-weight: 6
 .barber h3 { font-size: clamp(2.2rem, 1.6rem + 1.6vw, 3.2rem); }
 .barber p { color: var(--muted); max-width: 32ch; }
 .days { display: flex; gap: 0.35rem; flex-wrap: wrap; }
-.days span { font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35em 0.6em; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--rule); color: var(--muted); }
+.days span { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35em 0.6em; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--rule); color: var(--muted); }
 .days span.on { background: var(--ink); color: var(--bg); box-shadow: none; }
 
 /* No. 03 Book a chair ----------------------------------------------------------------------------- */
@@ -165,7 +165,7 @@ h3 { font-family: var(--font-display); text-transform: uppercase; font-weight: 6
 .ticket__head { display: flex; justify-content: space-between; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.9rem; padding-bottom: 0.8rem; border-bottom: 1.5px dashed #2B2522; max-width: none; }
 .ticket__what { font-family: var(--font-display); font-size: 2.1rem; text-transform: uppercase; line-height: 0.95; margin: 1rem 0; font-weight: 700; }
 .ticket__rows { display: grid; grid-template-columns: auto 1fr; gap: 0.45rem 1rem; font-size: 0.9375rem; }
-.ticket__rows dt { font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding-top: 0.2em; color: #5E544C; }
+.ticket__rows dt { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding-top: 0.2em; color: #5E544C; }
 .ticket__rows dd { margin: 0; font-weight: 700; }
 .ticket__name { margin-top: 1rem; padding-top: 0.8rem; border-top: 1.5px dashed #2B2522; font-weight: 800; }
 .ticket__stamp { position: absolute; right: 1.1rem; bottom: 4.6rem; transform: rotate(-12deg); font-family: var(--font-display); text-transform: uppercase; font-size: 1.6rem; letter-spacing: 0.08em; color: #8E2F25; padding: 0.1em 0.45em; border: 2.5px solid #8E2F25; border-radius: 6px; }

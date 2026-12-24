@@ -255,7 +255,7 @@ function scrollStory() {
   if (hero) linked(".hero__text", { y: [0, -40] }, { target: hero, offset: ["start start", "end start"] });
   linked(".timeline", { x: [24, -24] }, { target: ".morning" });
   linked(".object__fig", { y: [30, -30] }, { target: ".object" });
-  linked(".out", { y: [40, 0] }, { target: ".out", offset: ["start end", "center center"] });
+  linked(".out", { y: [40, 0] }, { target: ".out", offset: ["start end", "center 72%"] });
   linked(".steps__text", { y: [40, -20] }, { target: ".steps" });
   linked(".setting__sun", { transform: ["translate3d(0, 100%, 0)", "translate3d(0, 62%, 0)"] }, { target: ".final", offset: ["start end", "end end"] });
   linked(".page__in", { y: [0, -40] }, { target: ".page", offset: ["start start", "end start"] });

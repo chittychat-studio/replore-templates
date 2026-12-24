@@ -72,10 +72,10 @@ function week() {
 // scroll story: one behaviour per section, on children the [data-rise] cards and presses never move
 function scrollStory() {
   rise(".sec-head, .grown__note > h2, .grown__note > .lead, .never__list, .faq-sec__grid", { children: true, y: 20, stagger: 0.07 });
-  linked(".way img", { scale: [0.86, 1], y: [24, 0] }, { each: true, offset: ["start end", "center center"] });
+  linked(".way img", { scale: [0.86, 1], y: [24, 0] }, { each: true, offset: ["start end", "center 72%"] });
   linked(".day img", { rotate: [-8, 6] }, { each: true });
-  linked(".note", { y: [56, 0], rotate: [3, -1.2] }, { target: ".note", offset: ["start end", "center center"] });
-  linked(".closer__art", { x: [-60, 0], rotate: [-40, 0] }, { target: ".closer", offset: ["start end", "center center"] });
+  linked(".note", { y: [56, 0], rotate: [3, -1.2] }, { target: ".note", offset: ["start end", "center 72%"] });
+  linked(".closer__art", { x: [-60, 0], rotate: [-40, 0] }, { target: ".closer", offset: ["start end", "center 72%"] });
 }
 
 week();

@@ -42,6 +42,9 @@ function header() {
     menu.setAttribute("aria-expanded", String(open));
     el.classList.toggle("is-open", open);
   });
+  const shut = () => { menu.setAttribute("aria-expanded", "false"); el.classList.remove("is-open"); };
+  el.querySelectorAll(".mast__nav a").forEach((a) => a.addEventListener("click", shut));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && el.classList.contains("is-open")) { shut(); menu.focus(); } });
   const onScroll = () => el.classList.toggle("is-scrolled", window.scrollY > 8);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -114,11 +117,11 @@ function scrollStory() {
   rise(".split__copy, .path__head, .patience__head, .plans__head, .faq, .fund__steps", { children: true, y: 20, stagger: 0.07 });
   const hero = document.querySelector(".hero");
   if (hero) linked(".pano", { y: [0, -60] }, { target: hero, offset: ["start start", "end start"] });
-  [30, 60, 90].forEach((y, k) => linked(`.bigjar[data-k="${k}"]`, { y: [y, 0] }, { target: ".shelf", offset: ["start end", "center center"] }));
-  linked(".road", { scale: [0.94, 1] }, { target: "#path", offset: ["start end", "center center"] });
-  linked(".jargon__art", { rotate: [-8, 0], y: [30, 0] }, { target: "#jargon", offset: ["start end", "center center"] });
-  linked(".patience__board", { y: [60, 0] }, { target: "#patience", offset: ["start end", "center center"] });
-  linked(".plans__grid", { scale: [0.95, 1] }, { target: "#plans", offset: ["start end", "center center"] });
+  [30, 60, 90].forEach((y, k) => linked(`.bigjar[data-k="${k}"]`, { y: [y, 0] }, { target: ".shelf", offset: ["start end", "center 72%"] }));
+  linked(".road", { scale: [0.94, 1] }, { target: "#path", offset: ["start end", "center 72%"] });
+  linked(".jargon__art", { rotate: [-8, 0], y: [30, 0] }, { target: "#jargon", offset: ["start end", "center 72%"] });
+  linked(".patience__board", { y: [60, 0] }, { target: "#patience", offset: ["start end", "center 72%"] });
+  linked(".plans__grid", { scale: [0.95, 1] }, { target: "#plans", offset: ["start end", "center 72%"] });
   if (matchMedia("(min-width: 960px)").matches) linked(".questions__grid > h2", { y: [-30, 40] }, { target: "#questions" });
   linked(".closer__art", { x: [-60, 0], rotate: [-20, 0] }, { target: ".closer", offset: ["start end", "end end"] });
   const head = document.querySelector(".page-head");

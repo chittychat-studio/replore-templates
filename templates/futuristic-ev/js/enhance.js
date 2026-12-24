@@ -89,7 +89,7 @@ function scrollStory() {
   const hero = document.querySelector(".hero");
   if (hero) linked(".hero .wordmark", { x: [0, -140] }, { target: hero, offset: ["start start", "end start"] });
   rise(".sec-head, .models__row, .reserve .terms, .lost__inner", { y: 20 });
-  linked(".gauge__read", { y: [50, 0], opacity: [0.4, 1] }, { target: "#range", offset: ["start end", "center center"] });
+  linked(".gauge__read", { y: [50, 0], opacity: [0.4, 1] }, { target: "#range", offset: ["start end", "center 72%"] });
   linked(".detail__art", { y: [30, -10] }, { each: true });
   linked(".band__bg", { y: [-60, 60], scale: [1.16, 1.16] }, { target: "#charging" });
   linked(".cabin__frame img", { y: [-28, 28], scale: [1.1, 1.1] }, { target: ".cabin__frame" });

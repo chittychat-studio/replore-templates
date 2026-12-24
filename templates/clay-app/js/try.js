@@ -57,11 +57,13 @@ form.addEventListener("submit", (e) => {
   e.preventDefault();
   const fd = new FormData(form);
   const name = String(fd.get("name") || "").trim();
+  msg.classList.remove("is-done");
   if (!name) { msg.textContent = "Give the habit a short name first."; form.name.focus(); return; }
   if (shelf.length >= 8) { msg.textContent = "The sample shelf holds eight pebbles. Remove one to add another."; return; }
   shelf.push({ name, when: String(fd.get("when")), colour: String(fd.get("colour")), days: 0 });
   save(); render();
   msg.textContent = `${name} is on your shelf. Press it to smooth it.`;
+  msg.classList.add("is-done");
   form.reset();
   const last = list.querySelector(".shelf__item:last-child .pb");
   squash(last);

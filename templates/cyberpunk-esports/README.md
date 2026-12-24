@@ -22,6 +22,9 @@ No build step. Serve the folder with any static server (`python -m http.server 8
 http://localhost:8080. Opening the file directly works too, without the intro motion.
 
 ## Edit content
+The sample fixtures move forward in whole weeks so the next match is always ahead. Set `sampleDates` to `false` in
+`js/content.js` when you enter your own dates.
+
 `js/content.js` holds the team, the next match (`next.when` drives the countdown; after kick-off the card reads
 "Live now", then "Played"), results, roster and crosshair settings, the season's matches with map scores, the
 jersey price and sizes, and the replay round (player paths as `[second, x, y]` stops on the 800 x 560 map, death

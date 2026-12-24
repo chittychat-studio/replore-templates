@@ -76,13 +76,13 @@ function scrollStory() {
   }
   linked(".mo svg", { rotate: [-24, 24] }, { target: ".motifs" });
   linked(".mo__word", { x: [-30, 30], rotate: [-4, -4] }, { target: ".motifs" });
-  linked(".flcard .can", { rotate: [-16, -6], y: [30, 0] }, { each: true, offset: ["start end", "center center"] });
-  linked(".strip__p--1 img", { scale: [1.16, 1] }, { target: ".strip", offset: ["start end", "center center"] });
+  linked(".flcard .can", { rotate: [-16, -6], y: [30, 0] }, { each: true, offset: ["start end", "center 72%"] });
+  linked(".strip__p--1 img", { scale: [1.16, 1] }, { target: ".strip", offset: ["start end", "center 72%"] });
   linked(".strip__art", { y: [40, -20] }, { each: true });
   linked(".can--strip", { y: [40, -20], rotate: [-16, -6] }, { each: true });
   [[".qitem--1 blockquote", 30], [".qitem--2 blockquote", 70], [".qitem--3 blockquote", 45]]
     .forEach(([sel, d]) => linked(sel, { y: [d, -d] }, { target: ".qgrid" }));
-  linked(".burst--flag", { rotate: [-50, 0], scale: [0.7, 1] }, { each: true, offset: ["start end", "center center"] });
+  linked(".burst--flag", { rotate: [-50, 0], scale: [0.7, 1] }, { each: true, offset: ["start end", "center 72%"] });
   linked(".foot__t", { x: [-60, 0] }, { target: ".footer", offset: ["start end", "end end"] });
   const pdp = document.querySelector(".pdp");
   if (pdp) linked(".pdp .hero__canwrap", { y: [0, -50] }, { target: pdp, offset: ["start start", "end start"] });

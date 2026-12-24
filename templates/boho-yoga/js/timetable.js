@@ -46,4 +46,4 @@ document.querySelector("[data-filters]")?.addEventListener("click", (e) => {
   empty.hidden = shown > 0;
 });
 
-linked(".tt .tt__n", { x: [-20, 0] }, { each: true, offset: ["start end", "center center"] });
+linked(".tt .tt__n", { x: [-20, 0] }, { each: true, offset: ["start end", "center 72%"] });

@@ -49,7 +49,9 @@ const head = $("[data-head]");
 const hero = $("[data-hero]");
 const darkTop = hero || $(".fl-pagehead") || $(".fl-404");
 if (head && darkTop) {
-  new IntersectionObserver((e) => head.classList.toggle("is-solid", !e[0].isIntersecting), { rootMargin: "-72px 0px 0px 0px" }).observe(darkTop);
+  const solid = () => head.classList.toggle("is-solid", scrollY > 24);
+  addEventListener("scroll", solid, { passive: true });
+  solid();
 } else if (head) head.classList.add("is-solid");
 const menu = $("[data-menu]");
 menu?.addEventListener("click", () => {
@@ -57,6 +59,7 @@ menu?.addEventListener("click", () => {
   menu.setAttribute("aria-expanded", String(open));
   head.classList.toggle("is-open", open);
 });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && menu?.getAttribute("aria-expanded") === "true") { menu.click(); menu.focus(); } });
 $$("#fl-nav a").forEach((a) => a.addEventListener("click", () => { menu?.setAttribute("aria-expanded", "false"); head?.classList.remove("is-open"); }));
 
 /* ---------- hero: the sky and the console ---------- */
@@ -303,10 +306,10 @@ if (!reduced && M()) {
    anime.js intro, the ray meters or the filters already move ---------- */
 function scrollStory() {
   const leave = (t) => ({ target: t, offset: ["start start", "end start"] });
-  const arrive = (t) => ({ target: t, offset: ["start end", "center center"] });
+  const arrive = (t) => ({ target: t, offset: ["start end", "center 72%"] });
   rise(".fl-release__stick, .fl-killgrid > div:first-child, .fl-flags__head, .fl-code__grid > div:first-child, .fl-price__calc", { children: true, y: 20, stagger: 0.06 });
   linked(".fl-sky", { y: [0, 64] }, leave(".fl-hero"));
-  linked(".fl-stop__time", { x: [-28, 0], opacity: [0.4, 1] }, { each: true, offset: ["start end", "center center"] });
+  linked(".fl-stop__time", { x: [-28, 0], opacity: [0.4, 1] }, { each: true, offset: ["start end", "center 72%"] });
   linked(".fl-rays--band", { y: [-56, 0] }, arrive(".fl-kill-band"));
   linked(".fl-table-wrap", { y: [48, 0] }, arrive(".fl-table-wrap"));
   linked(".fl-editor", { y: [56, -8], rotate: [-1.5, 0] }, { target: ".fl-code" });

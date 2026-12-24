@@ -89,10 +89,10 @@ function scrollStory() {
   if (hero) linked(".hero__copy", { y: [0, -60], opacity: [1, 0.3] }, { target: hero, offset: ["start start", "end start"] });
   rise(".section__bar, .page-head .compare, .faq, .footer__top", { y: 18 });
   linked(".ghost__word", { x: [60, -40] }, { each: true });
-  linked(".steps__n", { y: [30, -6] }, { each: true, offset: ["start end", "center center"] });
+  linked(".steps__n", { y: [30, -6] }, { each: true, offset: ["start end", "center 72%"] });
   linked("[data-console]", { scale: [0.95, 1], opacity: [0.6, 1] }, { target: "#console", offset: ["start end", "start start"] });
   linked(".shield svg", { rotate: [-18, 18] }, { target: ".secure" });
-  linked(".final h2", { y: [50, 0] }, { target: ".final", offset: ["start end", "center center"] });
+  linked(".final h2", { y: [50, 0] }, { target: ".final", offset: ["start end", "center 72%"] });
   const lead = document.querySelector(".page-head .plan--lead");
   if (lead) {
     linked(".page-head .plan--lead", { y: [0, -24] }, { target: ".page-head .plans" });

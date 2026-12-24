@@ -184,12 +184,12 @@ function scrollStory() {
   rise(".iprose > h2, .iprose > figure, .lost__t", { y: 18 });
   const front = document.querySelector(".front");
   if (front) linked(".letter__fig img", { y: [0, 36], scale: [1.12, 1.12] }, { target: front, offset: ["start start", "end start"] });
-  linked(".parts .num", { y: [26, -10] }, { each: true, offset: ["start end", "center center"] });
+  linked(".parts .num", { y: [26, -10] }, { each: true, offset: ["start end", "center 72%"] });
   linked(".story__media video", { y: [-40, 40], scale: [1.14, 1.14] }, { target: ".story__media" });
   linked(".mail blockquote:nth-child(1) p", { y: [8, -10] }, { target: ".mail__grid" });
   linked(".mail blockquote:nth-child(2) p", { y: [14, -26] }, { target: ".mail__grid" });
   linked(".mail blockquote:nth-child(3) p", { y: [10, -18] }, { target: ".mail__grid" });
-  linked(".band__t", { x: [-60, 0] }, { target: ".band", offset: ["start end", "center center"] });
+  linked(".band__t", { x: [-60, 0] }, { target: ".band", offset: ["start end", "center 72%"] });
   const ihead = document.querySelector(".ihead");
   if (ihead) linked(".ihead__t", { y: [0, -50], opacity: [1, 0.35] }, { target: ihead, offset: ["center start", "end start"] });
   parallax(".iside img", { y: [10, -10] });

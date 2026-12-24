@@ -420,7 +420,7 @@ function getting() {
   };
   if (!live) { place(1); return; }
   place(0);
-  M.scroll((p) => place(smooth(0, 1, p)), { target: $("[data-getting]"), offset: ["start end", "center center"] });
+  M.scroll((p) => place(smooth(0, 1, p)), { target: $("[data-getting]"), offset: ["start end", "center 72%"] });
   rise("#getting .sec-head", ".sec-head > *");
   rise("[data-faq]", "details");
 }

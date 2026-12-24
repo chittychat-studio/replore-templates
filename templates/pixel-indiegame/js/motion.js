@@ -96,7 +96,7 @@ if (!reduced && M) {
     });
     const enter = ["start end", "center 60%"];
     link(".dialogue__portrait", { x: [-24, 0] }, { offset: enter });
-    link(".picks", { y: [40, 0] }, { target: ".cast", offset: ["start end", "center center"] });
+    link(".picks", { y: [40, 0] }, { target: ".cast", offset: ["start end", "center 72%"] });
     link(".shot__img", { scale: [0.92, 1] }, { offset: enter });
     link(".posts", { x: [40, -40] }, { target: ".devlog" });
     link(".footer__studio", { x: [-48, 0] }, { target: ".footer", offset: ["start end", "end end"] });

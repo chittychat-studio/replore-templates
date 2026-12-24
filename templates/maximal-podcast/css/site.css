@@ -72,10 +72,10 @@ h2 em, .hw em { font-family: var(--font-aside); font-style: italic; font-weight:
 .now:active { transform: rotate(-3deg) scale(0.97); }
 .now__play { width: 3.5rem; height: 3.5rem; display: grid; place-items: center; border-radius: 50%; background: var(--lime); border: var(--o) solid var(--night); }
 .now__txt { display: grid; gap: 0.2rem; min-width: 0; }
-.now__k { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600; }
+.now__k { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; }
 .now__t { font-weight: 900; font-size: 1.375rem; letter-spacing: -0.03em; text-transform: uppercase; line-height: 1; }
 .now__route { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
-.now__route i { font-style: normal; font-size: 0.6875rem; font-weight: 800; padding: 0.05rem 0.45rem; border: 2px solid var(--night); border-radius: 999px; background: var(--c); }
+.now__route i { font-style: normal; font-size: 0.75rem; font-weight: 800; padding: 0.05rem 0.45rem; border: 2px solid var(--night); border-radius: 999px; background: var(--c); }
 
 /* Marquee ----------------------------------------------------------------------------------------------- */
 .marquee { background: var(--lime); border-block: var(--o) solid var(--night); overflow: hidden; transform: rotate(-1.5deg); margin-block: var(--space-l); }
@@ -134,7 +134,7 @@ h2 em, .hw em { font-family: var(--font-aside); font-style: italic; font-weight:
 .ep__n { position: absolute; left: 0.75rem; top: 0.35rem; z-index: 1; font-family: var(--font-display); font-weight: 900; font-size: clamp(2.25rem, 1.25rem + 2.2vw, 4rem); letter-spacing: -0.06em; line-height: 1; }
 .ep--big .ep__n { font-size: clamp(4rem, 2rem + 6vw, 9.5rem); }
 .ep__t { display: block; padding: 0.6rem 0.8rem 0.7rem; background: var(--cream); border-top: var(--o) solid var(--night); font-weight: 900; font-size: 1rem; line-height: 1.05; text-transform: uppercase; letter-spacing: -0.02em; }
-.ep__t small { display: block; margin-top: 0.3rem; font-family: var(--font-mono); font-weight: 600; font-size: 0.6875rem; text-transform: none; letter-spacing: 0; }
+.ep__t small { display: block; margin-top: 0.3rem; font-family: var(--font-mono); font-weight: 600; font-size: 0.75rem; text-transform: none; letter-spacing: 0; }
 .ep--big .ep__t { font-size: 1.75rem; padding: 0.9rem 1.1rem 1rem; }
 .wall__empty { margin-top: var(--space-l); font-weight: 700; }
 
@@ -238,7 +238,7 @@ h2 em, .hw em { font-family: var(--font-aside); font-style: italic; font-weight:
 .more__txt { display: grid; align-content: center; gap: 0.2rem; padding: 0.8rem 1rem; }
 .more__n { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; }
 .more__t { font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1.05; }
-.more__txt small { font-family: var(--font-mono); font-size: 0.6875rem; }
+.more__txt small { font-family: var(--font-mono); font-size: 0.75rem; }
 .epi__nav { margin-top: var(--space-2xl); display: flex; justify-content: space-between; gap: var(--space-m); flex-wrap: wrap; }
 .nf { min-height: calc(100svh - var(--bar-h) - 20rem); display: grid; place-content: center; justify-items: center; text-align: center; gap: var(--space-m); padding-block: var(--space-xl) var(--space-2xl); }
 .nf__art { width: min(100%, 52rem); }

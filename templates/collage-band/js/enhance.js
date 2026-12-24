@@ -108,10 +108,10 @@ function scrollStory() {
   }
   linked(".scrap--mic > img", { scale: [1.12, 1.12], y: [-14, 14] }, { each: true });
   linked(".record__art", { y: [48, -48] }, { target: ".record" });
-  linked(".film__video", { scale: [1.14, 1] }, { target: ".film", offset: ["start end", "center center"] });
+  linked(".film__video", { scale: [1.14, 1] }, { target: ".film", offset: ["start end", "center 72%"] });
   document.querySelectorAll(".member__photo img").forEach((el, i) => linked(el, { x: i % 2 ? [-8, 6] : [8, -6], y: [14, -14] }, { each: true }));
   document.querySelectorAll(".item .tag").forEach((el) => { const r = tiltOf(el); linked(el, { rotate: [r - 4, r + 4] }, { each: true }); });
-  document.querySelectorAll(".envelope__stamp").forEach((el) => { const r = tiltOf(el); linked(el, { scale: [1.3, 1], rotate: [r - 12, r] }, { target: el.closest(".envelope"), offset: ["start end", "center center"] }); });
+  document.querySelectorAll(".envelope__stamp").forEach((el) => { const r = tiltOf(el); linked(el, { scale: [1.3, 1], rotate: [r - 12, r] }, { target: el.closest(".envelope"), offset: ["start end", "center 72%"] }); });
   document.querySelectorAll(".foot__name .namestrip").forEach((el, i) => { const r = tiltOf(el); linked(el, { x: [i ? 70 : -70, 0], rotate: [r, r] }, { target: ".foot", offset: ["start end", "end end"] }); });
   document.querySelectorAll(".namestrip--page").forEach((el) => { const r = tiltOf(el); linked(el, { x: [0, -48], rotate: [r, r - 2] }, { target: ".page-head", offset: ["start start", "end start"] }); });
   document.querySelectorAll(".lost__code span").forEach((el, i) => { const r = tiltOf(el); linked(el, { y: [0, [-30, 24, -12][i] || 0], rotate: [r, r + [-4, 5, -3][i]] }, { target: ".lost", offset: ["start start", "end start"] }); });

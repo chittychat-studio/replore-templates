@@ -228,11 +228,11 @@ function scrollStory() {
     linked(".poster", { y: [0, -60] }, leave);
     linked(".hero__word", { y: [0, 40] }, leave);
   }
-  linked(".shead__n", { x: [-32, 0] }, { each: true, offset: ["start end", "center center"] });
-  linked(".work__media", { scale: [0.93, 1] }, { each: true, offset: ["start end", "center center"] });
+  linked(".shead__n", { x: [-32, 0] }, { each: true, offset: ["start end", "center 72%"] });
+  linked(".work__media", { scale: [0.93, 1] }, { each: true, offset: ["start end", "center 72%"] });
   rise("[data-disc] tbody", { children: true, y: 16, stagger: 0.06 });
-  if (matchMedia("(min-width: 64.01rem)").matches) linked(".studio__list", { y: [70, 0] }, { target: ".studio", offset: ["start end", "center center"] });
-  linked(".contact__addr", { y: [80, 0] }, { target: ".contact", offset: ["start end", "center center"] });
+  if (matchMedia("(min-width: 64.01rem)").matches) linked(".studio__list", { y: [70, 0] }, { target: ".studio", offset: ["start end", "center 72%"] });
+  linked(".contact__addr", { y: [80, 0] }, { target: ".contact", offset: ["start end", "center 72%"] });
   linked(".foot__mark", { x: [-40, 0] }, { target: ".foot", offset: ["start end", "end end"] });
   linked(".nf__code span:last-child", { rotate: [0, 45] }, { target: ".nf", offset: ["start start", "end start"] });
 }

@@ -74,7 +74,7 @@ function enhance(view, route) {
    heading or a hover-scaled cover image (their parents or children move instead). */
 function scrollStory(view) {
   const q = (sel) => view.querySelector(sel);
-  const settle = { offset: ["start end", "center center"] };
+  const settle = { offset: ["start end", "center 72%"] };
   const leave = (t) => ({ target: t, offset: ["start start", "end start"] });
   // home
   if (q(".hero")) linked(q(".hero__top"), { y: [0, -56] }, leave(q(".hero")));

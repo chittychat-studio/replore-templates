@@ -42,6 +42,9 @@ function header() {
     menu.setAttribute("aria-expanded", String(open));
     el.classList.toggle("is-open", open);
   });
+  const shut = () => { menu.setAttribute("aria-expanded", "false"); el.classList.remove("is-open"); };
+  el.querySelectorAll(".mast__nav a").forEach((a) => a.addEventListener("click", shut));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && el.classList.contains("is-open")) { shut(); menu.focus(); } });
   const onScroll = () => el.classList.toggle("is-scrolled", window.scrollY > 8);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -114,18 +117,18 @@ function scrollStory() {
   rise(".sec-head, .packing__copy, .faq, .tday__head > :not(.map)", { y: 20 });
   const hero = document.querySelector(".hero");
   if (hero) linked(".pass", { y: [0, -70] }, { target: hero, offset: ["start start", "end start"] });
-  linked(".planner__grid > .map", { rotate: [-3, 0], y: [40, 0] }, { target: "#planner", offset: ["start end", "center center"] });
+  linked(".planner__grid > .map", { rotate: [-3, 0], y: [40, 0] }, { target: "#planner", offset: ["start end", "center 72%"] });
   linked(".packing__art", { y: [60, -20] }, { target: "#packing" });
-  linked(".post__art svg", { y: [40, 0] }, { each: true, offset: ["start end", "center center"] });
+  linked(".post__art svg", { y: [40, 0] }, { each: true, offset: ["start end", "center 72%"] });
   linked(".post__mini", { x: [-18, 18] }, { each: true });
   linked(".tags-row", { x: [50, -50] }, { target: "#trips" });
-  linked(".plans__grid", { scale: [0.95, 1] }, { target: "#plans", offset: ["start end", "center center"] });
+  linked(".plans__grid", { scale: [0.95, 1] }, { target: "#plans", offset: ["start end", "center 72%"] });
   if (matchMedia("(min-width: 960px)").matches) linked(".faq-sec__grid > h2", { y: [-30, 40] }, { target: "#questions" });
   linked(".closer__art", { x: [-60, 0], rotate: [-10, 0] }, { target: ".closer", offset: ["start end", "end end"] });
   const th = document.querySelector(".trip-hero");
   if (th) linked(".trip-facts", { y: [0, -50] }, { target: th, offset: ["start start", "end start"] });
-  linked(".tday .map", { rotate: [-2.5, 0], y: [40, 0] }, { each: true, offset: ["start end", "center center"] });
-  linked(".offline", { y: [50, 0] }, { target: "#offline", offset: ["start end", "center center"] });
+  linked(".tday .map", { rotate: [-2.5, 0], y: [40, 0] }, { each: true, offset: ["start end", "center 72%"] });
+  linked(".offline", { y: [50, 0] }, { target: "#offline", offset: ["start end", "center 72%"] });
   linked(".lost__arm", { rotate: [0, -10] }, { target: ".lost", offset: ["start start", "end start"] });
 }
 

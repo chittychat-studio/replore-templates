@@ -86,7 +86,7 @@ window.SITE = {
     line: "A small chat server for people learning pixel art. Sample community.",
     columns: [
       { title: "Club", links: [{ label: "Channels", href: "index.html#channels" }, { label: "This week", href: "index.html#week" }, { label: "Rules", href: "rules.html" }] },
-      { title: "Help", links: [{ label: "Code of conduct", href: "rules.html" }, { label: "Contact the mods", href: "#" }, { label: "Join", href: "index.html#join" }] }
+      { title: "Help", links: [{ label: "Code of conduct", href: "rules.html" }, { label: "Contact the mods", href: "https://example.com/mods" }, { label: "Join", href: "index.html#join" }] }
     ],
     small: "Moss Club is a sample community. Handles, messages and events are sample content."
   }

@@ -53,7 +53,7 @@ $$("[data-reveal]").forEach((el) => {
    case lid, the sparkles), the entrances or a CSS transition already moves. */
 function scrollStory() {
   const leave = (t) => ({ target: t, offset: ["start start", "end start"] });
-  const arrive = (t) => ({ target: t, offset: ["start end", "center center"] });
+  const arrive = (t) => ({ target: t, offset: ["start end", "center 72%"] });
   if ($(".poster")) linked(".poster__name", { y: [0, -80] }, leave(".poster"));
   linked(".player__screen video", { scale: [1.15, 1.15], y: ["-5%", "5%"] }, { target: ".player__screen" });
   linked(".case", { rotate: [-6, 3] }, { target: "#album" });

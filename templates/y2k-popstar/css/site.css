@@ -56,7 +56,7 @@ body {
 
 /* Poster hero ----------------------------------------------------------------------------- */
 .poster { position: relative; min-height: calc(100svh - 4.25rem); display: flex; flex-direction: column; overflow: hidden; }
-.margin { position: absolute; top: 4rem; bottom: 5rem; writing-mode: vertical-rl; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.3em; color: var(--muted); white-space: nowrap; overflow: hidden; max-width: none; z-index: 2; }
+.margin { position: absolute; top: 4rem; bottom: 5rem; writing-mode: vertical-rl; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.3em; color: var(--muted); white-space: nowrap; overflow: hidden; max-width: none; z-index: 2; }
 .margin--l { left: 0.6rem; transform: rotate(180deg); }
 .margin--r { right: 0.6rem; }
 .ticker { border-bottom: 1.5px solid var(--ink); overflow: hidden; padding-block: 0.45rem; background: var(--surface); }
@@ -88,7 +88,7 @@ body {
 .infobar { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--bar); color: var(--bar-ink); border-radius: 14px; overflow: hidden; margin-block: 0 var(--space-l); }
 .infobar > div { padding: 0.9rem 1.1rem; border-left: 1.5px solid color-mix(in srgb, var(--bar-ink) 25%, transparent); }
 .infobar > div:first-child { border-left: 0; }
-.infobar dt { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.75; }
+.infobar dt { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.75; }
 .infobar dd { margin: 0.2rem 0 0; font-weight: 650; }
 .infobar a { color: inherit; }
 
@@ -121,7 +121,7 @@ main, .footer { overflow-x: clip; }
 [data-theme="dark"] .scrub { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); }
 .scrub span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--sky), var(--lime)); transform-origin: 0 50%; transform: scaleX(0); }
 .player__time { font-size: 0.85rem; min-width: 3ch; }
-.player figcaption { font-size: 0.72rem; opacity: 0.7; padding: 0.2rem 0.4rem 0; }
+.player figcaption { font-size: 0.75rem; opacity: 0.7; padding: 0.2rem 0.4rem 0; }
 
 /* The album and the jewel case -------------------------------------------------------------- */
 .album { background: var(--surface); border-block: 1.5px solid var(--ink); }
@@ -148,7 +148,7 @@ main, .footer { overflow-x: clip; }
 .tracklist .t { font-weight: 600; }
 .tracklist .f { font-weight: 400; color: var(--muted); font-size: 0.9rem; }
 .tracklist time { font-family: var(--font-mono); font-size: 0.85rem; }
-.tracklist li.is-single .t::after { content: "single"; margin-left: 0.5rem; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; background: var(--lime); color: #0B0D12; border: 1px solid #0B0D12; border-radius: 999px; padding: 0.1em 0.55em; vertical-align: 0.15em; }
+.tracklist li.is-single .t::after { content: "single"; margin-left: 0.5rem; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; background: var(--lime); color: #0B0D12; border: 1px solid #0B0D12; border-radius: 999px; padding: 0.1em 0.55em; vertical-align: 0.15em; }
 .presave { margin-top: var(--space-l); display: flex; align-items: center; gap: var(--space-s); flex-wrap: wrap; }
 
 /* Tour ------------------------------------------------------------------------------------- */
@@ -161,7 +161,7 @@ main, .footer { overflow-x: clip; }
 .date__when { font-family: var(--font-mono); font-weight: 700; font-size: 0.95rem; text-transform: uppercase; }
 .date__city { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 1rem + 1.2vw, 2.2rem); letter-spacing: -0.035em; line-height: 1; }
 .date__venue { color: var(--muted); }
-.pill { justify-self: start; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.3em 0.75em; border-radius: 999px; border: 1.5px solid var(--ink); }
+.pill { justify-self: start; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 0.3em 0.75em; border-radius: 999px; border: 1.5px solid var(--ink); }
 .pill--on { background: var(--lime); color: #0B0D12; }
 .pill--few { background: var(--orange); color: #0B0D12; }
 .pill--sold { background: transparent; color: var(--muted); border-style: dashed; }
@@ -193,7 +193,7 @@ main, .footer { overflow-x: clip; }
 .club__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-xl); align-items: center; }
 .club__photo { grid-column: 1 / span 5; position: relative; }
 .club__photo img { width: 100%; height: auto; border-radius: 22px; border: 1.5px solid var(--bg); }
-.club__photo figcaption { margin-top: 0.5rem; font-size: 0.72rem; opacity: 0.7; }
+.club__photo figcaption { margin-top: 0.5rem; font-size: 0.75rem; opacity: 0.7; }
 .spark--club { width: 5rem; height: 5rem; right: -1.5rem; top: -1.5rem; fill: var(--lime); stroke: #0B0D12; stroke-width: 0.5px; }
 .club__body { grid-column: 7 / span 6; }
 .perks { list-style: none; padding: 0; margin: var(--space-m) 0 var(--space-l); display: grid; gap: 0.5rem; }
@@ -230,7 +230,7 @@ main, .footer { overflow-x: clip; }
 .venue summary::after { content: "+"; font-family: var(--font-mono); font-weight: 700; font-size: 1.3rem; transition: transform var(--dur-ui) var(--ease-out); }
 .venue[open] summary::after { transform: rotate(45deg); }
 .venue__body { padding: 0 1.2rem 1.2rem calc(8rem + 2.4rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-m); }
-.venue__body dt { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--muted); }
+.venue__body dt { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }
 .venue__body dd { margin: 0.2rem 0 0; }
 
 /* 404 -------------------------------------------------------------------------------------- */

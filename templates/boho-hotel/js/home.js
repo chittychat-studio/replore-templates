@@ -61,7 +61,7 @@ function rooms() {
       <button type="button" class="room__btn" aria-pressed="${i === 0}">
         <span class="caps room__n">${pad(i + 1)}</span>
         <span class="room__name">${esc(r.name)}</span>
-        <span class="room__price">from ${r.price}</span>
+        <span class="room__price">from €${r.price}</span>
         <span class="caps room__meta">${esc(r.bed)}, ${r.size} m², up to ${r.guests}</span>
       </button>
     </li>`).join("");
@@ -163,13 +163,13 @@ function depth() {
   // the table: the bread basket rises a little slower than the menu
   lin(document.querySelector(".table__photo img"), "translateY(-24px) scale(1.08)", "translateY(24px) scale(1.08)", document.querySelector(".table"));
   // the house in facts: each line settles in from the right as it reaches the middle of the screen
-  document.querySelectorAll("#facts > div").forEach((el) => lin(el, "translateX(36px)", "translateX(0px)", el, ["start end", "center center"]));
+  document.querySelectorAll("#facts > div").forEach((el) => lin(el, "translateX(36px)", "translateX(0px)", el, ["start end", "center 72%"]));
   // the rooms: the photograph's frame drifts up against the list as you read down it
   lin(document.querySelector(".rooms__frame"), "translateY(40px)", "translateY(-40px)", document.querySelector(".rooms"));
   // rates: the table slides into its column like a ledger page turned in
-  lin(document.getElementById("rate"), "translateX(48px)", "translateX(0px)", document.querySelector(".rates"), ["start end", "center center"]);
+  lin(document.getElementById("rate"), "translateX(48px)", "translateX(0px)", document.querySelector(".rates"), ["start end", "center 72%"]);
   // getting here: the sun climbs over the hill on the map
-  lin(document.querySelector(".map__sun"), "translateY(70px)", "translateY(0px)", document.querySelector(".map"), ["start end", "center center"]);
+  lin(document.querySelector(".map__sun"), "translateY(70px)", "translateY(0px)", document.querySelector(".map"), ["start end", "center 72%"]);
 }
 
 /* ---------- breakfast ---------- */

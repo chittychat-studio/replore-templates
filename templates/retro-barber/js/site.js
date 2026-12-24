@@ -302,12 +302,12 @@ function scrollStory() {
     linked(".hero .pill img", { y: [0, 56], scale: [1.08, 1.08] }, { target: hero, offset: ["start start", "end start"] });
     linked("[data-pole]", { y: [0, -70] }, { target: hero, offset: ["start start", "end start"] });
   }
-  linked(".board-col", { y: [48, 0] }, { each: true, offset: ["start end", "center center"] });
+  linked(".board-col", { y: [48, 0] }, { each: true, offset: ["start end", "center 72%"] });
   linked(".barber__media .disc", { y: [36, -36] }, { each: true });
   linked(".step__n", { scale: [0.7, 1] }, { each: true, offset: ["start end", "start 60%"] });
   linked(".snap img", { y: [-24, 24], scale: [1.14, 1.14] }, { target: ".snap" });
   linked(".sign-wrap", { y: [-56, 0] }, { target: ".visit", offset: ["start end", "start 30%"] });
-  linked(".gift h2", { x: [-48, 0] }, { target: ".gift", offset: ["start end", "center center"] });
+  linked(".gift h2", { x: [-48, 0] }, { target: ".gift", offset: ["start end", "center 72%"] });
   linked(".page-head h1", { y: [0, -48] }, { target: ".page-head", offset: ["start start", "end start"] });
   linked(".lost .pole", { y: [24, -24] }, { target: ".lost" });
 }

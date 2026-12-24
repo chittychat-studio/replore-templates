@@ -156,7 +156,7 @@ window.STILLWATER = {
   footer: {
     columns: [
       { title: "App", links: [{ label: "Sessions", href: "sessions.html" }, { label: "Plans", href: "index.html#plans" }, { label: "Questions", href: "index.html#faq" }] },
-      { title: "Company", links: [{ label: "Write to us", href: "mailto:hello@stillwater.example" }, { label: "Privacy", href: "#" }, { label: "Terms", href: "#" }] },
+      { title: "Company", links: [{ label: "Write to us", href: "mailto:hello@stillwater.example" }, { label: "Privacy", href: "https://example.com/privacy" }, { label: "Terms", href: "https://example.com/terms" }] },
     ],
     line: "Made for quiet evenings.",
   },

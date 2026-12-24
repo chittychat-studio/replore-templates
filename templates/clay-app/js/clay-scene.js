@@ -93,7 +93,10 @@ export function mountClay(figure) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // keep the ring of shapes in frame on narrow screens
-    camera.position.z = w / h < 0.8 ? 16 : 12.5;
+    // The desktop frame is taller and wider than the stage, so no pebble meets its straight edge.
+    const phone = w / h < 0.8;
+    camera.position.z = phone ? 16 : 14.1;
+    camera.position.x = phone ? 0 : 0.55;
     camera.updateProjectionMatrix();
   };
   resize();

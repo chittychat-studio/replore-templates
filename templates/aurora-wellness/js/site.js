@@ -320,10 +320,10 @@ if (pdp) {
    entrances, the drift and the hover zooms never touch (the arch frame, not the arch or its photo). ---- */
 function scrollStory() {
   const leave = (t) => ({ target: t, offset: ["start start", "end start"] });
-  const arrive = { each: true, offset: ["start end", "center center"] };
+  const arrive = { each: true, offset: ["start end", "center 72%"] };
   [[0, -36], [0, -80], [0, -56]].forEach((y, i) => linked(`[data-arch]:nth-child(${i + 1}) .arch__frame`, { y }, leave(".hero")));
   linked(".ingredient__n", { x: [-24, 0], opacity: [0.3, 1] }, arrive);
-  linked(".vessel", { y: [64, 0] }, { target: ".mix", offset: ["start end", "center center"] });
+  linked(".vessel", { y: [64, 0] }, { target: ".mix", offset: ["start end", "center 72%"] });
   linked(".ritual__video", { scale: [1.16, 1.04], y: [-32, 32] }, { target: ".ritual" });
   linked(".bottle__media", { y: [48, 0] }, arrive);
   linked(".plan .ticks", { y: [24, 0], opacity: [0.4, 1] }, arrive);

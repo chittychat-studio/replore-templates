@@ -69,9 +69,9 @@ function scrollStory() {
   const hero = document.querySelector(".hero");
   if (hero) linked(".hero__text", { y: [0, -60], opacity: [1, 0.3] }, { target: hero, offset: ["center start", "end start"] });
   rise(".section.center > .kicker, .section.center > h2, .section.center > .lede, .split > div:not([data-arrive]) > *, .final > *, .faq details, .contact, .footer__row", { y: 18 });
-  linked(".steps .n", { y: [26, -6] }, { each: true, offset: ["start end", "center center"] });
-  linked(".donut svg", { rotate: [-160, -90] }, { target: ".donut", offset: ["start end", "center center"] });
-  linked(".goal .ring", { rotate: [-120, 0] }, { each: true, offset: ["start end", "center center"] });
+  linked(".steps .n", { y: [26, -6] }, { each: true, offset: ["start end", "center 72%"] });
+  linked(".donut svg", { rotate: [-160, -90] }, { target: ".donut", offset: ["start end", "center 72%"] });
+  linked(".goal .ring", { rotate: [-120, 0] }, { each: true, offset: ["start end", "center 72%"] });
   const head = document.querySelector(".page-head");
   if (head) linked(".page-head .display", { y: [0, -40], opacity: [1, 0.4] }, { target: head, offset: ["start start", "end start"] });
   linked(".lost .big", { y: [-16, 24] }, { target: ".lost" });

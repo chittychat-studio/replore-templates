@@ -286,7 +286,7 @@ function team() {
   window.addEventListener("resize", () => requestAnimationFrame(draw));
   document.fonts && document.fonts.ready.then(draw);
   const m = M();
-  if (m && !reduce) m.scroll((p) => grow(p), { target: org, offset: ["start end", "center center"] });
+  if (m && !reduce) m.scroll((p) => grow(p), { target: org, offset: ["start end", "center 72%"] });
 
   // filter chips
   const chips = $("[data-chips]");
@@ -390,7 +390,7 @@ function door() {
   const leaf = $(".door__leaf");
   if (!leaf) return;
   if (reduce || !m) { leaf.style.transform = "scaleX(0.16)"; return; }
-  m.scroll(m.animate(leaf, { transform: ["scaleX(1) skewY(0deg)", "scaleX(0.16) skewY(-10deg)"] }, { ease: "linear" }), { target: $(".close"), offset: ["start end", "center center"] });
+  m.scroll(m.animate(leaf, { transform: ["scaleX(1) skewY(0deg)", "scaleX(0.16) skewY(-10deg)"] }, { ease: "linear" }), { target: $(".close"), offset: ["start end", "center 72%"] });
 }
 
 hero();

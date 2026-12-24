@@ -228,11 +228,11 @@ function scrollStory() {
   linked(".good > .tag--price", { rotate: [-18, -6], scale: [1.25, 1] }, { each: true, offset: ["start end", "center 60%"] });
   linked(".mw", { opacity: [0.25, 1] }, { each: true, offset: ["start 90%", "start 55%"] });
   linked(".strip", { x: [60, -30] }, { target: ".look" });
-  linked(".tickets", { x: [-50, 0] }, { target: ".tickets", offset: ["start end", "center center"] });
-  linked(".dibs__t .serif", { rotate: [-14, -5] }, { target: ".dibs", offset: ["start end", "center center"] });
+  linked(".tickets", { x: [-50, 0] }, { target: ".tickets", offset: ["start end", "center 72%"] });
+  linked(".dibs__t .serif", { rotate: [-14, -5] }, { target: ".dibs", offset: ["start end", "center 72%"] });
   linked(".foot__word", { y: [40, 0] }, { target: ".foot", offset: ["start end", "end end"] });
   linked(".pdp__art", { y: [0, 50] }, { target: ".pdp", offset: ["start start", "end start"] });
-  linked(".pdp__shot", { scale: [0.93, 1] }, { target: ".pdp__shot", offset: ["start end", "center center"] });
+  linked(".pdp__shot", { scale: [0.93, 1] }, { target: ".pdp__shot", offset: ["start end", "center 72%"] });
   linked(".lost__n", { y: [0, -50] }, { target: ".lost", offset: ["start start", "end start"] });
 }
 

@@ -105,9 +105,9 @@ if (ok && window.Motion && window.Motion.inView) {
 const hero = document.querySelector(".nr-hero");
 if (hero) linked(".nr-truck", { x: [0, 140] }, { target: hero, offset: ["center start", "end start"] });
 rise(".nr-where .nr-kicker, .nr-where .nr-h2, .nr-head, .nr-bowl .nr-kicker, .nr-bowl .nr-h2, .nr-pull > .nr-wrap > .nr-kicker, .nr-pull .nr-h2, .nr-book .nr-kicker, .nr-book .nr-h2, .nr-terms", { y: 20 });
-linked(".nr-map", { rotate: [-3, 0], y: [40, 0] }, { target: ".nr-where", offset: ["start end", "center center"] });
-linked(".nr-price", { rotate: [-30, 12] }, { each: true, offset: ["start end", "center center"] });
+linked(".nr-map", { rotate: [-3, 0], y: [40, 0] }, { target: ".nr-where", offset: ["start end", "center 72%"] });
+linked(".nr-price", { rotate: [-30, 12] }, { each: true, offset: ["start end", "center 72%"] });
 linked(".nr-bowlart svg", { rotate: [-8, 3] }, { target: ".nr-bowl" });
 linked(".nr-step__num", { y: [40, -12] }, { each: true });
-linked(".nr-form", { rotate: [-4, -1], y: [40, 0] }, { target: ".nr-book", offset: ["start end", "center center"] });
+linked(".nr-form", { rotate: [-4, -1], y: [40, 0] }, { target: ".nr-book", offset: ["start end", "center 72%"] });
 linked(".nr-foot__tag", { x: [-90, 0], rotate: [-3, -3] }, { target: ".nr-foot", offset: ["start end", "end end"] });

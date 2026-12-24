@@ -115,7 +115,7 @@ h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em
 .never__title { font-size: 1.6rem; margin-bottom: var(--space-s); }
 .never__list { list-style: none; margin: 0; padding: 0; display: grid; }
 .never__list li { display: grid; gap: 4px; padding: 16px 0; border-top: 2px solid color-mix(in srgb, var(--ink) 12%, transparent); }
-.never__list s { font: 850 1.6rem/1.1 var(--font-display); text-decoration-color: var(--tomato); text-decoration-thickness: 5px; }
+.never__list s { font: 850 1.6rem/1.1 var(--font-display); text-decoration-color: color-mix(in srgb, var(--tomato) 55%, transparent); text-decoration-thickness: 3px; }
 .never__list span { color: var(--muted); }
 
 /* ---------- plans ---------- */
@@ -198,3 +198,4 @@ h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em
   .day { transition: none; }
   .shelf__canvas { transition: none; }
 }
+@media (max-width: 560px) { .days > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--space-s) / 2); } }

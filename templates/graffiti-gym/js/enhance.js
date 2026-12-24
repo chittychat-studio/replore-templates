@@ -76,17 +76,17 @@ function scrollStory() {
   rise(".loader__head, .week__head, .coaches__head, .join__head, .pbs__text, .visit > .wrap > .label, #visit-title", { y: 20, stagger: 0.07 });
   const hero = document.querySelector(".hero");
   if (hero) linked(".hero__copy", { y: [0, -60], opacity: [1, 0.4] }, { target: hero, offset: ["start start", "end start"] });
-  linked(".barbell", { y: [60, 0] }, { target: "#bar", offset: ["start end", "center center"] });
+  linked(".barbell", { y: [60, 0] }, { target: "#bar", offset: ["start end", "center 72%"] });
   linked(".day:nth-child(odd) .day__list", { y: [24, -24] }, { target: ".timetable" });
   linked(".day:nth-child(even) .day__list", { y: [-16, 16] }, { target: ".timetable" });
   linked(".coach__photo img", { y: [18, -18] }, { each: true });
-  linked(".plan__flag", { rotate: [-10, 4], y: [-14, 0] }, { each: true, offset: ["start end", "center center"] });
-  linked(".board", { rotate: [-2.5, 0], y: [50, 0] }, { target: ".pbs", offset: ["start end", "center center"] });
+  linked(".plan__flag", { rotate: [-10, 4], y: [-14, 0] }, { each: true, offset: ["start end", "center 72%"] });
+  linked(".board", { rotate: [-2.5, 0], y: [50, 0] }, { target: ".pbs", offset: ["start end", "center 72%"] });
   parallax(".map svg", { y: [28, -28], target: ".map" });
   linked(".foot__tag", { x: [-60, 0], rotate: [-2, -2] }, { target: ".foot", offset: ["start end", "end end"] });
   const head = document.querySelector(".page-head");
   if (head) linked(".page-title", { y: [0, 50] }, { target: head, offset: ["start start", "end start"] });
-  linked(".type__name", { x: [-24, 0] }, { each: true, offset: ["start end", "center center"] });
+  linked(".type__name", { x: [-24, 0] }, { each: true, offset: ["start end", "center 72%"] });
   const lost = document.querySelector(".lost");
   if (lost) linked(".lost__code", { rotate: [-3, -7], y: [0, 40] }, { target: lost, offset: ["start start", "end start"] });
 }

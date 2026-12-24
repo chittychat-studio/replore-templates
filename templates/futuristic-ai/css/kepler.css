@@ -239,3 +239,10 @@ h1, h2, h3 { text-transform: uppercase; }
 
 /* the 3D core keeps a cyan rim in the light theme too (the scene reads --accent from its figure) */
 :root[data-theme="light"] .core-figure { --accent: #0096B5; }
+.final .acc { margin-inline: auto; }
+.steps p { padding-bottom: var(--space-m); }
+@media (hover: hover) and (pointer: fine) {
+  .icon-btn:hover, .pager button:hover { border-color: var(--accent-text); color: var(--accent-text); }
+  .faq summary:hover, .footer a:hover { color: var(--accent-text); }
+}
+@media (max-width: 700px) { .brand, .footer a { display: inline-flex; align-items: center; min-height: 40px; } }

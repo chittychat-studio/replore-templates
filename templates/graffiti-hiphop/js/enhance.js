@@ -141,14 +141,14 @@ function scrollStory() {
   if (hero) linked(".hero__art", { y: [0, -70] }, { target: hero, offset: ["start start", "end start"] });
   linked(".tape-band", { x: [60, -60] }, { target: "self" });
   linked(".sticker--flat", { rotate: [-10, 6] }, { each: true });
-  linked("#video .wrap", { scale: [0.92, 1] }, { target: "#video", offset: ["start end", "center center"] });
+  linked("#video .wrap", { scale: [0.92, 1] }, { target: "#video", offset: ["start end", "center 72%"] });
   linked(".posters", { x: [40, -40] }, { target: "#tour" });
   linked(".item__art", { rotate: [-3, 3] }, { each: true });
-  linked(".spray-quote", { x: [-48, 0], opacity: [0.3, 1] }, { each: true, offset: ["start end", "center center"] });
-  linked(".list-strip__form", { y: [36, 0] }, { target: "#list", offset: ["start end", "center center"] });
+  linked(".spray-quote", { x: [-48, 0], opacity: [0.3, 1] }, { each: true, offset: ["start end", "center 72%"] });
+  linked(".list-strip__form", { y: [36, 0] }, { target: "#list", offset: ["start end", "center 72%"] });
   linked(".foot__tag", { x: [-80, 0] }, { target: ".foot", offset: ["start end", "end end"] });
   rise(".date", { y: 20 });
-  linked(".date__gone", { scale: [1.35, 1], opacity: [0.35, 1] }, { each: true, offset: ["start end", "center center"] });
+  linked(".date__gone", { scale: [1.35, 1], opacity: [0.35, 1] }, { each: true, offset: ["start end", "center 72%"] });
   const head = document.querySelector(".page-head");
   if (head) linked(".page-head h1", { y: [0, 40] }, { target: head, offset: ["start start", "end start"] });
   const lost = document.querySelector(".lost");

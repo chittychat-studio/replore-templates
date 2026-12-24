@@ -226,12 +226,12 @@ function scrollStory() {
     linked(".hero__film", { y: [0, 90], scale: [1.08, 1.08] }, { target: hero, offset: ["start start", "end start"] });
     linked(".hero__copy", { y: [0, -50], opacity: [1, 0.25] }, { target: hero, offset: ["start start", "end start"] });
   }
-  linked(".stand__text", { y: [36, 0] }, { target: ".stand", offset: ["start end", "center center"] });
+  linked(".stand__text", { y: [36, 0] }, { target: ".stand", offset: ["start end", "center 72%"] });
   rise(".stand__by, .sect-head, .book__intro, .visit__addr, .visit__hours, .visit__contact, .foot__in, .mhead > p, .mtotal", { y: 20 });
   linked(".frame__img", { scale: [0.92, 1] }, { target: ".courses", offset: ["start end", "start start"] });
   linked(".story--quote blockquote", { y: [30, -20] }, { each: true });
-  linked(".card", { y: [50, 0], rotate: [-1.6, 0] }, { target: ".book", offset: ["start end", "center center"] });
-  linked(".visit__title", { x: [-48, 0] }, { target: ".visit", offset: ["start end", "center center"] });
+  linked(".card", { y: [50, 0], rotate: [-1.6, 0] }, { target: ".book", offset: ["start end", "center 72%"] });
+  linked(".visit__title", { x: [-48, 0] }, { target: ".visit", offset: ["start end", "center 72%"] });
   linked(".foot__word", { y: [60, 0], opacity: [0.3, 1] }, { target: ".foot", offset: ["start end", "end end"] });
   parallax(".mcourse img", { y: [18, -18] });
   linked(".lost__n", { y: [0, 40] }, { target: ".lost", offset: ["start start", "end start"] });
