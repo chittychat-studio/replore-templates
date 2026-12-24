@@ -28,7 +28,7 @@ img { max-width: 100%; }
 }
 
 /* drawn lines (rings, arrows, strikes): pathLength 1, drawn by anime.js from dashoffset 1 */
-.draw { fill: none; stroke: var(--tomato); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; vector-effect: non-scaling-stroke; }
+.draw { fill: none; stroke: var(--tomato); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .js .draw[data-pending] { stroke-dashoffset: 1; }
 .ring { position: relative; display: inline-block; }
 .ring__svg, .bi__strike, .mi__ring, .shot__frame svg, .hero__arrow svg { max-width: none; }
@@ -96,7 +96,7 @@ img { max-width: 100%; }
 .bi__strike .draw { stroke: var(--chalk); stroke-width: 2.6; }
 .bi__sold { position: absolute; right: 3.6rem; top: 50%; translate: 0 -55%; background: var(--slate); padding: 0 6px; font-family: var(--font-hand); font-weight: 400; font-size: 1.15rem; letter-spacing: 0; color: #F59A80; rotate: -6deg; z-index: 3; }
 .board__sketch { position: absolute; width: 110px; opacity: 0.8; filter: url(#chalk); }
-.board__sketch--loaf { right: 22px; bottom: 54px; transform: rotate(-8deg); width: 96px; }
+.board__sketch--loaf { right: 26px; bottom: 16px; transform: rotate(-8deg); width: 96px; }
 .board__sketch--croissant { left: 18px; top: 22px; transform: rotate(10deg); width: 84px; }
 .chalkline { fill: none; stroke: var(--chalk); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .board__foot { margin: var(--space-s) 0 0; font-family: var(--font-hand); font-size: 1.05rem; opacity: 0.8; text-align: center; }
@@ -121,7 +121,7 @@ img { max-width: 100%; }
 [data-theme="dark"] .loaf { background: transparent; }
 .loaf__strip { position: relative; }
 .loaf__line { position: absolute; left: 0; right: 0; top: 78px; width: 100%; height: 40px; overflow: visible; filter: url(#rough); pointer-events: none; }
-.loaf__line path { fill: none; stroke: var(--pencil); stroke-width: 2.2; stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.loaf__line path { fill: none; stroke: var(--pencil); stroke-width: 2.2; stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; }
 .no-motion .loaf__line path { stroke-dashoffset: 0; }
 .loaf__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-m); position: relative; }
 .step { display: grid; gap: 6px; align-content: start; }
@@ -233,7 +233,7 @@ img { max-width: 100%; }
 .mi__note { grid-column: 1 / -1; color: var(--muted); font-size: 0.95rem; }
 .mi__tags { grid-column: 1 / -1; font-family: var(--font-hand); color: var(--accent-text); font-size: 1.05rem; }
 .mi.is-dim { opacity: 0.3; }
-.mi__ring { position: absolute; inset: -4px -14px; width: calc(100% + 28px); height: calc(100% + 8px); overflow: visible; pointer-events: none; filter: url(#rough); }
+.mi__ring { position: absolute; inset: -10px -30px; width: calc(100% + 60px); height: calc(100% + 20px); overflow: visible; pointer-events: none; filter: url(#rough); }
 .mi__ring .draw { stroke-width: 2.4; }
 .menu-empty { font-family: var(--font-hand); font-size: 1.4rem; color: var(--accent-text); }
 
@@ -287,3 +287,38 @@ img { max-width: 100%; }
 @media (max-width: 980px) { .bag { display: none; } }
 
 @media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }
+.mi__ring { opacity: 0; }
+.mi.is-ringed .mi__ring { opacity: 1; }
+
+/* room for the parts the scripts write, so nothing below them jumps */
+.masthead { min-height: 74px; }
+main { min-height: 100vh; }
+#menu:empty { min-height: 150vh; }
+@media (max-width: 899px) { .foot { grid-template-columns: minmax(0, 1fr); } .foot__cols { justify-content: start; } }
+@media (hover: hover) and (pointer: fine) {
+  .step-q button:not(:disabled):not([aria-disabled="true"]):hover { background: #2A2420; color: #FBF6EA; }
+  .slip .button:hover { background: #4B4038; }
+}
+@media (max-width: 720px) {
+  .week__wrap { padding-inline: 0; }
+  .week__t { min-width: 0; table-layout: fixed; }
+  .week__t thead th:first-child { width: 31%; }
+  .week__t th, .week__t td { padding: 0.8rem 0.1rem; }
+  .week__t thead th { font-size: 1.5rem; }
+  .week__t tbody th { font-size: 0.9375rem; line-height: 1.2; }
+}
+@media (max-width: 560px) {
+  .foot__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-l) var(--space-m); }
+  .foot__col a { display: inline-block; padding-block: 8px; }
+  .foot__col ul { gap: 0; }
+  .slip__head { flex-wrap: wrap; row-gap: 4px; }
+  .slip__head .lettered { font-size: 2.6rem; margin-right: auto; }
+  .slip__stamp { order: 3; font-size: 1.15rem; }
+  .si { grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; }
+  .si .step-q { grid-column: auto; }
+}
+.board .bi__strike { translate: 0 -0.22em; }
+@media (max-width: 560px) {
+  .slip__head { gap: 4px 14px; }
+  .mi__ring { inset: -8px -12px; width: calc(100% + 24px); height: calc(100% + 16px); }
+}

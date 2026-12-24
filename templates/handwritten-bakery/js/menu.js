@@ -54,6 +54,7 @@ function filters() {
       li.classList.toggle("is-dim", dim);
       if (dim) li.style.opacity = "";
       const p = li.querySelector(".draw");
+      li.classList.toggle("is-ringed", ok);
       (ok ? ring : unring).push(p);
     });
     count.textContent = !want.length ? "" : n ? `${n} things ringed for you.` : "Nothing fits all of those. Ask at the counter, we can sometimes bake to order.";
