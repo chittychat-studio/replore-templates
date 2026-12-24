@@ -31,3 +31,12 @@
 .lost__box .actions { justify-content: center; }
 .lost__log { margin-top: 1.6rem; text-align: left; font-size: .8125rem; color: var(--dim); border-top: 1px solid var(--line); padding-top: 1rem; max-width: none; }
 .lost__log b { color: var(--down); font-weight: 500; }
+.mk--all tbody:empty::after { content: ""; display: block; height: 60rem; }
+@media (max-width: 640px) {
+  /* Pair, price and change fit a phone without sideways scrolling. */
+  .mk--all { min-width: 0; }
+  .mk--all th, .mk--all td { padding-inline: .7rem; }
+  .mk--all th { letter-spacing: .06em; }
+  .mk--all th button { min-height: 40px; text-align: inherit; }
+  .mk--all th:nth-child(n + 4), .mk--all td:nth-child(n + 4) { display: none; }
+}

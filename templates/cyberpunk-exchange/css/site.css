@@ -286,3 +286,8 @@ kbd { font-family: var(--font-mono); font-size: 0.75rem; padding: .05rem .35rem;
 @media (prefers-reduced-motion: reduce) {
   .btn, .depth__bar i, .book__side li i, .step, .key kbd, .hero__canvas { transition: none; }
 }
+@media (max-width: 640px) {
+  .tabs button, .menu-btn, .trade-btn { min-height: 40px; }
+  .logo, .foot a { display: inline-flex; align-items: center; min-height: 40px; }
+}
+@media (hover: hover) and (pointer: fine) { .tabs button:not([aria-selected="true"]):hover { color: var(--ink); border-color: var(--ink); } }
