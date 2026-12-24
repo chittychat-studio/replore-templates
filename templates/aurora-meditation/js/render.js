@@ -259,6 +259,9 @@
     menu.setAttribute("aria-expanded", String(open));
     document.documentElement.classList.toggle("menu-open", open);
   });
+  if (menu) document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") { menu.click(); menu.focus(); }
+  });
 
   document.querySelectorAll("[data-billing]").forEach(function (btn) {
     btn.addEventListener("click", function () {
