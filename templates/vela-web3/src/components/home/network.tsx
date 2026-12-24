@@ -6,7 +6,7 @@ import { SampleNote } from "../sample-note";
 
 /** The validator set: every seat at a glance on the left, the largest operators on the right. */
 export function Network() {
-  const total = validators.reduce((sum, v) => sum + v.stake, 0);
+  const total = network.totalStake;
   const top = validators.filter((v) => v.status === "active").slice(0, 6);
   return (
     <section className="shell band" aria-labelledby="network-title">
