@@ -14,7 +14,7 @@ main, .foot { overflow-x: clip; }
 .sky span { position: absolute; inset: 0; background-size: cover; background-position: center 30%; transition: opacity 600ms var(--ease-out); }
 .sky__night { background-image: url("../assets/img/sky-night.webp"); }
 .sky__day { background-image: url("../assets/img/sky-day.webp"); opacity: var(--sky-day-op); z-index: 1; }
-.sky::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, var(--shade), transparent 30%, transparent 70%, var(--shade)); }
+.sky::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, var(--shade), transparent 30%, transparent 70%, var(--shade)), var(--sky-veil); }
 
 /* Glass */
 .glass {
@@ -84,6 +84,7 @@ main, .foot { overflow-x: clip; }
 .hero__lede { margin-top: 1rem; max-width: 44ch; font-size: 1.0625rem; color: #E3EEF9; }
 .hero__ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.6rem; text-shadow: none; }
 .hero__ctas .btn--glass { color: #fff; }
+.glass .hero__ctas .btn--glass { color: inherit; border-color: var(--glass-line); }
 
 /* The now card */
 .now { position: relative; display: grid; gap: 1.1rem; padding: 1.5rem; border-radius: 28px; }
@@ -244,7 +245,7 @@ main, .foot { overflow-x: clip; }
   .tiles { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 820px) {
-  .nav { position: absolute; top: calc(100% + 0.5rem); left: var(--gutter); right: var(--gutter); display: none; flex-direction: column; padding: 0.6rem; border-radius: 24px; background: var(--glass-strong); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border: 1px solid var(--glass-line); }
+  .nav { position: absolute; top: calc(100% + 0.5rem); left: var(--gutter); right: var(--gutter); display: none; flex-direction: column; padding: 0.6rem; border-radius: 24px; background: var(--bg); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border: 1px solid var(--glass-line); }
   .nav[data-open] { display: flex; }
   .nav a { padding: 0.8rem 1rem; }
   .menu-btn { display: inline-grid; }
@@ -269,4 +270,14 @@ main, .foot { overflow-x: clip; }
 @media (max-width: 560px) {
   .now .strip { grid-template-columns: repeat(8, 62px); overflow-x: auto; scrollbar-width: none; margin-inline: -0.5rem; padding-inline: 0.5rem; }
   .widget .strip { grid-template-columns: repeat(8, 52px); overflow-x: auto; scrollbar-width: none; }
+}
+@media (max-width: 820px) {
+  .nav { background: var(--menu); color: var(--glass-ink); }
+  .logo, .foot__nav a { display: inline-flex; align-items: center; min-height: 40px; }
+  .foot__nav { justify-content: flex-start; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .icon-btn:hover { background: var(--glass-line); }
+  .btn--white:hover { background: var(--apricot); }
+  .foot__nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
 }

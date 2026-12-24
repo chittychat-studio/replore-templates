@@ -45,7 +45,7 @@ body { background-color: var(--bg); background-image: url("../assets/dots.svg");
 .hero__grid { display: grid; gap: var(--space-xl); align-items: start; }
 @media (min-width: 1000px) { .hero__grid { grid-template-columns: 1.45fr 1fr; } }
 .hero__copy { display: grid; gap: var(--space-m); justify-items: start; }
-.hero__title { position: relative; margin: 0; font-family: var(--font-marker); font-weight: 400; color: var(--red); font-size: clamp(5rem, 1rem + 15vw, 15rem); line-height: .86; letter-spacing: -.01em; transform: rotate(-4deg); transform-origin: left bottom; display: flex; flex-wrap: wrap; column-gap: .22em; padding-bottom: .12em; }
+.hero__title { position: relative; margin: 0; font-family: var(--font-marker); font-weight: 400; color: var(--red); font-size: clamp(5rem, 1rem + 13vw, 13.6rem); line-height: .84; letter-spacing: -.01em; transform: rotate(-4deg); transform-origin: left bottom; display: flex; flex-wrap: wrap; column-gap: .22em; padding-bottom: .12em; }
 .hero__word { display: inline-block; }
 .hero__word + .hero__word { margin-top: .1em; }
 .mark--under { left: 0; bottom: -.05em; width: 92%; height: .3em; }
@@ -86,7 +86,7 @@ body { background-color: var(--bg); background-image: url("../assets/dots.svg");
 .set__t { background: var(--ink); color: var(--bg); font-weight: 700; padding: 6px 12px; font-variant-numeric: tabular-nums; }
 .set__band { font-family: var(--font-marker); font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); line-height: 1; margin: 0; }
 .set__note { font-family: var(--font-hand); font-size: 1.3rem; color: var(--pencil); margin: 2px 0 0; }
-.set__aside { font-family: var(--font-hand); font-size: 1.3rem; color: var(--red); text-align: right; }
+.set__aside { font-family: var(--font-hand); font-size: 1.3rem; color: var(--accent-text); text-align: right; }
 .set--head { background: #FFF6C9; margin: var(--space-xs) calc(var(--space-s) * -1) 0; padding-inline: var(--space-s); border: 2px solid var(--ink); }
 .set--head .set__t { background: var(--red); }
 .set--head .set__band span { position: relative; z-index: 0; }
@@ -191,3 +191,7 @@ body { background-color: var(--bg); background-image: url("../assets/dots.svg");
   .polaroid--a { width: 58%; }
   .polaroid--b { width: 74%; top: 300px; }
 }
+.set--head:last-child { border-bottom: 2px solid var(--ink); }
+.scrawl--red, .sticky__aside { color: var(--accent-text); }
+@media (max-width: 640px) { .set { row-gap: 2px; } }
+@media (hover: hover) and (pointer: fine) { .qty button:hover { background: var(--marker); } }

@@ -59,8 +59,8 @@ window.CONTENT = {
   ],
 
   live: [
-    { city: "Leeds", date: "2026-11-14", venue: "The Coat Hook (sample venue)", status: "Few seats" },
-    { city: "Glasgow", date: "2026-11-21", venue: "Room Two (sample venue)", status: "On sale" },
-    { city: "Bristol", date: "2026-12-05", venue: "The Ferry Shed (sample venue)", status: "Sold out" }
+    { city: "Leeds", date: "2027-11-13", venue: "The Coat Hook (sample venue)", status: "Few seats" },
+    { city: "Glasgow", date: "2027-11-20", venue: "Room Two (sample venue)", status: "On sale" },
+    { city: "Bristol", date: "2027-12-04", venue: "The Ferry Shed (sample venue)", status: "Sold out" }
   ]
 };

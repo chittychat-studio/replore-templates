@@ -7,8 +7,8 @@
 window.SB = {
   brand: "Saddleback",
   currency: "EUR",
-  season: { opens: "2026-06-20", closes: "2026-09-20" },
-  defaultStart: "2026-07-28",
+  season: { opens: "2027-06-20", closes: "2027-09-20" },
+  defaultStart: "2027-07-28",
   dormSize: 12,
 
   // the five huts in walking order; price = half board per walker per night (member, non-member)

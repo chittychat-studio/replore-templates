@@ -341,8 +341,8 @@ function scrollMotion() {
   } }, 0.35);
 }
 
-intro();
 search();
+intro();
 traverse();
 renderNights();
 renderDorm();

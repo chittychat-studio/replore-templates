@@ -6,8 +6,8 @@ export const SCHOOL = {
   name: "Wren Lane School",
   short: "Wren Lane",
   ages: "4 to 11",
-  address: ["Wren Lane", "Ashby Parva", "LE17 0XX"],
-  phone: "01455 000 218",
+  address: ["Wren Lane", "Little Wrenham", "WL1 0XX"],
+  phone: "01632 960218",
   email: "office@wrenlane.example",
   office: "The office is open 8:15 to 4:00, Monday to Friday.",
 };

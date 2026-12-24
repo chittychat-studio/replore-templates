@@ -63,7 +63,7 @@
       f.addEventListener("submit", function (ev) {
         ev.preventDefault();
         if (!f.checkValidity()) { f.reportValidity(); return; }
-        var ok = f.querySelector("[data-form-done]");
+        var ok = f.querySelector("[data-form-done]") || f.parentElement.querySelector("[data-form-done]");
         if (ok) { ok.hidden = false; ok.focus(); }
         f.querySelectorAll("input, textarea, select, button[type=submit]").forEach(function (i) { i.disabled = true; });
       });

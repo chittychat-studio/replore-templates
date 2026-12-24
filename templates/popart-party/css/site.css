@@ -321,3 +321,26 @@ a { text-underline-offset: 0.18em; }
   .run__table td:first-child { width: auto; font-size: 1.125rem; }
   .run__table th:nth-child(3), .run__table td:nth-child(3) { display: none; }
 }
+
+.btn--red { background: #DB1F2D; }
+.vhero h1 { margin-top: var(--space-s); }
+@media (hover: hover) and (pointer: fine) {
+  .toggle:hover { background: var(--yellow); color: var(--black); }
+  .chip:not([aria-pressed="true"]):hover { background: var(--pink); color: var(--black); }
+  .qty__b:not(:disabled):hover { background: var(--yellow); }
+  .foot__row nav a:hover { text-decoration-thickness: 3px; }
+}
+@media (max-width: 64rem) {
+  :root { --bar-h: 7.5rem; --scroll-offset: 8.5rem; }
+  .bar__in { flex-wrap: wrap; align-content: center; gap: 0 var(--space-s); }
+  .nav { display: flex; order: 5; width: 100%; justify-content: space-between; gap: 0.5rem; }
+  .nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}
+@media (max-width: 40rem) {
+  .bar .btn { display: inline-flex; min-height: 2.75rem; padding-inline: 0.9rem; font-size: 0.875rem; }
+  .tier--sold { padding-top: 2.1rem; }
+  .tier__flag { left: 0.9rem; right: auto; top: 1.15rem; }
+  .tier--sold .tier__dot { display: none; }
+  .tier--sold { grid-template-columns: 1fr auto; }
+  .foot__row nav a, .logo { min-height: 2.75rem; display: inline-flex; align-items: center; }
+}

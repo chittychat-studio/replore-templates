@@ -16,8 +16,10 @@
   --slate: #0E1A26;
 
   --sky-day-op: 1;
-  --glass: rgba(245, 248, 252, 0.56);
-  --glass-strong: rgba(245, 248, 252, 0.72);
+  --glass: rgba(245, 248, 252, 0.8);
+  --glass-strong: rgba(245, 248, 252, 0.86);
+  --sky-veil: rgba(8, 34, 70, 0.4);
+  --menu: #EEF3F9;
   --glass-edge: rgba(255, 255, 255, 0.75);
   --glass-line: rgba(14, 26, 38, 0.12);
   --glass-ink: #0E1A26;
@@ -33,7 +35,7 @@
   --muted: #34465A;
   --accent: #FFB57E;
   --accent-ink: #0E1A26;
-  --accent-text: #A4531A;
+  --accent-text: #8A4010;
   --field: #0E1A26;
   --field-ink: #F5F8FC;
   --border: rgba(14, 26, 38, 0.18);
@@ -49,6 +51,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --sky-day-op: 0;
+  --sky-veil: transparent; --menu: #13243A;
   --glass: rgba(18, 34, 56, 0.42);
   --glass-strong: rgba(18, 34, 56, 0.66);
   --glass-edge: rgba(255, 255, 255, 0.22);
@@ -68,6 +71,7 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --sky-day-op: 0;
+    --sky-veil: transparent; --menu: #13243A;
     --glass: rgba(18, 34, 56, 0.42);
     --glass-strong: rgba(18, 34, 56, 0.66);
     --glass-edge: rgba(255, 255, 255, 0.22);

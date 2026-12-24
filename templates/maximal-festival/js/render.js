@@ -83,11 +83,18 @@
     return '<div class="actband" aria-hidden="true"><div class="actband__track">' + row + star("band__star") + row + star("band__star") + "</div></div>";
   }
 
+  /* each name keeps its slash, so no line starts with one */
+  function acts(names, mark) {
+    return names.map(function (n, i) {
+      return '<span class="poster__act">' + esc(n) + (mark && i < names.length - 1 ? ' <span class="poster__slash" aria-hidden="true">' + mark + "</span>" : "") + "</span>";
+    }).join(" ");
+  }
+
   function poster(day) {
     return '<div class="poster" data-day="' + esc(day.id) + '">' +
-      '<p class="poster__top">' + day.top.map(esc).join(' <span class="poster__dot" aria-hidden="true"></span> ') + "</p>" +
-      '<p class="poster__mid">' + day.mid.map(esc).join(' <span class="poster__slash" aria-hidden="true">/</span> ') + "</p>" +
-      '<p class="poster__low">' + day.low.map(esc).join(' <span class="poster__slash" aria-hidden="true">/</span> ') + "</p></div>";
+      '<p class="poster__top">' + acts(day.top, "") + "</p>" +
+      '<p class="poster__mid">' + acts(day.mid, "/") + "</p>" +
+      '<p class="poster__low">' + acts(day.low, "/") + "</p></div>";
   }
 
   function lineup() {

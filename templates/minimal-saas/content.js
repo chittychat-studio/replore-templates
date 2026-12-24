@@ -15,7 +15,7 @@ window.CONTENT = {
     { label: "Pricing", href: "index.html#pricing" },
     { label: "Changelog", href: "changelog.html" },
   ],
-  signIn: { label: "Sign in", href: "#" },
+  signIn: { label: "Sign in", href: "https://example.com/sign-in" },
   cta: { label: "Start free", href: "index.html#start" },
 
   hero: {

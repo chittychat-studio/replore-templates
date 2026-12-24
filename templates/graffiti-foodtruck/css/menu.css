@@ -29,3 +29,4 @@
   .nr-mtable td:first-child { grid-column: 1 / -1; }
   .nr-mtable td:nth-child(3) { grid-column: 1 / -1; font-size: .875rem; color: #4E4B46; }
 }
+@media (hover: hover) and (pointer: fine) { .nr-mfilters button:not([aria-pressed="true"]):hover { background: #FFD84A; } }

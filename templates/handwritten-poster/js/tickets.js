@@ -35,7 +35,7 @@ form?.addEventListener("submit", (e) => {
   out.querySelector("[data-out-name]").textContent = `${t.name} x ${qty}`;
   out.querySelector("[data-out-price]").textContent = `£${t.price * qty}`;
   out.querySelector("[data-out-line]").textContent = `On the door list as ${name}. Stubs go to ${email.value}.`;
-  out.querySelector("[data-out-serial]").textContent = `LH-14-${t.id.slice(0, 3).toUpperCase()}-${String(Date.now()).slice(-4)}`;
+  out.querySelector("[data-out-serial]").textContent = `LH-12-${t.id.slice(0, 3).toUpperCase()}-${String(Date.now()).slice(-4)}`;
   out.classList.add("is-on");
   msg.textContent = "Reserved. This is a sample site, so nothing was charged or sent.";
   if (M && !reduce) M.animate(out, { opacity: [0, 1], transform: ["translateY(16px) rotate(-1deg)", "translateY(0px) rotate(-1deg)"] }, { duration: 0.3, ease: [0.22, 1, 0.36, 1] });

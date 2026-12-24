@@ -362,3 +362,21 @@ body { background: var(--bg); color: var(--ink); font-size: 1.0625rem; line-heig
   .pa-blink, .pa-map .cab.is-hot rect { animation: none; }
   .pa-btn, .pa-tile button, .pa-round { transition: none; }
 }
+
+.pa-scoreform input { width: 100%; min-width: 0; }
+.pa-foot__grid > * { min-width: 0; overflow-wrap: anywhere; }
+@media (hover: hover) and (pointer: fine) {
+  .pa-logo:hover { color: var(--cream); }
+  .pa-filters button:not([aria-pressed="true"]):hover { background: var(--sodium); color: var(--ink-0); border-color: var(--sodium); }
+  .pa-round:hover, .pa-slot__btn:hover { filter: brightness(1.12); }
+}
+@media (max-width: 900px) {
+  .pa-floor__grid, .pa-scores__grid, .pa-tokens__grid, .pa-book__grid, .pa-visit__grid, .pa-mapwrap { grid-template-columns: minmax(0, 1fr); }
+  .pa-foot__grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+}
+@media (max-width: 560px) {
+  .pa-scoreform { grid-template-columns: 6rem minmax(0, 1fr); }
+  .pa-logo { min-height: 2.75rem; }
+  .pa-foot__grid ul { gap: 0; }
+  .pa-foot__grid a { display: inline-block; padding-block: .55rem; }
+}

@@ -376,7 +376,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
   .hero__who, .hero__lead { grid-column: 1 / -1; }
   .hero__scene { --scene-ratio: 4 / 3; margin-top: var(--space-m); }
   .proof { grid-template-columns: minmax(0, 1fr); gap: var(--space-s); }
-  .proof__item { display: grid; grid-template-columns: 5.5ch minmax(0, 1fr); align-items: baseline; gap: var(--space-s); }
+  .proof__item { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: baseline; gap: var(--space-s); }
   .proof__value { font-size: 2rem; }
   .proof__label { margin-top: 0; }
 }
@@ -472,7 +472,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
   .portrait { grid-column: 1 / -1; max-width: 22rem; }
   .about__text { grid-column: 1 / -1; }
 }
-@media (max-width: 26em) {
+@media (max-width: 18em) {
   .stack__groups { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -488,7 +488,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
 .split__side { grid-column: 1 / span 4; height: 100%; }
 .split__side .sticky { position: sticky; top: var(--space-l); display: grid; gap: var(--space-m); justify-items: start; }
 
-.timeline {
+.split .timeline {
   grid-column: 6 / -1;
   position: relative;
   margin: 0;
@@ -531,7 +531,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
 @media (max-width: 63.99em) {
   .split__side { grid-column: 1 / -1; }
   .split__side .sticky { position: static; }
-  .timeline { grid-column: 1 / -1; }
+  .split .timeline { grid-column: 1 / -1; }
 }
 
 /* 8. Writing list ----------------------------------------------------------------------- */
@@ -1217,4 +1217,11 @@ html[data-vt="theme"]::view-transition-new(root) { z-index: 1; }
   .hero, .field, .site-footer { background: none; color: #000; }
   .section { padding-block: 1.5rem; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; }
+}
+
+/* the opening mark hangs outside the text block; this keeps it on the page */
+.quote p { padding-left: 0.45em; margin-left: -0.45em; }
+@media (max-width: 47.99em) {
+  .quote p { margin-left: 0; }
+  .wordmark, .contact__email { min-height: 2.75rem; }
 }

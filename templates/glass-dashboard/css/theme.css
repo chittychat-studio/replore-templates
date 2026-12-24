@@ -51,9 +51,9 @@
   color-scheme: light;
   --photo: url("../assets/img/field-day.webp");
   --scrim: linear-gradient(180deg, rgba(232, 240, 246, 0.42), rgba(232, 240, 246, 0.62));
-  --sun-text: #9A5300;
-  --lake-text: #0A766C;
-  --coral: #C2410C;
+  --sun-text: #854700;
+  --lake-text: #08645B;
+  --coral: #A83508;
   --glass: rgba(255, 255, 255, 0.58);
   --glass-strong: rgba(255, 255, 255, 0.72);
   --glass-line: rgba(255, 255, 255, 0.75);
@@ -75,9 +75,9 @@
     color-scheme: light;
     --photo: url("../assets/img/field-day.webp");
     --scrim: linear-gradient(180deg, rgba(232, 240, 246, 0.42), rgba(232, 240, 246, 0.62));
-    --sun-text: #9A5300;
-    --lake-text: #0A766C;
-    --coral: #C2410C;
+    --sun-text: #854700;
+    --lake-text: #08645B;
+    --coral: #A83508;
     --glass: rgba(255, 255, 255, 0.58);
     --glass-strong: rgba(255, 255, 255, 0.72);
     --glass-line: rgba(255, 255, 255, 0.75);

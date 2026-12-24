@@ -158,7 +158,7 @@ function scrollStory() {
   const leave = (t) => ({ target: t, offset: ["start start", "end start"] });
   linked(".hero__in", { y: [0, -60] }, leave("[data-hero]"));
   linked(".work__head", { x: [-56, 0] }, { target: "#work", ...settle });
-  linked(".services__title", { x: [90, -30] }, { target: "#services" });
+  linked(".services__title", { x: [72, 0] }, { target: "#services", ...settle });
   linked(".panels", { y: [48, 0] }, { target: "#services", ...settle });
   linked(".said__title", { rotate: [-6, 0], y: [30, 0] }, { target: "#said", ...settle });
   linked(".pitch", { y: [48, 0] }, { target: "#contact", ...settle });

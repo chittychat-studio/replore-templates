@@ -23,14 +23,14 @@
   /* dawn */
   --bg: #E7EDF0;
   --ink: #0F1A21;
-  --muted: rgba(15, 26, 33, .68);
+  --muted: rgba(15, 26, 33, .78);
   --line: rgba(15, 26, 33, .12);
-  --pane: rgba(255, 255, 255, .42);
+  --pane: rgba(255, 255, 255, .55);
   --pane-2: rgba(255, 255, 255, .62);
   --edge: rgba(255, 255, 255, .9);
   --pane-shadow: 0 24px 60px -30px rgba(30, 43, 51, .45);
   --solid: rgba(240, 244, 246, .94);
-  --veil: rgba(231, 237, 240, .32);
+  --veil: rgba(236, 240, 242, .72);
   --hero-fade: #E7EDF0;
   --taken: rgba(15, 26, 33, .16);
   --ok: #1D7A55;

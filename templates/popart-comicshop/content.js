@@ -31,9 +31,9 @@ window.CONTENT = {
 
   // Events print as one comic strip, a panel each. `colour`: panel fill. `motif`: pencil, pen or box.
   events: [
-    { day: "Thursday", date: "30 October", time: "18:30", title: "Sketch night", text: "Bring a pencil. We bring the tea, the paper and a model in a cape.", cost: "Free, twenty seats", colour: "mustard", motif: "pencil", sfx: "Scritch!" },
-    { day: "Saturday", date: "8 November", time: "12:00", title: "Signing: Bolt & Bramble", text: "Kit Abara and June Holt sign issue 1. One sketch each while the pens last.", cost: "Free with issue 1", colour: "pink", motif: "pen", sfx: "Swish!" },
-    { day: "Wednesday", date: "12 November", time: "10:00", title: "Back-issue dig", text: "Forty longboxes out on the floor. Every issue one pound.", cost: "Free entry", colour: "teal", motif: "box", sfx: "Rummage!" },
+    { day: "Thursday", date: "28 October", time: "18:30", title: "Sketch night", text: "Bring a pencil. We bring the tea, the paper and a model in a cape.", cost: "Free, twenty seats", colour: "mustard", motif: "pencil", sfx: "Scritch!" },
+    { day: "Saturday", date: "6 November", time: "12:00", title: "Signing: Bolt & Bramble", text: "Kit Abara and June Holt sign issue 1. One sketch each while the pens last.", cost: "Free with issue 1", colour: "pink", motif: "pen", sfx: "Swish!" },
+    { day: "Wednesday", date: "10 November", time: "10:00", title: "Back-issue dig", text: "Forty longboxes out on the floor. Every issue one pound.", cost: "Free entry", colour: "teal", motif: "box", sfx: "Rummage!" },
   ],
 
   picks: [

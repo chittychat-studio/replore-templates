@@ -13,7 +13,7 @@
     - js/harbour.js draws the pixel harbour on canvas at 10 frames a second.
   Transform and opacity only, wall-clock timing. Reduced motion: still harbour, no drops, the clock jumps.
 */
-import { animate as aAnimate, stagger } from "../vendor/anime/anime.esm.min.js";
+import { animate as aAnimate, stagger, steps } from "../vendor/anime/anime.esm.min.js";
 import { initThemeToggle } from "../engine/motion/view-transitions.js";
 import { EVENT, SCHEDULE, TRACKS, KIT, FAQ } from "./content.js";
 import { sprite } from "./pixels.js";
@@ -107,7 +107,7 @@ if (heroCanvas) {
   new MutationObserver(() => harbour.setHour(skyHour())).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   if (!reduced && M && M.scroll) M.scroll((p) => { heroP = p; harbour.setHour(skyHour()); }, { target: $(".hero"), offset: ["start start", "end start"] });
   if (!reduced) {
-    aAnimate("[data-drop]", { translateY: ["-110%", "0%"], opacity: [0, 1], duration: 560, delay: stagger(220, { start: 120 }), ease: "steps(7)" });
+    aAnimate("[data-drop]", { translateY: ["-110%", "0%"], opacity: [0, 1], duration: 560, delay: stagger(220, { start: 120 }), ease: steps(7) });
   }
 }
 
@@ -171,7 +171,7 @@ if (tl) {
     if (reduced) { cur.h = target; paint(target); return; }
     const span = Math.abs(target - cur.h);
     // one step per hour: the clock ticks like a game clock rather than gliding
-    anim = aAnimate(cur, { h: target, duration: Math.min(1400, 120 + span * 70), ease: `steps(${Math.max(1, Math.round(span))})`, onUpdate: () => paint(cur.h) });
+    anim = aAnimate(cur, { h: target, duration: Math.min(1400, 120 + span * 70), ease: steps(Math.max(1, Math.round(span))), onUpdate: () => paint(cur.h) });
   };
   goTo(0);
   paint(0);
@@ -201,8 +201,8 @@ if (carts && screen) {
       <p class="screen__prize">${esc(t.prize)}</p><span class="scan" aria-hidden="true"></span>`;
     const scan = $(".scan", screen);
     if (reduced || first) { scan.remove(); return; }
-    aAnimate(scan, { scaleY: [1, 0], duration: 420, ease: "steps(8)", onComplete: () => scan.remove() });
-    aAnimate($$(".screen__name, .screen__challenge, .screen__detail, .screen__prize", screen), { opacity: [0, 1], duration: 160, delay: stagger(90, { start: 300 }), ease: "steps(2)" });
+    aAnimate(scan, { scaleY: [1, 0], duration: 420, ease: steps(8), onComplete: () => scan.remove() });
+    aAnimate($$(".screen__name, .screen__challenge, .screen__detail, .screen__prize", screen), { opacity: [0, 1], duration: 160, delay: stagger(90, { start: 300 }), ease: steps(2) });
   };
   insert(TRACKS[0].id, true);
   carts.addEventListener("click", (e) => { const li = e.target.closest(".cart"); if (li) insert(li.dataset.id); });
@@ -293,7 +293,7 @@ if (form) {
       <p>This is a sample: nothing was sent. On the real site, a confirmation email goes to every player.</p>
       <button class="btn btn--cream btn--small" type="button" data-again>Edit the form</button>`;
     form.hidden = true; ticket.hidden = false; ticket.focus();
-    if (!reduced) aAnimate($$(":scope > *", ticket), { opacity: [0, 1], translateY: [8, 0], duration: 200, delay: stagger(110), ease: "steps(3)" });
+    if (!reduced) aAnimate($$(":scope > *", ticket), { opacity: [0, 1], translateY: [8, 0], duration: 200, delay: stagger(110), ease: steps(3) });
   });
   ticket.addEventListener("click", (e) => { if (e.target.closest("[data-again]")) { ticket.hidden = true; form.hidden = false; $("#team").focus(); } });
 }

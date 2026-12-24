@@ -212,3 +212,13 @@ p { max-width: 62ch; }
 @media (prefers-reduced-motion: reduce) {
   .press, .dialogue__next, .stage__sprite, .pick[aria-selected="true"] .pick__art { animation: none; }
 }
+
+.hero__tag { font-size: clamp(0.75rem, 0.55rem + 0.4vw, 0.875rem); }
+.pick__role { color: #BDB9D6; }
+.meter__head > :last-child { white-space: nowrap; }
+.wordmark, .sec-head__link, .post__link, .footer__links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+@media (hover: hover) and (pointer: fine) { .wordmark:hover, .post__link:hover, .footer__links a:hover { color: var(--c-parch); } }
+@media (max-width: 640px) {
+  .sec-head { row-gap: 0.7rem; }
+  .footer__links { row-gap: 0; flex-wrap: wrap; }
+}

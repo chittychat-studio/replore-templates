@@ -42,7 +42,7 @@ if (st && S.tickets) {
         <p class="stub__price">${t.was ? `<span class="stub__was">£${t.was}${strike}</span>` : ""}£${t.price}</p>
       </div>
       <ul role="list">${t.perks.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
-      <div class="stub__foot"><span class="stub__serial">LH-${String(14).padStart(2, "0")}-${esc(t.id.slice(0, 3).toUpperCase())}</span><a class="button${i ? "" : " button--quiet"}" href="tickets.html?t=${esc(t.id)}">Choose ${esc(t.name)}</a></div>
+      <div class="stub__foot"><span class="stub__serial">LH-${String(12).padStart(2, "0")}-${esc(t.id.slice(0, 3).toUpperCase())}</span><a class="button${i ? "" : " button--quiet"}" href="tickets.html?t=${esc(t.id)}">Choose ${esc(t.name)}</a></div>
     </article>`).join("");
 }
 
