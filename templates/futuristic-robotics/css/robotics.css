@@ -312,3 +312,9 @@ h2 {
   .foot__row .small:last-child { justify-self: start; }
   .sheet, .compare__grid, .checks { grid-template-columns: 1fr; }
 }
+.hud-text__tl, .hud-text__tr { padding: 0.15rem 0.4rem; margin: -0.15rem -0.4rem !important; background: rgba(7, 8, 10, 0.6); }
+@media (hover: hover) and (pointer: fine) {
+  .icon-btn:hover { background: var(--ink); color: var(--bg); }
+  .foot__nav a:hover, .faq summary:hover { color: var(--accent-text); }
+}
+@media (max-width: 760px) { .logo, .foot__nav a { display: inline-flex; align-items: center; min-height: 40px; } }
