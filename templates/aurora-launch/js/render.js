@@ -65,7 +65,7 @@
     var ol = $("[data-day-hours]");
     if (!ol) return;
     ol.innerHTML = S.day.map(function (d) {
-      return '<li data-h="' + d.t + '"><span>' + S.clock(d.t) + '</span><span>' + d.k + 'K</span></li>';
+      return '<li data-h="' + d.t + '" style="--at:' + ((d.t - 7) / 16).toFixed(4) + '"><span>' + S.clock(d.t) + '</span><span>' + d.k + 'K</span></li>';
     }).join("");
     var r = $("[data-day-range]");
     if (r) r.addEventListener("input", function () { S.userDragged = true; S.setHour(parseFloat(r.value)); });
