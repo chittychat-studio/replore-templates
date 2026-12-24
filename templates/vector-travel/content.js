@@ -19,7 +19,7 @@ window.SITE = {
 
   // Hero: three sample routes drawn on the same panorama. "path" ids live in index.html (#route-*).
   routes: {
-    coast: { tab: "Coast", from: "Halden", to: "Port Ess", date: "Sat 14 Jun", mode: "Train", time: "09:12", seat: "Coach C, 41", legs: "2 trains, 1 walk", note: "Over the viaduct, then along the sea wall." },
+    coast: { tab: "Coast", from: "Halden", to: "Port Ess", date: "Sat 12 Jun", mode: "Train", time: "09:12", seat: "Coach C, 41", legs: "2 trains, 1 walk", note: "Over the viaduct, then along the sea wall." },
     lakes: { tab: "Lakes", from: "Halden", to: "Lake Orm", date: "Mon 16 Jun", mode: "Bus", time: "08:40", seat: "Any seat", legs: "1 bus, 1 boat", note: "Up the valley road to the water." },
     islands: { tab: "Islands", from: "Port Ess", to: "Skerry", date: "Wed 18 Jun", mode: "Ferry", time: "14:40", seat: "Deck", legs: "1 ferry", note: "Fifty minutes across, if the sea agrees." }
   },
