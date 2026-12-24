@@ -24,7 +24,7 @@ function suites() {
           <div><dt class="caps">Sleeps</dt><dd>Up to ${r.guests}</dd></div>
           <div><dt class="caps">Looks</dt><dd>${esc(r.view)}</dd></div>
         </dl>
-        <p class="suite__price">from ${r.price} <small>a night, breakfast in</small></p>
+        <p class="suite__price">from €${r.price} <small>a night, breakfast in</small></p>
         <a class="button suite__go" href="#request" data-room="${esc(r.id)}" data-press>Ask for this room</a>
       </div>
     </article>`).join("");

@@ -61,7 +61,7 @@ function rooms() {
       <button type="button" class="room__btn" aria-pressed="${i === 0}">
         <span class="caps room__n">${pad(i + 1)}</span>
         <span class="room__name">${esc(r.name)}</span>
-        <span class="room__price">from ${r.price}</span>
+        <span class="room__price">from €${r.price}</span>
         <span class="caps room__meta">${esc(r.bed)}, ${r.size} m², up to ${r.guests}</span>
       </button>
     </li>`).join("");
