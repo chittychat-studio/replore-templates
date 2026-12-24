@@ -11,13 +11,26 @@ import { reveal } from "@/engine/motion/reveal.js";
 import { countUp } from "@/engine/motion/count-up.js";
 import { smoothAnchors } from "@/engine/motion/smooth-anchor.js";
 
+/** The counters rewrite text, so they wait until React has taken over the page; otherwise hydration sees changed text. */
+function whenReady(start: () => () => void) {
+  let stop: (() => void) | undefined;
+  const run = () => { stop = start(); };
+  const idle = "requestIdleCallback" in window;
+  const id = idle ? window.requestIdleCallback(run, { timeout: 1500 }) : setTimeout(run, 300);
+  return () => {
+    if (idle) window.cancelIdleCallback(id as number);
+    else clearTimeout(id);
+    stop?.();
+  };
+}
+
 export function MotionRoot() {
   const pathname = usePathname();
   useEffect(() => {
     let stops: (() => void)[] = [];
     // Wait a frame so the new route's markup is in the document.
     const raf = requestAnimationFrame(() => {
-      stops = [reveal(), countUp(), smoothAnchors({ offset: 16 })];
+      stops = [reveal(), whenReady(() => countUp()), smoothAnchors({ offset: 16 })];
     });
     return () => {
       cancelAnimationFrame(raf);
