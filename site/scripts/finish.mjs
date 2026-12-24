@@ -9,7 +9,8 @@ for (const slug of fs.readdirSync(src)) {
   const built = path.resolve("live", slug);   // Next.js and Astro templates: a static build made by scripts/build-live.mjs
   const from = fs.existsSync(path.join(src, slug, "index.html")) ? path.join(src, slug) : fs.existsSync(built) ? built : "";
   if (!from) continue;
-  fs.cpSync(from, path.join(out, "live", slug), { recursive: true, filter: (f) => !/(^|[\\/])(docs|tools|media|node_modules|\.git[a-z]*)$|\.(md|json)$/.test(path.relative(from, f)) || /[\\/](assets|data)[\\/].*\.json$/.test(f) });
+  // a built template is copied whole (its fonts sit in _next/static/media, its pages may sit in /docs); a plain one leaves out what is not part of the site
+  fs.cpSync(from, path.join(out, "live", slug), { recursive: true, filter: (f) => from === built || !/(^|[\\/])(docs|tools|media|node_modules|\.git[a-z]*)$|\.(md|json)$/.test(path.relative(from, f)) || /[\\/](assets|data)[\\/].*\.json$/.test(f) });
   n++;
 }
 fs.writeFileSync(path.join(dist, "_headers"), `/*
