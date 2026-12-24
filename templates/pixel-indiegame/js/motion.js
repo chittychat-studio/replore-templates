@@ -14,7 +14,7 @@
   Transform and opacity only, wall-clock timing, paused when the hero is off screen. Reduced motion:
   the scene is shown finished (lanterns and window lit, Pip at the door) and nothing moves.
 */
-import { createTimeline } from "../vendor/anime/anime.esm.min.js";
+import { createTimeline, steps } from "../vendor/anime/anime.esm.min.js";
 
 const M = window.Motion;
 const STEP4 = (t) => Math.min(1, Math.ceil(t * 4) / 4);
@@ -51,13 +51,13 @@ if (walker && L) {
     tl.add(walker, { translateX: ["0%", `${span}%`], duration: walkMs, ease: "linear" }, 0);
     lamps.forEach((lamp, i) => {
       const at = ((L.lanterns[i] - 6 - L.start) / (L.end - L.start)) * walkMs;
-      tl.add(lamp, { opacity: [0, 1], duration: 120, ease: "steps(3)" }, at);
+      tl.add(lamp, { opacity: [0, 1], duration: 120, ease: steps(3) }, at);
     });
-    tl.add(win, { opacity: [0, 1], duration: 160, ease: "steps(4)" }, walkMs + 300)
-      .add([...lamps, win], { opacity: [1, 0], duration: 600, ease: "steps(4)" }, 16600)
-      .add(walker, { opacity: [1, 0], duration: 300, ease: "steps(3)" }, 16600)
+    tl.add(win, { opacity: [0, 1], duration: 160, ease: steps(4) }, walkMs + 300)
+      .add([...lamps, win], { opacity: [1, 0], duration: 600, ease: steps(4) }, 16600)
+      .add(walker, { opacity: [1, 0], duration: 300, ease: steps(3) }, 16600)
       .add(walker, { translateX: [`${span}%`, "0%"], duration: 1, ease: "linear" }, 17200)
-      .add(walker, { opacity: [0, 1], duration: 300, ease: "steps(3)" }, 17400);
+      .add(walker, { opacity: [0, 1], duration: 300, ease: steps(3) }, 17400);
     const scene = document.querySelector(".scene");
     new IntersectionObserver(([e]) => (e.isIntersecting ? tl.play() : tl.pause())).observe(scene);
     document.addEventListener("visibilitychange", () => { if (document.hidden) tl.pause(); });
