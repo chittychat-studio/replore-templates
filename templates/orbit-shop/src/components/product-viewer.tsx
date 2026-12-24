@@ -95,7 +95,7 @@ export function ProductViewer({
     <div className={className}>
       <figure
         ref={fig}
-        className={`scene ${ground === "surface" ? "scene--surface" : "scene--bg"} h-full w-full`}
+        className={`scene ${ground === "surface" ? "scene--surface" : "scene--bg"} ${controls ? "" : "h-full "}w-full`}
         style={ratio ? ({ "--scene-ratio": ratio } as React.CSSProperties) : undefined}
         aria-labelledby={captionId}
       >
