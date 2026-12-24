@@ -37,10 +37,10 @@ export const GET = [
 
 /* How the drop works (sample dates). */
 export const STEPS = [
-  { date: "2026-11-03", title: "The list opens", text: "Join with an email. No wallet needed yet." },
-  { date: "2026-11-17", title: "The draw", text: "Everyone on the list is drawn in a random order; you pick your charms when your turn comes." },
-  { date: "2026-11-24", title: "Charms are made", text: "Your digital charm is made into the wallet you choose, or kept on a claim link until you have one." },
-  { date: "2026-12-08", title: "Pins are posted", text: "Pins and certificates leave the studio in the order of the draw." },
+  { date: "2027-02-03", title: "The list opens", text: "Join with an email. No wallet needed yet." },
+  { date: "2027-02-17", title: "The draw", text: "Everyone on the list is drawn in a random order; you pick your charms when your turn comes." },
+  { date: "2027-02-24", title: "Charms are made", text: "Your digital charm is made into the wallet you choose, or kept on a claim link until you have one." },
+  { date: "2027-03-10", title: "Pins are posted", text: "Pins and certificates leave the studio in the order of the draw." },
 ];
 
 /* Postage by region (sample). */
