@@ -42,7 +42,8 @@ h2 em, .intro__text em, .hero__title em { font-style: italic; }
 @media (hover: hover) and (pointer: fine) { .mast__cta:hover { background: color-mix(in srgb, var(--accent) 86%, #000); } }
 .mast__menu { display: none; }
 .mast__menu span { display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform var(--dur-ui) var(--ease-out); }
-.mast__menu span + span { margin-top: -14px; transform: translateY(6px); }
+.mast__menu { align-content: center; }
+.mast__menu span + span { transform: translateY(3px); }
 .mast__menu span:first-child { transform: translateY(-3px); }
 .is-open .mast__menu span:first-child { transform: translateY(1px) rotate(45deg); }
 .is-open .mast__menu span + span { transform: translateY(0) rotate(-45deg); }
@@ -118,7 +119,7 @@ h2 em, .intro__text em, .hero__title em { font-style: italic; }
 .knot--l .knot__tag { grid-column: 3; }
 .knot--r .knot__text { grid-column: 3; }
 .knot--r .knot__tag { grid-column: 1; justify-self: end; }
-.knot:not(.is-tied) .knot__text { opacity: 0.45; }
+.knot:not(.is-tied) .knot__text { opacity: 0.8; }
 .knot__when { color: var(--accent-text); }
 .knot__title { font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2.1rem); line-height: 1.15; margin-top: 0.3rem; }
 .knot__body { color: var(--muted); margin-top: 0.5rem; }
@@ -264,3 +265,21 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .story__top .story__title { margin-bottom: var(--space-s); }
 
 @media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }
+.est__row legend { padding: 0; margin-bottom: 0.7rem; }
+.sample { font-size: 0.75rem; }
+@media (max-width: 700px) {
+  .lost { padding-inline: var(--gutter); }
+  .mast__brand, .foot__cols a { display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap; }
+  .foot__cols { gap: 2.5rem; }
+  .foot__cols ul { gap: 0; }
+  /* The three services stay side by side on a phone: each question sits on its own line above its answers. */
+  .compare { display: block; min-width: 0; }
+  .compare thead, .compare tbody { display: block; }
+  .compare tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); }
+  .compare tr:last-child { border-bottom: 0; }
+  .compare tbody tr { padding-top: 0.75rem; }
+  .compare th, .compare td { min-width: 0; padding: 0.6rem 0.6rem; border: 0; font-size: 0.875rem; hyphens: auto; }
+  .compare thead tr > :first-child { display: none; }
+  .compare tbody th { grid-column: 1 / -1; padding-block: 0 0.1rem; font-size: 0.9375rem; }
+  .compare tbody td { padding-top: 0.2rem; }
+}
