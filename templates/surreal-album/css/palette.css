@@ -1,7 +1,7 @@
 /*
   Palette: salthours (template-local). Day (dusk): salt-white page, ultramarine ink, terracotta for actions,
   sand. Night: the same on deep ultramarine, and the hero photograph swaps to its night grade.
-  Button text on --accent: salt on terracotta 4.7:1 (light), ultramarine on coral 6.4:1 (dark).
+  Button text on --accent: salt on terracotta 4.9:1 (light), ultramarine on coral 6.4:1 (dark).
   Original work for the Cardzo template gallery. MIT licence.
 */
 [data-palette="salthours"] {
@@ -11,7 +11,7 @@
   --surface-2: #DED2BF;
   --ink: #1C2350;
   --muted: #4E5577;
-  --accent: #B65A42;
+  --accent: #AC533C;
   --accent-ink: #FFF6EC;
   --accent-text: #9E4631;
   --field: #1C2350;
