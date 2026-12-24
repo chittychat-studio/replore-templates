@@ -194,3 +194,19 @@ em { font-style: italic; }
   .clock__end:last-child { text-align: right; }
   .ticket > div, .specs > div { grid-template-columns: 6rem 1fr; }
 }
+
+.dawnline__sky { padding-top: 2rem; min-height: 14rem; }
+.toggle { width: 2.75rem; height: 2.75rem; transition: background-color var(--dur-hover) var(--ease-out); }
+.bar__join { display: inline-flex; align-items: center; min-height: 2.75rem; }
+@media (hover: hover) and (pointer: fine) {
+  .toggle:hover { background: var(--surface); }
+  .mark:hover, .qa summary:hover { color: var(--accent-text); }
+  .bar__join:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+}
+@media (max-width: 60rem) {
+  :root { --bar-h: 6.75rem; }
+  .bar__in { align-content: center; row-gap: 0; }
+  .nav { display: flex; order: 5; grid-column: 1 / -1; gap: 1.75rem; }
+  .nav a, .mark, .foot__nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .nav .link-slide::after, .foot__nav .link-slide::after { bottom: 0.5rem; }
+}
