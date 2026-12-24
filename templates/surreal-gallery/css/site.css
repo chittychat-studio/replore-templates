@@ -176,3 +176,16 @@
 }
 /* a mat around each painting, like a passe-partout */
 .work__frame { padding: clamp(10px, 1.2vw, 18px); background: var(--surface); }
+
+/* 404: pale lettering over a deepened evening sky */
+.lost, .lost__text p { color: #F2EBDF; }
+.lost::after { content: ""; position: absolute; inset: 0; background: rgb(18 26 34 / 0.48); }
+.lost__text { z-index: 1; }
+.lost .label { color: #E9DFD0; }
+.letter__h, .letter__form { max-width: 44rem; margin-inline: auto; }
+main { min-height: 100vh; }
+@media (hover: hover) and (pointer: fine) { .mast__brand:hover { opacity: .72; } }
+@media (max-width: 900px) { .hero__links a, .works__more a { display: inline-flex; align-items: center; min-height: 2.75rem; } .hero__links a::after, .works__more a::after { bottom: .55rem; } }
+.lost { min-height: 100vh; }
+body:has(.lost) .masthead--over:not(.is-scrolled):not(.is-open), body:has(.lost) .masthead--over:not(.is-scrolled):not(.is-open) :is(.mast__brand, .mast__nav a, .mast__theme, .mast__menu) { color: #F2EBDF; }
+@media (max-width: 600px) { .hero__text { padding-top: 5.75rem; } }
