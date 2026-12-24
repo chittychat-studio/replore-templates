@@ -232,7 +232,7 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-i
 }
 @media (max-width: 900px) {
   .nav { display: none; }
-  .nav.is-open { display: grid; position: absolute; top: 4rem; left: 0; right: 0; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: .5rem var(--gutter) 1rem; }
+  .nav.is-open { display: grid; position: absolute; z-index: 2; top: 4rem; left: 0; right: 0; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: .5rem var(--gutter) 1rem; }
   .nav.is-open a { padding: .8rem 0; border-bottom: 1px solid var(--line); font-size: .875rem; color: var(--ink); }
   .icon-btn { display: inline-grid; margin-left: auto; }
   .hide-s { display: none; }
@@ -303,3 +303,14 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-i
 }
 @keyframes nv-ticker { to { transform: translateX(-50%); } }
 .clock.is-won b { color: var(--accent); text-shadow: var(--glow); }
+@media (max-width: 900px) {
+  .icon-btn { width: 44px; height: 44px; }
+  .logo, .foot__nav a { display: inline-flex; align-items: center; min-height: 40px; }
+  .foot__nav { gap: 0; }
+}
+@media (max-width: 640px) {
+  /* The bracket keeps a readable size and scrolls sideways. */
+  .bracket { overflow-x: auto; }
+  .bracket .br { width: 760px; max-width: none; }
+  .map text { font-size: 19px; }
+}

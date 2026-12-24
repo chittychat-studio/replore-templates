@@ -5,6 +5,9 @@
   Original work for Cardzo. MIT licence.
 */
 window.NV = {
+  // Sample fixtures move forward in whole weeks, so the next match is always ahead.
+  // Set this to false when you enter your own dates.
+  sampleDates: true,
   team: "Null Vector",
   tag: "NV",
   // the next match (local time of the venue). The hero countdown counts to this.
@@ -72,3 +75,23 @@ window.NV = {
     ]
   }
 };
+(function (NV) {
+  var next = new Date(NV.next.when), weeks = Math.ceil((Date.now() - next) / 6048e5);
+  if (!NV.sampleDates || weeks < 1) return;
+  var months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+  function moved(text) {
+    return text.replace(/(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, function (_, d, m) {
+      var t = new Date(2026, months.indexOf(m), +d + weeks * 7);
+      return t.getDate() + " " + months[t.getMonth()];
+    });
+  }
+  NV.next.when = new Date(+next + weeks * 6048e5).toISOString();
+  NV.next.label = moved(NV.next.label);
+  NV.matches.forEach(function (m) {
+    var t = new Date(m.date + "T12:00:00Z");
+    t.setUTCDate(t.getUTCDate() + weeks * 7);
+    m.date = t.toISOString().slice(0, 10);
+    m.label = moved(m.label);
+    if (m.note) m.note = moved(m.note);
+  });
+})(window.NV);

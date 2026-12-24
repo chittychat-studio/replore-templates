@@ -53,7 +53,13 @@
     parts.d.textContent = pad(Math.floor(left / 86400)); parts.h.textContent = pad(Math.floor(left % 86400 / 3600));
     parts.m.textContent = pad(Math.floor(left % 3600 / 60)); parts.s.textContent = pad(left % 60);
   }
+  var nextLabel = document.querySelector("[data-next-label]");
+  if (nextLabel && NV.next) nextLabel.textContent = NV.next.label;
   tick(); setInterval(tick, 1000);
+
+  /* the final's date in the bracket */
+  var fin = document.querySelector("[data-final-label]"), last = (NV.matches || []).filter(function (m) { return m.status === "upcoming"; })[0];
+  if (fin && last) fin.textContent = (last.label.replace(/^\w+ /, "") + ", " + last.format).toUpperCase();
 
   /* fixtures on the home page: the next and upcoming matches */
   var fx = document.querySelector("[data-fixtures]");
