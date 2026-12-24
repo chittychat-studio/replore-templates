@@ -140,7 +140,7 @@ h2 em, .hw em { font-family: var(--font-aside); font-style: italic; font-weight:
 
 /* Hosts ------------------------------------------------------------------------------------------------------- */
 .hosts { padding-block: clamp(4rem, 2rem + 6vw, 8rem); background: var(--pink); color: var(--night); border-block: var(--o) solid var(--night); }
-.hosts h2 em { color: var(--cream); }
+.hosts h2 em { color: var(--night); }
 .hosts__h { position: relative; }
 .hosts__stk { position: absolute; right: -1rem; bottom: -5.5rem; width: 9rem; aspect-ratio: 1; display: grid; place-items: center; text-align: center; transform: rotate(12deg); }
 .hosts__stk svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -184,7 +184,7 @@ h2 em, .hw em { font-family: var(--font-aside); font-style: italic; font-weight:
 .write .wrap { display: grid; grid-template-columns: 8fr 4fr; gap: var(--space-xl); align-items: start; }
 .write__panel { background: var(--tangerine); color: var(--night); border: var(--o) solid var(--night); border-radius: 2rem; padding: clamp(1.5rem, 1rem + 3vw, 3.5rem); box-shadow: 12px 12px 0 var(--sky); transform: rotate(-1deg); }
 .write__panel h2 { font-size: clamp(2.25rem, 1rem + 4vw, 4.5rem); }
-.write__panel h2 em { color: var(--cream); }
+.write__panel h2 em { color: var(--night); }
 .write__panel > p { margin-top: var(--space-s); font-size: 1.125rem; font-weight: 600; }
 .wf { margin-top: var(--space-l); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-m); }
 .wf__f { display: grid; gap: 0.35rem; }
@@ -251,7 +251,10 @@ h2 em, .hw em { font-family: var(--font-aside); font-style: italic; font-weight:
 
 /* Tablet and phone ------------------------------------------------------------------------------------------------------------- */
 @media (max-width: 64rem) {
-  .nav { display: none; }
+  :root { --bar-h: 7.25rem; --scroll-offset: 8.25rem; }
+  .bar__in { flex-wrap: wrap; align-content: center; gap: 0 var(--space-m); }
+  .nav { order: 3; width: 100%; justify-content: space-between; gap: 0.4rem; }
+  .nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .hero__grid, .sh, .map, .hosts__grid, .write .wrap, .epi__top, .said__list, .more__list { grid-template-columns: 1fr; }
   .said__i:nth-child(n) { transform: none; }
   .hero__art { justify-self: center; width: min(100%, 26rem); }
@@ -281,4 +284,22 @@ h2 em, .hw em { font-family: var(--font-aside); font-style: italic; font-weight:
   .stk--sample { display: none; }
   .now { position: relative; left: auto; right: auto; bottom: auto; margin-top: -1.5rem; transform: rotate(-2deg); }
   .now__t { font-size: 1.125rem; }
+}
+
+/* the tilted band is wider than the page; clip it here so nothing scrolls sideways */
+main { overflow-x: clip; }
+.foot__row p { max-width: 24rem; }
+.toggle { width: 2.75rem; height: 2.75rem; }
+.logo, .foot__row nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+@media (hover: hover) and (pointer: fine) {
+  .toggle:hover { background: var(--lime); color: var(--night); }
+  .play:hover { transform: scale(1.05); }
+  .chips button:not([aria-pressed="true"]):hover, .chapters button:not([aria-current="true"]):hover { border-color: var(--lime); }
+}
+@media (max-width: 40rem) {
+  .hosts__stk { right: 0; bottom: auto; top: -6.6rem; width: 6.6rem; }
+  .hosts__stk span { font-size: 0.75rem; }
+  .map__svg .stop-g { scale: 1.42; }
+  .map__svg .stop text { font-size: 25px !important; }
+  .map__svg .stop .ts { display: none; }
 }
