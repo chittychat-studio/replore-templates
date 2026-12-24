@@ -24,6 +24,7 @@ window.SITE = {
 
   // The drop. All dates are UTC. The page works out which stage is live from the visitor's clock.
   drop: {
+    sampleDates: true,        // set to false once these are your real dates
     previewFrom: "2026-10-20T18:00:00Z",
     listFrom: "2026-11-01T18:00:00Z",
     opens: "2026-11-14T18:00:00Z",
@@ -99,3 +100,13 @@ window.SITE = {
     small: "Elsewhere, Mara Ilves, the dates, the price and every edition state on this site are sample data invented for this template.",
   },
 };
+
+// Sample dates only: once the sample drop has passed, move it on in whole weeks so the page always shows a drop ahead.
+(function () {
+  const d = window.SITE.drop, week = 7 * 864e5;
+  if (!d.sampleDates) return;
+  const late = Date.now() - (Date.parse(d.opens) - 10 * 864e5);
+  if (late <= 0) return;
+  const by = Math.ceil(late / week) * week;
+  for (const k of ["previewFrom", "listFrom", "opens"]) d[k] = new Date(Date.parse(d[k]) + by).toISOString();
+})();

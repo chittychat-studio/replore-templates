@@ -322,3 +322,21 @@ html:not(.js) .shutter--r { transform: rotateY(116deg); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .hero__copy, :root:not([data-theme="light"]) .hero__cue { color: #ECEAE3; }
 }
+
+.stage.is-done { opacity: 1; }
+.stage.is-done .stage__name { color: var(--muted); }
+.stage .sample, .kicker .sample { color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .mast__brand:hover, .foot__brand:hover, .pc__back:hover, .pc__nav a:hover { color: var(--accent-text); }
+  .faq__list summary:hover { color: var(--accent-text); }
+}
+@media (max-width: 900px) {
+  .go, .pc__back, .foot__cols a, .mast__brand { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}
+@media (max-width: 640px) {
+  .lost .btn, .lost .go { white-space: nowrap; }
+  .lost .btn { padding-inline: 1rem; }
+  .remind__form { flex-direction: column; }
+  .remind__input { min-height: 3rem; }
+  .pc__nav a { max-width: 48%; }
+}
