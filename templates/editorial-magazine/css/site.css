@@ -161,7 +161,7 @@ html.readalong .pull__q .rw { opacity: 0.22; }
 .foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: var(--space-l); align-items: end; }
 .foot__plate { grid-column: 1 / -1; font-family: var(--font-display); font-style: italic; font-size: clamp(4.5rem, 1rem + 16vw, 15rem); line-height: 0.8; letter-spacing: -0.03em; max-width: none; color: var(--accent-text); }
 .foot__about { grid-column: 1 / span 5; color: var(--muted); font-size: 0.98rem; }
-.foot__col { grid-column: span 2; }
+.foot__col { grid-column: span 2; align-self: start; }
 .foot__col:nth-of-type(1) { grid-column: 8 / span 2; }
 .foot__col .label { color: var(--muted); margin-bottom: 0.6rem; }
 .foot__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; font-family: var(--font-label); font-size: 0.92rem; }
@@ -215,3 +215,12 @@ html.readalong .pull__q .rw { opacity: 0.22; }
 /* Load sequence start state, only while the motion layer runs */
 html.motion .nameplate .ch { opacity: 0; }
 html.motion .cover__img img { transform: scale(1.08); opacity: 0; }
+@media (max-width: 760px) {
+  .foot__col ul { gap: 0; }
+  .foot__col a, .strip__sub, nav a { display: inline-flex; align-items: center; min-height: 40px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .foot__col a:hover, .strip__sub:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+  .iconbtn:hover { opacity: 0.7; }
+  .readlink:hover { color: var(--ink); }
+}
