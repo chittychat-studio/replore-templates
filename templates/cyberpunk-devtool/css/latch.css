@@ -228,7 +228,7 @@ main, .foot { overflow-x: clip; }
 .codeblock { position: relative; margin-top: 1.2rem; background: var(--panel); border: 1px solid var(--line-2); }
 .codeblock pre { margin: 0; padding: 1rem 1.2rem; overflow-x: auto; font-size: 0.875rem; line-height: 1.7; color: var(--bone); }
 .codeblock .copy { position: absolute; top: 0.5rem; right: 0.5rem; }
-.codeblock .c { color: #6E6C67; }
+.codeblock .c { color: #8C8A84; }
 .codeblock .k { color: var(--cyan); }
 .callout { margin-top: 1.4rem; padding: 1rem 1.2rem; border: 1px solid var(--red); background: rgba(255, 46, 72, 0.07); font-size: 0.9rem; color: var(--bone); }
 .docs__hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line-2); }
@@ -276,3 +276,12 @@ main, .foot { overflow-x: clip; }
   .pulse, .cursor { animation: none; }
   .btn, .copy, .tab { transition: none; }
 }
+@media (max-width: 860px) {
+  .codeblock pre { padding-top: 3.4rem; }
+  .hooks td:last-child, table td:has(.lvl) { justify-self: end; text-align: right; }
+  .sheet .copy { justify-self: end; }
+  .foot__nav { row-gap: 0; }
+  .foot__nav a, .docs__nav a, .logo { display: inline-flex; align-items: center; min-height: 40px; }
+}
+@media (hover: hover) and (pointer: fine) { .tab:not([aria-selected="true"]):hover { color: var(--cyan); } }
+@media (max-width: 860px) { .sheet li { width: 100%; grid-template-columns: minmax(0, 1fr) auto; } }
