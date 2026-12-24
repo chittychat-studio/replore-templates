@@ -1,0 +1,26 @@
+{
+  "slug": "studio-agency",
+  "title": "Studio",
+  "category": "Creative agency",
+  "style": "Swiss Design",
+  "family": "Clean and structured",
+  "tags": [
+    "agency",
+    "studio",
+    "portfolio",
+    "case studies",
+    "light",
+    "dark",
+    "3d"
+  ],
+  "stack": "Astro 5, TypeScript, plain CSS (engine tokens), three.js",
+  "pages": [
+    "Home",
+    "Work",
+    "Case study",
+    "About",
+    "Contact",
+    "404"
+  ],
+  "signature": "The studio's name cut from a solid block in 3D, drifting slowly and turning toward the pointer"
+}

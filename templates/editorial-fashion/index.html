@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-palette="oriel" data-type="oriel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oriel, Antwerp: Red Weather, Autumn Winter 2027</title>
+<meta name="description" content="Oriel is an Antwerp studio making coats and tailoring in small runs. The Autumn Winter 2027 collection, Red Weather, presented as a magazine issue. Sample fashion site made with the Issue template by Cardzo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFEAE2">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="engine/fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/look-01.webp" as="image">
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <p class="bar__issue lbl"><span data-brand>Oriel</span><span class="bar__more"> <span data-city>Antwerp</span> / <span data-collection>Red Weather</span></span></p>
+    <nav class="nav lbl" aria-label="Main">
+      <a href="#looks">Lookbook</a><a href="#letter">Letter</a><a href="#cloth">Cloth</a><a href="#pieces">Pieces</a><a href="#fittings">Fittings</a>
+    </nav>
+    <button class="toggle lbl" type="button" data-theme-toggle aria-label="Night edition (dark theme)" aria-pressed="false">Night</button>
+    <a class="bar__cta lbl" href="#fittings">Book a fitting</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- Cover: the masthead rises letter by letter over the cover photograph (anime.js); the cover opens as you scroll (Motion scroll) -->
+<section class="cover" aria-labelledby="cover-title" data-cover>
+  <h1 id="cover-title" class="mast" data-mast>Oriel</h1>
+  <div class="wrap cover__grid">
+    <div class="cover__side">
+      <p class="lbl cover__issue"><span class="red" data-issue></span> / <span data-season></span></p>
+      <p class="cover__head"><em>Red</em> Weather</p>
+      <p class="cover__dek">Coats and tailoring for a hard winter, cut in Antwerp in runs of forty.</p>
+      <ol class="lines" role="list" data-lines></ol>
+    </div>
+    <figure class="cover__fig" data-cover-fig>
+      <div class="cover__img"><img src="assets/img/look-01.webp" width="750" height="935" alt="A black tailored jacket over black tights, against a lacquer red wall, cropped at the collar." fetchpriority="high" data-cover-img></div>
+      <figcaption class="lbl cap"><span>Look 01, Officer jacket in black barathea</span><span>Cover</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Lookbook: pinned; each look's photograph lays down over the last as you scroll, the red number rolls (Motion scroll) -->
+<section class="looks" id="looks" aria-labelledby="looks-title" data-looks>
+  <div class="looks__stick">
+    <div class="wrap looks__grid">
+      <div class="looks__left">
+        <p class="lbl muted">p. 14 / The lookbook</p>
+        <h2 id="looks-title" class="h2">Six <em>looks</em></h2>
+        <p class="odo red" aria-hidden="true"><span>0</span><span class="odo__col" data-odo></span></p>
+        <p class="looks__name" data-look-name aria-live="polite"></p>
+      </div>
+      <div class="looks__frame" data-frame></div>
+      <dl class="looks__dl" data-look-dl></dl>
+    </div>
+    <ol class="wrap looks__ticks" role="list" data-ticks></ol>
+  </div>
+</section>
+
+<!-- Letter: two columns with a red drop cap; the pull quote is read word by word as you scroll (Motion scroll) -->
+<section class="letter wrap" id="letter" aria-labelledby="letter-title">
+  <p class="lbl muted">p. 28 / <span data-letter-kicker></span></p>
+  <h2 id="letter-title" class="h2" data-letter-title></h2>
+  <blockquote class="quote" data-quote></blockquote>
+  <div class="letter__cols" data-letter-body></div>
+  <p class="lbl muted letter__sign" data-letter-sign></p>
+</section>
+
+<!-- Cloth: a red thread stitches across the three swatches as you scroll (anime.js line drawing, Motion scroll) -->
+<section class="cloth" id="cloth" aria-labelledby="cloth-title" data-cloth>
+  <div class="wrap cloth__head">
+    <p class="lbl muted">p. 46 / The cloth</p>
+    <h2 id="cloth-title" class="h2">The <em>raw</em> weaves</h2>
+    <p class="cloth__intro">Three cloths carry the collection. Each one is bought by the bolt and cut until it runs out.</p>
+  </div>
+  <div class="wrap cloth__row" data-swatches>
+    <svg class="thread" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><path data-thread d="M-20 120 C 120 40, 220 260, 330 210 S 520 40, 610 330 S 820 560, 900 300 S 1100 80, 1230 220"/></svg>
+  </div>
+</section>
+
+<!-- Pieces: a ruled shop list; filters; sizes; sold out in red; size guide with cm and inches -->
+<section class="pieces wrap" id="pieces" aria-labelledby="pieces-title">
+  <div class="pieces__head">
+    <p class="lbl muted">p. 72 / The pieces</p>
+    <h2 id="pieces-title" class="h2">Eight <em>pieces</em></h2>
+    <div class="chips lbl" role="group" aria-label="Filter pieces" data-kinds></div>
+  </div>
+  <div class="ptable" role="table" aria-label="Pieces in the collection">
+    <div class="ptable__hd lbl" role="row"><span role="columnheader">Piece</span><span role="columnheader">Cloth</span><span role="columnheader">Sizes</span><span role="columnheader">Price</span><span role="columnheader"><span class="sr-only">Action</span></span></div>
+    <div role="rowgroup" data-pieces></div>
+  </div>
+  <details class="guide">
+    <summary class="lbl">Size guide</summary>
+    <div class="guide__in">
+      <p class="small muted" data-size-note></p>
+      <div class="units lbl" role="group" aria-label="Units"><button type="button" aria-pressed="true" data-unit="cm">cm</button><button type="button" aria-pressed="false" data-unit="in">in</button></div>
+      <table class="sizes" data-sizes><caption class="sr-only">Body measurements per size</caption><thead></thead><tbody></tbody></table>
+    </div>
+  </details>
+</section>
+
+<!-- Fittings: a short booking form with days, times, garment and size; error, sending and booked states -->
+<section class="fit" id="fittings" aria-labelledby="fit-title">
+  <div class="wrap fit__grid">
+    <div class="fit__copy">
+      <p class="lbl muted">p. 90 / Fittings</p>
+      <h2 id="fit-title" class="h2">The <em>quiet</em> room</h2>
+      <p data-fit-note></p>
+      <p class="lbl" data-studio></p>
+      <figure class="fit__fig"><img src="assets/img/rack.webp" width="1600" height="900" loading="lazy" alt="A rail of grey and black garments on hangers against a white wall."><figcaption class="lbl cap"><span>The fitting rail, Kloosterstraat</span><span>p. 91</span></figcaption></figure>
+    </div>
+    <form class="fform" novalidate data-fit>
+      <div class="fform__row">
+        <label class="fld"><span class="lbl">Name</span><input name="name" autocomplete="name" required></label>
+        <label class="fld"><span class="lbl">Email</span><input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <div class="fform__row">
+        <label class="fld"><span class="lbl">Piece</span><select name="piece" data-fit-piece></select></label>
+        <label class="fld"><span class="lbl">Usual size</span><select name="size" data-fit-size></select></label>
+      </div>
+      <fieldset class="fld"><legend class="lbl">Day</legend><div class="pick" data-fit-days></div></fieldset>
+      <fieldset class="fld"><legend class="lbl">Time</legend><div class="pick" data-fit-times></div></fieldset>
+      <p class="fform__err lbl" role="alert" data-fit-err hidden></p>
+      <div class="fform__end"><button class="btn" type="submit" data-fit-go>Request the fitting</button><p class="small muted">Sample form: nothing is sent.</p></div>
+      <div class="fform__done" data-fit-done hidden tabindex="-1">
+        <p class="fform__done-title"><em>Booked</em>, in pencil.</p>
+        <p data-fit-summary></p>
+        <button class="linkbtn lbl" type="button" data-fit-again>Change the fitting</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <p class="foot__mark" data-brand>Oriel</p>
+    <div><p class="lbl muted">Studio</p><p data-studio></p><p><a data-email-link data-email href="#"></a></p></div>
+    <div><p class="lbl muted">Stockists</p><ul role="list" class="foot__list" data-stockists></ul></div>
+    <form class="news" novalidate data-news>
+      <label class="lbl muted" for="news-mail">The next issue, by post or email</label>
+      <div class="news__row"><input id="news-mail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn" type="submit">Subscribe</button></div>
+      <p class="lbl news__msg" role="status" data-news-msg></p>
+    </form>
+    <nav class="foot__nav lbl" aria-label="Footer"><a href="#looks">Lookbook</a><a href="look.html?l=02">Look 02</a><a href="#letter">Letter</a><a href="#pieces">Pieces</a><a href="#fittings">Fittings</a></nav>
+    <p class="small muted foot__note" data-footnote></p>
+  </div>
+</footer>
+</body>
+</html>

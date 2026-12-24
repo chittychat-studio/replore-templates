@@ -1,0 +1,373 @@
+/*
+  base.css: the engine's foundation. Load it first, then one theme (themes/*.css) and one type
+  pairing (type/*.css). It has no look of its own: every colour comes from the theme roles and
+  every face from the type pairing.
+
+  Contents
+    1. Scales: type, space, radii, shadows, containers, motion
+    2. Reset
+    3. Browser surfaces: selection, focus, caret, scrollbars, links, numerals
+    4. Type roles
+    5. Layout helpers
+    6. Reduced motion defaults
+
+  Rules this file follows (from the design skills in ../.claude/skills):
+    - few type sizes, far apart (display at least 4x body on desktop)
+    - one ground, one ink, one accent; surfaces step by tone, not by lines or shadows
+    - shadows only on what floats (menus, dialogs), always offset and soft
+    - motion tokens are strong ease-outs; reduced motion removes travel, keeps meaning
+
+  Original work for the Cardzo template engine. MIT licence.
+*/
+
+/* 1. Scales ------------------------------------------------------------------------------ */
+
+:root {
+  /* Type: five working sizes plus a monument size for one wordmark per page.
+     Fluid between 390px and 1440px viewports. */
+  --text-small:    clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);   /* 13-14px  captions, legal */
+  --text-body:     clamp(1.0625rem, 1.01rem + 0.21vw, 1.1875rem); /* 17-19px  paragraphs */
+  --text-lead:     clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);      /* 20-26px  supporting line */
+  --text-heading:  clamp(2rem, 1.25rem + 3.05vw, 4rem);           /* 32-64px  section headings */
+  --text-display:  clamp(2.75rem, 1rem + 7.2vw, 7.5rem);          /* 44-120px the hero line */
+  --text-monument: clamp(4rem, 0.5rem + 15vw, 16rem);             /* one wordmark, footer name */
+
+  --leading-tight: 1.02;
+  --leading-snug: 1.2;
+  --leading-body: 1.55;
+  --measure: 66ch;
+  --measure-narrow: 44ch;
+
+  /* Space: a fluid scale, tight inside groups, generous between them. */
+  --space-3xs: clamp(0.25rem, 0.23rem + 0.1vw, 0.3125rem);
+  --space-2xs: clamp(0.5rem, 0.47rem + 0.13vw, 0.625rem);
+  --space-xs:  clamp(0.75rem, 0.7rem + 0.24vw, 0.9375rem);
+  --space-s:   clamp(1rem, 0.93rem + 0.32vw, 1.25rem);
+  --space-m:   clamp(1.5rem, 1.39rem + 0.48vw, 1.875rem);
+  --space-l:   clamp(2rem, 1.86rem + 0.63vw, 2.5rem);
+  --space-xl:  clamp(3rem, 2.79rem + 0.95vw, 3.75rem);
+  --space-2xl: clamp(4rem, 3.4rem + 2.6vw, 6rem);
+  --space-3xl: clamp(5rem, 3.6rem + 6vw, 10rem);   /* the gap between sections */
+
+  /* Radii: decide once per template. Controls default to square; set --radius-control to
+     var(--radius-pill) for round buttons. The 9-16px "soft" radius is avoided on purpose. */
+  --radius-0: 0;
+  --radius-s: 3px;
+  --radius-m: 6px;
+  --radius-l: 20px;
+  --radius-pill: 999px;
+  --radius-control: var(--radius-0);
+  --radius-media: var(--radius-0);
+
+  /* Shadows: only for things that truly float. Offset and soft, tinted by the ink. */
+  --shadow-float:
+    0 1px 2px color-mix(in srgb, var(--ink, #111) 8%, transparent),
+    0 8px 24px -6px color-mix(in srgb, var(--ink, #111) 14%, transparent);
+  --shadow-overlay:
+    0 2px 4px color-mix(in srgb, var(--ink, #111) 8%, transparent),
+    0 24px 64px -12px color-mix(in srgb, var(--ink, #111) 24%, transparent);
+
+  /* Containers */
+  --gutter: clamp(1rem, 0.4rem + 2.6vw, 3rem);     /* 16px on a phone, 48px at 1440 */
+  --container-text: 44rem;
+  --container-s: 56rem;
+  --container-m: 72rem;
+  --container-l: 84rem;
+  --container-xl: 96rem;
+
+  /* Motion tokens (used by motion/*.js and motion/*.css) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);       /* every UI transition: entrances, hovers, presses, menus */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);       /* a stronger ease-out: reveals and line rises */
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);    /* scroll-linked scrubs only; UI motion uses --ease-out */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-exit: cubic-bezier(0.22, 1, 0.36, 1);      /* kept for old templates; now the same ease-out */
+  --dur-press: 140ms;
+  --dur-hover: 180ms;
+  --dur-ui: 240ms;
+  --dur-reveal: 280ms;  /* UI motion is 300ms or less (owner rule) */
+  --dur-open: 300ms;
+  --dur-scene-fade: 400ms;  /* three.js canvas over its fallback */
+  --stagger-line: 60ms;  /* each item still runs under 300ms; the gap only offsets starts */
+  --stagger-item: 50ms;
+  --motion-travel: 1;   /* multiplies every translate distance; 0 under reduced motion */
+
+  /* Fallback roles, so the base reads correctly before a theme loads */
+  --bg: #f6f6f4;
+  --surface: #ecece9;
+  --surface-2: #e1e1dd;
+  --ink: #111111;
+  --muted: #55554f;
+  --accent: #111111;
+  --accent-ink: #f6f6f4;
+  --accent-text: #111111;
+  --field: #111111;
+  --field-ink: #f6f6f4;
+  --border: #8a8a84;
+  --focus: #111111;
+
+  /* Fallback faces until a type pairing loads */
+  --font-display: ui-sans-serif, system-ui, sans-serif;
+  --font-text: ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 600;
+  --display-tracking: -0.03em;
+  --display-leading: 1;
+  --heading-weight: 600;
+  --heading-tracking: -0.02em;
+  --text-weight: 400;
+  --strong-weight: 600;
+  --display-settings: normal;
+  --display-stretch: normal;
+}
+
+/* 2. Reset -------------------------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  hanging-punctuation: first last;
+  scroll-padding-top: var(--scroll-offset, 5rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  font-weight: var(--text-weight);
+  line-height: var(--leading-body);
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ul, ol { margin: 0; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+img, picture, video, canvas, svg { display: block; max-width: 100%; }
+img, video { height: auto; }
+input, button, textarea, select { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+textarea { field-sizing: content; min-height: 4lh; }
+table { border-collapse: collapse; }
+[hidden] { display: none !important; }
+
+/* 3. Browser surfaces -------------------------------------------------------------------- */
+
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+:root {
+  accent-color: var(--accent-text);
+  caret-color: var(--accent-text);
+  scrollbar-color: color-mix(in srgb, var(--ink) 35%, var(--bg)) var(--bg);
+}
+
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-s);
+}
+/* High contrast mode keeps a real outline */
+@media (forced-colors: active) {
+  :focus-visible { outline: 2px solid CanvasText; }
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  a:hover { text-decoration-color: currentColor; }
+}
+
+.tabular, table, time, data { font-variant-numeric: tabular-nums; }
+
+/* 4. Type roles -------------------------------------------------------------------------- */
+
+.display, h1.display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: var(--display-settings);
+  font-stretch: var(--display-stretch);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  text-wrap: balance;
+  hyphens: none;
+}
+
+.monument {
+  font-family: var(--font-display);
+  font-size: var(--text-monument);
+  font-weight: var(--display-weight);
+  font-variation-settings: var(--display-settings);
+  font-stretch: var(--display-stretch);
+  line-height: 0.88;
+  letter-spacing: calc(var(--display-tracking) - 0.01em);
+  white-space: nowrap;
+}
+
+h1, h2, h3, .heading {
+  font-family: var(--font-display);
+  font-weight: var(--heading-weight);
+  font-variation-settings: var(--display-settings);
+  letter-spacing: var(--heading-tracking);
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+  hyphens: none;
+}
+h2, .heading { font-size: var(--text-heading); }
+h3 { font-size: var(--text-lead); line-height: var(--leading-snug); letter-spacing: -0.01em; }
+h4, h5, h6 { font-size: var(--text-body); font-weight: var(--strong-weight); }
+
+p, li { text-wrap: pretty; }
+p { max-width: var(--measure); }
+p + p { margin-top: 0.9em; }
+
+.lead {
+  font-size: var(--text-lead);
+  line-height: 1.35;
+  max-width: var(--measure-narrow);
+}
+.small, small { font-size: var(--text-small); line-height: 1.45; }
+.muted { color: var(--muted); }
+strong, b { font-weight: var(--strong-weight); }
+
+/* Dark grounds read heavier: open the leading a touch */
+[data-theme="dark"] body, [data-theme="dark"].prose { --leading-body: 1.6; }
+
+/* 5. Layout helpers ---------------------------------------------------------------------- */
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container, var(--container-l)));
+  margin-inline: auto;
+}
+.container--text { --container: var(--container-text); }
+.container--s { --container: var(--container-s); }
+.container--m { --container: var(--container-m); }
+.container--xl { --container: var(--container-xl); }
+
+.section { padding-block: var(--space-3xl); }
+.stack > * + * { margin-top: var(--flow, var(--space-s)); }
+
+.surface { background: var(--surface); color: var(--ink); }
+.field { background: var(--field); color: var(--field-ink); }
+.field ::selection { background: var(--field-ink); color: var(--field); }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 2.875rem;
+  padding: 0.75em 1.35em;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: var(--strong-weight);
+  line-height: 1.1;
+  text-decoration: none;
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-hover) var(--ease-out);
+}
+.button:active { transform: scale(0.97); }
+.button--quiet { background: var(--surface); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .button:hover { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); }
+  .button--quiet:hover { background: var(--surface-2); }
+}
+
+/* Link motion without an arrow: the underline slides in under the label, and the label
+   nudges 2px. Use on "Read more", "View case", nav and card links instead of an arrow glyph. */
+.link-slide {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+.link-slide::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -0.12em;
+  height: 0.07em;
+  min-height: 1px;
+  background: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  opacity: 0.55;
+  transition: transform var(--dur-ui) var(--ease-out), opacity var(--dur-hover) var(--ease-out);
+}
+.link-slide:focus-visible::after { transform: scaleX(1); opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .link-slide:hover { transform: translate3d(calc(2px * var(--motion-travel)), 0, 0); }
+  .link-slide:hover::after { transform: scaleX(1); opacity: 1; }
+}
+
+.input {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.65em 0.85em;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--ink);
+}
+.input::placeholder { color: var(--muted); opacity: 1; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: var(--space-s);
+  z-index: 100;
+  padding: 0.6em 1em;
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible { transform: none; }
+
+/* 6. Reduced motion defaults ------------------------------------------------------------- */
+/* Reduced motion means less travel, not no feedback: colour and opacity changes stay,
+   movement goes. Keyframe animations finish at once (their end state shows); loops stop. */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-travel: 0;
+    --dur-reveal: 200ms;
+    --dur-open: 200ms;
+    --dur-scene-fade: 200ms;
+    --stagger-line: 0ms;
+    --stagger-item: 0ms;
+  }
+  html { scroll-behavior: auto !important; }
+  .link-slide::after { transition: opacity var(--dur-hover) var(--ease-out); }
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

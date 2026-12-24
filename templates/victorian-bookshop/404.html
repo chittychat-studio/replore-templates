@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misshelved: The Inkwell and Ivy</title>
+<meta name="description" content="The Inkwell and Ivy sells new, used and antiquarian books, keeps a reading room and finds lost books. Sample site built with the Inkwell and Ivy template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F1E8D6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14201B" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();</script>
+<link rel="preload" href="fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="404">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Ornaments, drawn once: a corner piece and a rule with a centre fleuron. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="corner" viewBox="0 0 60 60"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 56V18C4 10 10 4 18 4h38"/><path d="M10 56V22c0-6 6-12 12-12h34"/><path d="M18 20c6-6 16-4 16 4s-10 10-14 4 2-10 6-8"/><path d="M34 12c4-4 10-4 12 0"/><path d="M12 34c-4 4-4 10 0 12"/></g><circle cx="4" cy="4" r="2.2" fill="currentColor"/></symbol>
+  <symbol id="fleuron" viewBox="0 0 120 20"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M2 10h40M78 10h40"/><path d="M46 10c4-6 10-6 14 0 4-6 10-6 14 0"/><path d="M46 10c4 6 10 6 14 0 4 6 10 6 14 0"/></g><path d="M60 4l3 6-3 6-3-6z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="masthead" id="masthead">
+  <div class="masthead__inner shell">
+    <a class="wordmark" href="index.html" aria-label="The Inkwell and Ivy, home">The Inkwell <i>&amp;</i> Ivy</a>
+    <nav class="nav" aria-label="Main">
+      <ul role="list" class="nav__list" id="nav-list">
+        <li><a class="nav__link" href="index.html#shelf">The Shelf</a></li>
+        <li><a class="nav__link" href="index.html#rare">Rare Books</a></li>
+        <li><a class="nav__link" href="index.html#room">Reading Room</a></li>
+        <li><a class="nav__link" href="catalogue.html">Catalogue</a></li>
+        <li><a class="nav__link" href="index.html#find">Find a Book</a></li>
+      </ul>
+    </nav>
+    <div class="masthead__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Lamplit theme">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g class="theme-toggle__sun" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g><path class="theme-toggle__moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-list" data-menu><span class="sr-only">Menu</span><span class="menu-button__bars" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="misshelved shell" aria-labelledby="lost-title">
+    <div class="misshelved__copy">
+      <p class="runhead">Error four hundred and four</p>
+      <h1 id="lost-title" data-rise>This page has been misshelved.</h1>
+      <p data-rise><i>Someone put it back in the wrong place. We will find it; in the meantime, these are where it usually lives.</i></p>
+      <div class="title__actions" style="justify-content:flex-start" data-rise><a class="btn btn--solid" href="index.html">The front room</a><a class="btn btn--line" href="catalogue.html">The catalogue</a></div>
+    </div>
+    <div class="shelf" aria-hidden="true" style="position:relative">
+      <span class="spine" style="--cloth:#7A1F2B;--h:0.9"></span><span class="spine" style="--cloth:#1E3A33;--h:0.8"></span><span class="spine" style="--cloth:#22304A;--h:0.95"></span><span class="spine" style="--cloth:#A8834A;--h:0.78"></span><span class="spine" style="--cloth:#5B3A1E;--h:0.86"></span>
+      <span class="spine spine--fallen" data-fallen style="--cloth:#8C2F2F;--h:0.72;transform:rotate(-24deg)"><span class="spine__t">Page 404</span></span>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer__inner">
+    <div class="bookplate" aria-hidden="true">
+      <svg class="corner corner--tl"><use href="#corner"/></svg><svg class="corner corner--br"><use href="#corner"/></svg>
+      <p class="sc">Ex libris</p><p class="bookplate__name">The Inkwell <i>&amp;</i> Ivy</p><p class="sc">Candle Row</p>
+    </div>
+    <ul role="list" class="footer__links"><li><a href="index.html#shelf">The Shelf</a></li><li><a href="catalogue.html">Catalogue</a></li><li><a href="index.html#rare">Rare Books</a></li><li><a href="index.html#room">Reading Room</a></li><li><a href="index.html#find">Find a Book</a></li><li><a href="mailto:shop@inkwellandivy.example">Write to us</a></li></ul>
+    <p class="footer__note">Sample content: the Inkwell and Ivy, its books, authors and prices are fictional.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+/*
+  Theme: graphite
+  Cool graphite neutrals with one signal orange. Industrial, technical, tools and hardware.
+  Light and dark palettes as CSS custom properties. Flat colours only.
+  Contrast is checked by tokens/check_contrast.py (run: python tokens/check_contrast.py).
+
+  Use: <html data-palette="graphite">            light, or dark when the OS asks for it
+       <html data-palette="graphite" data-theme="dark">   always dark
+       <html data-palette="graphite" data-theme="light">  always light
+  Any element can carry data-palette / data-theme to set a section in another palette.
+
+  Roles
+    --bg            the ground, most of the surface
+    --surface       one tone step from the ground: panels, inputs, tiles
+    --surface-2     a second step, for hover on a surface or a nested well
+    --ink           body text and the strongest marks
+    --muted         secondary text (AA on bg and surface)
+    --accent        the one accent, as a fill (buttons, the live thing)
+    --accent-ink    text on the accent fill
+    --accent-text   the accent when it is text on the ground (links)
+    --field         a whole-section colour field
+    --field-ink     text on the field
+    --border        input and control outlines (3:1 against the ground)
+    --focus         focus ring (3:1 against the ground)
+  Original work for the Cardzo template engine. MIT licence.
+*/
+
+/* light */
+[data-palette="graphite"] {
+  color-scheme: light;
+  --bg: #E9EAEC;
+  --surface: #DDDFE2;
+  --surface-2: #D0D3D7;
+  --ink: #16181C;
+  --muted: #4C5058;
+  --accent: #FF5A1F;
+  --accent-ink: #16181C;
+  --accent-text: #A8360B;
+  --field: #16181C;
+  --field-ink: #E9EAEC;
+  --border: #7A7F88;
+  --focus: #A8360B;
+}
+
+/* dark, set explicitly */
+[data-palette="graphite"][data-theme="dark"],
+[data-theme="dark"] [data-palette="graphite"] {
+  color-scheme: dark;
+  --bg: #121417;
+  --surface: #1B1E22;
+  --surface-2: #25292E;
+  --ink: #E6E8EB;
+  --muted: #A0A6AF;
+  --accent: #FF6A33;
+  --accent-ink: #16181C;
+  --accent-text: #FF7D4D;
+  --field: #25292E;
+  --field-ink: #E6E8EB;
+  --border: #646B75;
+  --focus: #FF7D4D;
+}
+
+/* dark, from the OS, unless light is set explicitly */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="graphite"],
+    :root:not([data-theme="light"]) [data-palette="graphite"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121417;
+    --surface: #1B1E22;
+    --surface-2: #25292E;
+    --ink: #E6E8EB;
+    --muted: #A0A6AF;
+    --accent: #FF6A33;
+    --accent-ink: #16181C;
+    --accent-text: #FF7D4D;
+    --field: #25292E;
+    --field-ink: #E6E8EB;
+    --border: #646B75;
+    --focus: #FF7D4D;
+  }
+}
+
+/* light, set explicitly inside a dark page */
+[data-palette="graphite"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #E9EAEC;
+  --surface: #DDDFE2;
+  --surface-2: #D0D3D7;
+  --ink: #16181C;
+  --muted: #4C5058;
+  --accent: #FF5A1F;
+  --accent-ink: #16181C;
+  --accent-text: #A8360B;
+  --field: #16181C;
+  --field-ink: #E9EAEC;
+  --border: #7A7F88;
+  --focus: #A8360B;
+}

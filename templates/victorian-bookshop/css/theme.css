@@ -1,0 +1,70 @@
+/*
+  theme.css: the Inkwell and Ivy palette (light "laid paper" and dark "lamplit reading room") and
+  the type. Template-local, on the engine's colour roles. Victorian style: flat paper and line
+  ornament in one ink; gold only as tooling on spines and rules. No glows, no gradients.
+*/
+@font-face { font-family: "Playfair Display"; src: url("../fonts/playfair-display-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("../fonts/playfair-display-latin-wght-italic.woff2") format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Cormorant SC"; src: url("../fonts/cormorant-sc-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Cormorant SC"; src: url("../fonts/cormorant-sc-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Libre Caslon Text"; src: url("../fonts/libre-caslon-text-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Libre Caslon Text"; src: url("../fonts/libre-caslon-text-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Libre Caslon Text"; src: url("../fonts/libre-caslon-text-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  --font-display: "Playfair Display", "Didot", "Bodoni 72", Georgia, serif;
+  --font-sc: "Cormorant SC", "Cormorant Garamond", Georgia, serif;
+  --font-text: "Libre Caslon Text", "Iowan Old Style", Georgia, serif;
+  --display-weight: 900;
+  --display-tracking: -0.01em;
+  --display-leading: 0.95;
+  --heading-weight: 800;
+  --heading-tracking: -0.005em;
+  --text-weight: 400;
+  --strong-weight: 700;
+  --radius-control: 0;
+  --radius-media: 0;
+
+  /* light: laid paper */
+  color-scheme: light;
+  --bg: #F1E8D6;
+  --surface: #EADFC8;
+  --surface-2: #E1D3B6;
+  --page: #F7F0E1;
+  --ink: #221B16;
+  --muted: #5C5047;
+  --accent: #7A1F2B;
+  --accent-ink: #F7F0E1;
+  --accent-text: #7A1F2B;
+  --green: #1E3A33;
+  --gold: #A8834A;
+  --gold-text: #7A5C2C;
+  --rule: #8C7350;
+  --field: #221B16;
+  --field-ink: #F1E8D6;
+  --border: #8C7350;
+  --focus: #7A1F2B;
+  --desk: #E4D6BA;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14201B;
+  --surface: #1A2924;
+  --surface-2: #22332D;
+  --page: #EFE5CF;
+  --ink: #EFE4CC;
+  --muted: #BFB29A;
+  --accent: #A8343F;
+  --accent-ink: #F7F0E1;
+  --accent-text: #E3B07E;
+  --green: #0D1713;
+  --gold: #C9A267;
+  --gold-text: #D9B67C;
+  --rule: #8E7652;
+  --field: #EFE4CC;
+  --field-ink: #14201B;
+  --border: #8E7652;
+  --focus: #D9B67C;
+  --desk: #0F1915;
+}

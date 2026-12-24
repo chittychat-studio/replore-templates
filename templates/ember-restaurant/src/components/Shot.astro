@@ -1,0 +1,46 @@
+---
+/*
+  Shot: one picture slot. Until `shot.src` is set in site.ts it shows a drawn placeholder in the
+  ember palette with a caption naming the photograph it was designed for. With `src` set it is a
+  plain responsive image at the same ratio, so swapping in photography never shifts the layout.
+*/
+import type { Shot } from "../content";
+import { art } from "./art";
+
+interface Props {
+  shot: Shot;
+  /** CSS aspect ratio of the slot, e.g. "4 / 5". */
+  ratio?: string;
+  /** Show the "Photo to come" caption under a placeholder. */
+  caption?: boolean;
+  /** Load straight away (the first picture on a page). */
+  eager?: boolean;
+  /** Reveal with a clip-path wipe when it scrolls into view. */
+  reveal?: boolean;
+  sizes?: string;
+  class?: string;
+}
+
+const { shot, ratio = "4 / 5", caption = true, eager = false, reveal = true, sizes = "(min-width: 64em) 50vw, 100vw", class: className } = Astro.props;
+const uid = `s${Math.random().toString(36).slice(2, 8)}`;
+const svg = shot.src ? "" : art[shot.art].replaceAll("{uid}", uid);
+---
+<figure class:list={["shot", className]} style={`--shot-ratio: ${ratio}`}>
+  <div class="shot__frame" data-palette="ember" data-theme="dark" data-reveal={reveal ? "mask" : undefined}>
+    {shot.src ? (
+      <img
+        src={shot.src}
+        alt={shot.alt}
+        width={shot.width}
+        height={shot.height}
+        sizes={sizes}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        fetchpriority={eager ? "high" : undefined}
+      />
+    ) : (
+      <div class="shot__art art" role="img" aria-label={shot.alt} set:html={svg} />
+    )}
+  </div>
+  {caption && !shot.src && <figcaption class="shot__caption">Photo to come: {shot.brief}</figcaption>}
+</figure>

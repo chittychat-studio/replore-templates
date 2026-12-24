@@ -1,0 +1,93 @@
+/*
+  theme.css: the Formhaus palette and type, in the engine's role names.
+  Palette "formhaus": paper white, ink black, warm grey surfaces and one signal green, kept for the open-now block,
+  the active room on the plan, one full stop and the membership band. Dark: ink ground, paper type, the green
+  lifted so it still reads as a signal.
+  Type pairing "formhaus": Schibsted Grotesk (display and text, 400 to 800) and Atkinson Hyperlegible Mono for labels,
+  room numbers and accession numbers, chosen because museum labels must be read at a distance.
+  Both SIL OFL 1.1, self-hosted from engine/fonts/.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("../engine/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("../engine/fonts/atkinson-hyperlegible-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-type="formhaus"] {
+  --font-display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, Consolas, monospace;
+  --display-weight: 800;
+  --display-tracking: -0.045em;
+  --display-leading: 0.92;
+  --heading-weight: 700;
+  --heading-tracking: -0.03em;
+  --text-weight: 400;
+  --strong-weight: 700;
+}
+
+[data-palette="formhaus"] {
+  color-scheme: light;
+  --bg: #F2F1EC;
+  --surface: #E6E4DD;
+  --surface-2: #D9D6CE;
+  --ink: #111111;
+  --muted: #5E5C57;
+  --accent: #0A8F4E;
+  --accent-ink: #FFFFFF;
+  --accent-text: #087A42;
+  --field: #111111;
+  --field-ink: #F2F1EC;
+  --border: #111111;
+  --rule: #111111;
+  --hair: #C9C6BD;
+  --focus: #111111;
+}
+
+[data-palette="formhaus"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121211;
+  --surface: #1C1C1A;
+  --surface-2: #2A2926;
+  --ink: #EFEDE6;
+  --muted: #A3A097;
+  --accent: #1FB86B;
+  --accent-ink: #0B0B0A;
+  --accent-text: #3CCB82;
+  --field: #EFEDE6;
+  --field-ink: #121211;
+  --border: #EFEDE6;
+  --rule: #EFEDE6;
+  --hair: #3A3935;
+  --focus: #EFEDE6;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-palette="formhaus"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121211;
+    --surface: #1C1C1A;
+    --surface-2: #2A2926;
+    --ink: #EFEDE6;
+    --muted: #A3A097;
+    --accent: #1FB86B;
+    --accent-ink: #0B0B0A;
+    --accent-text: #3CCB82;
+    --field: #EFEDE6;
+    --field-ink: #121211;
+    --border: #EFEDE6;
+    --rule: #EFEDE6;
+    --hair: #3A3935;
+    --focus: #EFEDE6;
+  }
+}

@@ -1,0 +1,45 @@
+---
+/*
+  Onboarding: three weeks from signature to fully watched. A real ordered list; order shows by
+  position and by the week in each name, never by index numerals. The weeks sit on a row of
+  dots that fills in, the field's motif.
+*/
+import { home } from "../content";
+const { onboarding } = home;
+---
+<section class="band onboarding" aria-labelledby="onboarding-title">
+  <div class="shell">
+    <div class="band-head">
+      <h2 id="onboarding-title">{onboarding.heading}</h2>
+      <p>{onboarding.intro}</p>
+    </div>
+    <ol class="weeks" role="list" data-reveal-group>
+      {onboarding.steps.map((s, i) => (
+        <li class="week" data-reveal>
+          <span class="week__dots" aria-hidden="true">
+            {onboarding.steps.map((_, j) => <i class:list={{ on: j <= i }} />)}
+          </span>
+          <h3 class="week__name">{s.name}</h3>
+          <p class="week__text">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .weeks { display: grid; gap: var(--space-xl); margin: 0; }
+  .week__dots { display: flex; gap: 0.4rem; margin-bottom: var(--space-s); }
+  .week__dots i {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--surface-2);
+  }
+  .week__dots i.on { background: var(--accent); }
+  .week__name { font-size: var(--text-lead); }
+  .week__text { margin-top: var(--space-2xs); max-width: 38ch; }
+  @media (min-width: 56em) {
+    .weeks { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-xl); }
+  }
+</style>

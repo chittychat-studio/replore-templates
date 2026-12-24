@@ -1,0 +1,47 @@
+/*
+  theme.css: the "Shutter" palette and type. Loaded after engine/tokens/base.css.
+  One theme by design: the street at night (tar black walls, poster white paste-ups, fire red, spray yellow,
+  steel grey shutters). The paper sections are posters on that wall, not a light mode.
+
+  Type: Dela Gothic One (ultra heavy, rounded corners: headlines and the throw-up), Space Grotesk (body and
+  labels), Rubik Spray Paint (single tag words only). All SIL Open Font License 1.1, see NOTICE.md.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face { font-family: "Dela Gothic One"; src: url("../assets/fonts/dela-gothic-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("../assets/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Rubik Spray Paint"; src: url("../assets/fonts/rubik-spray-paint-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --tar: #0F0F10;
+  --tar-2: #18181A;
+  --poster: #F4F1EA;
+  --poster-2: #E6E1D6;
+  --red: #F2381D;
+  --red-text: #FF5A3F;       /* red lifted for AA text on tar */
+  --red-deep: #C42A12;       /* red for AA text on poster white */
+  --yellow: #FFD23F;
+  --steel: #6E7378;
+  --tape: rgba(232, 226, 210, 0.86);
+
+  --bg: #0F0F10;
+  --surface: #18181A;
+  --surface-2: #232326;
+  --ink: #F4F1EA;
+  --muted: #B9B4AA;
+  --accent: #F2381D;
+  --accent-ink: #0F0F10;
+  --accent-text: #FF5A3F;
+  --field: #F4F1EA;
+  --field-ink: #0F0F10;
+  --border: #F4F1EA;
+  --focus: #FFD23F;
+
+  --font-display: "Dela Gothic One", "Arial Black", Impact, sans-serif;
+  --font-text: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-tag: "Rubik Spray Paint", "Dela Gothic One", sans-serif;
+  --display-weight: 400;
+  --heading-weight: 400;
+  --strong-weight: 700;
+  --radius-control: 0;
+}

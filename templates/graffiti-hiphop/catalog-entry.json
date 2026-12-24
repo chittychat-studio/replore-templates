@@ -1,0 +1,22 @@
+{
+  "slug": "graffiti-hiphop",
+  "title": "Shutter",
+  "category": "Musician / hip-hop artist",
+  "style": "Graffiti",
+  "family": "Bold and expressive",
+  "tags": [
+    "music",
+    "artist",
+    "album",
+    "tour",
+    "graffiti",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0, Web Audio (no build step)",
+  "pages": [
+    "Home",
+    "Tour",
+    "404"
+  ],
+  "signature": "A steel roll-down shutter with the release date sprayed on it judders and rolls up on the album, then the red drips run under the throw-up title and the sample sticker slaps on"
+}

@@ -1,0 +1,339 @@
+---
+/*
+  Home. Order: hero (release pill, headline, proof, console, the relay field), the field's legend,
+  customer names, four features with interface fragments, the dashboard, how an event moves, the
+  quotes deck, questions, and the closing field. Every section after the hero sits on the
+  blueprint rules (.blueprint, .ruled in global.css).
+  Motion: src/scripts/home.ts (Motion for the dashboard frame and the quotes deck, anime.js for
+  the chart, the latency line and the flow connectors).
+*/
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Mark from "../components/Mark.astro";
+import { band, features, how, customers, faq, closing, dashboard, quotes } from "../content";
+import { inline } from "../lib/inline";
+import { highlight } from "../lib/highlight";
+
+const marks = ["packet", "held", "dot"];
+
+/* Dashboard: the latency line, the bar heights and a text summary of the chart. */
+const lat = dashboard.latency;
+const latMin = Math.min(...lat);
+const latMax = Math.max(...lat);
+const SPARK_W = 240;
+const SPARK_H = 40;
+const spark = lat
+  .map((v, i) => {
+    const x = (i / (lat.length - 1)) * SPARK_W;
+    const y = SPARK_H - 4 - ((v - latMin) / (latMax - latMin || 1)) * (SPARK_H - 8);
+    return `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
+  })
+  .join(" ");
+
+const { delivered, held } = dashboard.chart;
+const barMax = Math.max(...delivered);
+const startHour = Number(dashboard.chart.start.slice(0, 2));
+const hourAt = (i: number) => `${String((startHour + i) % 24).padStart(2, "0")}:00`;
+const lowI = delivered.indexOf(Math.min(...delivered));
+const highI = delivered.indexOf(barMax);
+const heldTotal = held.reduce((a, b) => a + b, 0);
+const heldPeakI = held.indexOf(Math.max(...held));
+const chartSummary =
+  `${dashboard.chart.title} over the ${dashboard.range.toLowerCase()}, in ${dashboard.chart.unit}s: ` +
+  `lowest ${delivered[lowI]} at ${hourAt(lowI)}, highest ${barMax} at ${hourAt(highI)}. ` +
+  `${heldTotal} events held for retry, ${held[heldPeakI]} of them in the ${hourAt(heldPeakI)} hour.`;
+const heldOpacity = (h: number) => (h > 0 ? (0.35 + 0.65 * Math.min(1, h / 100)).toFixed(2) : "0");
+---
+<BaseLayout>
+  <Hero />
+
+  <div class="blueprint">
+    <section class="container band ruled" aria-label="Reading the relay field">
+      <ol class="legend" role="list">
+        {band.legend.map((item, i) => (
+          <li>
+            <span class={`mark mark--${marks[i]}`} aria-hidden="true"></span>
+            <strong>{item.title}</strong>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="legend-caption">{band.caption}</p>
+    </section>
+
+    <section class="container names-strip ruled" aria-labelledby="customers-title">
+      <h2 id="customers-title" class="names-strip__label">{customers.label}<span class="sr-only">: {customers.title}</span></h2>
+      <ul class="names" role="list">
+        {customers.names.map((c) => <li data-style={c.style}>{c.name}</li>)}
+      </ul>
+      <p class="sample-note">{customers.note}</p>
+    </section>
+
+    <section class="container block ruled" aria-labelledby="features-title">
+      <div class="block__head block__head--split">
+        <h2 id="features-title">{features.title}</h2>
+        <p>{features.intro}</p>
+      </div>
+      <div class="features">
+        {features.items.map((f, i) => (
+          <article class="feature" id={f.id}>
+            <div class="feature__text">
+              <span class="feature__index">0{i + 1}</span>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+              <ul class="ticks" role="list">
+                {f.points.map((pt) => <li><span>{pt}</span></li>)}
+              </ul>
+            </div>
+
+            {f.id === "receive" && (
+              <div class="fragment" data-reveal>
+                <div class="fragment__title"><span>Incoming request</span><span>billing</span></div>
+                <dl class="kv">
+                  {features.receiveHeaders.map(([k, v], j) => (
+                    <><dt>{k}</dt><dd class={j === features.receiveHeaders.length - 1 ? "is-good" : undefined}>{v}</dd></>
+                  ))}
+                </dl>
+              </div>
+            )}
+
+            {f.id === "retry" && (
+              <div class="fragment" data-reveal>
+                <div class="fragment__title"><span>Delivery attempts</span><span>evt_8fK2</span></div>
+                <ol class="attempts" role="list">
+                  {features.retryAttempts.map((a) => (
+                    <li data-ok={a.result === "200" ? "" : undefined}>
+                      <time>{a.at}</time>
+                      <span class="result">{a.result}</span>
+                      <span class="note">{a.note}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+
+            {f.id === "replay" && (
+              <div class="fragment" data-reveal>
+                <div class="fragment__title"><span>Terminal</span><span>replay</span></div>
+                <pre><code set:html={highlight(features.replayCommand, "bash")} /></pre>
+                <p class="fragment__out">{features.replayResult}</p>
+              </div>
+            )}
+
+            {f.id === "inspect" && (
+              <div class="fragment" data-reveal>
+                <div class="fragment__title"><span>Event log</span><span>last 24 hours</span></div>
+                <div class="search"><span class="search__key">filter</span><span>{features.inspectQuery}</span></div>
+                <table class="rows">
+                  <caption class="sr-only">Sample search results</caption>
+                  <thead><tr><th scope="col">Event</th><th scope="col">Type</th><th scope="col">Tries</th><th scope="col">Last</th></tr></thead>
+                  <tbody>
+                    {features.inspectRows.map((r) => (
+                      <tr>
+                        <td>{r.id}</td>
+                        <td>{r.type}</td>
+                        <td>{r.attempts}</td>
+                        <td><span class={`pill ${r.last === "200" ? "pill--ok" : "pill--bad"}`}>{r.last}</span></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="container block ruled dash" aria-labelledby="dash-title" data-dash>
+      <div class="block__head block__head--split">
+        <h2 id="dash-title">{dashboard.title}</h2>
+        <p>{dashboard.intro}</p>
+      </div>
+
+      <div class="app-stage">
+        <div class="app" data-dash-frame>
+          <div class="app__bar">
+            <span class="app__project"><Mark class="app__mark" />{dashboard.project}</span>
+            <span class="app__chip">{dashboard.region}</span>
+            <span class="app__chip app__range">{dashboard.range}</span>
+          </div>
+          <div class="app__body">
+            <div class="app__rail">
+              <ul class="app__nav" role="list" aria-label="Dashboard sections, sample">
+                {dashboard.nav.map((n, i) => <li data-current={i === 0 ? "" : undefined}>{n}</li>)}
+              </ul>
+              <h3 class="app__label">Sources</h3>
+              <ul class="app__sources" role="list">
+                {dashboard.sources.map((s) => (
+                  <li data-state={s.state}>
+                    <span class="app__dot" aria-hidden="true"></span>
+                    <span>{s.name}</span>
+                    <span class="app__count">{s.events}<span class="sr-only"> events{s.state === "held" ? ", some held for retry" : ""}</span></span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="app__main">
+              <dl class="tiles">
+                {dashboard.tiles.map((t, i) => (
+                  <div class="tile" data-tile={i === 2 ? "held" : undefined}>
+                    <dt>{t.label}</dt>
+                    <dd>{t.value}</dd>
+                    <dd class="tile__detail">{t.detail}</dd>
+                    {i === 0 && (
+                      <dd class="tile__spark" aria-hidden="true">
+                        <svg viewBox={`0 0 ${SPARK_W} ${SPARK_H}`} preserveAspectRatio="none" focusable="false">
+                          <path d={spark} data-spark />
+                        </svg>
+                      </dd>
+                    )}
+                  </div>
+                ))}
+              </dl>
+
+              <figure class="chart">
+                <figcaption class="chart__head">
+                  <span>{dashboard.chart.title}</span>
+                  <span class="chart__key"><i class="chart__swatch"></i>delivered, {dashboard.chart.unit}s<i class="chart__swatch chart__swatch--held"></i>held for retry</span>
+                </figcaption>
+                <div class="chart__plot" role="img" aria-label={chartSummary}>
+                  <div class="chart__bars">
+                    {delivered.map((v) => (
+                      <span class="chart__bar"><i data-bar style={`height: ${((v / barMax) * 100).toFixed(1)}%`}></i></span>
+                    ))}
+                  </div>
+                  <div class="chart__held">
+                    {held.map((h) => <span style={`opacity: ${heldOpacity(h)}`}></span>)}
+                  </div>
+                </div>
+                <div class="chart__axis" aria-hidden="true"><span>{dashboard.chart.start}</span><span>{hourAt(12)}</span><span>{dashboard.chart.end}</span></div>
+              </figure>
+
+              <table class="rows app__events">
+                <caption class="sr-only">Recent events, sample</caption>
+                <thead><tr><th scope="col">Event</th><th scope="col">Type</th><th scope="col">Source</th><th scope="col">Tries</th><th scope="col">Time</th><th scope="col">Last</th></tr></thead>
+                <tbody>
+                  {dashboard.events.map((r) => (
+                    <tr>
+                      <td>{r.id}</td>
+                      <td>{r.type}</td>
+                      <td>{r.source}</td>
+                      <td>{r.attempts}</td>
+                      <td>{r.at}</td>
+                      <td><span class={`pill ${r.last === "200" ? "pill--ok" : "pill--bad"}`}>{r.last}</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="sample-note dash__note">{dashboard.note}</p>
+    </section>
+
+    <section class="container block ruled" aria-labelledby="how-title">
+      <div class="how">
+        <div>
+          <h2 id="how-title">{how.title}</h2>
+          <p class="lead muted" style="margin-top: var(--space-s)">{how.intro}</p>
+          <ol class="steps" role="list" style="margin-top: var(--space-xl)">
+            {how.steps.map((s) => (
+              <li><h3>{s.title}</h3><p>{s.text}</p></li>
+            ))}
+          </ol>
+        </div>
+        <figure class="flow" aria-label="How an event moves through Tern" data-reveal="scale" data-flow>
+          <div class="flow__col">
+            <h3>Providers</h3>
+            {how.diagram.sources.map((s) => <span class="flow__chip"><span class="mark mark--packet" aria-hidden="true"></span>{s}</span>)}
+          </div>
+          <span class="flow__arrow" aria-hidden="true">
+            <svg class="wire" viewBox="0 0 48 24" focusable="false"><path class="wire__line" d="M3 12H45" /><path class="wire__head" d="M39 6.5 44.5 12 39 17.5" /><circle class="wire__packet" cx="3" cy="12" r="3.2" /></svg>
+          </span>
+          <div class="flow__col">
+            <div class="flow__relay">
+              <strong>Tern</strong>
+              <div class="flow__stages">{how.diagram.stages.map((s) => <span>{s}</span>)}</div>
+            </div>
+            <div class="flow__loops">
+              <span>{how.diagram.retry}</span>
+              <span>{how.diagram.archive}</span>
+              <span>{how.diagram.replay}</span>
+            </div>
+          </div>
+          <span class="flow__arrow" aria-hidden="true">
+            <svg class="wire" viewBox="0 0 48 24" focusable="false"><path class="wire__line" d="M3 12H45" /><path class="wire__head" d="M39 6.5 44.5 12 39 17.5" /><circle class="wire__packet" cx="3" cy="12" r="3.2" /></svg>
+          </span>
+          <div class="flow__col">
+            <h3>Your endpoints</h3>
+            {how.diagram.destinations.map((d) => <span class="flow__chip"><span class="mark mark--dot" aria-hidden="true"></span>{d}</span>)}
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="container block ruled shuffle-wrap" aria-roledescription="carousel" aria-labelledby="quotes-title" data-shuffle>
+      <div class="shuffle-layout">
+        <div class="shuffle-copy">
+          <h2 id="quotes-title">{quotes.title}</h2>
+          <p class="sample-note">{quotes.note}</p>
+          <div class="shuffle__controls">
+            <button class="button button--ghost button--small" type="button" data-shuffle-prev>Previous</button>
+            <button class="button button--ghost button--small" type="button" data-shuffle-toggle hidden>Pause</button>
+            <button class="button button--ghost button--small" type="button" data-shuffle-next>Next</button>
+          </div>
+        </div>
+        <div class="shuffle__deck" aria-live="polite" data-shuffle-deck>
+          {quotes.items.map((q, i) => (
+            <figure
+              class="quote"
+              data-card
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} of ${quotes.items.length}`}
+              aria-hidden={i === 0 ? undefined : "true"}
+              style={`--d: ${i}; --n: ${quotes.items.length}`}
+            >
+              <blockquote><p>{q.text}</p></blockquote>
+              <figcaption><strong>{q.role}</strong><span>{q.company}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="container block ruled" aria-labelledby="faq-title">
+      <div class="faq">
+        <h2 id="faq-title">{faq.title}</h2>
+        <div class="faq__list">
+          {faq.items.map((item) => (
+            <details>
+              <summary>{item.q}<span class="plus" aria-hidden="true"></span></summary>
+              <div><p set:html={inline(item.a)} /></div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="closing" aria-labelledby="closing-title">
+    <div class="container">
+      <div>
+        <h2 id="closing-title">{closing.title}</h2>
+        <p style="margin-top: var(--space-s)">{closing.text}</p>
+      </div>
+      <div class="actions">
+        <a class="button" href={closing.cta.href}>{closing.cta.label}</a>
+        <a class="button button--ghost" href={closing.secondary.href}>{closing.secondary.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import "../scripts/home";
+  </script>
+</BaseLayout>

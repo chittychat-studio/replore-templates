@@ -1,0 +1,30 @@
+{
+  "slug": "orbit-shop",
+  "title": "Orbit",
+  "category": "Product store",
+  "style": "Minimalism",
+  "family": "Clean and structured",
+  "tags": [
+    "e-commerce",
+    "single product",
+    "3d",
+    "cart",
+    "checkout",
+    "light",
+    "dark"
+  ],
+  "stack": "Next.js 16, TypeScript, Tailwind CSS 4, three.js",
+  "pages": [
+    "Home",
+    "Product detail",
+    "Shop",
+    "Cart drawer",
+    "Cart",
+    "Checkout",
+    "Order confirmation",
+    "Shipping and returns",
+    "About",
+    "404"
+  ],
+  "signature": "A procedural pleated pour-over set on a plinth: drag to turn it, recolour it live from the glaze picker, and watch it swing to each feature as the story scrolls"
+}

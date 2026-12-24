@@ -1,0 +1,172 @@
+/*
+  motion.css: the styles the motion helpers rely on. Load after tokens/base.css.
+  Every hidden or travelling state lives behind a state attribute that only script sets, so a
+  page with no script (or a failed one) shows all its content.
+  Transform and opacity only, plus clip-path for masks. Durations and curves come from the
+  motion tokens in base.css; distances are multiplied by --motion-travel (0 under reduced motion).
+  Original work for the Cardzo template engine. MIT licence.
+*/
+
+/* reveal.js ---------------------------------------------------------------------------- */
+
+[data-reveal-state="pending"] {
+  opacity: 0;
+  transform: translate3d(0, calc(24px * var(--motion-travel)), 0);
+}
+[data-reveal="fade"][data-reveal-state="pending"] { transform: none; }
+[data-reveal="scale"][data-reveal-state="pending"] {
+  transform: scale(calc(1 - 0.04 * var(--motion-travel)));
+}
+[data-reveal="mask"][data-reveal-state="pending"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+}
+
+[data-reveal-state="in"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0);
+  transition:
+    opacity calc(var(--dur-reveal) * 0.8) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-expo),
+    clip-path var(--dur-open) var(--ease-in-out);
+  transition-delay: calc(var(--reveal-i, 0) * var(--stagger-item) + var(--reveal-delay, 0ms));
+}
+[data-reveal="mask"][data-reveal-state="in"] > img,
+[data-reveal="mask"][data-reveal-state="in"] > picture,
+[data-reveal="mask"][data-reveal-state="in"] > video {
+  animation: reveal-settle calc(var(--dur-open) * 1.25) var(--ease-expo) both;
+}
+@keyframes reveal-settle {
+  from { transform: scale(calc(1 + 0.08 * var(--motion-travel))); }
+  to { transform: none; }
+}
+
+/* Scroll-linked variant: CSS drives it from the scroll position where supported. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .is-scrubbed {
+      animation: reveal-scrub linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes reveal-scrub {
+  from { opacity: 0.2; transform: translate3d(0, 64px, 0) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+/* split-text.js ------------------------------------------------------------------------- */
+
+.st .st-w {
+  display: inline-block;
+  overflow: clip;
+  /* room for descenders and accents inside the mask, given back to the line box */
+  padding-block: 0.06em 0.12em;
+  margin-block: -0.06em -0.12em;
+  vertical-align: top;
+}
+.st .st-wi, .st .st-c { display: inline-block; }
+/* Before the script splits a heading that is already on screen, hold it back for at most
+   1.5s so it does not show, vanish and rise. Needs the one-line html.js class script; if the
+   split never happens, the failsafe shows the text anyway. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-split]:not(.st) { opacity: 0; animation: st-failsafe 1ms 1.5s forwards; }
+}
+@keyframes st-failsafe { to { opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-split-state="pending"] .st-wi,
+  [data-split-state="pending"] .st-c { transform: translateY(110%); }
+}
+
+/* count-up.js --------------------------------------------------------------------------- */
+
+.count-up {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* pinned-story.js ----------------------------------------------------------------------- */
+
+.pinned {
+  --pinned-top: 12svh;
+  --pinned-height: 76svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+.pinned__stage {
+  position: sticky;
+  top: var(--pinned-top);
+  height: var(--pinned-height);
+  display: grid;
+}
+.pinned__stage > [data-frame] {
+  grid-area: 1 / 1;
+  margin: 0;
+  min-height: 0;
+}
+.pinned__steps > [data-step] {
+  min-height: var(--pinned-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.pinned__steps > [data-step] + [data-step] { margin-top: 10svh; }
+
+/* With script running, only the active frame shows; without it, frames stack in order. */
+.is-pinned-ready .pinned__stage > [data-frame] {
+  opacity: 0;
+  transform: translate3d(0, calc(16px * var(--motion-travel)), 0) scale(calc(1 - 0.02 * var(--motion-travel)));
+  transition:
+    opacity var(--dur-ui) var(--ease-exit),
+    transform var(--dur-ui) var(--ease-exit);
+}
+.is-pinned-ready .pinned__stage > [data-frame][data-active] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity calc(var(--dur-reveal) * 0.7) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-expo);
+}
+.is-pinned-ready .pinned__steps > [data-step] {
+  opacity: 0.38;
+  transition: opacity var(--dur-ui) ease;
+}
+.is-pinned-ready .pinned__steps > [data-step][data-active] { opacity: 1; }
+
+@media (max-width: 47.99em) {
+  .pinned {
+    --pinned-top: 0px;
+    --pinned-height: 46svh;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-l);
+  }
+  .pinned__stage { z-index: 1; background: var(--bg); }
+  .pinned__steps > [data-step] { min-height: 60svh; }
+}
+
+/* Without script there is no sticky stage: every frame shows before its step. */
+.pinned:not(.is-pinned-ready) .pinned__stage { position: static; height: auto; gap: var(--space-l); }
+.pinned:not(.is-pinned-ready) .pinned__stage > [data-frame] { grid-area: auto; }
+
+/* magnetic.js --------------------------------------------------------------------------- */
+
+[data-magnetic] { will-change: auto; }
+[data-magnetic-inner] { display: inline-block; }
+
+/* view-transitions.js ------------------------------------------------------------------- */
+/* Named elements crossfade and move between states; keep them short. */
+::view-transition-group(*) {
+  animation-duration: var(--dur-ui);
+  animation-timing-function: var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}

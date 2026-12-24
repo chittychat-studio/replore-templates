@@ -1,0 +1,102 @@
+---
+/*
+  Blocks: turns a page's content blocks (src/content.ts, typed in src/types.ts) into HTML.
+  Headings get ids and a hover anchor; tables scroll sideways on narrow screens.
+*/
+import type { Block } from "../types";
+import { headingsOf, inline, withBase } from "../lib/docs";
+import CodeBlock from "./CodeBlock.astro";
+import CodeTabs from "./CodeTabs.astro";
+
+interface Props { blocks: Block[]; uid?: string }
+const { blocks, uid = "b" } = Astro.props;
+const ids = headingsOf(blocks).map((h) => h.id);
+let h = 0;
+const nextId = () => ids[h++] ?? "";
+const toneLabel = { note: "Note", tip: "Tip", warning: "Warning", danger: "Danger" } as const;
+---
+{blocks.map((b, i) => {
+  switch (b.type) {
+    case "p":
+      return <p set:html={inline(b.text)} />;
+    case "h2": {
+      const id = nextId();
+      return <h2 id={id}><a class="anchor" href={`#${id}`} aria-label={`Link to ${b.text}`}><span aria-hidden="true">#</span></a>{b.text}</h2>;
+    }
+    case "h3": {
+      const id = nextId();
+      return <h3 id={id}><a class="anchor" href={`#${id}`} aria-label={`Link to ${b.text}`}><span aria-hidden="true">#</span></a>{b.text}</h3>;
+    }
+    case "list":
+      return b.ordered
+        ? <ol>{b.items.map((it) => <li set:html={inline(it)} />)}</ol>
+        : <ul>{b.items.map((it) => <li set:html={inline(it)} />)}</ul>;
+    case "code":
+      return <CodeBlock code={b.code} lang={b.lang} title={b.title} />;
+    case "tabs":
+      return <CodeTabs items={b.items} group={b.group} uid={`${uid}-t${i}`} />;
+    case "callout":
+      return (
+        <aside class={`callout callout--${b.tone}`} aria-label={b.title ?? toneLabel[b.tone]}>
+          <p class="callout__tone">{toneLabel[b.tone]}</p>
+          {b.title && <p class="callout__title">{b.title}</p>}
+          <p class="callout__body" set:html={inline(b.text)} />
+        </aside>
+      );
+    case "steps":
+      return (
+        <ol class="steps">
+          {b.items.map((s) => (
+            <li>
+              <h3 class="steps__title">{s.title}</h3>
+              {s.text && <p class="steps__text" set:html={inline(s.text)} />}
+              {s.code && <CodeBlock code={s.code.code} lang={s.code.lang} title={s.code.title} />}
+            </li>
+          ))}
+        </ol>
+      );
+    case "table":
+      return (
+        <div class="table-wrap" tabindex="0" role="region" aria-label={`Table: ${b.head.join(", ")}`}>
+          <table>
+            <thead><tr>{b.head.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+            <tbody>{b.rows.map((r) => <tr>{r.map((c) => <td set:html={inline(c)} />)}</tr>)}</tbody>
+          </table>
+        </div>
+      );
+    case "params":
+      return (
+        <div class="params-block">
+          {b.title && <p class="params__title">{b.title}</p>}
+          <ul class="params">
+            {b.items.map((p) => (
+              <li>
+                <div class="params__head">
+                  <code class="params__name">{p.name}</code>
+                  <span class="params__type">{p.type}</span>
+                  {p.required && <span class="params__req">Required</span>}
+                  {p.default && <span class="params__default">Default <code>{p.default}</code></span>}
+                </div>
+                <p class="params__text" set:html={inline(p.text)} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    case "cards":
+      return (
+        <ul class="cards">
+          {b.items.map((c) => (
+            <li>
+              <a class="link-card" href={withBase(c.href)}>
+                <span class="link-card__title"><span class="link-card__label">{c.title}</span></span>
+                <span class="link-card__text">{c.text}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      );
+    default:
+      return null;
+  }
+})}

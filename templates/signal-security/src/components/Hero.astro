@@ -1,0 +1,166 @@
+---
+/*
+  Hero: what Ward is, in large type, with the one primary action, and beside it the signature
+  scene: the network as a dot field, probes breaking on the rim of the protected zone
+  (src/scenes/shield-grid.js), with the product laid over its lower corner: one incident card
+  from the console (HeroConsole.astro). Under the canvas, a still picture of the same frame drawn at
+  build time for each theme (src/pages/scenes/shield/[theme].svg.ts). The scene sits on the
+  page ground, never in a panel; its field dissolves into the ground at every edge.
+*/
+import { home, site } from "../content";
+import HeroConsole from "./HeroConsole.astro";
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="shell hero__grid">
+    <div class="hero__words">
+      <h1 id="hero-title" class="hero__title">{home.title}</h1>
+      <p class="hero__intro">{home.intro}</p>
+      <div class="hero__actions">
+        <a class="button button--large" href={site.primaryCta.href}>
+          {site.primaryCta.label}
+        </a>
+        <a class="text-link hero__secondary" href={home.secondary.href}>{home.secondary.label}</a>
+      </div>
+      <dl class="hero__facts">
+        {home.facts.map((f) => (
+          <div>
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <figure class="hero__stage">
+      <div class="scene hero__scene" style="--scene-ratio: 1 / 1" data-hero-scene>
+        <img class="scene__fallback shield-still shield-still--light" src="/scenes/shield/light.svg" alt="" width="1000" height="1000" loading="lazy" decoding="async" />
+        <img class="scene__fallback shield-still shield-still--dark" src="/scenes/shield/dark.svg" alt="" width="1000" height="1000" loading="lazy" decoding="async" />
+      </div>
+      <HeroConsole />
+      <figcaption class="hero__caption">{home.sceneCaption}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  // @ts-ignore: engine modules are plain JavaScript
+  import { mountScene } from "../engine/three/runner.js";
+
+  const figure = document.querySelector<HTMLElement>("[data-hero-scene]");
+  if (figure) {
+    mountScene(figure, {
+      // @ts-ignore: plain JavaScript scene module
+      scene: () => import("../scenes/shield-grid.js"),
+      options: { quality: "auto" },
+      // If you add an onState callback, guard it with handle?.instance: older runner copies
+      // report a state before the scene exists.
+    });
+  }
+</script>
+
+<style>
+  .hero {
+    background: var(--bg);
+    color: var(--ink);
+    padding-block: var(--space-l) var(--space-2xl);
+    overflow: clip;
+  }
+  .hero__grid {
+    display: grid;
+    gap: var(--space-xl);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero__title {
+    font-size: clamp(2.5rem, 0.9rem + 4.7vw, 5.25rem);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    line-height: var(--display-leading);
+    max-width: 12ch;
+  }
+  .hero__intro {
+    margin-top: var(--space-m);
+    font-size: var(--text-lead);
+    line-height: 1.38;
+    max-width: 40ch;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-l);
+    margin-top: var(--space-l);
+  }
+  .hero__secondary { color: var(--ink); }
+
+  .hero__facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-m);
+    margin-top: var(--space-xl);
+    max-width: 40rem;
+  }
+  .hero__facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.3em; }
+  .hero__facts dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: var(--text-lead);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .hero__facts dt { font-size: var(--text-small); color: var(--muted); max-width: 18ch; }
+
+  .hero__stage { margin: 0; position: relative; }
+  .hero__scene {
+    --scene-ground: var(--bg);
+    width: min(100%, 36rem);
+    margin-inline: auto;
+  }
+  .hero__caption {
+    margin: var(--space-xs) auto 0;
+    width: min(100%, 36rem);
+    font-size: var(--text-small);
+    color: var(--muted);
+    max-width: 44ch;
+  }
+
+  /* One still picture per theme; only the visible one loads (both are lazy). */
+  .shield-still--dark { display: none; }
+  :global([data-theme="dark"]) .shield-still--dark { display: block; }
+  :global([data-theme="dark"]) .shield-still--light { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .shield-still--dark { display: block; }
+    :global(:root:not([data-theme="light"])) .shield-still--light { display: none; }
+  }
+
+  @media (max-width: 30em) {
+    .hero__facts { grid-template-columns: 1fr 1fr; }
+    .hero__facts div:last-child { grid-column: 1 / -1; }
+  }
+
+  @media (min-width: 64em) {
+    .hero { padding-block: var(--space-m) var(--space-2xl); }
+    .hero__grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: var(--space-xl);
+      align-items: center;
+      min-height: calc(100svh - var(--header-h) - var(--space-xl));
+      max-height: 60rem;
+    }
+    /* The scene fits the first screen with the header: never taller than the view allows. */
+    .hero__scene, .hero__caption { width: min(100%, calc(100svh - var(--header-h) - 7rem), 40rem); margin-inline: auto 0; }
+  }
+
+  /* Entrance: the words rise once on load; the scene does the rest. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__title, .hero__intro, .hero__actions, .hero__facts {
+      animation: hero-rise 900ms var(--ease-expo) both;
+    }
+    .hero__intro { animation-delay: 70ms; }
+    .hero__actions { animation-delay: 140ms; }
+    .hero__facts { animation-delay: 210ms; }
+  }
+  @keyframes hero-rise {
+    from { opacity: 0; transform: translate3d(0, 24px, 0); }
+  }
+</style>

@@ -1,0 +1,102 @@
+---
+/*
+  AgendaTeaser: each day's main-stage running order side by side, with a line saying what else
+  runs in the other rooms. The full schedule is one click away.
+*/
+import { event, home } from "../data/event";
+import type { DayNumber } from "../data/types";
+import { dayLabel, formatLabel, joinNames, roomName, sessionsOnDay, speakerNames } from "../lib/content";
+
+const mainRoom = "hall";
+const days = event.days.map((d) => {
+  const all = sessionsOnDay(d.day as DayNumber).filter((s) => s.format !== "break");
+  const main = all.filter((s) => s.room === mainRoom);
+  const other = all.filter((s) => s.room !== mainRoom);
+  const talks = other.filter((s) => s.format !== "workshop").length;
+  const workshops = other.filter((s) => s.format === "workshop").length;
+  return { ...d, main, talks, workshops };
+});
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+---
+<section class="section agenda" aria-labelledby="agenda-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="agenda-title">{home.agendaHeading}</h2>
+      <a class="text-link" href="/schedule/">Full schedule</a>
+    </div>
+    <div class="agenda__days">
+      {days.map((d) => (
+        <section class="agenda__day" aria-labelledby={`agenda-day-${d.day}`}>
+          <h3 id={`agenda-day-${d.day}`} class="agenda__dayname">
+            {dayLabel(d.day as DayNumber)}
+          </h3>
+          <p class="agenda__room">On the main stage, {roomName(mainRoom)}</p>
+          <ol class="agenda__list" role="list">
+            {d.main.map((s) => (
+              <li>
+                <time class="agenda__time tnum" datetime={`${d.date}T${s.start}`}>{s.start}</time>
+                <div class="agenda__what">
+                  <a href={`/talks/${s.slug}/`}>{s.title}</a>
+                  <span class="agenda__who">
+                    {s.format === "keynote" || s.format === "panel" ? `${formatLabel(s.format)}, ` : ""}
+                    {joinNames(speakerNames(s))}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p class="agenda__also">
+            Also: {plural(d.talks, "talk", "talks")} in the {roomName("graanzaal")} and {plural(d.workshops, "workshop", "workshops")} in {roomName("loft")}.
+          </p>
+        </section>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .agenda__days {
+    display: grid;
+    gap: var(--space-xl) var(--space-l);
+  }
+  @media (min-width: 56em) {
+    .agenda__days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .agenda__day {
+    background: var(--surface);
+    padding: var(--space-l) var(--space-m) var(--space-m);
+  }
+  .agenda__dayname {
+    font-family: var(--font-display);
+    font-stretch: 68%;
+    text-transform: uppercase;
+    font-weight: 800;
+    font-size: var(--text-heading);
+    line-height: 0.95;
+    letter-spacing: 0;
+  }
+  .agenda__room { color: var(--muted); margin-top: var(--space-2xs); font-size: var(--text-small); }
+  .agenda__list {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-m) 0 0;
+    display: grid;
+    gap: 2px;
+  }
+  .agenda__list li {
+    display: grid;
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    gap: var(--space-s);
+    padding: var(--space-s) var(--space-s) var(--space-s) 0;
+    background: var(--bg);
+    padding-left: var(--space-s);
+  }
+  .agenda__time { font-weight: 650; }
+  .agenda__what { display: grid; gap: 0.15rem; }
+  .agenda__what a { font-weight: 650; text-decoration: none; line-height: 1.3; }
+  .agenda__who { color: var(--muted); font-size: var(--text-small); }
+  .agenda__also { margin-top: var(--space-m); font-size: var(--text-small); color: var(--muted); }
+  @media (hover: hover) and (pointer: fine) {
+    .agenda__what a:hover { text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.18em; }
+  }
+</style>

@@ -1,0 +1,85 @@
+/*
+  theme.css: the Solenne palette (light "morning room" and dark "night garden") and the type pairing.
+  Template-local, on the engine's colour roles. The boot script in each page's <head> sets
+  data-theme="light" or "dark" (remembered choice first, then the OS).
+  Aurora style: soft fields of light are allowed here (owner's style list). Never purple, never pink, never neon.
+*/
+@font-face {
+  font-family: "Gloock";
+  src: url("../fonts/gloock-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --font-display: "Gloock", "Iowan Old Style", Georgia, serif;
+  --font-text: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-leading: 0.94;
+  --heading-weight: 400;
+  --heading-tracking: -0.018em;
+  --text-weight: 400;
+  --strong-weight: 600;
+  --radius-control: 2px;
+  --radius-media: 999px 999px 6px 6px; /* the arch: round top, square-ish foot */
+
+  /* light: morning room */
+  color-scheme: light;
+  --bg: #F6F1E8;
+  --surface: #FBF8F2;
+  --surface-2: #EFE8DB;
+  --ink: #1E2A24;
+  --muted: #56615A;
+  --accent: #1E2A24;
+  --accent-ink: #F6F1E8;
+  --accent-text: #6E5410;
+  --field: #1E2A24;
+  --field-ink: #F3EDE1;
+  --border: color-mix(in srgb, #1E2A24 18%, transparent);
+  --rule: color-mix(in srgb, #1E2A24 22%, transparent);
+  --focus: #1E2A24;
+  --chip: #FBF8F2;
+
+  /* the light */
+  --l-honey: #F2C46B;
+  --l-sage: #A9C9A4;
+  --l-apricot: #F1A97A;
+  --l-sky: #A7D3E8;
+  --l-oat: #E9DCC1;
+  --l-lemon: #E3DC8C;
+  --l-alpha: 0.78;
+  --l-blur: 70px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101714;
+  --surface: #17201C;
+  --surface-2: #1E2924;
+  --ink: #EEE8DC;
+  --muted: #A9B3AA;
+  --accent: #F2C46B;
+  --accent-ink: #17140C;
+  --accent-text: #F2C46B;
+  --field: #EEE8DC;
+  --field-ink: #101714;
+  --border: color-mix(in srgb, #EEE8DC 16%, transparent);
+  --rule: color-mix(in srgb, #EEE8DC 22%, transparent);
+  --focus: #F2C46B;
+  --chip: #17201C;
+
+  --l-honey: #B9852A;
+  --l-sage: #3E7A5C;
+  --l-apricot: #A85A35;
+  --l-sky: #2F6F93;
+  --l-oat: #6B6146;
+  --l-lemon: #7F7D33;
+  --l-alpha: 0.62;
+}

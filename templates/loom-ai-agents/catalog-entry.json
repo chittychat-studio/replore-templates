@@ -1,0 +1,26 @@
+{
+  "slug": "loom-ai-agents",
+  "title": "Loom",
+  "category": "AI agent platform",
+  "style": "Editorial",
+  "family": "Clean and structured",
+  "tags": [
+    "landing",
+    "saas",
+    "ai",
+    "agents",
+    "light",
+    "dark",
+    "three.js"
+  ],
+  "stack": "Next.js 16, TypeScript, Tailwind CSS 4, Motion, anime.js, three.js",
+  "pages": [
+    "Home",
+    "Agents",
+    "Agent page",
+    "Pricing",
+    "Sign in",
+    "404"
+  ],
+  "signature": "The agent crew as matte pucks joined by woven ribbons; a red thread carries each task from agent to agent and the name tags follow it"
+}

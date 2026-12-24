@@ -1,0 +1,23 @@
+{
+  "slug": "editorial-newsletter",
+  "title": "Dispatch",
+  "category": "Newsletter",
+  "style": "Editorial",
+  "family": "Clean and structured",
+  "tags": [
+    "newsletter",
+    "editorial",
+    "archive",
+    "sign-up",
+    "blog",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Issue",
+    "404"
+  ],
+  "signature": "A yellow highlighter sweeps under the key phrase of each section, word by word, as you reach it; the masthead rises out of its rule"
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "minimal-waitlist",
+  "title": "Dawn",
+  "category": "Waitlist",
+  "style": "Minimalism",
+  "family": "Clean and structured",
+  "tags": [
+    "waitlist",
+    "pre-launch",
+    "hardware",
+    "minimal",
+    "serif",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Your place (joined)",
+    "404"
+  ],
+  "signature": "A thirty minute sunrise compressed into seven seconds: the sun climbs from behind a full-width horizon line, ember to amber to daylight, as the clock runs 06:30 to 07:00, then the clock becomes a slider that replays any minute"
+}

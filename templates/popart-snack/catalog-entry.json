@@ -1,0 +1,23 @@
+{
+  "slug": "popart-snack",
+  "title": "Popshot",
+  "category": "Snack / drink brand",
+  "style": "Pop Art",
+  "family": "Bold and expressive",
+  "tags": [
+    "drink",
+    "food brand",
+    "shop",
+    "comic",
+    "pop art",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Flavour",
+    "404"
+  ],
+  "signature": "POW: the starburst punches in, the drawn can jumps and shakes in its comic panel and keeps fizzing; a flavour picker squashes the can into new colours"
+}

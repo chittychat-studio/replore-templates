@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-palette="mochi" data-type="mochi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try Mochi in your browser</title>
+<meta name="description" content="Make a habit pebble and smooth it, right here. Sample site built with the Mochi template.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/try.js"></script>
+</head>
+<body data-page="try">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+<main id="main" tabindex="-1">
+  <!-- EDIT: try page -->
+  <section class="page-head container">
+    <h1 class="display" style="font-size: clamp(2.5rem, 1.4rem + 3.5vw, 4.25rem)">Make your first pebble</h1>
+    <p class="lead">A small taste of the app, right in your browser. Your shelf stays on this device.</p>
+  </section>
+  <section class="section" style="padding-top: var(--space-m)">
+    <div class="container trygrid">
+      <form class="addform clay" data-add novalidate>
+        <h2>New habit</h2>
+        <label>What will you do?
+          <input class="input" name="name" maxlength="28" autocomplete="off" placeholder="Drink a glass of water" required>
+        </label>
+        <label>When?
+          <select class="input" name="when">
+            <option>Morning</option><option>Midday</option><option>Evening</option><option>Night</option>
+          </select>
+        </label>
+        <fieldset class="swatches">
+          <legend>Clay colour</legend>
+          <label class="swatch"><input type="radio" name="colour" value="peach" checked aria-label="Peach"><span class="pb pb--peach"></span></label>
+          <label class="swatch"><input type="radio" name="colour" value="butter" aria-label="Butter"><span class="pb pb--butter"></span></label>
+          <label class="swatch"><input type="radio" name="colour" value="mint" aria-label="Mint"><span class="pb pb--mint"></span></label>
+          <label class="swatch"><input type="radio" name="colour" value="lilac" aria-label="Lilac"><span class="pb pb--lilac"></span></label>
+        </fieldset>
+        <div><button class="button" type="submit">Shape the pebble</button></div>
+        <p class="addform__msg" role="status" aria-live="polite" data-add-msg></p>
+      </form>
+
+      <section class="shelf clay" aria-labelledby="shelf-h">
+        <div class="shelf__head"><h2 id="shelf-h">Your shelf</h2><p class="small muted" data-shelf-count></p></div>
+        <ul class="shelf__list" role="list" data-shelf></ul>
+        <div class="shelf__empty" data-empty hidden>
+          <span class="lump lump--rough pb--lilac" aria-hidden="true"></span>
+          <p>No pebbles yet. Name a small habit on the left and shape your first one.</p>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

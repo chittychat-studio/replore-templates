@@ -1,0 +1,87 @@
+---
+import Base from "../layouts/Base.astro";
+import Shot from "../components/Shot.astro";
+import { site } from "../content";
+
+const a = site.about;
+const [first, ...others] = a.story;
+---
+<Base title={a.title} description={a.lead}>
+  <section class="about-hero container" aria-labelledby="about-title">
+    <div class="about-hero__text">
+      <h1 class="page-title" id="about-title" data-split="lines">{a.title}</h1>
+      <p class="page-lead">{a.lead}</p>
+    </div>
+    <Shot class="about-hero__shot" shot={a.shot} ratio="4 / 5" eager reveal={false} sizes="(min-width: 64em) 40vw, 100vw" />
+  </section>
+
+  <article class="story">
+    {first && (
+      <section class="story__chapter container" aria-labelledby="ch-0">
+        <h2 class="story__title" id="ch-0" data-reveal>{first.title}</h2>
+        <div class="story__body prose">
+          {first.body.map((p) => <p>{p}</p>)}
+        </div>
+      </section>
+    )}
+
+    <Shot class="story__band" shot={a.woodShot} ratio="16 / 9" sizes="100vw" />
+
+    {others.map((ch, i) => (
+      <section class="story__chapter container" aria-labelledby={`ch-${i + 1}`}>
+        <h2 class="story__title" id={`ch-${i + 1}`} data-reveal>{ch.title}</h2>
+        <div class="story__body prose">
+          {ch.body.map((p) => <p>{p}</p>)}
+        </div>
+      </section>
+    ))}
+  </article>
+
+  <section class="section surface team" aria-labelledby="team-title">
+    <div class="container team__grid">
+      <h2 id="team-title" data-reveal>{a.team.title}</h2>
+      <ul role="list" class="team__list" data-reveal-group>
+        {a.team.people.map((p) => (
+          <li class="team__person" data-reveal>
+            <span class="team__name">{p.name}</span>
+            <span class="team__role">{p.role}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section suppliers" aria-labelledby="suppliers-title">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <h2 id="suppliers-title">{a.suppliers.title}</h2>
+        <p class="section-head__intro">{a.suppliers.intro}</p>
+      </header>
+      <div class="table-wrap">
+        <table class="suppliers__table">
+          <caption class="sr-only">{a.suppliers.title}: supplier, what they send and distance from the restaurant</caption>
+          <thead>
+            <tr><th scope="col">Supplier</th><th scope="col">What they send</th><th scope="col" class="num">Distance</th></tr>
+          </thead>
+          <tbody>
+            {a.suppliers.list.map((s) => (
+              <tr><th scope="row">{s.name}</th><td>{s.what}</td><td class="num tabular">{s.distance}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking-field" aria-labelledby="about-book">
+    <div class="container booking-field__inner">
+      <h2 class="booking-field__title" id="about-book">Taste it yourself</h2>
+      <div class="booking-field__body">
+        <p>{site.home.booking.body}</p>
+        <div class="booking-field__actions">
+          <a class="button button--on-field" href="/reservations/">{site.bookLabel}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

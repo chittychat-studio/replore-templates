@@ -1,0 +1,23 @@
+{
+  "slug": "clay-toyshop",
+  "title": "Tumble",
+  "category": "Toy shop",
+  "style": "Clay Style",
+  "family": "Crafted and organic",
+  "tags": [
+    "shop",
+    "ecommerce",
+    "toys",
+    "kids",
+    "3d",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, three.js 0.186.1, Motion 14.6.0 (no build step)",
+  "pages": [
+    "Home",
+    "Shop",
+    "404"
+  ],
+  "signature": "A matte clay ring stacker builds itself in a deep teal card: five rings drop onto the peg and squash, the stack sways toward the pointer and breaks out of the card edge; every toy image is rendered from the same three.js models"
+}

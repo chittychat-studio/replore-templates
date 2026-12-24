@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidepool, a case study: Remy Calder</title>
+<meta name="description" content="Tidepool: a browser level editor for a small game studio. Sample case study.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A0C0A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="fonts/silkscreen-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="case">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="masthead__inner shell">
+    <a class="wordmark" href="index.html" aria-label="Remy Calder, home"><span class="wordmark__px" aria-hidden="true"></span>REMY.CALDER</a>
+    <nav class="nav" aria-label="Main">
+      <ul role="list" class="nav__list" id="nav-list">
+        <li><a class="nav__link" href="index.html#levels">Levels</a></li>
+        <li><a class="nav__link" href="index.html#quests">Quests</a></li>
+        <li><a class="nav__link" href="index.html#side">Side quests</a></li>
+        <li><a class="nav__link nav__link--cta" href="index.html#save">Save point</a></li>
+      </ul>
+    </nav>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-list" data-menu><span class="sr-only">Menu</span><span class="menu-button__bars" aria-hidden="true"></span></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <header class="case-head shell">
+    <p class="case-head__n" data-rise>Level 1-1</p>
+    <h1 data-rise>Tidepool</h1>
+    <p data-rise>A level editor that runs in the browser, built for a four-person game studio whose artists were tired of installing tools. Sample case study.</p>
+    <dl class="case-meta" data-rise>
+      <div><dt>Year</dt><dd>2025</dd></div>
+      <div><dt>Role</dt><dd>Lead front-end</dd></div>
+      <div><dt>Team</dt><dd>Remy, one designer, two artists</dd></div>
+      <div><dt>Stack</dt><dd>TypeScript, Canvas, Web Workers</dd></div>
+    </dl>
+  </header>
+  <div class="shell case-body">
+    <nav class="toc" aria-label="On this page">
+      <ol role="list">
+        <li><a href="#brief">The brief</a></li>
+        <li><a href="#build">The build</a></li>
+        <li><a href="#hard">The hard part</a></li>
+        <li><a href="#after">Afterwards</a></li>
+      </ol>
+    </nav>
+    <article>
+      <section id="brief" aria-labelledby="h-brief">
+        <h2 id="h-brief" data-reveal>The brief</h2>
+        <p>The studio made levels in a desktop tool that only ran on one artist's machine. Every change went through her. They wanted something anyone could open in a browser tab, on the laptops they already had.</p>
+        <p>Three rules from the first call: painting tiles must never stutter, nothing is lost if the tab closes, and the files stay plain text so the game can read them.</p>
+      </section>
+      <section id="build" aria-labelledby="h-build">
+        <h2 id="h-build" data-reveal>The build</h2>
+        <p>The editor is a canvas with a palette on the left and the level grid on the right. The interface is plain HTML; only the grid is drawn by hand.</p>
+        <figure class="case-shot" data-reveal>
+          <canvas width="160" height="96" data-editor role="img" aria-label="Pixel mock-up of the Tidepool editor: a tile palette on the left, a grid of grass, water and path tiles on the right, a cursor moving across it"></canvas>
+          <figcaption>The editor, redrawn as pixel art for this page</figcaption>
+        </figure>
+        <ol class="steps" role="list">
+          <li>A tile palette that reads the studio's sprite sheets as they are.</li>
+          <li>A grid that only redraws the tiles that changed, on the next frame.</li>
+          <li>Autosave to the browser every few seconds, and a plain-text export for the game.</li>
+        </ol>
+      </section>
+      <section id="hard" aria-labelledby="h-hard">
+        <h2 id="h-hard" data-reveal>The hard part</h2>
+        <p>Flood fill on a big level froze the page for a moment on older laptops. Moving the fill into a Web Worker kept painting smooth: the worker works out the tiles, the page only draws them.</p>
+        <p>Undo was the other one. Every action records what it changed, not the whole level, so a long session still undoes instantly.</p>
+      </section>
+      <section id="after" aria-labelledby="h-after">
+        <h2 id="h-after" data-reveal>Afterwards</h2>
+        <p>All four people now edit levels, often at once on different rooms. The desktop tool was retired the month after launch.</p>
+        <p><a class="btn btn--solid" href="index.html#levels">Back to level select</a></p>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="shell footer__inner">
+    <p class="footer__name">REMY.CALDER<span class="blink" aria-hidden="true">_</span></p>
+    <ul role="list" class="footer__links"><li><a href="index.html#levels">Levels</a></li><li><a href="case.html">Case study</a></li><li><a href="index.html#quests">Quests</a></li><li><a href="mailto:remy@calder.example">Email</a></li></ul>
+    <p class="footer__note">Sample content: Remy Calder, the projects and companies are fictional. Every pixel drawn in code.</p>
+  </div>
+</footer>
+</body>
+</html>

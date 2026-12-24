@@ -1,0 +1,253 @@
+---
+/*
+  Talk page: one per session (breaks excluded), generated from sessions.ts. Title, the practical
+  facts and the calendar download in a sticky aside, the abstract and takeaways, who is
+  speaking, and more from the same track.
+*/
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import Portrait from "../../components/Portrait.astro";
+import { event } from "../../data/event";
+import type { DayNumber, Session } from "../../data/types";
+import {
+  dayLabel,
+  durationMin,
+  formatLabel,
+  programme,
+  roomName,
+  sessionEnd,
+  sessionStart,
+  speaker,
+  trackOf,
+} from "../../lib/content";
+
+export const getStaticPaths = (() => {
+  const all = programme();
+  return all.map((session, i) => ({
+    params: { slug: session.slug },
+    props: { session, prev: all[i - 1], next: all[i + 1] },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  session: Session;
+  prev?: Session;
+  next?: Session;
+}
+const { session: s, prev, next } = Astro.props;
+const track = trackOf(s.track);
+const people = s.speakers.map(speaker);
+const related = programme()
+  .filter((x) => x.track === s.track && x.slug !== s.slug)
+  .slice(0, 4);
+const room = roomName(s.room);
+const speakerLabel = s.format === "panel" ? "On the panel" : people.length > 1 ? "Speakers" : "Speaker";
+---
+<BaseLayout
+  title={s.title}
+  current="schedule"
+  description={`${formatLabel(s.format)} at ${event.fullName}${people.length ? ` by ${people.map((p) => p.name).join(", ")}` : ""}. ${s.abstract[0] ?? ""}`.slice(0, 300)}
+>
+  <article class="wrap talk">
+    <a class="back text-link" href={`/schedule/${s.day !== 1 ? `?day=${s.day}` : ""}`}>
+      Schedule
+    </a>
+
+    <header class="talk__head">
+      <div class="talk__chips">
+        <span class:list={["chip", { "chip--ink": s.format === "keynote" }]}>{formatLabel(s.format)}</span>
+        {track && <span class="chip">{track.name}</span>}
+        {s.level && <span class="chip chip--quiet">{s.level}</span>}
+      </div>
+      <h1 class="talk__title">{s.title}</h1>
+      {people.length > 0 && (
+        <p class="talk__by">
+          {people.map((p, i) => (
+            <Fragment>
+              {i > 0 && (i === people.length - 1 ? " and " : ", ")}
+              <a href={`/speakers/${p.slug}/`}>{p.name}</a>
+            </Fragment>
+          ))}
+          {s.format === "panel" && people[0] && <span class="muted"> (hosted by {people[0].name})</span>}
+        </p>
+      )}
+    </header>
+
+    <div class="talk__grid">
+      <aside class="talk__aside" aria-label="When and where">
+        <dl class="facts talk__facts">
+          <div><dt>Day</dt><dd>{dayLabel(s.day as DayNumber)}</dd></div>
+          <div>
+            <dt>Time, {event.timezoneLabel}</dt>
+            <dd class="tnum"><time datetime={sessionStart(s)}>{s.start}</time>&ndash;<time datetime={sessionEnd(s)}>{s.end}</time></dd>
+          </div>
+          <div><dt>Room</dt><dd>{room}</dd></div>
+          <div><dt>Length</dt><dd>{durationMin(s)} minutes</dd></div>
+          {s.seats && <div><dt>Seats</dt><dd>{s.seats}, booked with your ticket</dd></div>}
+        </dl>
+        <a class="button talk__ics" href={`/talks/${s.slug}.ics`} download={`${s.slug}.ics`}>
+          <Icon name="calendar" /> Add to calendar
+        </a>
+        {s.format === "workshop" && (
+          <a class="text-link" href="/tickets/">Workshop tickets</a>
+        )}
+      </aside>
+
+      <div class="talk__body">
+        <div class="talk__abstract">
+          {s.abstract.map((p, i) => <p class:list={{ "talk__first": i === 0 }}>{p}</p>)}
+        </div>
+
+        {s.bring && (
+          <section class="talk__block" aria-labelledby="bring">
+            <h2 id="bring" class="talk__subhead">Bring</h2>
+            <p>{s.bring}</p>
+          </section>
+        )}
+
+        {s.takeaways && s.takeaways.length > 0 && (
+          <section class="talk__block" aria-labelledby="takeaways">
+            <h2 id="takeaways" class="talk__subhead">You will leave with</h2>
+            <ul class="seat-list seat-list--accent" role="list">
+              {s.takeaways.map((t) => <li>{t}</li>)}
+            </ul>
+          </section>
+        )}
+
+        {people.length > 0 && (
+          <section class="talk__block" aria-labelledby="speakers">
+            <h2 id="speakers" class="talk__subhead">{speakerLabel}</h2>
+            <ul class="people" role="list">
+              {people.map((p) => (
+                <li class="person">
+                  <Portrait speaker={p} />
+                  <div class="person__text">
+                    <h3><a href={`/speakers/${p.slug}/`}>{p.name}</a></h3>
+                    <p class="muted">{p.role}, {p.company}</p>
+                    {people.length === 1 && <p class="person__bio">{p.bio[0]}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    </div>
+
+    {related.length > 0 && track && (
+      <section class="talk__related" aria-labelledby="related">
+        <h2 id="related" class="talk__subhead">More in {track.name}</h2>
+        <ul class="related" role="list">
+          {related.map((r) => (
+            <li>
+              <a href={`/talks/${r.slug}/`}>
+                <span class="related__when tnum">{dayLabel(r.day as DayNumber, { short: true })}, {r.start}</span>
+                <span class="related__title">{r.title}</span>
+                <span class="related__who">{r.speakers.map((x) => speaker(x).name).join(", ")}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <nav class="pager" aria-label="Previous and next session">
+      {prev ? (
+        <a class="pager__link" href={`/talks/${prev.slug}/`} rel="prev">
+          <span class="pager__dir">Earlier</span>
+          <span class="pager__title">{prev.title}</span>
+        </a>
+      ) : <span />}
+      {next && (
+        <a class="pager__link pager__link--next" href={`/talks/${next.slug}/`} rel="next">
+          <span class="pager__dir">Later</span>
+          <span class="pager__title">{next.title}</span>
+        </a>
+      )}
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .talk { padding-block: var(--space-l) var(--space-3xl); }
+  .back { color: var(--ink); }
+  .talk__head { display: grid; gap: var(--space-m); padding-block: var(--space-l) var(--space-xl); }
+  .talk__chips { display: flex; flex-wrap: wrap; gap: var(--space-3xs); }
+  .talk__title { font-size: var(--text-heading); max-width: 22ch; line-height: 0.98; }
+  .talk__by { font-size: var(--text-lead); font-weight: 600; }
+
+  .talk__grid { display: grid; gap: var(--space-xl); }
+  @media (min-width: 64em) {
+    .talk__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-2xl); align-items: start; }
+    .talk__aside { position: sticky; top: calc(var(--header-h) + var(--space-l)); }
+  }
+  .talk__aside {
+    display: grid;
+    gap: var(--space-m);
+    justify-items: start;
+    padding: var(--space-m);
+    background: var(--surface);
+  }
+  .talk__facts { width: 100%; }
+  .talk__ics { width: 100%; }
+
+  .talk__body { display: grid; gap: var(--space-xl); }
+  .talk__abstract { max-width: 62ch; }
+  .talk__first { font-size: var(--text-lead); line-height: 1.4; }
+  .talk__block { display: grid; gap: var(--space-s); max-width: 62ch; }
+  .talk__subhead {
+    font-family: var(--font-text);
+    font-stretch: 100%;
+    text-transform: none;
+    font-size: var(--text-lead);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .people { display: grid; gap: var(--space-m); }
+  .person {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: var(--space-m);
+    align-items: start;
+  }
+  .person__text { display: grid; gap: 0.3rem; }
+  .person h3 { font-size: var(--text-lead); }
+  .person h3 a { text-decoration: none; }
+  .person__bio { margin-top: var(--space-2xs); }
+
+  .talk__related { margin-top: var(--space-2xl); display: grid; gap: var(--space-m); }
+  .related { display: grid; gap: var(--space-2xs); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .related a {
+    display: grid;
+    gap: 0.35rem;
+    height: 100%;
+    padding: var(--space-m);
+    background: var(--surface);
+    text-decoration: none;
+    transition: background-color var(--dur-hover) var(--ease-out);
+  }
+  .related__when, .related__who { font-size: var(--text-small); color: var(--muted); }
+  .related__title { font-weight: 650; line-height: 1.3; }
+
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xs);
+    margin-top: var(--space-2xl);
+  }
+  .pager__link {
+    display: grid;
+    gap: 0.3rem;
+    padding: var(--space-m);
+    background: var(--surface);
+    text-decoration: none;
+    transition: background-color var(--dur-hover) var(--ease-out);
+  }
+  .pager__link--next { text-align: right; justify-items: end; grid-column: 2; }
+  .pager__dir { display: inline-flex; align-items: center; gap: 0.4em; font-size: var(--text-small); color: var(--muted); }
+  .pager__title { font-weight: 650; }
+  @media (hover: hover) and (pointer: fine) {
+    .related a:hover, .pager__link:hover { background: var(--surface-2); }
+  }
+</style>

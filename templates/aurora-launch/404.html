@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found: Sundial (sample)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Every Sundial spec, the day curve of colour temperature and brightness hour by hour, and what comes in the box. Sample launch page.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#12141A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},4500)}</script>
+<link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/sundial.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/render.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- The light fields behind every page: four layers (dawn blue, noon sage, golden amber, night clay) whose opacity
+     follows the lamp's hour. Fixed, behind everything, pointer-events none. -->
+<div class="sky" aria-hidden="true" data-sky>
+  <span class="field field--dawn"></span>
+  <span class="field field--noon"></span>
+  <span class="field field--gold"></span>
+  <span class="field field--night"></span>
+</div>
+
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="wordmark" href="index.html" aria-label="Sundial, home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 14 L14 4" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="14" r="3" style="fill:var(--lamp)"/></svg>Sundial</a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html#day">A day in light</a>
+      <a href="index.html#ideas">Ideas</a>
+      <a href="index.html#specs">Specs</a>
+      <a href="index.html#plan">Launch plan</a>
+      <a href="specs.html">Full specs</a>
+    </nav>
+    <p class="topbar__live mono" aria-live="off"><span class="dot" aria-hidden="true"></span><span data-now-clock>21:00</span> · <span data-now-k>2700</span>K</p>
+    <a class="btn btn--ghost topbar__cta" href="index.html#reserve">Reserve</a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="dark-room switch-off" data-dark-room aria-labelledby="lost-title">
+    <div class="wrap">
+      <svg class="lamp" viewBox="0 0 520 620" aria-hidden="true">
+        <defs>
+          <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lamp);stop-opacity:.75"/><stop offset="1" style="stop-color:var(--lamp);stop-opacity:0"/></linearGradient>
+          <radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--lamp);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--lamp);stop-opacity:0"/></radialGradient>
+        </defs>
+        <ellipse class="lamp__pool" cx="190" cy="560" rx="200" ry="34" fill="url(#pool)"/>
+        <path class="lamp__cone" d="M146 168 L196 168 L380 560 L-30 560 Z" fill="url(#cone)"/>
+        <path class="lamp__arm" d="M372 548 L372 250 C372 70, 172 40, 170 152"/>
+        <rect class="lamp__head" x="134" y="148" width="74" height="22" rx="11"/>
+        <rect class="lamp__glow" x="142" y="164" width="58" height="6" rx="3"/>
+        <ellipse class="lamp__base" cx="372" cy="556" rx="74" ry="12"/>
+      </svg>
+      <p class="sec-num mono">404 / Lights out</p>
+      <h1 id="lost-title">Nothing on this desk</h1>
+      <p class="lead">The page you wanted has moved or never existed. Switch the lamp on and head back.</p>
+      <div class="row">
+        <button class="btn btn--ghost" type="button" data-switch aria-pressed="false">Switch the lamp on</button>
+        <a class="btn btn--lamp" href="index.html">Back to Sundial</a>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

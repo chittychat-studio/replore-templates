@@ -1,0 +1,51 @@
+---
+/*
+  404: the one page where the number is the headline. Static hosts (Netlify, Cloudflare Pages,
+  Vercel, GitHub Pages) serve dist/404.html for unknown addresses automatically.
+*/
+import Base from "../layouts/Base.astro";
+import { notFound } from "../data/content";
+import { url } from "../data/paths";
+---
+<Base title={notFound.heading} description={notFound.text}>
+  <section class="lost" aria-labelledby="lost-title">
+    <div class="wrap lost__grid">
+      <p class="lost__code" aria-hidden="true">404</p>
+      <div class="lost__text">
+        <h1 id="lost-title" class="lost__title">{notFound.heading}</h1>
+        <p class="lead">{notFound.text}</p>
+        <ul class="lost__links" role="list">
+          {notFound.links.map((l, i) => (
+            <li>
+              <a class={i === 0 ? "button" : "arrow-link"} href={url(l.href)}>
+                {i === 0 ? l.label : <span>{l.label}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost { padding-block: var(--space-xl) var(--space-3xl); }
+  .lost__grid { display: grid; gap: var(--space-l) var(--grid-gap); align-items: end; }
+  .lost__code {
+    max-width: none;
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-stretch: var(--display-stretch);
+    font-size: min(var(--text-monument), 40vw);
+    line-height: 0.82;
+    color: var(--accent-text);
+    font-variant-numeric: lining-nums;
+  }
+  .lost__title { font-size: var(--text-heading); margin-bottom: var(--space-s); }
+  .lost__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-m); margin-top: var(--space-l); }
+  @media (min-width: 56em) {
+    .lost__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .lost__code { grid-column: 1 / span 7; }
+    .lost__text { grid-column: 8 / span 5; padding-bottom: var(--space-s); }
+  }
+</style>

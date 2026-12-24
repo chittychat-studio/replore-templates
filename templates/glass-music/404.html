@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track not found, Driftline (sample site)</title>
+<meta name="description" content="Driftline plays your own lossless library on phone and desktop: a player whose glass takes its light from the record, lyrics that keep time, gapless crossfade, a ten-band equaliser. Sample app built with the Driftline template.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0C0F12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF0EE" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("dl-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok")}</script>
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/lost.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="field" aria-hidden="true" data-field></div>
+
+<header class="top">
+  <div class="wrap top__row glass">
+    <a class="logo" href="index.html" aria-label="Driftline, home">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="14" r="3.2" fill="currentColor"/><path d="M5 18c4-1 6-6 9-6s5 5 9 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span>Driftline</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html#lyrics">Lyrics</a>
+      <a href="index.html#crossfade">Crossfade</a>
+      <a href="index.html#eq">Equaliser</a>
+      <a href="index.html#library">Library</a>
+      <a href="index.html#plans">Plans</a>
+      <a href="album.html">An album</a>
+    </nav>
+    <div class="top__end">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn--solid btn--small" href="index.html#get">Get Driftline</a>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="lost wrap" aria-labelledby="lost-title">
+    <div class="lost__card glass">
+      <svg class="lost__wave" viewBox="0 0 600 80" aria-hidden="true"><g data-lost></g></svg>
+      <p class="eyebrow">Error 404</p>
+      <h1 class="h2" id="lost-title">This track is <em>not in your library</em></h1>
+      <p class="lede">The page you asked for is missing, like the one song that never finished copying. Head back to the player, or open an album.</p>
+      <div class="actions actions--center"><a class="btn btn--solid" href="index.html">Back to the player</a><a class="btn btn--glass" href="album.html">Open an album</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <div class="foot__row glass">
+    <p><b>Driftline</b> is a sample app. Every artist, album, lyric and price on this site is sample content for the Driftline template.</p>
+    <nav aria-label="Footer"><a href="album.html">An album</a><a href="index.html#eq">Equaliser</a><a href="index.html#plans">Plans</a><a href="index.html#get">Download</a></nav>
+  </div>
+  <p class="foot__base">&copy; 2026 Driftline (sample). Built with the Driftline template by Cardzo.</p>
+</footer>
+</body>
+</html>

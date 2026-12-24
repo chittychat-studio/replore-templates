@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-palette="oblique" data-type="oblique">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oblique: a design and motion studio</title>
+<meta name="description" content="Oblique makes identities, title sequences, exhibitions and books for museums, publishers and theatres. Sample site built with the Oblique template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFE6DA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11211D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+
+  <!-- EDIT: hero copy lives in content.js (hero); the staircase is js/stair-scene.js -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <figure class="plate" id="plate">
+        <img class="plate__still" src="assets/img/stair-still-light.webp" width="1400" height="1280" alt="">
+        <img class="plate__still plate__still--dark" src="assets/img/stair-still-dark.webp" width="1400" height="1280" alt="">
+        <canvas class="plate__canvas" aria-hidden="true"></canvas>
+        <span class="tag tag--tl mono" data-text="hero.plate">Plate 01, plaster, no scale</span>
+        <span class="tag tag--br mono" aria-live="off"><span id="step-flight">Flight 01 of 04</span>, <span id="step-n">step 01 of 23</span></span>
+        <figcaption class="sr-only">An endless staircase of plaster blocks: four flights that climb all the way round and arrive back where they started. A small clay ball climbs it without ever reaching the top. Turning away from this one angle opens a gap in the stair.</figcaption>
+      </figure>
+      <div class="hero__copy" data-rise="kids">
+        <p class="kicker mono" data-text="hero.kicker">A design and motion studio</p>
+        <h1 id="hero-title" class="hero__title"><span class="hero__line" data-text="hero.titleA">We find the angle</span> <em class="hero__line" data-text="hero.titleB">where it works.</em></h1>
+        <p class="hero__body" data-text="hero.body">Oblique is a studio of nine making identities, title sequences, exhibitions and books for museums, publishers and theatres.</p>
+        <div class="hero__links">
+          <a class="go mono" href="#work">See the work</a>
+          <a class="go mono" href="#brief">Send a brief</a>
+        </div>
+        <p class="hero__note small">Scroll and the plate turns: from any other angle the stair stops working.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: statement (content.js statement) -->
+  <section class="band statement" aria-label="What we do">
+    <div class="container statement__inner">
+      <p class="kicker mono kicker--band" data-text="statement.label">On displacement</p>
+      <p class="statement__text">
+        <span data-text="statement.a">We make ordinary things</span>
+        <span class="inset inset--a" aria-hidden="true"><img src="assets/img/inline-step.webp" width="400" height="300" alt="" loading="lazy"></span>
+        <span data-text="statement.b">feel strange, and strange things feel</span>
+        <span class="inset inset--b" aria-hidden="true"><img src="assets/img/inline-vault.webp" width="400" height="300" alt="" loading="lazy"></span>
+        <em data-text="statement.after">inevitable.</em>
+      </p>
+      <p class="statement__foot mono" data-text="statement.foot"></p>
+    </div>
+  </section>
+
+  <!-- EDIT: selected work (content.js projects) -->
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="work__pin">
+      <div class="container work__head" data-rise="kids">
+        <div>
+          <p class="kicker mono">Selected work, 2023 to 2025</p>
+          <h2 id="work-title" class="h2">A colonnade of <em>five rooms</em></h2>
+        </div>
+        <div class="chips" role="group" aria-label="Filter the work" data-filters></div>
+      </div>
+      <div class="colonnade" data-colonnade>
+        <ol class="colonnade__track" data-track></ol>
+      </div>
+      <div class="container work__foot">
+        <p class="mono small" data-count></p>
+        <div class="work__bar" aria-hidden="true"><span data-bar></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: disciplines (content.js disciplines) -->
+  <section class="band disciplines" aria-labelledby="disc-title">
+    <div class="container">
+      <div class="disc__head" data-rise="kids">
+        <p class="kicker mono kicker--band">What we make</p>
+        <h2 id="disc-title" class="h2">Disciplines and <em>delivery</em></h2>
+      </div>
+      <ol class="disc" data-disciplines></ol>
+    </div>
+  </section>
+
+  <!-- EDIT: process (content.js flights); the drawing is the hero stair, drawn flat -->
+  <section class="process" id="process" aria-labelledby="process-title">
+    <div class="container process__grid">
+      <div class="process__sticky">
+        <p class="kicker mono">How we work</p>
+        <h2 id="process-title" class="h2">The four <em>flights</em></h2>
+        <p class="process__lead">Fourteen weeks, four flights. Every project climbs the same stair, and arrives somewhere it could not have started.</p>
+        <svg class="stairmap" data-stairmap viewBox="0 0 600 420" role="img" aria-label="The studio's four-stage process drawn as the four flights of the hero staircase"></svg>
+      </div>
+      <ol class="flights" data-flights></ol>
+    </div>
+  </section>
+
+  <!-- EDIT: studio (content.js studio) -->
+  <section class="studio" id="studio" aria-labelledby="studio-title">
+    <div class="container">
+      <div class="studio__head" data-rise="kids">
+        <div>
+          <p class="kicker mono">Visit</p>
+          <h2 id="studio-title" class="h2">The studio, <em>and the room</em></h2>
+        </div>
+        <p class="mono small studio__coords">Kiln Yard, Harbour Quarter</p>
+      </div>
+      <figure class="studio__photo" data-parallax>
+        <img src="assets/img/studio-room.webp" width="1600" height="800" alt="A bright round white room with deep arched windows and a cobbled floor" loading="lazy">
+        <figcaption class="tag tag--bl mono" data-text="studio.caption">Plate 08, the studio at 09:30</figcaption>
+      </figure>
+      <div class="facts" data-facts></div>
+    </div>
+  </section>
+
+  <!-- EDIT: brief form (content.js brief). The form posts nowhere until you set its action (README). -->
+  <section class="band brief" id="brief" aria-labelledby="brief-title">
+    <div class="container brief__grid">
+      <div class="brief__intro" data-rise="kids">
+        <p class="kicker mono kicker--band">Start a project</p>
+        <h2 id="brief-title" class="h2">Send us <em>a brief</em></h2>
+        <p>Tell us what you are making and when it opens. We answer every brief within three working days, including the ones we cannot take on.</p>
+      </div>
+      <form class="form" id="brief-form" novalidate>
+        <div class="form__row">
+          <label class="fld"><span class="fld__label mono">Name</span><input class="fld__input" name="name" autocomplete="name" required><span class="fld__err" data-err="name">Tell us who you are.</span></label>
+          <label class="fld"><span class="fld__label mono">Email</span><input class="fld__input" name="email" type="email" autocomplete="email" required><span class="fld__err" data-err="email">We need an email address to reply to.</span></label>
+        </div>
+        <fieldset class="fld fld--set">
+          <legend class="fld__label mono">What is it</legend>
+          <div class="pick" data-types></div>
+          <span class="fld__err" data-err="type">Pick at least one.</span>
+        </fieldset>
+        <div class="form__row">
+          <fieldset class="fld fld--set">
+            <legend class="fld__label mono">Budget, in your currency</legend>
+            <div class="pick pick--tiles" data-budgets></div>
+          </fieldset>
+          <label class="fld"><span class="fld__label mono">When</span><select class="fld__input" name="timeline" data-timelines></select></label>
+        </div>
+        <label class="fld"><span class="fld__label mono">The brief</span><textarea class="fld__input" name="message" rows="4" required minlength="20" placeholder="What it is, who it is for, where it will live."></textarea><span class="fld__err" data-err="message">A few sentences, please (20 characters or more).</span></label>
+        <div class="form__end">
+          <button class="send mono" type="submit" data-press><span class="send__label">Send the brief</span></button>
+          <p class="form__status small" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot" id="footer"></footer>
+</body>
+</html>

@@ -1,0 +1,69 @@
+/* theme.css: Saddleback fonts and colour roles. Dawn (light) and dusk (dark).
+   Original work for Cardzo. MIT licence. */
+@font-face { font-family: "Funnel Display"; src: url("../assets/fonts/funnel-display-latin-wght-normal.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: "Funnel Sans"; src: url("../assets/fonts/funnel-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Mono"; src: url("../assets/fonts/atkinson-hyperlegible-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+
+:root {
+  --font-display: "Funnel Display", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Funnel Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --display-weight: 600;
+  --heading-weight: 600;
+  --display-tracking: -0.035em;
+  --heading-tracking: -0.025em;
+  --radius-pane: 24px;
+  --radius-pill: 999px;
+
+  --apricot: #F2A66B;
+  --apricot-ink: #2B1405;
+  --glacier: #9EC3D6;
+  --slate: #1E2B33;
+
+  /* dawn */
+  --bg: #E7EDF0;
+  --ink: #0F1A21;
+  --muted: rgba(15, 26, 33, .68);
+  --line: rgba(15, 26, 33, .12);
+  --pane: rgba(255, 255, 255, .42);
+  --pane-2: rgba(255, 255, 255, .62);
+  --edge: rgba(255, 255, 255, .9);
+  --pane-shadow: 0 24px 60px -30px rgba(30, 43, 51, .45);
+  --solid: rgba(240, 244, 246, .94);
+  --veil: rgba(231, 237, 240, .32);
+  --hero-fade: #E7EDF0;
+  --taken: rgba(15, 26, 33, .16);
+  --ok: #1D7A55;
+  --warn: #8A5300;
+  --trail: #0F1A21;
+  --focus: #0F1A21;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0D1419;
+  --ink: #EDF3F5;
+  --muted: rgba(237, 243, 245, .7);
+  --line: rgba(237, 243, 245, .14);
+  --pane: rgba(22, 36, 45, .46);
+  --pane-2: rgba(40, 58, 70, .6);
+  --edge: rgba(255, 255, 255, .22);
+  --pane-shadow: 0 28px 70px -30px rgba(0, 0, 0, .7);
+  --solid: rgba(17, 27, 34, .94);
+  --veil: rgba(13, 20, 25, .4);
+  --hero-fade: #0D1419;
+  --taken: rgba(237, 243, 245, .16);
+  --ok: #6FE0AE;
+  --warn: #FFC27D;
+  --trail: #EDF3F5;
+  --focus: #EDF3F5;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1419; --ink: #EDF3F5; --muted: rgba(237, 243, 245, .7); --line: rgba(237, 243, 245, .14);
+    --pane: rgba(22, 36, 45, .46); --pane-2: rgba(40, 58, 70, .6); --edge: rgba(255, 255, 255, .22);
+    --pane-shadow: 0 28px 70px -30px rgba(0, 0, 0, .7); --solid: rgba(17, 27, 34, .94); --veil: rgba(13, 20, 25, .4);
+    --hero-fade: #0D1419; --taken: rgba(237, 243, 245, .16); --ok: #6FE0AE; --warn: #FFC27D; --trail: #EDF3F5; --focus: #EDF3F5;
+    color-scheme: dark;
+  }
+}

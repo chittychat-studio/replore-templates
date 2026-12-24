@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" data-palette="salthours" data-type="salthours">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salt Hours: the second album by Mira Vale</title>
+<meta name="description" content="Salt Hours, the second album by Mira Vale: listen to sketches of the ten tracks, pre-order the vinyl in three editions and see the spring tour. Sample site built with the Salt Hours template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3EDE4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12173A" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead masthead--over" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+
+  <!-- EDIT: hero (the scene itself is js/record-scene.js; the photographs are assets/img/hero-*.webp) -->
+  <section class="hero" id="album" aria-labelledby="hero-title">
+    <figure class="flat" id="flat">
+      <img class="flat__photo flat__photo--day" src="assets/img/hero-dusk.webp" width="1280" height="881" alt="" fetchpriority="high">
+      <img class="flat__photo flat__photo--night" src="assets/img/hero-night.webp" width="1280" height="720" alt="">
+      <canvas class="flat__canvas" aria-hidden="true"></canvas>
+      <figcaption class="sr-only">A giant record stands on its edge in an empty salt flat where the sun goes down, lit only at its rim and throwing a long shadow across the salt. At night it stands half sunk in a still salt lake under the Milky Way, and the water completes its circle.</figcaption>
+    </figure>
+    <h1 id="hero-title" class="hero__title">
+      <span class="hero__w hero__w--l">Salt</span>
+      <span class="hero__w hero__w--r">Hours</span>
+    </h1>
+    <div class="hero__foot">
+      <p class="mono hero__by">Mira Vale<br>The second album</p>
+      <button type="button" class="hero__play" id="hero-play" data-press aria-pressed="false"><span class="hero__icon" aria-hidden="true"></span><span class="hero__label">Listen to the first single</span></button>
+      <p class="mono hero__date">Out 13 March<br>Quiet Field Records</p>
+    </div>
+  </section>
+
+  <!-- EDIT: statement -->
+  <section class="section statement" aria-label="About the album">
+    <div class="container">
+      <p class="mono kicker">01, the record</p>
+      <p class="statement__text" data-rise>Ten songs written on a salt flat where nothing moves for days, and then the light changes everything at once. A record about waiting for the sun to go down, and finding that it never quite does.</p>
+      <p class="mono statement__meta">Side A, 21 min. Side B, 23 min. Recorded in one winter.</p>
+    </div>
+  </section>
+
+  <!-- EDIT: tracks (from content.js tracks) -->
+  <section class="tracks" id="tracks" aria-labelledby="tracks-title">
+    <div class="container section">
+      <div class="tracks__head">
+        <p class="mono kicker">02, the songs</p>
+        <h2 id="tracks-title">Ten tracks, two sides</h2>
+        <p class="mono tracks__hint">Press a title to hear a twenty-second sketch. The sky changes with each one.</p>
+      </div>
+      <div class="tracks__cols" id="track-list"></div>
+      <p class="mono tracks__now" id="now" aria-live="polite">Nothing playing.</p>
+    </div>
+  </section>
+
+  <!-- EDIT: vinyl editions (from content.js editions) -->
+  <section class="section vinyl" id="vinyl" aria-labelledby="vinyl-title">
+    <div class="container vinyl__grid">
+      <figure class="sleeve" data-ed="black">
+        <div class="sleeve__stage">
+          <div class="sleeve__disc" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <defs>
+                <filter id="marble" x="0" y="0" width="100%" height="100%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="7"/>
+                  <feColorMatrix type="matrix" values="0 0 0 0 0.79  0 0 0 0 0.44  0 0 0 0 0.35  0 0 0 2.4 -1.05"/>
+                  <feComposite in2="SourceGraphic" operator="in"/>
+                </filter>
+                <clipPath id="disc-clip"><circle cx="100" cy="100" r="99"/></clipPath>
+              </defs>
+              <circle cx="100" cy="100" r="99" class="disc__vinyl"/>
+              <g clip-path="url(#disc-clip)" class="disc__marble"><rect width="200" height="200" fill="#E2C79F" filter="url(#marble)"/></g>
+              <g class="disc__grooves"><circle cx="100" cy="100" r="93"/><circle cx="100" cy="100" r="86"/><circle cx="100" cy="100" r="78"/><circle cx="100" cy="100" r="69"/><circle cx="100" cy="100" r="59"/><circle cx="100" cy="100" r="48"/></g>
+              <circle cx="100" cy="100" r="33" class="disc__label"/>
+              <text x="100" y="94" text-anchor="middle" class="disc__t">Salt Hours</text>
+              <text x="100" y="117" text-anchor="middle" class="disc__m">MIRA VALE</text>
+              <circle cx="100" cy="100" r="2.6" class="disc__hole"/>
+            </svg>
+          </div>
+          <div class="sleeve__front">
+            <img src="assets/img/sleeve.webp" width="900" height="900" loading="lazy" alt="The sleeve: an empty salt flat at dusk under pink clouds">
+            <span class="sleeve__title">Salt Hours</span>
+            <span class="mono sleeve__name">Mira Vale</span>
+          </div>
+        </div>
+        <figcaption class="mono">The sleeve, front, and the record in the colour you pick.</figcaption>
+      </figure>
+      <div class="editions">
+        <p class="mono kicker">03, on vinyl</p>
+        <h2 id="vinyl-title">Three colours of salt</h2>
+        <p class="muted">Pressed once, shipped the week of release. Prices are sample prices.</p>
+        <form class="editions__form" id="pre-order">
+          <fieldset>
+            <legend class="sr-only">Choose an edition</legend>
+            <div id="edition-list"></div>
+          </fieldset>
+          <div class="editions__buy">
+            <p class="editions__total" id="ed-total" aria-live="polite"></p>
+            <button class="button" type="submit" data-press>Pre-order</button>
+          </div>
+          <p class="mono editions__msg" id="ed-msg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: liner notes teaser -->
+  <section class="notes-teaser" aria-labelledby="notes-title">
+    <figure class="notes-teaser__photo">
+      <img src="assets/img/lake.webp" width="1280" height="548" loading="lazy" alt="A still salt lake at dusk, the mountains and their reflection meeting at the water line">
+      <figcaption class="mono">The lake where track nine was recorded, at six in the evening.</figcaption>
+    </figure>
+    <div class="notes-teaser__text">
+      <p class="mono kicker">04, liner notes</p>
+      <h2 id="notes-title">Recorded where the ground is a mirror</h2>
+      <p>Four of us, a borrowed van and one microphone left running at the edge of the lake. When the wind dropped you could hear the salt crack as it cooled. Some of that is on the record.</p>
+      <a class="link-slide notes-teaser__go" href="notes.html">Read the liner notes, track by track</a>
+    </div>
+  </section>
+
+  <!-- EDIT: tour (from content.js tour) -->
+  <section class="section tour" id="tour" aria-labelledby="tour-title">
+    <div class="container">
+      <div class="tour__head">
+        <p class="mono kicker">05, live</p>
+        <h2 id="tour-title">Spring, eight rooms</h2>
+        <p class="mono">Seated shows in small rooms, the album played in order.</p>
+      </div>
+      <table class="dates">
+        <caption class="sr-only">Tour dates</caption>
+        <thead><tr><th scope="col">Date</th><th scope="col">City</th><th scope="col">Venue</th><th scope="col"><span class="sr-only">Tickets</span></th></tr></thead>
+        <tbody id="dates"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- EDIT: lyric band -->
+  <section class="lyric" aria-label="A line from the album">
+    <img src="assets/img/mist.webp" width="1280" height="537" loading="lazy" alt="">
+    <blockquote class="lyric__q"><p>I left the hours out in the salt to dry.</p><footer class="mono">Salt Hours, track one</footer></blockquote>
+  </section>
+
+  <!-- EDIT: mailing list -->
+  <section class="section letter" id="letter" aria-labelledby="letter-title">
+    <div class="container letter__grid">
+      <div>
+        <p class="mono kicker">06, letters</p>
+        <h2 id="letter-title">One letter when the record ships, and nothing else</h2>
+      </div>
+      <form class="letter__form" id="letter-form" novalidate>
+        <label class="mono" for="letter-email">Email address</label>
+        <div class="letter__row">
+          <input class="input" id="letter-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <button class="button" type="submit" data-press>Join</button>
+        </div>
+        <p class="mono letter__msg" id="letter-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

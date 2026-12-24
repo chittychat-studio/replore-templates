@@ -1,0 +1,25 @@
+/*
+  Type pairing: okapi (template-local). Lexend for display and text: wide, open letters designed
+  for easy reading, set heavy and tight for headlines. SIL Open Font License 1.1 (fonts/LICENSE-lexend.txt).
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+@font-face {
+  font-family: "Lexend";
+  src: url("../fonts/lexend-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+[data-type="okapi"] {
+  --font-display: "Lexend", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-text: "Lexend", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.045em;
+  --display-leading: 1;
+  --heading-weight: 650;
+  --heading-tracking: -0.035em;
+  --text-weight: 380;
+  --strong-weight: 600;
+  --text-display: clamp(2.6rem, 1.2rem + 4.6vw, 5.25rem);
+  --text-heading: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+}

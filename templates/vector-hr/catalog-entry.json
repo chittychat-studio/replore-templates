@@ -1,0 +1,24 @@
+{
+  "slug": "vector-hr",
+  "title": "Teamhouse",
+  "category": "HR SaaS",
+  "style": "Vector Art",
+  "family": "Crafted and organic",
+  "tags": [
+    "hr",
+    "saas",
+    "onboarding",
+    "payroll",
+    "time off",
+    "illustration",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Sample checklist",
+    "404"
+  ],
+  "signature": "A small office drawn as a cut-away doll's house: the new hire walks in, the empty Monday desk fills with a laptop, badge, mug and plant, the checklist ticks itself, and the roof lifts as you scroll; then a pinned first thirty days where a desk fills day by day"
+}

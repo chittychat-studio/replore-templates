@@ -1,0 +1,38 @@
+/* theme.css: Aubade fonts and colour roles. Porcelain by day, graphite by night; one ice cyan for anything that is
+   on, lamp amber only for light. Original work for Cardzo. MIT licence. */
+@font-face { font-family: "Tektur"; src: url("../assets/fonts/tektur-latin-wdth-normal.woff2") format("woff2"); font-weight: 400 900; font-stretch: 75% 125%; font-display: swap; }
+@font-face { font-family: "Red Hat Text"; src: url("../assets/fonts/red-hat-text-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("../assets/fonts/geist-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("../assets/fonts/geist-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  --font-display: "Tektur", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Red Hat Text", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --cyan: #2EC5E8;
+  --amber: #FFB25B;
+
+  --bg: #EEF1F2;
+  --panel: #F7F9F9;
+  --ink: #15191C;
+  --muted: #5B666C;
+  --line: #C9D0D3;
+  --line-2: #DDE3E6;
+  --cyan-ink: #0A6E86;
+  --on-bg: rgba(46, 197, 232, .12);
+  --shadow: 0 20px 50px -30px rgba(21, 25, 28, .35);
+  --focus: #0A6E86;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0C0F11; --panel: #12171A; --ink: #E6ECEE; --muted: #8E9AA0; --line: #263036; --line-2: #1A2125;
+  --cyan-ink: #7FE0F5; --on-bg: rgba(46, 197, 232, .14); --shadow: 0 24px 60px -30px rgba(0, 0, 0, .8); --focus: #7FE0F5;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C0F11; --panel: #12171A; --ink: #E6ECEE; --muted: #8E9AA0; --line: #263036; --line-2: #1A2125;
+    --cyan-ink: #7FE0F5; --on-bg: rgba(46, 197, 232, .14); --shadow: 0 24px 60px -30px rgba(0, 0, 0, .8); --focus: #7FE0F5;
+    color-scheme: dark;
+  }
+}

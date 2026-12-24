@@ -1,0 +1,30 @@
+{
+  "slug": "relay-devtool",
+  "title": "Relay",
+  "category": "Developer tool / API",
+  "style": "Swiss Design",
+  "family": "Clean and structured",
+  "tags": [
+    "developer tool",
+    "api",
+    "saas",
+    "docs",
+    "pricing",
+    "changelog",
+    "status page",
+    "dashboard",
+    "light and dark",
+    "three.js"
+  ],
+  "stack": "Astro 5, TypeScript, plain CSS, Motion, anime.js, three.js",
+  "pages": [
+    "Home",
+    "Docs overview",
+    "Doc page",
+    "Pricing",
+    "Changelog",
+    "Status",
+    "404"
+  ],
+  "signature": "A relay field of dots on slow swells under a live console: each terminal line crosses as a packet, and failed deliveries wait and pulse at the relay until retried"
+}

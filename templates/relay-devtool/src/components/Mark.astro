@@ -1,0 +1,11 @@
+---
+/* Mark: Tern's symbol. Two event dots and one held packet, as in the hero field. */
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <rect width="32" height="32" rx="6" fill="var(--ink)" />
+  <circle cx="9" cy="20" r="2.4" fill="var(--bg)" />
+  <circle cx="16" cy="14" r="2.4" fill="var(--bg)" />
+  <circle cx="23" cy="20" r="3.6" fill="var(--accent)" />
+</svg>

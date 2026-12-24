@@ -1,0 +1,109 @@
+---
+/*
+  Advisories: every advisory, newest first, with a severity filter. The filter keeps its state
+  in the URL (?level=high) so a filtered list can be shared. An empty state shows when a
+  level has none. Without script, the filter is hidden and every advisory shows.
+*/
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AdvisoryList from "../../components/AdvisoryList.astro";
+import { advisories, advisoriesPage, severityLabel } from "../../content";
+
+const items = [...advisories].sort((a, b) => b.date.localeCompare(a.date));
+const levels = ["all", "critical", "high", "medium"] as const;
+const count = (l: (typeof levels)[number]) => (l === "all" ? items.length : items.filter((a) => a.severity === l).length);
+---
+<BaseLayout title="Advisories" description={advisoriesPage.intro} current="advisories">
+  <header class="page-head shell">
+    <h1>{advisoriesPage.title}</h1>
+    <p class="page-intro">{advisoriesPage.intro}</p>
+  </header>
+
+  <section class="band band--tight list-band" aria-label="All advisories" data-advisories>
+    <div class="shell">
+      <div class="filter js-only" role="group" aria-label="Filter by severity">
+        {levels.map((l) => (
+          <button type="button" data-level={l} aria-pressed={l === "all" ? "true" : "false"}>
+            {l === "all" ? "All" : severityLabel[l]}
+            <span class="filter__count">{count(l)}</span>
+          </button>
+        ))}
+      </div>
+      <p class="sr-only" aria-live="polite" data-filter-status></p>
+      <AdvisoryList items={items} detail />
+      <div class="empty" data-empty hidden>
+        <span class="empty__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <p>{advisoriesPage.empty}</p>
+        <button type="button" class="button button--quiet" data-level-reset>Show all advisories</button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-advisories]");
+  if (root) {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-level]"));
+    const rows = Array.from(root.querySelectorAll<HTMLElement>("[data-severity]"));
+    const empty = root.querySelector<HTMLElement>("[data-empty]")!;
+    const status = root.querySelector<HTMLElement>("[data-filter-status]")!;
+    const valid = ["all", "critical", "high", "medium"];
+
+    const apply = (level: string, push = true) => {
+      const l = valid.includes(level) ? level : "all";
+      let shown = 0;
+      rows.forEach((r) => {
+        const on = l === "all" || r.dataset.severity === l;
+        r.hidden = !on;
+        if (on) shown += 1;
+      });
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.level === l)));
+      empty.hidden = shown > 0;
+      status.textContent = `${shown} ${shown === 1 ? "advisory" : "advisories"} shown.`;
+      if (push) {
+        const url = new URL(location.href);
+        if (l === "all") url.searchParams.delete("level"); else url.searchParams.set("level", l);
+        history.replaceState(null, "", url);
+      }
+    };
+
+    buttons.forEach((b) => b.addEventListener("click", () => apply(b.dataset.level ?? "all")));
+    root.querySelector("[data-level-reset]")?.addEventListener("click", () => {
+      apply("all");
+      buttons[0]?.focus();
+    });
+    apply(new URLSearchParams(location.search).get("level") ?? "all", false);
+  }
+</script>
+
+<style>
+  .list-band { padding-top: 0; }
+  .filter { display: flex; flex-wrap: wrap; gap: var(--space-3xs); margin-bottom: var(--space-l); }
+  .filter button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: 2.75rem;
+    padding: 0.5em 1em;
+    border: 0;
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: var(--strong-weight);
+    transition: background-color var(--dur-hover) ease, color var(--dur-hover) ease, transform var(--dur-press) var(--ease-out);
+  }
+  .filter button:active { transform: scale(0.97); }
+  .filter button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .filter__count { font-weight: 400; opacity: 0.75; font-variant-numeric: tabular-nums; }
+  @media (hover: hover) and (pointer: fine) {
+    .filter button[aria-pressed="false"]:hover { background: var(--surface-2); }
+  }
+  .empty {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-s);
+    padding: var(--space-xl) var(--space-l);
+    background: var(--surface);
+  }
+  .empty p { font-size: var(--text-lead); max-width: 30ch; }
+  .empty__dots { display: flex; gap: 0.35rem; }
+  .empty__dots i { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--accent); }
+</style>

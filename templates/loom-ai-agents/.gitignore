@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+
+# next.js build output
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# env files (keep .env.example if you add one)
+.env
+.env.*
+!.env.example
+
+# deploy tool state
+.vercel
+.netlify
+.open-next
+.wrangler
+
+# logs and OS files
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+.next-demo/

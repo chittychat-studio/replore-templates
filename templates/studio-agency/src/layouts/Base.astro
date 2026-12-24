@@ -1,0 +1,59 @@
+---
+/*
+  Base: the document every page shares. Theme and type attributes, fonts, meta, header, footer
+  and the site-wide script (theme toggle, reveals, split headings, menu, page hand-offs).
+*/
+import "../styles/theme.css";
+import archivoUrl from "../engine/fonts/archivo-latin-standard-normal.woff2?url";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/content";
+import { url } from "../data/paths";
+
+interface Props {
+  /** Page title; the studio name is added after it. Leave out on the home page. */
+  title?: string;
+  description?: string;
+  /** Extra class on <main>, for page-level layout. */
+  mainClass?: string;
+}
+
+const { title, description = site.description, mainClass } = Astro.props;
+const fullTitle = title ? `${title}, ${site.name}` : site.title;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+// Applies a remembered light or dark choice before first paint, and marks script as running.
+const boot = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");`;
+---
+<!doctype html>
+<html lang={site.lang} data-palette={site.palette} data-type={site.type}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline set:html={boot} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
+    <link rel="preload" href={archivoUrl} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#EDEFEA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B100D" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {site.ogImage && <meta property="og:image" content={site.ogImage} />}
+    <meta name="twitter:card" content={site.ogImage ? "summary_large_image" : "summary"} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1" class={mainClass}>
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>

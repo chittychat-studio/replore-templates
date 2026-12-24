@@ -1,0 +1,184 @@
+---
+import Base from "../layouts/Base.astro";
+import FireStatus from "../components/FireStatus.astro";
+import { site } from "../content";
+import { toMinutes, fromMinutes, guests } from "../lib/format";
+
+const r = site.reservations;
+const c = site.contact;
+
+// Every slot the restaurant ever offers, grouped by service, with the days it runs.
+// The script narrows this to the chosen date; without script all of them stay selectable.
+type Slot = { time: string; days: number[] };
+const groups = new Map<string, Slot[]>();
+for (const d of site.hours) {
+  for (const s of d.services) {
+    const list = groups.get(s.name) ?? [];
+    for (let t = toMinutes(s.opens); t <= toMinutes(s.lastSeating); t += r.slotMinutes) {
+      const time = fromMinutes(t);
+      const found = list.find((x) => x.time === time);
+      if (found) found.days.push(d.day);
+      else list.push({ time, days: [d.day] });
+    }
+    groups.set(s.name, list);
+  }
+}
+const slotGroups = Array.from(groups.entries()).map(([name, slots]) => ({
+  name,
+  slots: slots.sort((a, b) => toMinutes(a.time) - toMinutes(b.time)),
+}));
+const openDays = site.hours.filter((d) => d.services.length).map((d) => d.day);
+const closedNames = site.hours.filter((d) => !d.services.length).map((d) => d.name);
+const party = Array.from({ length: r.maxParty }, (_, i) => i + 1);
+const config = JSON.stringify({
+  tz: site.timeZone,
+  openDays,
+  windowDays: r.bookingWindowDays,
+  hours: site.hours,
+  closedNames,
+});
+---
+<Base title={r.title} description={r.intro}>
+  <div class="page-head container">
+    <h1 class="page-title" data-split="lines">{r.title}</h1>
+    <p class="page-lead">{r.intro}</p>
+  </div>
+
+  <div class="container booking-layout">
+    <div class="booking-main">
+      <form
+        class="form"
+        novalidate
+        data-booking-form
+        data-endpoint={r.endpoint}
+        data-mailto={c.bookingsEmail}
+        data-config={config}
+        data-msg-failed={`We could not send your booking. Check your connection and try again, or call us on ${c.phone}.`}
+        action={r.endpoint || `mailto:${c.bookingsEmail}`}
+        method="post"
+        enctype={r.endpoint ? undefined : "text/plain"}
+      >
+        <div class="form-errors" data-form-errors tabindex="-1" hidden role="alert">
+          <h2 class="form-errors__title">Check these before we hold your table</h2>
+          <ul role="list"></ul>
+        </div>
+
+        <div class="form-row form-row--2">
+          <div class="form-field" data-field>
+            <label class="field__label" for="b-date">Date</label>
+            <p class="field__hint" id="b-date-hint">Up to {r.bookingWindowDays} days ahead. Closed {closedNames.join(" and ")}.</p>
+            <input class="input" id="b-date" name="date" type="date" required
+              data-msg-required="Choose a date"
+              aria-describedby="b-date-hint b-date-error" />
+            <p class="field__error" id="b-date-error" data-error hidden></p>
+          </div>
+          <div class="form-field" data-field>
+            <label class="field__label" for="b-party">Party size</label>
+            <p class="field__hint" id="b-party-hint">{r.largeGroupNote} <a href="/private-dining/">{r.largeGroupLink}</a></p>
+            <select class="input select" id="b-party" name="party" required data-msg-required="Choose how many guests" aria-describedby="b-party-hint b-party-error">
+              <option value="">Choose</option>
+              {party.map((n) => <option value={String(n)} selected={n === 2}>{guests(n, site.locale)}</option>)}
+            </select>
+            <p class="field__error" id="b-party-error" data-error hidden></p>
+          </div>
+        </div>
+
+        <fieldset class="form-field slots" data-field data-group="time" data-required data-msg-required="Choose a time">
+          <legend class="field__label">Time</legend>
+          <p class="field__hint" data-slots-hint>Choose a date to see the times we have.</p>
+          {slotGroups.map((g) => (
+            <div class="slots__group" data-slot-group>
+              <p class="slots__name">{g.name}</p>
+              <div class="slots__list">
+                {g.slots.map((s) => (
+                  <label class="slot" data-slot data-days={s.days.join(" ")} data-time={s.time}>
+                    <input type="radio" name="time" value={s.time} id={`b-time-${s.time.replace(":", "")}`} aria-describedby="b-time-error" />
+                    <span class="tabular">{s.time}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          ))}
+          <p class="slots__none" data-slots-none hidden>No tables left to book online for this day. Choose another date, or walk in for the fire counter.</p>
+          <p class="field__error" id="b-time-error" data-error hidden></p>
+        </fieldset>
+
+        <div class="form-row form-row--2">
+          <div class="form-field" data-field>
+            <label class="field__label" for="b-name">Name</label>
+            <input class="input" id="b-name" name="name" type="text" autocomplete="name" required maxlength="80"
+              data-msg-required="Enter the name for the booking" aria-describedby="b-name-error" />
+            <p class="field__error" id="b-name-error" data-error hidden></p>
+          </div>
+          <div class="form-field" data-field>
+            <label class="field__label" for="b-email">Email</label>
+            <input class="input" id="b-email" name="email" type="email" autocomplete="email" required maxlength="254"
+              data-msg-required="Enter your email so we can confirm"
+              data-msg-email="Enter an email address like name@example.com" aria-describedby="b-email-error" />
+            <p class="field__error" id="b-email-error" data-error hidden></p>
+          </div>
+        </div>
+
+        <div class="form-field" data-field>
+          <label class="field__label" for="b-phone">Phone <span class="field__optional">(optional)</span></label>
+          <p class="field__hint" id="b-phone-hint">Only used if we need to reach you on the day.</p>
+          <input class="input input--short" id="b-phone" name="phone" type="tel" autocomplete="tel" maxlength="30"
+            aria-describedby="b-phone-hint b-phone-error" />
+          <p class="field__error" id="b-phone-error" data-error hidden></p>
+        </div>
+
+        <div class="form-field" data-field>
+          <label class="field__label" for="b-notes">Notes <span class="field__optional">(optional)</span></label>
+          <p class="field__hint" id="b-notes-hint">Allergies, a birthday, a high chair, a seat at the counter.</p>
+          <textarea class="input textarea" id="b-notes" name="notes" maxlength={r.notesMax} rows="4"
+            aria-describedby="b-notes-hint b-notes-count b-notes-error"></textarea>
+          <p class="field__count" id="b-notes-count" data-count></p>
+          <p class="field__error" id="b-notes-error" data-error hidden></p>
+        </div>
+
+        <div class="honeypot" data-honeypot aria-hidden="true">
+          <label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <p class="form-status" data-form-status role="status"></p>
+        <button class="button button--large" type="submit" data-submit>
+          <span class="button__label">Request this table</span>
+          <span class="button__busy" aria-hidden="true">Sending</span>
+        </button>
+      </form>
+
+      <div class="success" data-success hidden>
+        <div data-variant="sent">
+          <h2 class="success__title" tabindex="-1">{r.success.title}</h2>
+          <p>{r.success.body}</p>
+        </div>
+        <div data-variant="mailto">
+          <h2 class="success__title" tabindex="-1">{r.mailtoSuccess.title}</h2>
+          <p>{r.mailtoSuccess.body}</p>
+          <p><a class="break-anywhere" href={`mailto:${c.bookingsEmail}`}>{c.bookingsEmail}</a></p>
+        </div>
+        <dl class="success__summary" data-summary></dl>
+        <button class="button button--quiet" type="button" data-again>Make another booking</button>
+      </div>
+    </div>
+
+    <aside class="booking-aside" aria-labelledby="practical-title">
+      <FireStatus />
+      <h2 class="booking-aside__title" id="practical-title">Good to know</h2>
+      <dl class="practical">
+        {r.practical.map((p) => (
+          <div class="practical__row">
+            <dt>{p.title}</dt>
+            <dd>{p.body}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="booking-aside__call">Prefer to talk? <a href={c.phoneHref}>{c.phone}</a></p>
+    </aside>
+  </div>
+</Base>
+
+<script>
+  import { initBooking } from "../scripts/booking";
+  initBooking();
+</script>

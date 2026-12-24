@@ -1,0 +1,60 @@
+/*
+  theme.css: the Tangent palette and type, in the engine's role names.
+  Palette "tangent": a warm espresso-black studio ground with a dot pattern and five clashing flat colours (hot pink, acid
+  lime, tangerine, sky, cream). Dark is the default by design; the toggle switches to a pale sky day ground with the
+  same five colours. No gradients: every block is a flat fill with a thick ink outline.
+  Type pairing "tangent": Geologica (display at 900, text at 400), Instrument Serif italic (asides), Martian Mono
+  (timestamps). All SIL OFL 1.1, self-hosted from engine/fonts/.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face { font-family: "Geologica"; src: url("../engine/fonts/geologica-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("../engine/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Martian Mono"; src: url("../engine/fonts/martian-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap; }
+
+[data-type="tangent"] {
+  --font-display: "Geologica", "Arial Black", system-ui, sans-serif;
+  --font-text: "Geologica", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-aside: "Instrument Serif", Georgia, serif;
+  --font-mono: "Martian Mono", ui-monospace, Consolas, monospace;
+  --display-weight: 900;
+  --display-tracking: -0.05em;
+  --display-leading: 0.82;
+  --heading-weight: 900;
+  --heading-tracking: -0.04em;
+  --text-weight: 400;
+  --strong-weight: 700;
+}
+
+[data-palette="tangent"] {
+  color-scheme: dark;
+  --pink: #FF4F9A;
+  --lime: #C8F53A;
+  --tangerine: #FF8A1F;
+  --sky: #3EC5FF;
+  --cream: #FFF4E0;
+  --night: #1C1512;
+  --bg: #1C1512;
+  --dots: #3A2D24;
+  --surface: #2B211B;
+  --ink: #FFF4E0;
+  --muted: #DCCFC2;
+  --accent: #FF4F9A;
+  --accent-ink: #1C1512;
+  --accent-text: #FF7DB4;
+  --line: #1C1512;
+  --border: #FFF4E0;
+  --focus: #C8F53A;
+  --shadow: #000000;
+}
+[data-palette="tangent"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #D9F0FF;
+  --dots: #B4DDF7;
+  --surface: #FFF4E0;
+  --ink: #1C1512;
+  --muted: #4A3C33;
+  --accent-text: #C01F66;
+  --border: #1C1512;
+  --focus: #1C1512;
+  --shadow: #1C1512;
+}

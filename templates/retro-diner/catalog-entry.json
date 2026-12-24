@@ -1,0 +1,23 @@
+{
+  "slug": "retro-diner",
+  "title": "The Lucky Spoon",
+  "category": "Diner",
+  "style": "Retro",
+  "family": "Nostalgic",
+  "tags": [
+    "landing",
+    "restaurant",
+    "menu",
+    "ordering",
+    "retro",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), Motion 14.6.0, anime.js 4.5.0",
+  "pages": [
+    "Home",
+    "Full menu",
+    "404"
+  ],
+  "signature": "The roof sign switches on letter by letter with a flicker and its marquee bulbs chase; tap the menu and a green guest check writes itself, beside a glass pie case that turns"
+}

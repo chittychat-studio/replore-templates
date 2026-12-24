@@ -1,0 +1,98 @@
+/*
+  Theme: sand
+  Bone and sand grounds with a deep sea-green ink accent. Warmth from the ground, not from orange.
+  Light and dark palettes as CSS custom properties. Flat colours only.
+  Contrast is checked by tokens/check_contrast.py (run: python tokens/check_contrast.py).
+
+  Use: <html data-palette="sand">            light, or dark when the OS asks for it
+       <html data-palette="sand" data-theme="dark">   always dark
+       <html data-palette="sand" data-theme="light">  always light
+  Any element can carry data-palette / data-theme to set a section in another palette.
+
+  Roles
+    --bg            the ground, most of the surface
+    --surface       one tone step from the ground: panels, inputs, tiles
+    --surface-2     a second step, for hover on a surface or a nested well
+    --ink           body text and the strongest marks
+    --muted         secondary text (AA on bg and surface)
+    --accent        the one accent, as a fill (buttons, the live thing)
+    --accent-ink    text on the accent fill
+    --accent-text   the accent when it is text on the ground (links)
+    --field         a whole-section colour field
+    --field-ink     text on the field
+    --border        input and control outlines (3:1 against the ground)
+    --focus         focus ring (3:1 against the ground)
+  Original work for the Cardzo template engine. MIT licence.
+*/
+
+/* light */
+[data-palette="sand"] {
+  color-scheme: light;
+  --bg: #EFECE6;
+  --surface: #E5E1D8;
+  --surface-2: #D9D4C9;
+  --ink: #26231E;
+  --muted: #5E584E;
+  --accent: #1F4D49;
+  --accent-ink: #F4F1EA;
+  --accent-text: #1F4D49;
+  --field: #D9D2C2;
+  --field-ink: #26231E;
+  --border: #888174;
+  --focus: #1F4D49;
+}
+
+/* dark, set explicitly */
+[data-palette="sand"][data-theme="dark"],
+[data-theme="dark"] [data-palette="sand"] {
+  color-scheme: dark;
+  --bg: #16140F;
+  --surface: #211E18;
+  --surface-2: #2C2821;
+  --ink: #EEE9DF;
+  --muted: #B3AA9B;
+  --accent: #7DC0B8;
+  --accent-ink: #0B1E1C;
+  --accent-text: #8ACAC2;
+  --field: #3A352C;
+  --field-ink: #EEE9DF;
+  --border: #6E675A;
+  --focus: #8ACAC2;
+}
+
+/* dark, from the OS, unless light is set explicitly */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="sand"],
+    :root:not([data-theme="light"]) [data-palette="sand"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #16140F;
+    --surface: #211E18;
+    --surface-2: #2C2821;
+    --ink: #EEE9DF;
+    --muted: #B3AA9B;
+    --accent: #7DC0B8;
+    --accent-ink: #0B1E1C;
+    --accent-text: #8ACAC2;
+    --field: #3A352C;
+    --field-ink: #EEE9DF;
+    --border: #6E675A;
+    --focus: #8ACAC2;
+  }
+}
+
+/* light, set explicitly inside a dark page */
+[data-palette="sand"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #EFECE6;
+  --surface: #E5E1D8;
+  --surface-2: #D9D4C9;
+  --ink: #26231E;
+  --muted: #5E584E;
+  --accent: #1F4D49;
+  --accent-ink: #F4F1EA;
+  --accent-text: #1F4D49;
+  --field: #D9D2C2;
+  --field-ink: #26231E;
+  --border: #888174;
+  --focus: #1F4D49;
+}

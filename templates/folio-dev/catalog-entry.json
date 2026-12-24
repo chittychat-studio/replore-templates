@@ -1,0 +1,26 @@
+{
+  "slug": "folio-dev",
+  "title": "Folio",
+  "category": "Developer portfolio",
+  "style": "Futuristic",
+  "family": "Tech and future",
+  "tags": [
+    "portfolio",
+    "developer",
+    "case studies",
+    "blog",
+    "light and dark",
+    "command palette"
+  ],
+  "stack": "HTML, CSS, JavaScript (ES modules), three.js; no build step",
+  "pages": [
+    "Home",
+    "Projects",
+    "Project case study",
+    "Writing",
+    "Post",
+    "Uses",
+    "404"
+  ],
+  "signature": "A 3D dot field that ripples under the pointer, with the developer's initials surfacing in the swell"
+}

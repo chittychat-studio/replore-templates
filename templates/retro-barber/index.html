@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Brass Chair: cuts, shaves and slow Saturdays</title>
+<meta name="description" content="The Brass Chair is a three-chair neighbourhood barbershop: scissor cuts, fades, hot towel shaves and first haircuts. Walk in or book a chair. Sample site built with The Brass Chair template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E3DAC9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F1A17" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();</script>
+<link rel="preload" href="fonts/antonio-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="frame" aria-hidden="true"></div>
+
+<p class="openstrip" data-openstrip><span class="openstrip__dot" aria-hidden="true"></span><span data-open-text>Open Tuesday to Saturday</span></p>
+
+<header class="masthead" id="masthead">
+  <div class="masthead__inner shell">
+    <a class="wordmark" href="index.html" aria-label="The Brass Chair, home"><span class="wordmark__small">The</span> Brass Chair</a>
+    <nav class="nav" aria-label="Main">
+      <ul role="list" class="nav__list" id="nav-list">
+        <li><a class="nav__link" href="#board">Prices</a></li>
+        <li><a class="nav__link" href="#chairs">Barbers</a></li>
+        <li><a class="nav__link" href="#chair-steps">The chair</a></li>
+        <li><a class="nav__link" href="#visit">Visit</a></li>
+        <li><a class="nav__link" href="services.html">All services</a></li>
+      </ul>
+    </nav>
+    <div class="masthead__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dark theme">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g class="theme-toggle__sun" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g><path class="theme-toggle__moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="button button--small" href="#book">Book a chair</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-list" data-menu><span class="sr-only">Menu</span><span class="menu-button__bars" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: stacked condensed caps on the left; the chair in a pill frame and the barber pole on the right. -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="shell hero__grid">
+      <div class="hero__copy">
+        <svg class="zig zig--a" viewBox="0 0 60 16" width="60" height="16" aria-hidden="true"><path d="M2 14 10 2l8 12 8-12 8 12 8-12 8 12 8-12" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <h1 class="hero__title" id="hero-title">
+          <span class="ln" data-ln>Cuts,</span>
+          <span class="ln" data-ln><mark class="swipe">shaves</mark></span>
+          <span class="ln" data-ln>and slow</span>
+          <span class="ln" data-ln>Saturdays.</span>
+        </h1>
+        <p class="hero__lead" data-rise>A three-chair barbershop on Fenwick Street. Scissor cuts, fades and the hot towel shave, done without a rush.</p>
+        <div class="hero__actions" data-rise>
+          <a class="button" href="#book">Book a chair</a>
+          <p class="hero__walk"><b>Walk-ins welcome.</b> One chair is kept free for them every day.</p>
+        </div>
+      </div>
+      <div class="hero__media">
+        <span class="disc disc--mustard" aria-hidden="true" data-disc></span>
+        <span class="disc disc--teal" aria-hidden="true" data-disc></span>
+        <figure class="pill" data-rise>
+          <img src="assets/chair-hero.webp" width="760" height="1040" alt="A vintage barber chair with a leather seat and chrome footrest in an old shop">
+        </figure>
+        <div class="pole" aria-hidden="true" data-pole>
+          <span class="pole__cap"></span>
+          <span class="pole__glass"><span class="pole__stripes" data-stripes></span><span class="pole__shine"></span></span>
+          <span class="pole__cap pole__cap--foot"></span>
+        </div>
+        <p class="hero__cap small">Chair one, the oldest in the shop. Sample photo.</p>
+        <svg class="arc" viewBox="0 0 120 60" width="120" height="60" aria-hidden="true"><path d="M4 58a56 56 0 0 1 112 0" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- No. 01 The price board: a printed card with tabs and dotted leaders. -->
+  <section class="board section" id="board" aria-labelledby="board-title">
+    <div class="shell">
+      <div class="sec-head">
+        <p class="tag">No. 01</p>
+        <h2 id="board-title" data-reveal>The price board</h2>
+        <p class="sec-head__aside">Every price includes a wash and a hot towel at the end. Card or cash.</p>
+      </div>
+      <div class="card-board" data-reveal>
+        <div class="card-board__body" data-board></div>
+        <p class="card-board__foot small"><a class="link-slide" href="services.html">Every service, with notes</a><span>Sample prices</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- No. 02 The chairs: three barbers shown by their chair and tools, staggered. -->
+  <section class="chairs section" id="chairs" aria-labelledby="chairs-title">
+    <div class="shell">
+      <div class="sec-head">
+        <p class="tag">No. 02</p>
+        <h2 id="chairs-title" data-reveal>Three chairs, three barbers</h2>
+        <p class="sec-head__aside">Ask for anyone by name, or take whoever is free first.</p>
+      </div>
+      <ul class="barbers" role="list" data-barbers></ul>
+    </div>
+  </section>
+
+  <!-- No. 03 Book a chair: choose, then the ticket prints from the counter. -->
+  <section class="book section" id="book" aria-labelledby="book-title">
+    <div class="shell book__grid">
+      <form class="booker" data-booker novalidate>
+        <p class="tag">No. 03</p>
+        <h2 id="book-title" data-reveal>Book a chair</h2>
+        <fieldset class="step">
+          <legend><span class="step__n">1</span> What are we doing?</legend>
+          <div class="pickrow" data-pick-service></div>
+        </fieldset>
+        <fieldset class="step">
+          <legend><span class="step__n">2</span> With whom?</legend>
+          <div class="pickrow" data-pick-barber></div>
+        </fieldset>
+        <fieldset class="step">
+          <legend><span class="step__n">3</span> Which day?</legend>
+          <div class="pickrow pickrow--days" data-pick-day></div>
+        </fieldset>
+        <fieldset class="step">
+          <legend><span class="step__n">4</span> What time?</legend>
+          <div class="slots" data-pick-time></div>
+          <p class="small muted" data-slot-note></p>
+        </fieldset>
+        <div class="step step--last">
+          <label class="label-text" for="who">Your first name</label>
+          <input class="input" id="who" name="who" autocomplete="given-name" placeholder="Sam" required>
+          <button class="button" type="submit">Print my ticket</button>
+          <p class="booker__msg small" role="status" data-book-msg></p>
+        </div>
+      </form>
+
+      <div class="counter" aria-live="polite">
+        <div class="counter__slot" aria-hidden="true"><span>The Brass Chair</span></div>
+        <div class="ticket-wrap">
+          <article class="ticket" data-ticket hidden>
+            <p class="ticket__head"><span>Chair ticket</span><span data-t-ref>No. 0000</span></p>
+            <p class="ticket__what" data-t-what></p>
+            <dl class="ticket__rows">
+              <dt>With</dt><dd data-t-with></dd>
+              <dt>Day</dt><dd data-t-day></dd>
+              <dt>Time</dt><dd data-t-time></dd>
+              <dt>Price</dt><dd data-t-price></dd>
+            </dl>
+            <p class="ticket__name" data-t-name></p>
+            <p class="ticket__stamp" data-t-stamp>Booked</p>
+            <p class="ticket__foot small">Sample booking: nothing was sent. Running late? Call the shop.</p>
+          </article>
+          <p class="counter__empty small" data-ticket-empty>Your ticket prints here once you pick a time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- No. 04 The chair, step by step: film in a pill, five numbered steps. -->
+  <section class="steps-sec section" id="chair-steps" aria-labelledby="steps-title">
+    <div class="shell steps-sec__grid">
+      <div class="steps-sec__media">
+        <span class="disc disc--oxblood" aria-hidden="true"></span>
+        <figure class="pill pill--wide" data-reveal>
+          <video muted playsinline loop preload="none" poster="assets/clipper-poster.webp" data-video aria-label="A barber runs clippers over a comb at the back of a head, in black and white">
+            <source src="assets/clipper.mp4" type="video/mp4">
+          </video>
+        </figure>
+        <figure class="snap" data-reveal>
+          <img src="assets/shave-brush.webp" width="900" height="1100" alt="A badger shaving brush and a folded straight razor on a stone shelf" loading="lazy">
+        </figure>
+      </div>
+      <div>
+        <p class="tag">No. 04</p>
+        <h2 id="steps-title" data-reveal>The chair, step by step</h2>
+        <ol class="chairsteps" role="list">
+          <li data-reveal><span class="n">01</span><div><h3>A proper chat</h3><p>What you want, what you have now, how you wear it on a Monday.</p></div></li>
+          <li data-reveal><span class="n">02</span><div><h3>Wash at the basin</h3><p>Warm water, a short scalp rub, a towel round the neck.</p></div></li>
+          <li data-reveal><span class="n">03</span><div><h3>The cut</h3><p>Scissors first, clippers only where they help. We show you the back.</p></div></li>
+          <li data-reveal><span class="n">04</span><div><h3>Hot towel</h3><p>Two towels from the steamer, then a cold one to close it all up.</p></div></li>
+          <li data-reveal><span class="n">05</span><div><h3>Finish</h3><p>A little product, or none. We tell you what we used and why.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- No. 05 Visit: the hanging door sign, the address and the shop floor. -->
+  <section class="visit section" id="visit" aria-labelledby="visit-title">
+    <div class="shell visit__grid">
+      <div class="sign-wrap">
+        <svg class="sign__strings" viewBox="0 0 300 90" aria-hidden="true"><path d="M150 6 40 88M150 6l110 82" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="150" cy="6" r="5" fill="currentColor"/></svg>
+        <div class="sign" data-sign>
+          <p class="sign__state" data-sign-state>Open</p>
+          <table class="sign__hours" data-hours><caption class="sr-only">Opening hours</caption></table>
+        </div>
+      </div>
+      <div class="visit__text">
+        <p class="tag">No. 05</p>
+        <h2 id="visit-title" data-reveal>Come and sit down</h2>
+        <address class="visit__addr">14 Fenwick Street<br>Ashby, AB1 2CD (sample address)</address>
+        <p class="muted">Two doors down from the bakery, under the green awning. Street parking after 18:00, bike rack outside.</p>
+        <p class="visit__phone"><a href="tel:+440000000000">0000 000 000</a> <span class="small muted">sample number</span></p>
+        <figure class="visit__photo" data-reveal>
+          <img src="assets/shop-floor.webp" width="1400" height="800" alt="A row of three old barber chairs facing long mirrors in a wood-panelled shop" loading="lazy">
+          <figcaption class="small muted">The shop floor before opening. Sample photo.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gift cards. -->
+  <section class="gift" aria-labelledby="gift-title">
+    <div class="shell gift__grid">
+      <div>
+        <h2 id="gift-title">Give someone an hour in the chair</h2>
+        <p>Gift cards from £20, sent by email the same day. They never run out.</p>
+      </div>
+      <form class="gift__form" data-gift novalidate>
+        <label class="sr-only" for="gift-email">Their email address</label>
+        <input class="input" id="gift-email" type="email" autocomplete="email" placeholder="their@email.example" required>
+        <button class="button" type="submit">Send a £30 card</button>
+        <p class="gift__msg small" role="status" data-gift-msg></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="stripes" aria-hidden="true"></div>
+  <div class="shell footer__grid">
+    <div>
+      <p class="wordmark wordmark--foot"><span class="wordmark__small">The</span> Brass Chair</p>
+      <p class="small muted">Cuts, shaves and slow Saturdays on Fenwick Street. A sample shop for The Brass Chair template.</p>
+    </div>
+    <nav aria-label="Footer"><ul role="list"><li><a href="#board">Prices</a></li><li><a href="#book">Book a chair</a></li><li><a href="services.html">All services</a></li><li><a href="#visit">Hours and address</a></li></ul></nav>
+    <p class="small" data-foot-hours>Tuesday to Friday 09:00 to 19:00, Thursday until 20:00, Saturday 08:00 to 16:00.</p>
+  </div>
+  <div class="shell footer__base small muted"><span>Sample content. The Brass Chair is an invented shop.</span><span>Photos and film: Pixabay demo media</span></div>
+</footer>
+</body>
+</html>

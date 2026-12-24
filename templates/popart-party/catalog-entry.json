@@ -1,0 +1,24 @@
+{
+  "slug": "popart-party",
+  "title": "Kapow",
+  "category": "Party event",
+  "style": "Pop Art",
+  "family": "Bold and expressive",
+  "tags": [
+    "event",
+    "party",
+    "tickets",
+    "pop art",
+    "colour",
+    "interactive",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Venue and run sheet",
+    "404"
+  ],
+  "signature": "Pop the balloon: a giant halftone party balloon bobs in the flooded hero; tap it and it stretches, bursts into a POP! starburst, two dozen Ben-Day dots fly out and fall, and the date card drops into its place (anime.js timeline)"
+}

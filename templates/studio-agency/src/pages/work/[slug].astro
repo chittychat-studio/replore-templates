@@ -1,0 +1,308 @@
+---
+/*
+  Case study: one page per project in content.ts. Header and facts, the hero picture (which
+  the clicked card grows into), the challenge, the approach, outcomes with real figures, a
+  picture grid, a quotation if there is one, credits, and the next project.
+*/
+import Base from "../../layouts/Base.astro";
+import { projects } from "../../data/content";
+import type { Project } from "../../data/types";
+import { src, url } from "../../data/paths";
+
+export function getStaticPaths() {
+  const ordered = [...projects].sort((a, b) => b.year - a.year);
+  return ordered.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, next: ordered[(i + 1) % ordered.length]! },
+  }));
+}
+
+interface Props {
+  project: Project;
+  next: Project;
+}
+const { project: p, next } = Astro.props;
+const hasNext = next.slug !== p.slug;
+---
+<Base title={p.title} description={p.summary}>
+  <article class="case">
+    <header class="wrap case__head">
+      <a class="arrow-link case__back" href={url("/work")}><span>All work</span></a>
+      <h1 class="display case__title" data-split="lines">{p.title}</h1>
+      <p class="lead case__summary">{p.summary}</p>
+      <dl class="case__facts">
+        <div><dt>Client</dt><dd>{p.client}</dd></div>
+        <div><dt>Year</dt><dd>{p.year}</dd></div>
+        <div><dt>Location</dt><dd>{p.location}</dd></div>
+        <div><dt>Duration</dt><dd>{p.duration}</dd></div>
+        <div class="case__facts-wide"><dt>Services</dt><dd>{p.services.join(", ")}</dd></div>
+      </dl>
+    </header>
+
+    <div class="wrap">
+      <figure class="media media--16x9 case__hero">
+        <img
+          src={src(p.hero)}
+          alt={p.hero.alt}
+          width={p.hero.width}
+          height={p.hero.height}
+          fetchpriority="high"
+          decoding="async"
+          data-case-hero
+          style="view-transition-name: project-media"
+        />
+      </figure>
+    </div>
+
+    <section class="wrap case__block" aria-labelledby="challenge">
+      <h2 id="challenge" class="case__label" data-split="lines">The challenge</h2>
+      <div class="case__body">
+        {p.challenge.map((para, i) => <p class={i === 0 ? "lead" : undefined}>{para}</p>)}
+      </div>
+    </section>
+
+    <section class="wrap case__block" aria-labelledby="approach">
+      <h2 id="approach" class="case__label" data-split="lines">The approach</h2>
+      <div class="case__body">
+        {p.approach.intro.map((para) => <p>{para}</p>)}
+        {p.approach.steps.length > 0 && (
+          <ol class="case__steps" role="list" data-reveal-group>
+            {p.approach.steps.map((s) => (
+              <li data-reveal>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+    </section>
+
+    {p.outcomes.length > 0 && (
+      <section class="case__outcomes" aria-labelledby="outcomes">
+        <div class="wrap">
+          <h2 id="outcomes" class="case__label" data-split="lines">Outcomes</h2>
+          <dl class="outcomes" data-count-group>
+            {p.outcomes.map((o) => (
+              <div class="outcome">
+                <dt class="outcome__label">{o.label}</dt>
+                <dd class="outcome__value"><span data-count>{o.value}</span></dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    )}
+
+    {p.gallery.length > 0 && (
+      <section class="wrap case__gallery" aria-label="Project pictures">
+        {p.gallery.map((g) => (
+          <figure class:list={["case__shot", `case__shot--${g.layout}`]} data-reveal="mask">
+            <div class:list={["media", g.layout === "tall" ? "media--4x5" : g.layout === "half" ? "media--4x3" : "media--16x9"]}>
+              <img src={src(g)} alt={g.alt} width={g.width} height={g.height} loading="lazy" decoding="async" />
+            </div>
+            <figcaption>{g.caption}</figcaption>
+          </figure>
+        ))}
+      </section>
+    )}
+
+    {p.quote && (
+      <section class="wrap case__quote" aria-label="Client quotation">
+        <figure>
+          <blockquote><p>{p.quote.text}</p></blockquote>
+          <figcaption><strong>{p.quote.name}</strong>, {p.quote.role}</figcaption>
+        </figure>
+      </section>
+    )}
+
+    {p.credits.length > 0 && (
+      <section class="wrap case__block case__credits" aria-labelledby="credits">
+        <h2 id="credits" class="case__label">Credits</h2>
+        <dl class="credits">
+          {p.credits.map((c) => (
+            <div><dt>{c.role}</dt><dd>{c.names}</dd></div>
+          ))}
+        </dl>
+      </section>
+    )}
+
+    {hasNext && (
+      <nav class="next" aria-label="Next project">
+        <a class="wrap next__link" href={url(`/work/${next.slug}`)} data-handoff>
+          <span class="next__text">
+            <span class="next__kicker">Next project</span>
+            <span class="next__title">{next.title}</span>
+            <span class="next__facts">{next.disciplines.join(", ")}, {next.year}</span>
+          </span>
+          <span class="media media--4x3 zoom next__media" data-handoff-media>
+            <img src={src(next.cover)} alt="" width={next.cover.width} height={next.cover.height} loading="lazy" decoding="async" />
+          </span>
+        </a>
+      </nav>
+    )}
+  </article>
+</Base>
+
+<style>
+  .case__head {
+    display: grid;
+    gap: var(--space-m) var(--grid-gap);
+    padding-top: var(--space-l);
+    padding-bottom: var(--space-xl);
+  }
+  .case__back { justify-self: start; color: var(--muted); }
+  .case__title { overflow-wrap: anywhere; hyphens: auto; }
+  .case__summary { max-width: 40ch; }
+  .case__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-s) var(--grid-gap);
+    margin: 0;
+  }
+  .case__facts dt { font-size: var(--text-small); color: var(--muted); }
+  .case__facts dd { margin: 0; font-weight: var(--strong-weight); overflow-wrap: anywhere; }
+  .case__facts-wide { grid-column: 1 / -1; }
+
+  @media (min-width: 56em) {
+    .case__head { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
+    .case__back, .case__title { grid-column: 1 / -1; }
+    .case__summary { grid-column: 1 / span 6; }
+    .case__facts { grid-column: 8 / span 5; }
+  }
+
+  .case__hero { margin: 0; }
+
+  .case__block {
+    display: grid;
+    gap: var(--space-m) var(--grid-gap);
+    padding-top: var(--space-3xl);
+  }
+  .case__label { font-size: var(--text-heading); }
+  .case__body { display: grid; gap: var(--space-s); max-width: 62ch; }
+  .case__body p + p { margin-top: 0; }
+  @media (min-width: 56em) {
+    .case__block { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+    .case__label { grid-column: 1 / span 4; }
+    .case__body { grid-column: 6 / span 7; }
+  }
+
+  .case__steps { display: grid; gap: var(--space-l); margin-top: var(--space-m); }
+  .case__steps li { display: grid; gap: var(--space-3xs); padding: var(--space-m); background: var(--surface); }
+  .case__steps h3 { font-size: var(--text-lead); }
+
+  .case__outcomes {
+    margin-top: var(--space-3xl);
+    padding-block: var(--space-2xl);
+    background: var(--field);
+    color: var(--field-ink);
+  }
+  .case__outcomes .case__label { margin-bottom: var(--space-xl); }
+  .outcomes {
+    display: grid;
+    gap: var(--space-xl) var(--grid-gap);
+    margin: 0;
+  }
+  .outcome { display: flex; flex-direction: column-reverse; gap: var(--space-2xs); }
+  .outcome__value {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-stretch: var(--display-stretch);
+    font-size: var(--text-display);
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .outcome__label { max-width: 28ch; }
+  @media (min-width: 40em) {
+    .outcomes { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  }
+
+  .case__gallery {
+    display: grid;
+    gap: var(--space-xl) var(--grid-gap);
+    padding-top: var(--space-3xl);
+  }
+  .case__shot { margin: 0; min-width: 0; }
+  @media (min-width: 56em) {
+    .case__gallery { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+    .case__shot--wide { grid-column: 1 / -1; }
+    .case__shot--tall { grid-column: 1 / span 5; }
+    .case__shot--half { grid-column: 7 / span 6; margin-top: var(--space-3xl); }
+    .case__shot--tall + .case__shot--tall { grid-column: 7 / span 6; }
+    .case__shot--half + .case__shot--half { grid-column: 1 / span 6; margin-top: 0; }
+  }
+
+  .case__quote { padding-top: var(--space-3xl); }
+  .case__quote figure { margin: 0; display: grid; gap: var(--space-m); }
+  .case__quote blockquote { margin: 0; }
+  .case__quote blockquote p {
+    font-size: clamp(1.5rem, 1rem + 1.4vw, 2.25rem);
+    line-height: 1.25;
+    font-weight: 500;
+    max-width: 30ch;
+  }
+  .case__quote figcaption { font-size: var(--text-body); color: var(--muted); }
+  .case__quote figcaption strong { color: var(--ink); }
+  @media (min-width: 56em) {
+    .case__quote figure { margin-left: calc((100% + var(--grid-gap)) / 12 * 5); }
+  }
+
+  .credits { display: grid; gap: var(--space-s) var(--grid-gap); margin: 0; }
+  .credits dt { font-size: var(--text-small); color: var(--muted); }
+  .credits dd { margin: 0; font-weight: var(--strong-weight); }
+  @media (min-width: 40em) {
+    .credits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 56em) {
+    .case__credits .credits { grid-column: 6 / span 7; }
+  }
+
+  .next { margin-top: var(--space-3xl); background: var(--surface); }
+  .next__link {
+    display: grid;
+    gap: var(--space-l) var(--grid-gap);
+    padding-block: var(--space-2xl);
+    color: inherit;
+    text-decoration: none;
+    align-items: center;
+  }
+  .next__text { display: grid; gap: var(--space-2xs); min-width: 0; }
+  .next__kicker { font-weight: var(--strong-weight); color: var(--accent-text); font-size: var(--text-lead); }
+  .next__title {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-stretch: var(--display-stretch);
+    text-transform: uppercase;
+    font-size: var(--text-display);
+    line-height: var(--display-leading);
+    overflow-wrap: anywhere;
+  }
+  .next__facts { color: var(--muted); }
+  .next__media { display: block; }
+  @media (min-width: 56em) {
+    .next__link { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .next__text { grid-column: 1 / span 7; }
+    .next__media { grid-column: 8 / span 5; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .next__link:hover .next__title { color: var(--accent-text); }
+  }
+  .next__title { transition: color var(--dur-hover) var(--ease-out); }
+</style>
+
+<script>
+  import { countUp } from "../../engine/motion/count-up.js";
+  countUp("[data-count]", { duration: 900 });
+
+  // This page's hero holds the shared name "project-media" so it can receive the picture from
+  // the card you clicked. When you leave through "Next project", the next picture takes the
+  // name instead: two elements with one name would cancel the transition.
+  const heroImage = document.querySelector<HTMLElement>("[data-case-hero]");
+  if (heroImage) {
+    document.addEventListener("click", (e) => {
+      if ((e.target as HTMLElement).closest?.("a[data-handoff]")) heroImage.style.removeProperty("view-transition-name");
+    }, true);
+    window.addEventListener("pageshow", () => heroImage.style.setProperty("view-transition-name", "project-media"));
+  }
+</script>

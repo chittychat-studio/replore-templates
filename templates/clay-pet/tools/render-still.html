@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Render a bowl still</title><!-- tools/render-still.html?n=70&bowl=BFD9E8&k=C98B57,B5733F,DDA568 : open over http with reduced motion and save the figure (transparent) as a PNG in assets/. Original work for the Cardzo template gallery. MIT licence. --><style>html,body{margin:0;background:transparent}figure{margin:0;width:800px;height:640px;position:relative}canvas{width:100%;height:100%;display:block}</style></head>
+<body><figure id="f"><canvas></canvas></figure>
+<script type="module">
+import { mountBowl } from "../js/bowl.js";
+const q = new URLSearchParams(location.search);
+const k = (q.get("k") || "E2A877,C07C4A,D69A5F").split(",").map((h) => "#" + h);
+const b = mountBowl(f, { bowl: "#" + (q.get("bowl") || "F3CF6B"), kibble: k, still: true, cam: [0, 6.6, 7.6], look: [0, 0.8, 0] });
+b.setCount(q.has("n") ? Number(q.get("n")) : 70);
+</script></body></html>

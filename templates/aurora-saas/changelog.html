@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog: Fieldline</title>
+<meta name="description" content="What changed in Fieldline, week by week, and how far each change has rolled out. Sample site built with the Fieldline template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0B2233" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#03080D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("fl-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");setTimeout(function(){if(!document.documentElement.classList.contains("ready"))document.documentElement.classList.remove("js")},2500)})();</script>
+<link rel="preload" href="engine/fonts/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/changelog.js"></script>
+</head>
+<body data-page="changelog">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Header: sits on the night sky, turns solid once you scroll past the hero. -->
+<header class="fl-head" id="top" data-head>
+  <div class="fl-head__in fl-shell">
+    <a class="fl-mark" href="index.html" aria-label="Fieldline, home">
+      <svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><path d="M2 18V9M7 18V4M12 18V7M17 18V2M22 18V6M26 18v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Fieldline
+    </a>
+    <nav aria-label="Main">
+      <ul role="list" class="fl-nav" id="fl-nav">
+        <li><a href="index.html#release">How a release runs</a></li>
+        <li><a href="index.html#flags">Flags</a></li>
+        <li><a href="index.html#pricing">Pricing</a></li>
+        <li><a href="changelog.html" aria-current="page">Changelog</a></li>
+      </ul>
+    </nav>
+    <div class="fl-head__end">
+      <button class="fl-theme" type="button" data-theme-toggle aria-label="Switch to light theme">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g class="fl-theme__sun" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g><path class="fl-theme__moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="fl-btn fl-btn--small" href="index.html#start">Start free</a>
+      <button class="fl-menu" type="button" aria-expanded="false" aria-controls="fl-nav" data-menu><span class="sr-only">Menu</span><span class="fl-menu__bars" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- Page head: a real aurora over a lake, graded dark on the left for the title. -->
+  <section class="fl-pagehead" aria-labelledby="log-title">
+    <img class="fl-pagehead__img" src="assets/aurora-lake.webp" alt="" width="1280" height="538">
+    <div class="fl-shell">
+      <p class="fl-num" style="color:rgb(234 244 241 / .7)">Changelog</p>
+      <h1 id="log-title">What changed,<br>and for whom.</h1>
+      <p>We ship Fieldline with Fieldline. Each entry shows how far the change has rolled out to our own customers today.</p>
+    </div>
+  </section>
+
+  <!-- Entries: rendered from CHANGELOG in js/content.js, filtered by tag. -->
+  <section class="fl-log-page fl-paper" aria-label="Changelog entries">
+    <div class="fl-shell fl-log-page__grid">
+      <aside class="fl-side">
+        <div class="fl-chips" role="group" aria-label="Filter entries" data-log-filter>
+          <button type="button" aria-pressed="true" data-f="all">Everything <span data-lcount="all"></span></button>
+          <button type="button" aria-pressed="false" data-f="new">New <span data-lcount="new"></span></button>
+          <button type="button" aria-pressed="false" data-f="improved">Improved <span data-lcount="improved"></span></button>
+          <button type="button" aria-pressed="false" data-f="fixed">Fixed <span data-lcount="fixed"></span></button>
+        </div>
+        <form class="fl-sub" data-sub novalidate>
+          <label for="sub-email">One email a month, when something ships</label>
+          <input id="sub-email" type="email" autocomplete="email" placeholder="you@company.com" required>
+          <button class="fl-btn" type="submit">Subscribe</button>
+          <p role="status" data-sub-msg></p>
+        </form>
+      </aside>
+      <div>
+        <ol class="fl-entries" role="list" data-entries></ol>
+        <p class="fl-empty" hidden data-empty>Nothing under this tag yet.</p>
+        <p class="fl-sample">Sample entries for a fictional product.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="fl-foot">
+  <div class="fl-shell fl-foot__grid">
+    <div class="fl-foot__brand">
+      <a class="fl-mark" href="index.html">
+        <svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><path d="M2 18V9M7 18V4M12 18V7M17 18V2M22 18V6M26 18v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        Fieldline
+      </a>
+      <p>Progressive delivery for small teams that ship every day.</p>
+      <dl class="fl-spectrum" aria-label="The colours of the page, after a real aurora">
+        <div><dt><i style="background:var(--au-green)"></i>Oxygen green</dt><dd>557.7 nm</dd></div>
+        <div><dt><i style="background:var(--au-crimson)"></i>Oxygen red</dt><dd>630.0 nm</dd></div>
+        <div><dt><i style="background:var(--au-blue)"></i>Nitrogen blue</dt><dd>427.8 nm</dd></div>
+      </dl>
+    </div>
+    <div><h3>Product</h3><ul role="list"><li><a href="index.html#release">Rollouts</a></li><li><a href="index.html#flags">Flags</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="changelog.html">Changelog</a></li></ul></div>
+    <div><h3>Developers</h3><ul role="list"><li><a href="index.html#flags">SDKs</a></li><li><a href="changelog.html">Release notes</a></li><li><a href="404.html">API reference</a></li></ul></div>
+    <div><h3>Company</h3><ul role="list"><li><a href="404.html">About</a></li><li><a href="404.html">Security</a></li><li><a href="404.html">Privacy</a></li></ul></div>
+  </div>
+  <div class="fl-shell fl-foot__base">
+    <p>Fieldline is a sample brand. Every name, figure and price on this site is sample content.</p>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+</body>
+</html>

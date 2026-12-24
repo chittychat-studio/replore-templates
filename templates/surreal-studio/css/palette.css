@@ -1,0 +1,77 @@
+/*
+  Palette: oblique (template-local). Day: warm plaster page, ink, deep green-teal bands, ochre shadow and one clay
+  red used only for the climbing ball, the active filter and the send button. Night: the bands become the page.
+  Contrast: ink on plaster 15.6:1; muted on plaster 6.4:1; plaster on band 10.9:1; plaster on clay 4.9:1.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="oblique"] {
+  color-scheme: light;
+  --bg: #EFE6DA;
+  --surface: #F6F0E7;
+  --surface-2: #E6DACA;
+  --ink: #191714;
+  --muted: #5A5249;
+  --accent: #A84A33;
+  --accent-ink: #FBF5EC;
+  --accent-text: #9A432E;
+  --field: #191714;
+  --field-ink: #EFE6DA;
+  --border: #191714;
+  --focus: #A84A33;
+  --rule: rgba(25, 23, 20, 0.16);
+  --band: #1F3B36;
+  --band-ink: #EFE6DA;
+  --band-muted: #B7C3BB;
+  --band-rule: rgba(239, 230, 218, 0.18);
+  --ochre: #C98B4F;
+  --plate: #BFC5B5;
+  --tag: #F6F0E7;
+}
+[data-palette="oblique"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11211D;
+  --surface: #172B26;
+  --surface-2: #1E3630;
+  --ink: #ECE4D8;
+  --muted: #A9B5AD;
+  --accent: #D86B4E;
+  --accent-ink: #11211D;
+  --accent-text: #E98A6F;
+  --field: #ECE4D8;
+  --field-ink: #11211D;
+  --border: #ECE4D8;
+  --focus: #E98A6F;
+  --rule: rgba(236, 228, 216, 0.16);
+  --band: #0A1613;
+  --band-ink: #ECE4D8;
+  --band-muted: #9FB0A7;
+  --band-rule: rgba(236, 228, 216, 0.14);
+  --ochre: #D6A06A;
+  --plate: #16302B;
+  --tag: #0F1F1B;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="oblique"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #11211D;
+    --surface: #172B26;
+    --surface-2: #1E3630;
+    --ink: #ECE4D8;
+    --muted: #A9B5AD;
+    --accent: #D86B4E;
+    --accent-ink: #11211D;
+    --accent-text: #E98A6F;
+    --field: #ECE4D8;
+    --field-ink: #11211D;
+    --border: #ECE4D8;
+    --focus: #E98A6F;
+    --rule: rgba(236, 228, 216, 0.16);
+    --band: #0A1613;
+    --band-ink: #ECE4D8;
+    --band-muted: #9FB0A7;
+    --band-rule: rgba(236, 228, 216, 0.14);
+    --ochre: #D6A06A;
+    --plate: #16302B;
+    --tag: #0F1F1B;
+  }
+}

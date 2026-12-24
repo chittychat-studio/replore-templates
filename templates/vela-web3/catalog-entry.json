@@ -1,0 +1,27 @@
+{
+  "slug": "vela-web3",
+  "title": "Vela",
+  "category": "Web3 protocol",
+  "style": "Futuristic",
+  "family": "Tech and future",
+  "tags": [
+    "landing",
+    "web3",
+    "crypto",
+    "protocol",
+    "governance",
+    "light",
+    "dark",
+    "three.js"
+  ],
+  "stack": "Next.js 16, TypeScript, Tailwind CSS 4, Motion, anime.js, three.js",
+  "pages": [
+    "Home",
+    "Validators",
+    "Ecosystem",
+    "Governance",
+    "Proposal",
+    "404"
+  ],
+  "signature": "The validator set as rings of seats orbiting the chain; the orange seats signed the latest block, and the rings draw outward from the centre as the page opens"
+}

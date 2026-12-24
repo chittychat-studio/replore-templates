@@ -1,0 +1,51 @@
+---
+/*
+  Icon: the template's own small icon set, drawn on one 24px grid with one stroke weight.
+  Decorative by default (aria-hidden). Pass `label` when an icon stands alone in a control.
+*/
+interface Props {
+  name: "menu" | "close" | "sun" | "moon" | "check" | "alert" | "copy" | "mail";
+  label?: string;
+  class?: string;
+}
+const { name, label, class: className = "" } = Astro.props;
+---
+<svg
+  class:list={["icon", className]}
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  aria-hidden={label ? undefined : "true"}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  focusable="false"
+>
+  {name === "menu" && <path d="M3 7h18M3 12h18M3 17h18" />}
+  {name === "close" && <path d="M5 5l14 14M19 5 5 19" />}
+  {name === "sun" && (
+    <g>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+    </g>
+  )}
+  {name === "moon" && <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />}
+  {name === "check" && <path d="M4.5 12.5l5 5L19.5 7" />}
+  {name === "alert" && (
+    <g>
+      <path d="M12 3 2.5 20h19L12 3Z" />
+      <path d="M12 10v4.5M12 17v.5" />
+    </g>
+  )}
+  {name === "copy" && (
+    <g>
+      <path d="M8 8h12v12H8z" />
+      <path d="M16 8V4H4v12h4" />
+    </g>
+  )}
+  {name === "mail" && (
+    <g>
+      <path d="M3 5.5h18v13H3z" />
+      <path d="m3.5 6 8.5 7 8.5-7" />
+    </g>
+  )}
+</svg>

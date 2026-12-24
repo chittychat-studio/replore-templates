@@ -1,0 +1,22 @@
+{
+  "slug": "handwritten-blog",
+  "title": "Small Hours",
+  "category": "Personal blog",
+  "style": "Handwritten",
+  "family": "Crafted and organic",
+  "tags": [
+    "blog",
+    "writing",
+    "personal",
+    "notebook",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, anime.js 4.5.0, Motion 14.6.0 (no build step)",
+  "pages": [
+    "Home",
+    "Essay",
+    "404"
+  ],
+  "signature": "A little pencil writes the blog's name letter by letter on a ruled notebook page, then rings it and scribbles notes around it; choosing a topic circles it in ballpoint and strikes through every other post in pencil"
+}

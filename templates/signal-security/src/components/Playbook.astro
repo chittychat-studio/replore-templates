@@ -1,0 +1,206 @@
+---
+/*
+  Playbook: the page's one live thing. Pick an attack and read Ward's first hour on the clock,
+  from alert to report, with the moment it was contained marked in the accent.
+
+  Motion (motion.dev) staggers the steps in when a tab changes.
+  Tabs follow the ARIA pattern: arrow keys, Home and End move between them, the panel follows.
+  Without script every scenario shows in full, one after another, each under its own heading.
+*/
+import { home, playbooks } from "../content";
+const { playbook } = home;
+---
+<section class="band band--tone playbook" aria-labelledby="playbook-title" data-playbook>
+  <div class="shell">
+    <div class="band-head">
+      <h2 id="playbook-title">{playbook.heading}</h2>
+      <p>{playbook.intro}</p>
+    </div>
+
+    <div class="playbook__tabs js-only" role="tablist" aria-label="Attack scenarios">
+      {playbooks.map((p, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${p.id}`}
+          aria-controls={`panel-${p.id}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? 0 : -1}
+        >{p.label}</button>
+      ))}
+    </div>
+
+    {playbooks.map((p, i) => (
+      <div
+        class="playbook__panel"
+        id={`panel-${p.id}`}
+        role="tabpanel"
+        aria-labelledby={`tab-${p.id}`}
+        data-panel
+        data-first={i === 0 ? "" : undefined}
+        tabindex="0"
+      >
+        <div class="playbook__intro">
+          <h3 class="playbook__label">{p.label}</h3>
+          <p class="playbook__summary">{p.summary}</p>
+          <p class="playbook__contained">
+            <span class="playbook__contained-label">Contained in</span>
+            <span class="playbook__contained-value">{p.containedIn}</span>
+          </p>
+        </div>
+        <ol class="playbook__steps" role="list">
+          {p.steps.map((s) => (
+            <li class:list={["step", { "step--contained": s.contained }]} data-step>
+              <span class="step__dot" aria-hidden="true"></span>
+              <time class="step__at" datetime={`PT${Number(s.at.slice(0, 2))}H${Number(s.at.slice(3))}M`}>
+                <span class="sr-only">Minute </span>{s.at}
+              </time>
+              <div class="step__body">
+                <p class="step__title">{s.title}{s.contained && <span class="step__flag">Contained</span>}</p>
+                <p class="step__text">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+
+    <p class="sample-note playbook__note">{playbook.note}</p>
+  </div>
+</section>
+
+<script>
+  import { animate, stagger } from "motion";
+
+  const root = document.querySelector<HTMLElement>("[data-playbook]");
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-panel]"));
+    const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // With script: one panel at a time. (Without script, every panel shows.)
+    panels.forEach((p) => (p.hidden = !p.hasAttribute("data-first")));
+
+    const select = (tab: HTMLButtonElement, focus = true) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      const panel = root.querySelector<HTMLElement>(`#${tab.getAttribute("aria-controls")}`);
+      panels.forEach((p) => (p.hidden = p !== panel));
+      if (focus) tab.focus();
+      if (!panel || reduced()) return;
+      // The steps arrive in order, quickly: the clock running, not a show (Motion).
+      const steps = Array.from(panel.querySelectorAll<HTMLElement>("[data-step]"));
+      animate(steps, { opacity: [0, 1], y: [10, 0] }, { duration: 0.42, delay: stagger(0.06), ease: [0.22, 1, 0.36, 1] });
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(tab, false));
+      tab.addEventListener("keydown", (e) => {
+        const last = tabs.length - 1;
+        let next = -1;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") next = i === last ? 0 : i + 1;
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = i === 0 ? last : i - 1;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = last;
+        if (next < 0) return;
+        e.preventDefault();
+        select(tabs[next]!);
+      });
+    });
+  }
+</script>
+
+<style>
+  .playbook__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs);
+    margin-bottom: var(--space-l);
+  }
+  .playbook__tabs button {
+    min-height: 3rem;
+    padding: 0.7em 1.2em;
+    border: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-weight: var(--strong-weight);
+    transition: background-color var(--dur-hover) ease, color var(--dur-hover) ease, transform var(--dur-press) var(--ease-out);
+  }
+  .playbook__tabs button:active { transform: scale(0.97); }
+  .playbook__tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+  @media (hover: hover) and (pointer: fine) {
+    .playbook__tabs button[aria-selected="false"]:hover { background: var(--surface-2); }
+  }
+
+  .playbook__panel { display: grid; gap: var(--space-xl); }
+  .playbook__panel + .playbook__panel { margin-top: var(--space-2xl); }
+  :global(.js) .playbook__panel + .playbook__panel { margin-top: 0; }
+  .playbook__panel:focus-visible { outline-offset: 8px; }
+
+  .playbook__label { font-size: var(--text-lead); }
+  :global(.js) .playbook__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .playbook__summary { font-size: var(--text-lead); line-height: 1.38; max-width: 34ch; margin-top: var(--space-xs); }
+  :global(.js) .playbook__summary { margin-top: 0; }
+  .playbook__contained { display: grid; margin-top: var(--space-l); }
+  .playbook__contained-label { color: var(--muted); }
+  .playbook__contained-value {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--text-heading);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--accent-text);
+  }
+
+  .playbook__steps { display: grid; gap: var(--space-2xs); margin: 0; }
+  .step {
+    display: grid;
+    grid-template-columns: 1rem 4.2rem minmax(0, 1fr);
+    gap: var(--space-s);
+    align-items: baseline;
+    padding: var(--space-s) var(--space-m) var(--space-s) var(--space-s);
+    background: var(--bg);
+  }
+  .step__dot {
+    align-self: start;
+    margin-top: 0.5em;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--ink) 30%, var(--bg));
+    justify-self: center;
+  }
+  .step--contained .step__dot { width: 0.9rem; height: 0.9rem; margin-top: 0.35em; background: var(--accent); }
+  .step__at {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-lead);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .step__title { font-weight: var(--strong-weight); display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.75em; }
+  .step__flag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.6rem;
+    padding: 0 0.6em;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: var(--text-small);
+  }
+  .step__text { margin-top: 0.2em; color: var(--ink); max-width: 56ch; }
+  .playbook__note { margin-top: var(--space-l); }
+
+  @media (max-width: 30em) {
+    .step { grid-template-columns: 0.8rem minmax(0, 1fr); padding-inline: var(--space-xs) var(--space-s); }
+    .step__at { grid-column: 2; }
+    .step__body { grid-column: 2; }
+  }
+  @media (min-width: 64em) {
+    .playbook__panel { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-2xl); align-items: start; }
+  }
+</style>

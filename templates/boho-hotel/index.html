@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-palette="anil" data-type="anil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Anil: eleven rooms in an old dyer's house</title>
+<meta name="description" content="Casa Anil, a boutique hotel of eleven rooms in an old indigo dyer's house in the hill town of Velmora: rooms, the house, a day here, breakfast, rates and booking. Sample site built with the Casa Anil template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F1E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161B2C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/cormorant-garamond-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead masthead--over" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+
+  <!-- EDIT: hero. The hanging cloth unrolls on arrival (js/home.js) -->
+  <section class="hero" aria-labelledby="hero-title" data-own-motion>
+    <img class="hero__photo" src="assets/img/courtyard.webp" width="1280" height="812" alt="The arcade of an old house: terracotta walls, a stone path, palms in clay jars and a vine over the arch" fetchpriority="high">
+    <div class="cloth" id="cloth">
+      <div class="cloth__body">
+        <span class="cloth__band" aria-hidden="true"></span>
+        <p class="caps cloth__k">Eleven rooms, open all year</p>
+        <h1 id="hero-title" class="cloth__title">Casa <em>Anil</em></h1>
+        <p class="cloth__line">An old indigo dyer's house in the hill town of Velmora, with a courtyard, a roof that faces the sunset and bread at the gate by half past seven.</p>
+        <a class="cloth__go caps" href="#rooms">See the rooms</a>
+        <span class="cloth__band cloth__band--low" aria-hidden="true"></span>
+      </div>
+      <div class="cloth__fringe" aria-hidden="true"></div>
+    </div>
+
+    <!-- EDIT: booking strip -->
+    <form class="strip" id="strip" action="rooms.html#request" aria-label="Check dates">
+      <span class="strip__weave" aria-hidden="true"></span>
+      <div class="strip__row">
+        <label class="strip__f"><span class="caps">Arrival</span><input type="date" name="arrive" id="strip-arrive" required></label>
+        <label class="strip__f"><span class="caps">Nights</span>
+          <select name="nights"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+        <label class="strip__f"><span class="caps">Guests</span>
+          <select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+        <button class="button strip__go" type="submit" data-press>Check dates</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- EDIT: intro -->
+  <section class="section intro" aria-label="About the house">
+    <div class="container intro__grid">
+      <p class="intro__text">For a hundred years this house dyed the town's cloth blue. The vats are gone from the courtyard now, but the walls of the old dye store are still faintly indigo, and so, we think, is the light.</p>
+      <dl class="facts" id="facts"></dl>
+    </div>
+  </section>
+
+  <!-- EDIT: rooms (from content.js rooms) -->
+  <section class="section rooms" id="rooms" aria-labelledby="rooms-title">
+    <div class="container">
+      <div class="head">
+        <div>
+          <p class="caps kicker">The rooms</p>
+          <h2 id="rooms-title">Six kinds of room, <em>eleven</em> in all</h2>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Guests">
+          <button type="button" role="radio" aria-checked="true" data-g="0">Any</button>
+          <button type="button" role="radio" aria-checked="false" data-g="2">Two guests</button>
+          <button type="button" role="radio" aria-checked="false" data-g="4">Four guests</button>
+        </div>
+      </div>
+      <div class="rooms__grid">
+        <div class="rooms__side"><ol class="rooms__list" id="room-list" role="list"></ol></div>
+        <figure class="rooms__view" id="room-view" aria-live="polite">
+          <div class="rooms__frame"><img id="room-img" src="assets/img/room-indigo.webp" width="1280" height="859" alt="" loading="lazy"></div>
+          <figcaption id="room-cap"></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: the house -->
+  <section class="house" id="house" aria-labelledby="house-title">
+    <div class="container house__grid">
+      <figure class="house__a"><img src="assets/img/indigo-dye.webp" width="1280" height="908" alt="Cloth dyed in indigo, the colour pooling into darker blue" loading="lazy"><figcaption class="caps">Indigo, the house colour</figcaption></figure>
+      <div class="house__text" data-r>
+        <p class="caps kicker">The house</p>
+        <h2 id="house-title">Lime plaster, clay floors and <em>a blue</em> that will not wash out</h2>
+        <p>Three floors around a courtyard: the arcade and the well at the bottom, rooms in the middle, the roof at the top. The floors are the old terracotta, the walls are lime, and the textiles are woven a few streets away.</p>
+        <p>There is a pool in the old dye cistern, cool enough to be useful in August, and a shelf of books that guests have left behind.</p>
+      </div>
+      <figure class="house__b"><img src="assets/img/pool.webp" width="1280" height="853" alt="A small tiled pool in a courtyard, with plants in pots around it" loading="lazy"><figcaption class="caps">The old dye cistern</figcaption></figure>
+      <figure class="house__c"><img src="assets/img/kilims.webp" width="854" height="1280" alt="Four woven kilims hanging on a warm plaster wall" loading="lazy"><figcaption class="caps">Kilims from the next street</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- EDIT: a day here (from content.js day). Pinned: the sun crosses the arc as you scroll -->
+  <section class="day" id="day" aria-labelledby="day-title" data-own-motion>
+    <div class="day__pin">
+      <div class="day__night" aria-hidden="true"></div>
+      <div class="container day__inner">
+        <div class="day__head">
+          <p class="caps kicker">A day here</p>
+          <h2 id="day-title">From the bread to the lanterns</h2>
+        </div>
+        <div class="day__sky" aria-hidden="true">
+          <svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax meet">
+            <path class="day__arc" d="M40 280 A460 250 0 0 1 960 280"/>
+            <path class="day__ground" d="M0 280H1000"/>
+            <g class="day__ticks"></g>
+            <g class="day__lanterns"><circle cx="300" cy="268" r="5"/><circle cx="420" cy="264" r="5"/><circle cx="540" cy="268" r="5"/><circle cx="660" cy="264" r="5"/><circle cx="780" cy="268" r="5"/><path d="M290 268Q420 250 540 268T790 268" /></g>
+          </svg>
+          <span class="day__sun" id="sun"></span>
+        </div>
+        <ol class="day__moments" id="moments" role="list"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: the table (from content.js breakfast) -->
+  <section class="section table" id="table" aria-labelledby="table-title">
+    <div class="container table__grid">
+      <figure class="table__photo"><img src="assets/img/bread.webp" width="1280" height="853" alt="A basket of bread rolls and croissants on a linen cloth" loading="lazy"></figure>
+      <div>
+        <p class="caps kicker">The table</p>
+        <h2 id="table-title">Breakfast in the arcade</h2>
+        <p class="muted">From half past seven to eleven, at the long table or on a tray. Prices in euros where there is one.</p>
+        <ul class="menu" id="menu" role="list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: rates (from content.js seasons, rates, rooms) -->
+  <section class="section rates" id="rates" aria-labelledby="rates-title">
+    <div class="container">
+      <div class="head">
+        <div>
+          <p class="caps kicker">Rates</p>
+          <h2 id="rates-title">Per room, per night, <em>breakfast in</em></h2>
+        </div>
+        <p class="muted head__note">Sample prices in euros. The column for this month's season is marked. Two nights at least from July to September.</p>
+      </div>
+      <div class="rates__wrap"><table class="rate" id="rate"></table></div>
+    </div>
+  </section>
+
+  <!-- EDIT: getting here -->
+  <section class="section visit" id="visit" aria-labelledby="visit-title">
+    <div class="container visit__grid">
+      <div>
+        <p class="caps kicker">Getting here</p>
+        <h2 id="visit-title">Up the hill from the station</h2>
+        <dl class="ways">
+          <div><dt class="caps">By train</dt><dd>To Velmora, then twelve minutes by taxi. We will book it if you tell us your train.</dd></div>
+          <div><dt class="caps">By road</dt><dd>Leave the ring road at the water tower. The lane is narrow; park at the top of it, we carry the bags.</dd></div>
+          <div><dt class="caps">Arriving</dt><dd>Rooms from two, bags any time. Ring the bell by the blue door.</dd></div>
+        </dl>
+      </div>
+      <figure class="map" aria-label="A drawn map: the station, the road up the hill, the square and the house">
+        <svg viewBox="0 0 560 420" role="img" aria-labelledby="map-t">
+          <title id="map-t">Map from Velmora station up the hill to Casa Anil</title>
+          <path class="map__hill" d="M0 330C90 300 150 230 250 210S420 150 560 120V420H0Z"/>
+          <path class="map__road" d="M70 360C140 330 160 300 210 290S300 300 330 250 360 180 420 170"/>
+          <path class="map__rail" d="M0 380H560"/>
+          <g class="map__pin"><rect x="48" y="352" width="44" height="18" rx="2"/><text x="70" y="398" text-anchor="middle">Station</text></g>
+          <g class="map__pin"><circle cx="300" cy="282" r="7"/><text x="300" y="316" text-anchor="middle">Square</text></g>
+          <g class="map__house"><path d="M402 170v-26l18-14 18 14v26Z"/><text x="420" y="118" text-anchor="middle">Casa Anil</text></g>
+          <circle class="map__sun" cx="500" cy="60" r="22"/>
+        </svg>
+        <figcaption class="caps">Not to scale</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

@@ -1,0 +1,182 @@
+---
+import Base from "../layouts/Base.astro";
+import Shot from "../components/Shot.astro";
+import DishRow from "../components/DishRow.astro";
+import DietTags from "../components/DietTags.astro";
+import FireStatus from "../components/FireStatus.astro";
+import HoursTable from "../components/HoursTable.astro";
+import { site, type Dish } from "../content";
+import { money } from "../lib/format";
+
+const h = site.home;
+const allDishes = site.menu.sections.flatMap((s) => s.dishes);
+const byId = (id: string) => allDishes.find((d) => d.id === id);
+const featured = h.dishes.ids.map(byId).filter((d): d is Dish => !!d && !!d.shot);
+const [lead, ...rest] = featured;
+const teaser = h.menuTeaser.sections
+  .map((id) => site.menu.sections.find((s) => s.id === id))
+  .filter((s) => s && s.dishes.length > 0)
+  .map((s) => ({ ...s!, dishes: s!.dishes.slice(0, h.menuTeaser.perSection) }));
+const price = (n: number) => money(n, site.locale, site.currency);
+const c = site.contact;
+const media = h.heroMedia;
+---
+<Base>
+  <section class:list={["hero", `hero--${media}`]} aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <h1 class="hero__title" id="hero-title" data-split="lines">{h.title}</h1>
+        <p class="hero__lead">{h.lead}</p>
+        <div class="hero__actions">
+          <a class="button" href="/reservations/">{site.bookLabel}</a>
+          <a class="text-link" href="/menu/">{h.secondaryLabel}</a>
+        </div>
+        <FireStatus class="hero__status" />
+      </div>
+      <div class="hero__media">
+        {media !== "scene" && (
+          <Shot class="hero__photo" shot={h.heroPhoto} ratio="4 / 5" eager reveal={false} sizes="(min-width: 64em) 50vw, 100vw" />
+        )}
+        {media !== "photo" && (
+          <figure class="scene hero__scene" data-scene="hearth" style="--scene-ratio: 1 / 1">
+            <img class="scene__fallback hero__fallback hero__fallback--light" src="/images/hearth-light.svg" alt="" width="1600" height="1600" fetchpriority="high" decoding="async" />
+            <img class="scene__fallback hero__fallback hero__fallback--dark" src="/images/hearth-dark.svg" alt="" width="1600" height="1600" decoding="async" />
+          </figure>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {lead && (
+    <section class="section dishes" aria-labelledby="dishes-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <h2 id="dishes-title">{h.dishes.title}</h2>
+          <p class="section-head__intro">{h.dishes.intro}</p>
+        </header>
+        <div class="dishes__grid">
+          <article class="dish-lead">
+            <Shot shot={lead.shot!} ratio="4 / 5" sizes="(min-width: 64em) 55vw, 100vw" />
+            <div class="dish-lead__text" data-reveal>
+              <h3 class="dish-lead__name">{lead.name}</h3>
+              <p class="dish-lead__desc">{lead.description}</p>
+              <p class="dish-lead__price tabular">{price(lead.price)}</p>
+            </div>
+          </article>
+          <ul role="list" class="dish-list" data-reveal-group>
+            {rest.map((d) => (
+              <li class="dish-card" data-reveal>
+                <Shot shot={d.shot!} ratio="1 / 1" caption={false} reveal={false} sizes="(min-width: 64em) 14vw, 40vw" />
+                <div class="dish-card__text">
+                  <h3 class="dish-card__name">{d.name}</h3>
+                  <p class="dish-card__desc">{d.description}</p>
+                  <div class="dish-card__meta">
+                    <span class="tabular">{price(d.price)}</span>
+                    <DietTags diet={d.diet} />
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p class="dishes__note">Pictures are drawn placeholders until photography is ready. Each one names the shot it stands in for.</p>
+      </div>
+    </section>
+  )}
+
+  <section class="chef-split" aria-labelledby="chef-title">
+    <div class="chef-split__text">
+      <h2 id="chef-title" data-reveal>{h.chef.title}</h2>
+      <p class="chef-split__body" data-reveal>{h.chef.body}</p>
+      <blockquote class="statement" data-reveal>
+        <p>{h.chef.quote}</p>
+      </blockquote>
+      <a class="text-link" href="/about/" data-reveal>{h.chef.linkLabel}</a>
+    </div>
+    <Shot class="chef-split__shot" shot={h.chef.shot} ratio="4 / 5" sizes="(min-width: 64em) 50vw, 100vw" />
+  </section>
+
+  {teaser.length > 0 && (
+    <section class="section menu-teaser surface" aria-labelledby="teaser-title">
+      <div class="container">
+        <header class="menu-teaser__head" data-reveal>
+          <h2 id="teaser-title">{h.menuTeaser.title}</h2>
+          <p class="section-head__intro">{h.menuTeaser.intro}</p>
+        </header>
+        <div class="menu-teaser__cols" data-reveal-group>
+          {teaser.map((s) => (
+            <section class="menu-teaser__col" aria-labelledby={`t-${s.id}`} data-reveal>
+              <h3 class="menu-teaser__section" id={`t-${s.id}`}>{s.title}</h3>
+              <ul role="list" class="dish-rows">
+                {s.dishes.map((d) => <DishRow dish={d} level={4} />)}
+              </ul>
+            </section>
+          ))}
+        </div>
+        <a class="button button--quiet" href="/menu/">{h.menuTeaser.linkLabel}</a>
+      </div>
+    </section>
+  )}
+
+  <section class="booking-field" aria-labelledby="booking-title">
+    <div class="container booking-field__inner">
+      <h2 class="booking-field__title" id="booking-title" data-reveal>{h.booking.title}</h2>
+      <div class="booking-field__body" data-reveal>
+        <p>{h.booking.body}</p>
+        <div class="booking-field__actions">
+          <a class="button button--on-field" href="/reservations/">Choose a date</a>
+          <p class="booking-field__phone">{h.booking.phoneLabel} <a href={c.phoneHref}>{c.phone}</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {h.press.quotes.length > 0 && (
+    <section class="section press" aria-labelledby="press-title">
+      <div class="container">
+        <header class="press__head" data-reveal>
+          <h2 id="press-title">{h.press.title}</h2>
+          <p class="press__note">{h.press.note}</p>
+        </header>
+        <div class="press__grid" data-reveal-group>
+          {h.press.quotes.map((q, i) => (
+            <figure class:list={["quote", i === 0 && "quote--lead"]} data-reveal>
+              <blockquote><p>{q.text}</p></blockquote>
+              <figcaption>{q.source}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section visit surface" aria-labelledby="visit-title">
+    <div class="container visit__grid">
+      <div class="visit__info">
+        <h2 id="visit-title" data-reveal>{h.visit.title}</h2>
+        <FireStatus class="visit__status" />
+        <HoursTable class="visit__hours" />
+        <p class="visit__note">{site.hoursNote}</p>
+        <address class="visit__address">
+          {c.street}<br />{c.area} {c.postcode}
+        </address>
+        <ul role="list" class="visit__transport">
+          {h.visit.transport.map((t) => <li>{t}</li>)}
+        </ul>
+        <a class="text-link" href={c.mapUrl} rel="noopener">Open in maps</a>
+      </div>
+      <Shot class="visit__map" shot={h.visit.shot} ratio="4 / 5" sizes="(min-width: 64em) 42vw, 100vw" />
+    </div>
+  </section>
+
+  <section class="section private-teaser" aria-labelledby="private-title">
+    <Shot class="private-teaser__shot" shot={h.privateDining.shot} ratio="16 / 9" sizes="100vw" />
+    <div class="container private-teaser__text">
+      <h2 id="private-title" data-reveal>{h.privateDining.title}</h2>
+      <div data-reveal>
+        <p>{h.privateDining.body}</p>
+        <a class="text-link" href="/private-dining/">{h.privateDining.linkLabel}</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,444 @@
+/*
+  Orbit store styles.
+  Layer order: Tailwind theme and preflight, then the Cardzo engine (tokens, motion, scene frame),
+  then this file's components, then Tailwind utilities. So a utility class always wins over an
+  engine default, and the engine always wins over the browser reset.
+  Palette: engine theme "sand" (bone ground, sea-green accent). Type: engine pairing "precise"
+  (Funnel Display and Funnel Sans), loaded with next/font in src/app/fonts.ts.
+*/
+@layer theme, base, engine, components, utilities;
+
+@import "tailwindcss";
+@import "../engine/tokens/base.css" layer(engine);
+@import "../engine/tokens/themes/sand.css" layer(engine);
+@import "../engine/motion/motion.css" layer(engine);
+@import "../engine/three/scene.css" layer(engine);
+
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+}
+
+/* Theme roles as Tailwind colours: bg-surface, text-muted, text-accent-text, ... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-field: var(--field);
+  --color-field-ink: var(--field-ink);
+  --color-border: var(--border);
+  --color-focus: var(--focus);
+  --color-danger: var(--danger);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-sans: var(--font-text);
+  --font-heading: var(--font-display);
+  --font-body: var(--font-text);
+
+  /* The engine's five type sizes as utilities: text-caption ... text-hero */
+  --text-caption: var(--text-small);
+  --text-copy: var(--text-body);
+  --text-intro: var(--text-lead);
+  --text-title: var(--text-heading);
+  --text-hero: var(--text-display);
+}
+
+/* The "precise" pairing, with the faces from next/font (metric-matched fallbacks, preloaded). */
+[data-type="precise"] {
+  --font-display: var(--font-funnel-display), ui-sans-serif, system-ui, sans-serif;
+  --font-text: var(--font-funnel-sans), ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.04em;
+  --display-leading: 0.98;
+  --display-settings: normal;
+  --display-stretch: normal;
+  --heading-weight: 550;
+  --heading-tracking: -0.03em;
+  --text-weight: 400;
+  --strong-weight: 600;
+}
+
+/* Two roles this store adds to the sand theme (checked AA: 5.1:1 or more on bg and surfaces). */
+:root {
+  --danger: #9a2e22;
+  --header-h: 4rem;
+  --radius-swatch: 999px;
+  /* the hero headline: display size, held under 6rem for a split layout */
+  --text-hero-split: clamp(2.75rem, 1.2rem + 5.4vw, 5.75rem);
+}
+[data-theme="dark"] { --danger: #f2907f; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --danger: #f2907f; }
+}
+
+@layer components {
+  /* The page frame: the engine's .container, renamed because Tailwind 4 has its own "container"
+     utility (width 100%, no gutter) that would override it. Equal gutters at every width. */
+  .shell {
+    width: min(100% - 2 * var(--gutter), var(--container, var(--container-l)));
+    margin-inline: auto;
+  }
+
+  html {
+    scrollbar-gutter: stable;
+    --scroll-offset: calc(var(--header-h) + 1rem);
+  }
+  html:has(dialog[open]) { overflow: hidden; }
+
+  /* Links that are navigation, not prose */
+  .link-quiet { text-decoration: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .link-quiet:hover { text-decoration: underline; text-decoration-color: currentColor; }
+  }
+  /* Action links move without an arrow: the underline slides in under the label and the
+     label nudges 2px (180 to 240ms, ease-out; no travel under reduced motion). */
+  .link-go {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-weight: var(--strong-weight);
+    text-decoration: none;
+    transition: transform var(--dur-hover) var(--ease-out);
+  }
+  .link-go::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0.55rem;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0.3);
+    transform-origin: left center;
+    opacity: 0.5;
+    transition: transform var(--dur-ui) var(--ease-out), opacity var(--dur-hover) var(--ease-out);
+  }
+  .link-go:focus-visible::after { transform: scaleX(1); opacity: 1; }
+  @media (hover: hover) and (pointer: fine) {
+    .link-go:hover { transform: translate3d(calc(2px * var(--motion-travel)), 0, 0); }
+    .link-go:hover::after { transform: scaleX(1); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .link-go::after { transition: opacity var(--dur-hover) var(--ease-out); }
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  /* Buttons: the engine's flat, square button, plus variants */
+  .button { white-space: nowrap; }
+  @media (max-width: 39.99em) {
+    .button { white-space: normal; text-wrap: balance; text-align: center; max-width: 100%; }
+  }
+  .button[disabled], .button[aria-disabled="true"] {
+    background: var(--surface-2);
+    color: var(--muted);
+    cursor: not-allowed;
+    transform: none;
+  }
+  .button--block { width: 100%; }
+  .button--large { min-height: 3.5rem; padding-inline: 1.75em; font-size: 1.0625rem; }
+  .button--on-field { background: var(--bg); color: var(--ink); }
+  @media (hover: hover) and (pointer: fine) {
+    .button--on-field:hover { background: var(--surface); }
+  }
+
+  .icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    background: transparent;
+    color: var(--ink);
+    border: 0;
+    border-radius: var(--radius-control);
+    transition: background-color var(--dur-hover) ease, transform var(--dur-press) var(--ease-out);
+  }
+  .icon-button:active { transform: scale(0.94); }
+  .icon-button--surface { background: var(--surface); }
+  @media (hover: hover) and (pointer: fine) {
+    .icon-button:hover { background: var(--surface); }
+    .icon-button--surface:hover { background: var(--surface-2); }
+  }
+
+  /* Colour swatches: a native radio inside, so arrows move between them */
+  .swatch {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    cursor: pointer;
+  }
+  .swatch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .swatch__dot {
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-swatch);
+    background: var(--swatch);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent),
+      0 0 0 0 var(--bg),
+      0 0 0 0 var(--ink);
+    transition: box-shadow var(--dur-ui) var(--ease-out), transform var(--dur-press) var(--ease-out);
+  }
+  .swatch input:checked + .swatch__dot {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent),
+      0 0 0 3px var(--bg),
+      0 0 0 4.5px var(--ink);
+  }
+  .swatch:active .swatch__dot { transform: scale(0.92); }
+  .swatch input:focus-visible + .swatch__dot { outline: 2px solid var(--focus); outline-offset: 7px; }
+  .swatch--small { width: 1.75rem; height: 1.75rem; }
+  .swatch--small .swatch__dot { width: 0.875rem; height: 0.875rem; }
+
+  /* Chips: sizes, categories. Filled shapes, no outlines. */
+  .chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    min-height: 2.75rem;
+    padding: 0.5em 1em;
+    background: var(--surface);
+    color: var(--ink);
+    border: 0;
+    border-radius: var(--radius-control);
+    cursor: pointer;
+    transition: background-color var(--dur-hover) ease, color var(--dur-hover) ease, transform var(--dur-press) var(--ease-out);
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .chip:has(input:checked), .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .chip:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .chip:has(input:disabled) { color: var(--muted); cursor: not-allowed; }
+  @media (hover: hover) and (pointer: fine) {
+    .chip:not(:has(input:checked)):not([aria-pressed="true"]):hover { background: var(--surface-2); }
+  }
+
+  /* Quantity stepper */
+  .qty {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface);
+    border-radius: var(--radius-control);
+  }
+  .qty output, .qty .qty__value {
+    min-width: 2.5ch;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--strong-weight);
+  }
+  .qty .icon-button[disabled] { color: var(--muted); cursor: not-allowed; opacity: 0.6; }
+
+  /* Form fields */
+  .form-field { display: grid; gap: 0.4rem; }
+  .form-field label, .form-field__label { font-weight: var(--strong-weight); font-size: var(--text-small); }
+  .form-field__hint { font-size: var(--text-small); color: var(--muted); }
+  .form-field__error { font-size: var(--text-small); color: var(--danger); font-weight: var(--strong-weight); }
+  .input[aria-invalid="true"] { border-color: var(--danger); }
+  .input:focus-visible { outline-offset: 1px; }
+  select.input {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: none;
+  }
+  .select-wrap { position: relative; }
+  .select-wrap > svg { position: absolute; right: 0.75rem; top: 50%; translate: 0 -50%; pointer-events: none; color: var(--muted); }
+
+  /* Accordion: native details, separated by tone, not by lines */
+  .accordion { display: grid; gap: 0.25rem; }
+  .accordion details { background: var(--surface); border-radius: var(--radius-control); }
+  .accordion summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.5rem;
+    padding: 0.85rem 1.1rem;
+    font-weight: var(--strong-weight);
+    cursor: pointer;
+    list-style: none;
+  }
+  .accordion summary::-webkit-details-marker { display: none; }
+  .accordion summary svg { flex-shrink: 0; transition: transform var(--dur-ui) var(--ease-out); }
+  .accordion details[open] summary svg { transform: rotate(45deg); }
+  .accordion .accordion__body { padding: 0 1.1rem 1.25rem; color: var(--ink); }
+  .accordion .accordion__body p { max-width: 60ch; }
+  @media (hover: hover) and (pointer: fine) {
+    .accordion summary:hover { background: var(--surface-2); }
+  }
+  /* The open panel grows in where the browser can animate to auto height. */
+  @supports (interpolate-size: allow-keywords) {
+    .accordion details { interpolate-size: allow-keywords; }
+    .accordion details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size var(--dur-ui) var(--ease-out), content-visibility var(--dur-ui) allow-discrete;
+    }
+    .accordion details[open]::details-content { block-size: auto; }
+    @media (prefers-reduced-motion: reduce) {
+      .accordion details::details-content { transition: none; }
+    }
+  }
+
+  /* Cart drawer: a native modal dialog that slides in from the right */
+  .drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    width: min(30rem, 100vw);
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 0;
+    border: 0;
+    background: var(--bg);
+    color: var(--ink);
+    box-shadow: var(--shadow-overlay);
+    transform: translateX(100%);
+    transition:
+      transform 240ms var(--ease-out),
+      overlay 240ms allow-discrete,
+      display 240ms allow-discrete;
+  }
+  .drawer[open] {
+    transform: none;
+    transition:
+      transform 300ms var(--ease-out),
+      overlay 300ms allow-discrete,
+      display 300ms allow-discrete;
+  }
+  @starting-style {
+    .drawer[open] { transform: translateX(100%); }
+  }
+  .drawer::backdrop {
+    background: color-mix(in srgb, var(--ink) 38%, transparent);
+    opacity: 0;
+    transition: opacity 240ms var(--ease-out), overlay 240ms allow-discrete, display 240ms allow-discrete;
+  }
+  .drawer[open]::backdrop { opacity: 1; }
+  @starting-style {
+    .drawer[open]::backdrop { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .drawer, .drawer[open] {
+      transform: none;
+      opacity: 1;
+      transition: opacity 160ms var(--ease-out), overlay 160ms allow-discrete, display 160ms allow-discrete;
+    }
+    .drawer:not([open]) { opacity: 0; }
+    @starting-style {
+      .drawer[open] { opacity: 0; transform: none; }
+    }
+  }
+
+  /* Mobile menu panel */
+  .menu-panel[data-open="true"] { display: block; }
+
+  /* Add to cart: the label swaps with a short fade and lift so the two states read as one change */
+  .swap { display: inline-grid; }
+  .swap > * {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+  }
+  .swap > [data-hidden="true"] {
+    opacity: 0;
+    transform: translateY(calc(4px * var(--motion-travel)));
+  }
+
+  /* Loading placeholder: a still tone block, gently pulsing where motion is allowed */
+  .skeleton { background: var(--surface); border-radius: var(--radius-control); }
+  @media (prefers-reduced-motion: no-preference) {
+    .skeleton { animation: skeleton 1.4s ease-in-out infinite alternate; }
+  }
+  @keyframes skeleton { from { opacity: 1; } to { opacity: 0.55; } }
+
+  /* Free-shipping meter: a filled bar, not a rule */
+  .meter { height: 0.375rem; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .meter > span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform-origin: left center;
+    transition: transform var(--dur-reveal) var(--ease-out);
+  }
+
+  /* Product tile art: a still lift on hover, fine pointers only */
+  .tile-art { transition: transform 280ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    .tile:hover .tile-art { transform: scale(1.035); }
+  }
+
+  /* The scene frame: ground colour behind fallback and canvas */
+  .scene--bg { --scene-ground: var(--bg); }
+  .scene--surface { --scene-ground: var(--surface); }
+  .scene > svg.scene__fallback { object-fit: contain; }
+  /* Once the scene is live, only the canvas shows: the canvas (always above) fades in over the
+     drawn fallback in 400ms (engine scene.css), then the fallback leaves the paint. */
+  .scene > .scene__canvas { z-index: 1; }
+  .scene[data-scene-state="live"] > .scene__fallback {
+    visibility: hidden;
+    transition: visibility 0s linear var(--dur-scene-fade, 400ms);
+  }
+
+  /* Story: keep the pinned stage under the sticky header on phones */
+  @media (max-width: 47.99em) {
+    .story.pinned { --pinned-top: var(--header-h); --pinned-height: 44svh; }
+  }
+
+  /* Tables: real data, so a quiet line between rows is allowed */
+  .spec-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .spec-table th, .spec-table td { text-align: left; vertical-align: top; padding: 0.9rem 0; }
+  .spec-table th { font-weight: var(--strong-weight); padding-right: 1.5rem; width: 38%; }
+  .spec-table tr + tr > * { border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
+
+  .prose-measure { max-width: var(--measure); }
+
+  /* Theme toggle: show the icon for the theme you would switch to */
+  .theme-toggle .when-dark { display: none; }
+  [data-theme="dark"] .theme-toggle .when-dark { display: block; }
+  [data-theme="dark"] .theme-toggle .when-light { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle .when-dark { display: block; }
+    :root:not([data-theme="light"]) .theme-toggle .when-light { display: none; }
+  }
+
+  /* First-screen entrance: CSS only, so it starts with the first paint and needs no script.
+     Under reduced motion the engine finishes every animation at once. */
+  @media (prefers-reduced-motion: no-preference) {
+    .enter {
+      animation: enter 280ms var(--ease-out) both;
+      animation-delay: calc(var(--i, 0) * 50ms);
+    }
+  }
+  @keyframes enter {
+    from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  }
+
+  /* Grid sections: one shrinkable column by default (breakpoint utilities add the 12-column grid),
+     and children may shrink below their content width, so nothing pushes past a 390px screen. */
+  .shell.grid { grid-template-columns: minmax(0, 1fr); }
+  .grid > * { min-width: 0; }
+
+  /* Section rhythm */
+  .section-gap { padding-block: var(--space-3xl); }
+  .section-gap--tight { padding-block: var(--space-2xl); }
+}

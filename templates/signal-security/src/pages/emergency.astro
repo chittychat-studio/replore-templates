@@ -1,0 +1,148 @@
+---
+/*
+  Emergency: for the person reading this mid-attack. The phone number first and largest, on
+  the colour field; then the next ten minutes as a real ordered list; then a call-back form
+  for anyone who cannot phone. Nothing here waits for script or animation.
+*/
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { emergency, forms, site } from "../content";
+---
+<BaseLayout title="Incident help" description={emergency.intro} current="emergency">
+  <section class="sos" aria-labelledby="sos-title">
+    <div class="shell sos__grid">
+      <div>
+        <h1 id="sos-title">{emergency.title}</h1>
+        <p class="sos__intro">{emergency.intro}</p>
+      </div>
+      <div class="sos__call">
+        <p class="sos__label"><span class="sos__dot" aria-hidden="true"></span>Incident line, staffed now</p>
+        <a class="sos__phone" href={site.emergency.phoneHref} aria-label={`${emergency.callLabel}: ${site.emergency.phone}`}>{site.emergency.phone}</a>
+        <a class="button button--large sos__button" href={site.emergency.phoneHref}>{emergency.callLabel}</a>
+        <p class="sos__or">Or email <a href={`mailto:${site.email.incidents}`}>{site.email.incidents}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="steps-title">
+    <div class="shell">
+      <h2 id="steps-title" class="steps-title">{emergency.steps.heading}</h2>
+      <ol class="sos-steps" role="list">
+        {emergency.steps.items.map((s) => (
+          <li>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band--tone" aria-labelledby="callback-title">
+    <div class="shell callback-grid">
+      <div>
+        <h2 id="callback-title">{emergency.form.heading}</h2>
+        <p class="callback-intro">{emergency.form.intro}</p>
+      </div>
+      <form
+        class="form callback"
+        method="post"
+        action={forms.callbackAction || undefined}
+        data-form
+        data-success="Request received. A responder will call you within 15 minutes. Keep your phone free."
+        data-failure="That did not send. Please call the incident line instead."
+      >
+        <div class="form-row form-row--two">
+          <div class="form-item">
+            <label for="e-name">Your name</label>
+            <input class="input" id="e-name" name="name" autocomplete="name" required data-check="required" data-label="your name" />
+          </div>
+          <div class="form-item">
+            <label for="e-phone">Phone number to call</label>
+            <input class="input" id="e-phone" name="phone" type="tel" autocomplete="tel" required data-check="phone" />
+          </div>
+        </div>
+        <div class="form-row form-row--two">
+          <div class="form-item">
+            <label for="e-company">Company</label>
+            <input class="input" id="e-company" name="company" autocomplete="organization" required data-check="required" data-label="your company's name" />
+          </div>
+          <div class="form-item">
+            <label for="e-kind">What is happening?</label>
+            <div class="select-wrap">
+              <select class="input" id="e-kind" name="kind" required data-check="choice" data-label="what is happening">
+                <option value="">Choose the closest</option>
+                {emergency.form.kinds.map((k) => <option>{k}</option>)}
+              </select>
+              <Icon name="chevron-down" />
+            </div>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="e-details">Anything else we should know <span class="optional">Optional</span></label>
+          <textarea class="input" id="e-details" name="details" rows="3"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="button button--large button--ink" type="submit" data-idle="Ask for a call back">
+            <span class="spinner" hidden aria-hidden="true"></span>
+            <span data-label>Ask for a call back</span>
+          </button>
+          {!forms.callbackAction && <p class="form-note">Demo mode: nothing is sent until you connect this form (see README).</p>}
+        </div>
+        <p class="form-status" data-status role="status" tabindex="-1" hidden></p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import "../scripts/forms";
+</script>
+
+<style>
+  .sos { background: var(--field); color: var(--field-ink); padding-block: var(--space-2xl); }
+  .sos ::selection { background: var(--field-ink); color: var(--field); }
+  .sos :global(:focus-visible) { outline-color: var(--field-ink); }
+  .sos__grid { display: grid; gap: var(--space-xl); }
+  .sos h1 { font-size: var(--text-display); letter-spacing: var(--display-tracking); line-height: var(--display-leading); max-width: 10ch; }
+  .sos__intro { margin-top: var(--space-m); font-size: var(--text-lead); line-height: 1.38; max-width: 38ch; }
+  .sos__call { display: grid; gap: var(--space-s); justify-items: start; align-content: end; }
+  .sos__label { display: inline-flex; align-items: center; gap: 0.6em; font-weight: var(--strong-weight); }
+  .sos__dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: currentColor; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sos__dot { animation: sos-breathe 2.4s var(--ease-in-out) infinite; }
+  }
+  @keyframes sos-breathe { 50% { opacity: 0.3; } }
+  .sos__phone {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: clamp(2.25rem, 1rem + 4.4vw, 5rem);
+    letter-spacing: -0.045em;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .sos__button { background: var(--field-ink); color: var(--field); }
+  @media (hover: hover) and (pointer: fine) {
+    .sos__button:hover { background: color-mix(in srgb, var(--field-ink) 86%, var(--field)); }
+  }
+
+  .steps-title { max-width: 16ch; margin-bottom: var(--space-xl); }
+  .sos-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-xl); counter-reset: none; }
+  .sos-steps h3 { font-size: var(--text-lead); margin-bottom: var(--space-2xs); }
+  .sos-steps p { max-width: 38ch; }
+  @media (min-width: 56em) { .sos-steps { grid-template-columns: 1fr 1fr; column-gap: var(--space-2xl); } }
+  @media (min-width: 80em) { .sos-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--space-xl); } }
+
+  .callback-grid { display: grid; gap: var(--space-xl); }
+  .callback-grid h2 { max-width: 12ch; }
+  .callback-intro { margin-top: var(--space-m); max-width: 34ch; }
+  .callback { padding: var(--space-l); background: var(--bg); }
+  .optional { font-weight: 400; color: var(--muted); font-size: var(--text-small); margin-left: 0.4em; }
+  .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-l); }
+  .form-actions .form-note { max-width: 32ch; }
+  @media (min-width: 64em) {
+    .sos__grid, .callback-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: var(--space-2xl); align-items: end; }
+    .callback-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; }
+  }
+</style>

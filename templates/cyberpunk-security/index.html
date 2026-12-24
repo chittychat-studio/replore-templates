@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightjar Sentinel: every open door, found before morning (sample site)</title>
+<meta name="description" content="Sentinel maps every internet-facing door of a small company every night and wakes one person only when a door opens. Sample site built with the Nightjar template.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050607">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},5000)}</script>
+<link rel="preload" href="assets/fonts/tomorrow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/sentinel.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/render.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="logo" href="index.html" aria-label="Nightjar Security, home">
+      <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18 L16 8 L29 18 L22 16 L16 24 L10 16 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"/><rect x="14.6" y="13.6" width="2.8" height="2.8" fill="var(--amber)"/></svg>
+      <span class="logo__name">Nightjar</span><span class="logo__tag">Sentinel</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#tonight">Findings</a>
+      <a href="#sweep-run">How it works</a>
+      <a href="#checks">Checks</a>
+      <a href="#price">Pricing</a>
+      <a href="report.html">Sample report</a>
+    </nav>
+    <p class="status-pill" aria-label="Sample status"><span class="live" aria-hidden="true"></span>Sweep <span data-clock>03:00</span></p>
+    <a class="btn btn--small" href="#free-sweep">Free sweep</a>
+    <button class="menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: copy and the sweep form on the left, the 3D radar plate on the right -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__scan" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="label"><span>00</span> // Attack surface, watched at night</p>
+        <h1 class="hero__title" id="hero-title" data-glitch>
+          <span class="hero__line">Every open</span>
+          <span class="hero__line">door, found</span>
+          <span class="hero__line hero__line--amber">before morning</span>
+        </h1>
+        <p class="hero__lede">Sentinel maps everything your company has on the internet, knocks on every door each night, and wakes one person only when one is open.</p>
+        <form class="quick" data-quick novalidate>
+          <label class="sr-only" for="q-domain">Your company domain</label>
+          <span class="quick__prompt" aria-hidden="true">&gt;</span>
+          <input class="quick__input" id="q-domain" name="domain" placeholder="yourcompany.example" autocomplete="url" spellcheck="false">
+          <button class="btn" type="submit">Run a free sweep</button>
+        </form>
+        <dl class="readouts">
+          <div><dt>Assets watched</dt><dd data-count="watched">12</dd></div>
+          <div><dt>Doors open</dt><dd class="is-hot" data-count="open">1</dd></div>
+          <div><dt>Last sweep</dt><dd data-clock>03:00</dd></div>
+        </dl>
+      </div>
+
+      <figure class="radar" data-radar aria-label="A radar plate seen in perspective: twelve towers for sample-co.example's assets, an amber sweep turning over them, and one red tower, rdp-01, with port 3389 open">
+        <div class="radar__stage">
+        <img class="radar__fallback" src="assets/img/radar-still.webp" width="816" height="612" alt="" data-radar-fallback>
+        <canvas class="radar__canvas" data-radar-canvas aria-hidden="true"></canvas>
+        <div class="radar__labels" aria-hidden="true" data-radar-labels></div>
+        <svg class="radar__brackets" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 8 V0 H8"/><path d="M92 0 H100 V8"/><path d="M100 92 V100 H92"/><path d="M8 100 H0 V92"/>
+        </svg>
+        <p class="radar__cap" aria-hidden="true"><span>sample-co.example</span><span>Drag to turn</span></p>
+        </div>
+        <div class="callout" data-callout aria-live="polite">
+          <p class="callout__k"><span class="chip chip--critical">Critical</span> Door open</p>
+          <p class="callout__asset">rdp-01.sample-co.example</p>
+          <p class="callout__d">Port 3389, remote desktop, answering the whole internet.</p>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 01 Tonight's findings: severity tabs and expandable rows -->
+  <section class="tonight" id="tonight" aria-labelledby="tonight-title">
+    <div class="wrap tonight__grid">
+      <div class="tonight__head">
+        <p class="label"><span>01</span> // Tonight</p>
+        <h2 id="tonight-title">Six findings, one that matters</h2>
+        <p class="muted">The inbox from last night's sweep of a sample company. Open a finding for the evidence and the one-line fix; mark it fixed and watch the count drop.</p>
+        <div class="tabs" role="tablist" aria-label="Filter findings by severity" data-tabs></div>
+        <div class="barcode" aria-hidden="true"></div>
+      </div>
+      <div class="inbox" data-inbox role="tabpanel" aria-label="Findings"></div>
+    </div>
+  </section>
+
+  <!-- 02 How a sweep runs: one circuit, four nodes -->
+  <section class="run" id="sweep-run" aria-labelledby="run-title">
+    <div class="wrap">
+      <div class="sect-head">
+        <p class="label"><span>02</span> // The sweep</p>
+        <h2 id="run-title">Four stages, every night</h2>
+      </div>
+      <div class="circuit" data-circuit>
+        <svg class="circuit__svg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+          <path class="circuit__base" d="M0 60 H120 L150 30 H420 L450 60 H720 L750 90 H1020 L1050 60 H1200"/>
+          <path class="circuit__live" data-circuit-path d="M0 60 H120 L150 30 H420 L450 60 H720 L750 90 H1020 L1050 60 H1200"/>
+        </svg>
+        <ol class="nodes" role="list" data-nodes></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 One night: video band with a minute-by-minute log -->
+  <section class="night" aria-labelledby="night-title">
+    <video class="night__video" src="assets/video/night-glass.mp4" poster="assets/img/night-glass-poster.webp" muted playsinline loop preload="none" width="1280" height="620" data-video aria-hidden="true"></video>
+    <div class="night__shade" aria-hidden="true"></div>
+    <div class="wrap night__grid">
+      <div class="night__head">
+        <p class="label"><span>03</span> // 03:12</p>
+        <h2 id="night-title">Eight minutes, one phone</h2>
+        <p>A sample night at a sample company. The door was open for six minutes; one person woke up; nobody else had to.</p>
+      </div>
+      <ol class="log" role="list" data-log></ol>
+    </div>
+  </section>
+
+  <!-- 04 What it checks -->
+  <section class="checks" id="checks" aria-labelledby="checks-title">
+    <div class="wrap">
+      <div class="sect-head sect-head--split">
+        <div>
+          <p class="label"><span>04</span> // Coverage</p>
+          <h2 id="checks-title">What it knocks on</h2>
+        </div>
+        <p class="muted">Read-only from the outside, the same view a stranger has. Add a check by adding a row in js/content.js.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="ctable">
+          <thead><tr><th scope="col">Check</th><th scope="col">What it looks for</th><th scope="col">How often</th></tr></thead>
+          <tbody data-checks></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Pricing: one slider -->
+  <section class="price" id="price" aria-labelledby="price-title">
+    <div class="wrap price__grid">
+      <div class="price__head">
+        <p class="label"><span>05</span> // Pricing</p>
+        <h2 id="price-title">Pay for what faces the internet</h2>
+        <p class="muted">One price per asset, whatever the team size. Not sure how many you have? The free sweep counts them.</p>
+      </div>
+      <div class="meter notch" data-meter>
+        <div class="meter__top">
+          <label class="meter__label" for="assets">Assets</label>
+          <output class="meter__n" for="assets" data-assets-out>60</output>
+        </div>
+        <input class="range" id="assets" type="range" min="10" max="500" step="10" value="60" data-assets>
+        <div class="meter__scale" aria-hidden="true"><span>10</span><span>250</span><span>500</span></div>
+        <p class="meter__price"><span data-price>123</span><small>EUR a month, sample</small></p>
+        <ul class="meter__list" role="list" data-includes></ul>
+        <a class="btn" href="#free-sweep">Count my assets first</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 What we never do -->
+  <section class="never" aria-labelledby="never-title">
+    <div class="wrap never__grid">
+      <div>
+        <p class="label"><span>06</span> // Limits</p>
+        <h2 id="never-title">What it never does</h2>
+      </div>
+      <ul class="never__list" role="list" data-never></ul>
+    </div>
+  </section>
+
+  <!-- 07 Free sweep: form with progress, result and error states -->
+  <section class="free" id="free-sweep" aria-labelledby="free-title">
+    <div class="wrap free__grid">
+      <div class="free__head">
+        <p class="label"><span>07</span> // Free sweep</p>
+        <h2 id="free-title">See your doors tonight</h2>
+        <p class="muted">One domain, one sweep, results by email in the morning. No card, no call.</p>
+      </div>
+      <div class="console notch">
+        <form class="console__form" data-sweep-form novalidate>
+          <div class="field-row">
+            <div><label for="s-domain">Company domain</label><input class="input" id="s-domain" name="domain" required placeholder="yourcompany.example" spellcheck="false"></div>
+            <div><label for="s-email">Work email for the results</label><input class="input" id="s-email" name="email" type="email" autocomplete="email" required placeholder="you@yourcompany.example"></div>
+          </div>
+          <p class="form-err" data-err hidden></p>
+          <button class="btn" type="submit">Start the sweep</button>
+        </form>
+        <div class="progress" data-progress hidden>
+          <p class="progress__k mono">Sweeping <span data-progress-domain>yourcompany.example</span></p>
+          <div class="bar" aria-hidden="true"><span data-bar></span></div>
+          <ol class="steps mono" role="list" data-steps>
+            <li>Resolving the domain</li><li>Listing names and addresses</li><li>Knocking on ports</li><li>Ranking what answered</li>
+          </ol>
+        </div>
+        <div class="result" data-result hidden tabindex="-1">
+          <p class="result__k mono">Demo complete</p>
+          <p class="result__big">Queued for tonight</p>
+          <p class="muted">This is a template: nothing was scanned and nothing was sent. In your build, post the form to your own endpoint in js/render.js.</p>
+          <button class="btn btn--line" type="button" data-again>Sweep another domain</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__bar" aria-hidden="true"></div>
+    <div class="foot__grid">
+      <div>
+        <p class="logo__name">Nightjar</p>
+        <p class="small muted">Nightjar Security and Sentinel are a sample company and product. Every name, finding, price and time on this site is sample content for the Nightjar template.</p>
+      </div>
+      <nav class="foot__nav" aria-label="Footer">
+        <a href="#tonight">Findings</a><a href="#checks">Checks</a><a href="#price">Pricing</a><a href="report.html">Sample report</a><a href="#free-sweep">Free sweep</a>
+      </nav>
+      <p class="small mono foot__meta">&copy; <span data-year>2026</span> Nightjar Security (sample)<br>Sweep window 03:00 to 04:00</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

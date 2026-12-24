@@ -1,0 +1,118 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { plans, pricing } from "../content";
+import { formatEvents, inline } from "../lib/inline";
+
+const { calculator } = pricing;
+const first = calculator.stops[0] ?? 0;
+const last = calculator.stops[calculator.stops.length - 1] ?? 0;
+const featuredIndex = plans.findIndex((p) => p.featured) + 1; // column in the comparison table
+---
+<BaseLayout title="Pricing" description={pricing.lead} current="/pricing/">
+  <header class="container page-head">
+    <h1>{pricing.title}</h1>
+    <p class="lead">{pricing.lead}</p>
+  </header>
+
+  <section class="container" aria-label="Plans">
+    <div class="calc" data-calc role="group" aria-label="Estimate your bill">
+      <div class="calc__top">
+        <label for="events">{calculator.label}</label>
+        <output for="events" id="events-out">{formatEvents(calculator.stops[calculator.defaultIndex] ?? first)}</output>
+      </div>
+      <input
+        id="events"
+        type="range"
+        min="0"
+        max={calculator.stops.length - 1}
+        step="1"
+        value={calculator.defaultIndex}
+        aria-valuetext={formatEvents(calculator.stops[calculator.defaultIndex] ?? first) + " events"}
+        data-stops={JSON.stringify(calculator.stops)}
+      />
+      <div class="calc__scale" aria-hidden="true"><span>{formatEvents(first)}</span><span>{formatEvents(last)}</span></div>
+      <p class="calc__result" data-calc-result aria-live="polite"></p>
+    </div>
+
+    <div class="plans">
+      {plans.map((p) => (
+        <article
+          class="plan"
+          data-plan={p.id}
+          data-featured={p.featured ? "" : undefined}
+          data-price={p.price ?? ""}
+          data-included={p.included}
+          data-overage={p.overage ?? ""}
+          aria-labelledby={`plan-${p.id}`}
+        >
+          <div class="plan__head">
+            <h3 id={`plan-${p.id}`}>{p.name}</h3>
+            {p.featured && <span class="plan__tag">Most teams</span>}
+          </div>
+          <div class="plan__price">
+            {p.price === null
+              ? <span class="plan__amount">Custom</span>
+              : <><span class="plan__amount">${p.price}</span><span class="plan__per">/ month</span></>}
+          </div>
+          <p class="plan__blurb">{p.blurb}</p>
+          <p class="plan__estimate" data-estimate></p>
+          <ul class="ticks" role="list">
+            {p.features.map((f) => <li><span>{f}</span></li>)}
+          </ul>
+          <a class={`button${p.featured ? "" : " button--quiet"}`} href={p.cta.href}>{p.cta.label}</a>
+        </article>
+      ))}
+    </div>
+
+    <div class="enterprise">
+      <div>
+        <h3>{pricing.enterprise.title}</h3>
+        <p style="margin-top: var(--space-2xs)">{pricing.enterprise.text}</p>
+      </div>
+      <a class="button button--ghost" href={pricing.enterprise.cta.href}>{pricing.enterprise.cta.label}</a>
+    </div>
+  </section>
+
+  <section class="container block" aria-labelledby="compare-title">
+    <div class="block__head">
+      <h2 id="compare-title">Compare plans</h2>
+    </div>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="compare-title">
+      <table class="compare">
+        <caption>Every plan includes signature checks, retries, the CLI and both SDKs.</caption>
+        <thead>
+          <tr>
+            <td></td>
+            {pricing.compare.columns.map((c, i) => <th scope="col" class={i + 1 === featuredIndex ? "is-featured" : undefined}>{c}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {pricing.compare.rows.map((r) => (
+            <tr>
+              <th scope="row">{r.label}</th>
+              {r.values.map((v, i) => <td class={i + 1 === featuredIndex ? "is-featured" : undefined}>{v}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="container block" style="padding-top: 0" aria-labelledby="pricing-faq">
+    <div class="faq">
+      <h2 id="pricing-faq">Billing questions</h2>
+      <div class="faq__list">
+        {pricing.faq.map((item) => (
+          <details>
+            <summary>{item.q}<span class="plus" aria-hidden="true"></span></summary>
+            <div><p set:html={inline(item.a)} /></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import "../scripts/pricing";
+  </script>
+</BaseLayout>

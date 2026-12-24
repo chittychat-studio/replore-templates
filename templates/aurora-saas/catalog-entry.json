@@ -1,0 +1,22 @@
+{
+  "slug": "aurora-saas",
+  "title": "Fieldline",
+  "category": "SaaS landing",
+  "style": "Aurora",
+  "family": "Tech and future",
+  "tags": [
+    "landing",
+    "saas",
+    "devtool",
+    "aurora",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), WebGL shader, Motion 14.6.0, anime.js 4.5.0",
+  "pages": [
+    "Home",
+    "Changelog",
+    "404"
+  ],
+  "signature": "A real-colour aurora (green curtain, crimson crown, blue hem) over still water is the product: the rollout slider spreads the light across the sky and the kill switch drops it to the horizon"
+}

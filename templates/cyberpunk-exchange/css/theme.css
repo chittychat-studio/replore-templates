@@ -1,0 +1,29 @@
+/* theme.css: Gridnine fonts and colour roles. One night theme by design (a trading terminal).
+   Original work for Cardzo. MIT licence. */
+@font-face { font-family: "Michroma"; src: url("../assets/fonts/michroma-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("../assets/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("../assets/fonts/dm-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("../assets/fonts/dm-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  --font-display: "Michroma", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --bg: #04070A;
+  --panel: #070C10;
+  --panel-2: #0B1217;
+  --ink: #EAF2F0;
+  --muted: #8A99A6;
+  --dim: #55636E;
+  --line: #17242C;
+  --line-2: #22343E;
+  --up: #3DFFA2;
+  --up-ink: #02130B;
+  --down: #FF3B4E;
+  --up-glow: 0 0 18px rgba(61, 255, 162, .45);
+  --down-glow: 0 0 18px rgba(255, 59, 78, .45);
+  --focus: #3DFFA2;
+  --accent: #3DFFA2;
+  --accent-ink: #02130B;
+  color-scheme: dark;
+}

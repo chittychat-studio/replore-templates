@@ -1,0 +1,59 @@
+---
+/*
+  Speakers: everyone with a session, in the order of speakers.ts. Keynote speakers lead.
+*/
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SpeakerCard from "../../components/SpeakerCard.astro";
+import { sessionsFor, speakingSpeakers } from "../../lib/content";
+
+const all = speakingSpeakers();
+const isKeynote = (slug: string) => sessionsFor(slug).some((s) => s.format === "keynote");
+const keynotes = all.filter((s) => isKeynote(s.slug));
+const others = all.filter((s) => !isKeynote(s.slug));
+---
+<BaseLayout title="Speakers" current="speakers" description={`The ${all.length} speakers at Quorum 2027: keynotes, talks, workshops and panels.`}>
+  <div class="wrap page-head">
+    <h1>Speakers</h1>
+    <p class="lead">{all.length} people who design and build interfaces for a living, from {new Set(all.map((s) => s.city)).size} cities.</p>
+  </div>
+
+  <section class="wrap group" aria-labelledby="keynotes">
+    <h2 id="keynotes" class="group__title">Keynotes</h2>
+    <ul class="grid grid--keynotes" role="list" data-reveal-group>
+      {keynotes.map((s, i) => <li data-reveal><SpeakerCard speaker={s} eager={i < 2} /></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap group" aria-labelledby="talks">
+    <h2 id="talks" class="group__title">Talks, workshops and panels</h2>
+    <ul class="grid" role="list" data-reveal-group>
+      {others.map((s) => <li data-reveal><SpeakerCard speaker={s} /></li>)}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .group { padding-bottom: var(--space-2xl); }
+  .group:last-child { padding-bottom: var(--space-3xl); }
+  .group__title {
+    font-family: var(--font-text);
+    font-stretch: 100%;
+    text-transform: none;
+    font-size: var(--text-lead);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: var(--space-m);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl) var(--space-s);
+    margin: 0;
+  }
+  @media (min-width: 48em) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 64em) {
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--space-m); }
+  }
+</style>

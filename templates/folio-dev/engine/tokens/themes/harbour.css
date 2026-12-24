@@ -1,0 +1,107 @@
+/*
+  Theme: harbour
+  Fog-grey ground, deep harbour-navy ink and one signal-flag yellow. Made for the folio-dev
+  template: the hero is the harbour at night, the yellow is the buoy light. Flat colours only.
+  Contrast is checked by tokens/check_contrast.py (run: python tokens/check_contrast.py).
+
+  Use: <html data-palette="harbour">                 light, or dark when the OS asks for it
+       <html data-palette="harbour" data-theme="dark">   always dark
+  Any element can carry data-palette and data-theme to set a section in another mode.
+
+  Roles: the twelve engine roles (see any theme file), plus five for code blocks, used by the
+  folio-dev highlighter: --code-keyword, --code-string, --code-number, --code-fn, --code-comment.
+  Each code role is at least 4.5:1 on --surface (the code block ground) in its mode.
+  Original work for the Cardzo folio-dev template. MIT licence.
+*/
+
+/* light */
+[data-palette="harbour"] {
+  color-scheme: light;
+  --bg: #EEF1F2;
+  --surface: #E2E7E9;
+  --surface-2: #D4DBDE;
+  --ink: #0D1B26;
+  --muted: #4A5A66;
+  --accent: #F4B400;
+  --accent-ink: #0D1B26;
+  --accent-text: #7D5A00;
+  --field: #0C2433;
+  --field-ink: #EEF1F2;
+  --border: #6E7E89;
+  --focus: #0F5C8C;
+  --code-keyword: #0F5C8C;
+  --code-string: #2C6633;
+  --code-number: #8A4A00;
+  --code-fn: #6B2F7A;
+  --code-comment: #56656F;
+}
+
+/* dark, set explicitly */
+[data-palette="harbour"][data-theme="dark"],
+[data-theme="dark"] [data-palette="harbour"] {
+  color-scheme: dark;
+  --bg: #0B1721;
+  --surface: #112230;
+  --surface-2: #182D3D;
+  --ink: #E7EDF0;
+  --muted: #9FB0BC;
+  --accent: #F6C21C;
+  --accent-ink: #0B1721;
+  --accent-text: #F6C94A;
+  --field: #0F2C40;
+  --field-ink: #E7EDF0;
+  --border: #5B7283;
+  --focus: #F6C94A;
+  --code-keyword: #7CC4F0;
+  --code-string: #A9D68E;
+  --code-number: #F6C94A;
+  --code-fn: #E3A9F0;
+  --code-comment: #9FB0BC;
+}
+
+/* dark, from the OS, unless light is set explicitly */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="harbour"],
+    :root:not([data-theme="light"]) [data-palette="harbour"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0B1721;
+    --surface: #112230;
+    --surface-2: #182D3D;
+    --ink: #E7EDF0;
+    --muted: #9FB0BC;
+    --accent: #F6C21C;
+    --accent-ink: #0B1721;
+    --accent-text: #F6C94A;
+    --field: #0F2C40;
+    --field-ink: #E7EDF0;
+    --border: #5B7283;
+    --focus: #F6C94A;
+    --code-keyword: #7CC4F0;
+    --code-string: #A9D68E;
+    --code-number: #F6C94A;
+    --code-fn: #E3A9F0;
+    --code-comment: #9FB0BC;
+  }
+}
+
+/* light, set explicitly inside a dark page */
+[data-palette="harbour"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #EEF1F2;
+  --surface: #E2E7E9;
+  --surface-2: #D4DBDE;
+  --ink: #0D1B26;
+  --muted: #4A5A66;
+  --accent: #F4B400;
+  --accent-ink: #0D1B26;
+  --accent-text: #7D5A00;
+  --field: #0C2433;
+  --field-ink: #EEF1F2;
+  --border: #6E7E89;
+  --focus: #0F5C8C;
+  --code-keyword: #0F5C8C;
+  --code-string: #2C6633;
+  --code-number: #8A4A00;
+  --code-fn: #6B2F7A;
+  --code-comment: #56656F;
+}

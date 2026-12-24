@@ -1,0 +1,163 @@
+---
+/*
+  About: who the studio is, the two rooms it works in, how it works, the team, and how to join.
+*/
+import Base from "../layouts/Base.astro";
+import Cta from "../components/Cta.astro";
+import { about, studios } from "../data/content";
+import { src, url } from "../data/paths";
+
+const { photos, photoCaptions } = about;
+---
+<Base title="Studio" description={about.lead}>
+  <section class="about-intro" aria-labelledby="about-title">
+    <div class="wrap about-intro__grid">
+      <h1 id="about-title" class="display about-intro__title" data-split="lines">{about.heading}</h1>
+      <p class="lead about-intro__lead">{about.lead}</p>
+    </div>
+  </section>
+
+  <section class="wrap photos" aria-label="The studios">
+    <figure class="photos__lisbon" data-reveal="mask">
+      <div class="media media--3x2">
+        <img src={src(photos.lisbon)} alt={photos.lisbon.alt} width={photos.lisbon.width} height={photos.lisbon.height} fetchpriority="high" decoding="async" />
+      </div>
+      <figcaption>{photoCaptions.lisbon}</figcaption>
+    </figure>
+    <figure class="photos__rotterdam" data-reveal="mask">
+      <div class="media media--4x5">
+        <img src={src(photos.rotterdam)} alt={photos.rotterdam.alt} width={photos.rotterdam.width} height={photos.rotterdam.height} loading="lazy" decoding="async" />
+      </div>
+      <figcaption>{photoCaptions.rotterdam}</figcaption>
+    </figure>
+  </section>
+
+  <section class="section values" aria-labelledby="values-title">
+    <div class="wrap values__grid">
+      <h2 id="values-title" class="values__title" data-split="lines">{about.valuesHeading}</h2>
+      <ul class="values__list" role="list" data-reveal-group>
+        {about.values.map((v) => (
+          <li class="value" data-reveal>
+            <h3 class="value__title">{v.title}</h3>
+            <p>{v.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <figure class="wrap photos__table" data-reveal="mask">
+    <div class="media media--16x9">
+      <img src={src(photos.table)} alt={photos.table.alt} width={photos.table.width} height={photos.table.height} loading="lazy" decoding="async" />
+    </div>
+    <figcaption>{photoCaptions.table}</figcaption>
+  </figure>
+
+  <section class="section team" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="team-title" data-split="lines">{about.teamHeading}</h2>
+        <p>{about.teamIntro}</p>
+      </div>
+      <ul class="team__grid" role="list" data-reveal-group>
+        {about.team.map((person) => (
+          <li class="person" data-reveal>
+            <div class="media media--4x5">
+              <img src={src(person.portrait)} alt={person.portrait.alt} width={person.portrait.width} height={person.portrait.height} loading="lazy" decoding="async" />
+            </div>
+            <h3 class="person__name">{person.name}</h3>
+            <p class="person__role">{person.role}, {person.city}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section--tight hiring" aria-labelledby="hiring-title">
+    <div class="wrap hiring__grid">
+      <h2 id="hiring-title" class="hiring__title">{about.hiringHeading}</h2>
+      <div class="hiring__body">
+        <p class="lead">{about.hiringText}</p>
+        <a class="arrow-link" href={url(about.hiringAction.href)}><span>{about.hiringAction.label}</span></a>
+        <ul class="hiring__studios" role="list">
+          {studios.map((s) => <li><strong>{s.city}</strong> {s.street}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
+
+<style>
+  .about-intro { padding-block: var(--space-xl) var(--space-2xl); }
+  .about-intro__grid { display: grid; gap: var(--space-l) var(--grid-gap); align-items: end; }
+  .about-intro__title { font-size: min(var(--text-display), 10.6vw); }
+  @media (min-width: 56em) {
+    .about-intro__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .about-intro__title { grid-column: 1 / span 8; }
+    .about-intro__lead { grid-column: 9 / span 4; }
+  }
+
+  .photos { display: grid; gap: var(--space-xl) var(--grid-gap); }
+  .photos figure { margin: 0; }
+  @media (min-width: 56em) {
+    .photos { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+    .photos__lisbon { grid-column: 1 / span 8; }
+    .photos__rotterdam { grid-column: 9 / span 4; margin-top: var(--space-3xl); }
+  }
+
+  .values__grid { display: grid; gap: var(--space-xl) var(--grid-gap); }
+  .values__list { display: grid; gap: var(--space-xl) var(--grid-gap); }
+  .value { display: grid; gap: var(--space-xs); align-content: start; }
+  .value__title {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-stretch: var(--display-stretch);
+    text-transform: uppercase;
+    font-size: var(--text-heading);
+    line-height: var(--leading-tight);
+  }
+  .value p { max-width: 40ch; }
+  @media (min-width: 40em) {
+    .values__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 56em) {
+    .values__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+    .values__title { grid-column: 1 / span 4; position: sticky; top: calc(var(--header-h) + var(--space-l)); }
+    .values__list { grid-column: 5 / span 8; row-gap: var(--space-2xl); }
+  }
+
+  .photos__table { margin-block: 0; }
+
+  .team__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl) var(--grid-gap);
+  }
+  .person { min-width: 0; }
+  .person__name {
+    margin-top: var(--space-s);
+    font-size: var(--text-lead);
+    line-height: var(--leading-snug);
+    overflow-wrap: anywhere;
+  }
+  .person__role { color: var(--muted); }
+  @media (min-width: 56em) {
+    .team__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    /* Offset every second portrait for a looser rhythm. */
+    .person:nth-child(4n + 2), .person:nth-child(4n + 4) { margin-top: var(--space-2xl); }
+  }
+
+  .hiring { background: var(--surface); }
+  .hiring__grid { display: grid; gap: var(--space-l) var(--grid-gap); }
+  .hiring__body { display: grid; gap: var(--space-m); justify-items: start; }
+  .hiring__title { font-size: var(--text-heading); }
+  .hiring__studios { display: grid; gap: var(--space-3xs); color: var(--muted); }
+  .hiring__studios strong { color: var(--ink); margin-right: 0.4em; }
+  @media (min-width: 56em) {
+    .hiring__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .hiring__title { grid-column: 1 / span 4; }
+    .hiring__body { grid-column: 5 / span 7; }
+  }
+</style>

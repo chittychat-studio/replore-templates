@@ -1,0 +1,24 @@
+{
+  "slug": "clay-onboarding",
+  "title": "Hearth",
+  "category": "Onboarding flow",
+  "style": "Clay Style",
+  "family": "Crafted and organic",
+  "tags": [
+    "onboarding",
+    "setup wizard",
+    "app landing",
+    "shared home",
+    "3d",
+    "three.js",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, three.js 0.186.1, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Set up your home",
+    "404"
+  ],
+  "signature": "The hero's setup card is the real five-step flow, and every answer builds a matte clay house beside it (three.js): walls, roof and a name sign carrying the home's name, a clay pebble per housemate, a window per room, door and garden, then smoke from the chimney; each piece drops in and squashes like dough"
+}

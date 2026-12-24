@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>Tidepool sync log: two device timelines merging into one shared log</title>
+<rect width="1600" height="1000" fill="#0F2C40"/>
+<text x="120" y="120" font-size="34" font-weight="700" fill="#EEF1F2" text-anchor="start">tidepool</text>
+<text x="290" y="120" font-size="26" font-weight="400" fill="#8FB0C4" text-anchor="start">sync log, record vehicle/4471</text>
+<text x="120" y="215" font-size="24" font-weight="600" fill="#8FB0C4" text-anchor="start">Phone, offline 11 min</text>
+<rect x="120" y="250" width="420" height="76" rx="10" fill="#183B53"/>
+<text x="148" y="297" font-size="25" font-weight="500" fill="#D5E3EC" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">set name = "Tram 4471"</text>
+<rect x="120" y="370" width="420" height="76" rx="10" fill="#183B53"/>
+<text x="148" y="417" font-size="25" font-weight="500" fill="#D5E3EC" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">add tag: depot-west</text>
+<rect x="120" y="490" width="420" height="76" rx="10" fill="#183B53"/>
+<text x="148" y="537" font-size="25" font-weight="500" fill="#D5E3EC" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">kilometres +12</text>
+<rect x="120" y="610" width="420" height="76" rx="10" fill="#183B53"/>
+<text x="148" y="657" font-size="25" font-weight="500" fill="#D5E3EC" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">set driver = Bram</text>
+<text x="1060" y="215" font-size="24" font-weight="600" fill="#8FB0C4" text-anchor="start">Laptop, online</text>
+<rect x="1060" y="250" width="420" height="76" rx="10" fill="#183B53"/>
+<text x="1088" y="297" font-size="25" font-weight="500" fill="#D5E3EC" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">add tag: inspection</text>
+<rect x="1060" y="370" width="420" height="76" rx="10" fill="#183B53"/>
+<text x="1088" y="417" font-size="25" font-weight="500" fill="#D5E3EC" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">kilometres +3</text>
+<rect x="1060" y="490" width="420" height="76" rx="10" fill="#183B53"/>
+<text x="1088" y="537" font-size="25" font-weight="500" fill="#D5E3EC" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">set driver = Sanne</text>
+<text x="800" y="215" font-size="24" font-weight="700" fill="#F6C21C" text-anchor="middle">Merged</text>
+<rect x="600" y="250" width="400" height="90" rx="10" fill="#F6C21C"/>
+<text x="628" y="294" font-size="24" font-weight="700" fill="#0B1721" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">set name = "Tram 4471"</text>
+<text x="628" y="324" font-size="19" font-weight="400" fill="#0B1721" text-anchor="start">last writer wins</text>
+<rect x="600" y="370" width="400" height="90" rx="10" fill="#F6C21C"/>
+<text x="628" y="414" font-size="24" font-weight="700" fill="#0B1721" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">add tag: depot-west</text>
+<text x="628" y="444" font-size="19" font-weight="400" fill="#0B1721" text-anchor="start">union</text>
+<rect x="600" y="490" width="400" height="90" rx="10" fill="#F6C21C"/>
+<text x="628" y="534" font-size="24" font-weight="700" fill="#0B1721" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">add tag: inspection</text>
+<text x="628" y="564" font-size="19" font-weight="400" fill="#0B1721" text-anchor="start">union</text>
+<rect x="600" y="610" width="400" height="90" rx="10" fill="#F6C21C"/>
+<text x="628" y="654" font-size="24" font-weight="700" fill="#0B1721" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">kilometres +15</text>
+<text x="628" y="684" font-size="19" font-weight="400" fill="#0B1721" text-anchor="start">counter</text>
+<rect x="600" y="730" width="400" height="90" rx="10" fill="#EEF1F2"/>
+<text x="628" y="774" font-size="24" font-weight="700" fill="#0B1721" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">driver: Bram or Sanne?</text>
+<text x="628" y="804" font-size="19" font-weight="400" fill="#0B1721" text-anchor="start">asks a person</text>
+<path d="M540 288 C 572 288, 568 295, 600 295" fill="none" stroke="#4C7690" stroke-width="3"/>
+<path d="M540 408 C 572 408, 568 415, 600 415" fill="none" stroke="#4C7690" stroke-width="3"/>
+<path d="M540 528 C 572 528, 568 655, 600 655" fill="none" stroke="#4C7690" stroke-width="3"/>
+<path d="M540 648 C 572 648, 568 775, 600 775" fill="none" stroke="#4C7690" stroke-width="3"/>
+<path d="M1060 288 C 1028 288, 1032 535, 1000 535" fill="none" stroke="#4C7690" stroke-width="3"/>
+<path d="M1060 408 C 1028 408, 1032 655, 1000 655" fill="none" stroke="#4C7690" stroke-width="3"/>
+<path d="M1060 528 C 1028 528, 1032 775, 1000 775" fill="none" stroke="#4C7690" stroke-width="3"/>
+<text x="120" y="900" font-size="26" font-weight="400" fill="#8FB0C4" text-anchor="start">0 lost writes. 1 conflict waiting for a person.</text>
+</svg>

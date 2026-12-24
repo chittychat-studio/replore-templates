@@ -1,0 +1,193 @@
+---
+import Base from "../layouts/Base.astro";
+import Shot from "../components/Shot.astro";
+import { site } from "../content";
+
+const p = site.privateDining;
+const c = site.contact;
+---
+<Base title={p.title} description={p.lead}>
+  <div class="page-head container">
+    <h1 class="page-title" data-split="lines">{p.title}</h1>
+    <p class="page-lead">{p.lead}</p>
+  </div>
+
+  <section class="spaces container" aria-label="Spaces">
+    {p.spaces.map((s, i) => (
+      <article class:list={["space", i % 2 === 1 && "space--flip"]} aria-labelledby={`sp-${s.id}`}>
+        <Shot class="space__shot" shot={s.shot} ratio="3 / 2" eager={i === 0} sizes="(min-width: 64em) 58vw, 100vw" />
+        <div class="space__text" data-reveal>
+          <h2 class="space__name" id={`sp-${s.id}`}>{s.name}</h2>
+          <p class="space__seats">{s.seats}</p>
+          <p>{s.description}</p>
+          <p class="space__min">{s.minimum} ({site.currency}, sample)</p>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="section surface formats" aria-labelledby="formats-title">
+    <div class="container formats__grid">
+      <h2 id="formats-title" data-reveal>Ways to book it</h2>
+      <dl class="formats__list" data-reveal-group>
+        {p.formats.map((f) => (
+          <div class="formats__item" data-reveal>
+            <dt>{f.title}</dt>
+            <dd>{f.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section container enquiry" aria-labelledby="enquiry-title">
+    <div class="enquiry__intro">
+      <h2 id="enquiry-title">Make an enquiry</h2>
+      <p>Tell us the date, the size of the group and what you are celebrating. We reply within two working days.</p>
+      <p>Or email <a class="break-anywhere" href={`mailto:${c.eventsEmail}`}>{c.eventsEmail}</a></p>
+    </div>
+
+    <div class="enquiry__main">
+      <form
+        class="form"
+        novalidate
+        data-enquiry-form
+        data-endpoint={p.endpoint}
+        data-mailto={c.eventsEmail}
+        data-msg-failed={`We could not send your enquiry. Check your connection and try again, or email ${c.eventsEmail}.`}
+        action={p.endpoint || `mailto:${c.eventsEmail}`}
+        method="post"
+        enctype={p.endpoint ? undefined : "text/plain"}
+      >
+        <div class="form-errors" data-form-errors tabindex="-1" hidden role="alert">
+          <h2 class="form-errors__title">Check these before we send your enquiry</h2>
+          <ul role="list"></ul>
+        </div>
+
+        <div class="form-row form-row--2">
+          <div class="form-field" data-field>
+            <label class="field__label" for="e-name">Name</label>
+            <input class="input" id="e-name" name="name" type="text" autocomplete="name" required maxlength="80"
+              data-msg-required="Enter your name" aria-describedby="e-name-error" />
+            <p class="field__error" id="e-name-error" data-error hidden></p>
+          </div>
+          <div class="form-field" data-field>
+            <label class="field__label" for="e-email">Email</label>
+            <input class="input" id="e-email" name="email" type="email" autocomplete="email" required maxlength="254"
+              data-msg-required="Enter your email so we can reply"
+              data-msg-email="Enter an email address like name@example.com" aria-describedby="e-email-error" />
+            <p class="field__error" id="e-email-error" data-error hidden></p>
+          </div>
+        </div>
+
+        <div class="form-row form-row--3">
+          <div class="form-field" data-field>
+            <label class="field__label" for="e-date">Preferred date</label>
+            <input class="input" id="e-date" name="date" type="date" required
+              data-msg-required="Choose a date, even a rough one" aria-describedby="e-date-error" />
+            <p class="field__error" id="e-date-error" data-error hidden></p>
+          </div>
+          <div class="form-field" data-field>
+            <label class="field__label" for="e-guests">Guests</label>
+            <input class="input" id="e-guests" name="guests" type="number" inputmode="numeric" required
+              min={p.minGuests} max={p.maxGuests} step="1"
+              data-msg-required="Enter how many guests"
+              data-msg-range={`Private dining is for ${p.minGuests} to ${p.maxGuests} guests. For fewer, book a table`}
+              aria-describedby="e-guests-hint e-guests-error" />
+            <p class="field__hint" id="e-guests-hint">{p.minGuests} to {p.maxGuests}</p>
+            <p class="field__error" id="e-guests-error" data-error hidden></p>
+          </div>
+          <div class="form-field" data-field>
+            <label class="field__label" for="e-space">Space</label>
+            <select class="input select" id="e-space" name="space" aria-describedby="e-space-error">
+              <option value="">Not sure yet</option>
+              {p.spaces.map((s) => <option value={s.name}>{s.name}</option>)}
+            </select>
+            <p class="field__error" id="e-space-error" data-error hidden></p>
+          </div>
+        </div>
+
+        <fieldset class="form-field" data-field data-group="occasion" data-required data-msg-required="Choose what the occasion is">
+          <legend class="field__label">Occasion</legend>
+          <div class="chips">
+            {p.occasions.map((o, i) => (
+              <label class="chip chip--radio">
+                <input type="radio" name="occasion" value={o} id={`e-occ-${i}`} aria-describedby="e-occasion-error" />
+                <span>{o}</span>
+              </label>
+            ))}
+          </div>
+          <p class="field__error" id="e-occasion-error" data-error hidden></p>
+        </fieldset>
+
+        <div class="form-field" data-field>
+          <label class="field__label" for="e-message">Anything else <span class="field__optional">(optional)</span></label>
+          <textarea class="input textarea" id="e-message" name="message" maxlength="1000" rows="5"
+            aria-describedby="e-message-count e-message-error"></textarea>
+          <p class="field__count" id="e-message-count" data-count></p>
+          <p class="field__error" id="e-message-error" data-error hidden></p>
+        </div>
+
+        <div class="honeypot" data-honeypot aria-hidden="true">
+          <label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <p class="form-status" data-form-status role="status"></p>
+        <button class="button button--large" type="submit" data-submit>
+          <span class="button__label">Send the enquiry</span>
+          <span class="button__busy" aria-hidden="true">Sending</span>
+        </button>
+      </form>
+
+      <div class="success" data-success hidden>
+        <div data-variant="sent">
+          <h2 class="success__title" tabindex="-1">{p.success.title}</h2>
+          <p>{p.success.body}</p>
+        </div>
+        <div data-variant="mailto">
+          <h2 class="success__title" tabindex="-1">{p.mailtoSuccess.title}</h2>
+          <p>{p.mailtoSuccess.body}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { enhanceForm, send, characterCount, showSuccess } from "../scripts/forms";
+
+  const form = document.querySelector<HTMLFormElement>("[data-enquiry-form]");
+  const success = document.querySelector<HTMLElement>("[data-success]");
+  if (form && success) {
+    const date = form.querySelector<HTMLInputElement>("#e-date");
+    if (date) date.min = new Date().toISOString().slice(0, 10);
+    const msg = form.querySelector<HTMLTextAreaElement>("#e-message");
+    const count = form.querySelector<HTMLElement>("[data-count]");
+    if (msg && count) characterCount(msg, count);
+    enhanceForm({
+      form,
+      rules: {
+        date: (v) => (date && v < date.min ? "Choose a date from today onwards" : null),
+      },
+      submit: (v) =>
+        send({
+          endpoint: form.dataset.endpoint || "",
+          email: form.dataset.mailto || "",
+          subject: `Private dining enquiry: ${v.guests} guests, ${v.date}`,
+          lines: [
+            "Hello, I would like to ask about private dining.",
+            "",
+            `Date: ${v.date}`,
+            `Guests: ${v.guests}`,
+            `Space: ${v.space || "Not sure yet"}`,
+            `Occasion: ${v.occasion}`,
+            `Name: ${v.name}`,
+            `Email: ${v.email}`,
+            ...(v.message ? ["", v.message] : []),
+          ],
+          payload: { type: "private-dining", name: v.name, email: v.email, date: v.date, guests: Number(v.guests), space: v.space || "", occasion: v.occasion, message: v.message || "" },
+        }),
+      done: (outcome) => showSuccess(form, success, outcome),
+    });
+  }
+</script>

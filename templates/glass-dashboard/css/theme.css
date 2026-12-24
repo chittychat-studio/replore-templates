@@ -1,0 +1,97 @@
+/*
+  theme.css: the "Sunfield" palette and type. Loaded after engine/tokens/base.css, in place of an engine theme and
+  type file. Dark is the field at night (a navy and amber duotone of the aerial photo, white glass); light is the
+  field by day (the natural photo under a pale wash, milk glass). Sun amber means generation, lake teal means storage,
+  coral is kept for faults.
+  Type: Manrope (variable, SIL Open Font License 1.1, NOTICE.md), tabular figures for every number.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face { font-family: "Manrope"; src: url("../assets/fonts/manrope-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --photo: url("../assets/img/field-night.webp");
+  --scrim: linear-gradient(180deg, rgba(8, 15, 28, 0.55), rgba(8, 15, 28, 0.78));
+  --sun: #FFB547;
+  --sun-text: #FFC56B;
+  --lake: #3FD1C2;
+  --lake-text: #5FE0D2;
+  --coral: #FF8C6B;
+  --glass: rgba(255, 255, 255, 0.09);
+  --glass-strong: rgba(255, 255, 255, 0.14);
+  --glass-line: rgba(255, 255, 255, 0.16);
+  --glass-top: rgba(255, 255, 255, 0.42);
+  --glass-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.55);
+  --glass-solid: rgba(16, 28, 46, 0.94);
+  --grid: rgba(255, 255, 255, 0.08);
+
+  --bg: #0E1A2B;
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-2: rgba(255, 255, 255, 0.12);
+  --ink: #F4F7FA;
+  --muted: #B3C0CD;
+  --accent: #FFB547;
+  --accent-ink: #1A1205;
+  --accent-text: #FFC56B;
+  --border: rgba(255, 255, 255, 0.22);
+  --focus: #FFC56B;
+
+  --font-display: "Manrope", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-text: "Manrope", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.025em;
+  --heading-weight: 700;
+  --heading-tracking: -0.02em;
+  --strong-weight: 650;
+  --radius-control: 999px;
+  --r-panel: 24px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --photo: url("../assets/img/field-day.webp");
+  --scrim: linear-gradient(180deg, rgba(232, 240, 246, 0.42), rgba(232, 240, 246, 0.62));
+  --sun-text: #9A5300;
+  --lake-text: #0A766C;
+  --coral: #C2410C;
+  --glass: rgba(255, 255, 255, 0.58);
+  --glass-strong: rgba(255, 255, 255, 0.72);
+  --glass-line: rgba(255, 255, 255, 0.75);
+  --glass-top: rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 24px 48px -28px rgba(14, 26, 43, 0.35);
+  --glass-solid: rgba(246, 249, 251, 0.96);
+  --grid: rgba(14, 26, 43, 0.09);
+  --bg: #DCE6EE;
+  --surface: rgba(14, 26, 43, 0.05);
+  --surface-2: rgba(14, 26, 43, 0.09);
+  --ink: #0E1A2B;
+  --muted: #3F5163;
+  --accent-text: #9A5300;
+  --border: rgba(14, 26, 43, 0.2);
+  --focus: #0E1A2B;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --photo: url("../assets/img/field-day.webp");
+    --scrim: linear-gradient(180deg, rgba(232, 240, 246, 0.42), rgba(232, 240, 246, 0.62));
+    --sun-text: #9A5300;
+    --lake-text: #0A766C;
+    --coral: #C2410C;
+    --glass: rgba(255, 255, 255, 0.58);
+    --glass-strong: rgba(255, 255, 255, 0.72);
+    --glass-line: rgba(255, 255, 255, 0.75);
+    --glass-top: rgba(255, 255, 255, 0.95);
+    --glass-shadow: 0 24px 48px -28px rgba(14, 26, 43, 0.35);
+    --glass-solid: rgba(246, 249, 251, 0.96);
+    --grid: rgba(14, 26, 43, 0.09);
+    --bg: #DCE6EE;
+    --surface: rgba(14, 26, 43, 0.05);
+    --surface-2: rgba(14, 26, 43, 0.09);
+    --ink: #0E1A2B;
+    --muted: #3F5163;
+    --accent-text: #9A5300;
+    --border: rgba(14, 26, 43, 0.2);
+    --focus: #0E1A2B;
+  }
+}

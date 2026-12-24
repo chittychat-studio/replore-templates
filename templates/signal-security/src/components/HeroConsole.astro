@@ -1,0 +1,123 @@
+---
+/*
+  HeroConsole: the product in the hero. One incident card from the console our analysts and
+  customers share, laid over the lower corner of the shield scene on wide screens and under it
+  on phones. Its rows are the first steps of the first playbook in content.ts, so the hero, the
+  playbook and the console always tell the same story.
+
+  Motion (motion.dev, `animate` + `stagger`) ticks the rows in once, like a live feed. The full
+  card is in the HTML: without script, or with reduced motion, it simply shows.
+*/
+import { home, playbooks } from "../content";
+
+const hc = home.heroConsole;
+const story = playbooks[0]!;
+const rows = story.steps.slice(0, hc.rows);
+---
+<aside class="hc" aria-label={`${hc.label}: sample incident ${hc.incident}`} data-hc data-ui>
+  <header class="hc__top">
+    <span class="hc__live"><i aria-hidden="true"></i>{hc.label}</span>
+    <span class="hc__id">{hc.incident} <span class="hc__note">{hc.note}</span></span>
+  </header>
+  <p class="hc__title">{story.label}</p>
+  <p class="hc__device">{hc.device}</p>
+  <ol class="hc__rows" role="list">
+    {rows.map((s) => (
+      <li class:list={["hc__row", { "hc__row--contained": s.contained }]} data-hc-in>
+        <time datetime={`PT${Number(s.at.slice(0, 2))}H${Number(s.at.slice(3))}M`}>{s.at}</time>
+        <span>{s.title}</span>
+        {s.contained && <span class="hc__flag">Contained</span>}
+      </li>
+    ))}
+  </ol>
+  <footer class="hc__foot" data-hc-in>
+    {hc.footer.map((f) => <span>{f}</span>)}
+  </footer>
+</aside>
+
+<script>
+  import { animate, inView, stagger } from "motion";
+
+  const card = document.querySelector<HTMLElement>("[data-hc]");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (card && !reduced) {
+    const parts = Array.from(card.querySelectorAll<HTMLElement>("[data-hc-in]"));
+    const flag = card.querySelector<HTMLElement>(".hc__flag");
+    const ease = [0.22, 1, 0.36, 1] as const;
+
+    const play = () => {
+      // Each row lands like a new line in a feed: 280 ms ease-out, a beat apart.
+      animate(parts, { opacity: [0, 1], y: [10, 0] }, { duration: 0.28, ease, delay: stagger(0.42, { startDelay: 0.5 }) });
+      if (flag) animate(flag, { opacity: [0, 1], scale: [0.86, 1] }, { duration: 0.26, ease, delay: 0.5 + 0.42 * 2 + 0.2 });
+    };
+
+    // Wide screens: the card is on the first screen and held back by CSS until this runs.
+    if (window.matchMedia("(min-width: 64em)").matches) play();
+    else {
+      // Phones: the card sits below the scene. Hide it only if it is not already in view.
+      const r = card.getBoundingClientRect();
+      if (r.top > window.innerHeight) {
+        parts.forEach((p) => (p.style.opacity = "0"));
+        inView(card, () => { play(); }, { amount: 0.4 });
+      }
+    }
+  }
+</script>
+
+<style>
+  .hc {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 21rem);
+    margin: calc(-1 * var(--space-xl)) 0 0 var(--space-s);
+    padding: var(--space-s);
+    background: var(--bg);
+    color: var(--ink);
+    box-shadow: var(--shadow-float);
+    font-size: var(--text-small);
+  }
+  .hc__top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-s); color: var(--muted); }
+  .hc__live { display: inline-flex; align-items: center; gap: 0.45em; font-weight: var(--strong-weight); color: var(--ink); }
+  .hc__live i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); }
+  .hc__id { font-variant-numeric: tabular-nums; }
+  .hc__note { margin-left: 0.3em; }
+  .hc__title {
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: var(--text-body);
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+  .hc__device { color: var(--muted); margin-top: 0.15em; }
+  .hc__rows { display: grid; gap: 2px; margin: var(--space-xs) 0 0; }
+  .hc__row {
+    display: grid;
+    grid-template-columns: 3.1rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-height: 2.25rem;
+    padding: 0 var(--space-2xs);
+    background: var(--surface);
+  }
+  .hc__row time { font-weight: var(--strong-weight); font-variant-numeric: tabular-nums; }
+  .hc__row--contained { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+  .hc__flag { padding: 0.15em 0.55em; background: var(--accent); color: var(--accent-ink); font-weight: var(--strong-weight); }
+  .hc__foot { display: flex; flex-wrap: wrap; gap: 0.2em var(--space-s); margin-top: var(--space-xs); color: var(--muted); }
+
+  /* Live dot breathes like the header's incident marker. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hc__live i { animation: hc-breathe 2.4s var(--ease-in-out) infinite; }
+  }
+  @keyframes hc-breathe { 50% { opacity: 0.35; } }
+
+  @media (min-width: 64em) {
+    .hc { position: absolute; left: 0; bottom: 3.25rem; margin: 0; width: 20rem; }
+    /* Held back for Motion on the first screen (Motion's own keyframes take over, and its final
+       value stays); the failsafe shows the rows at 2.5 s if the script never runs. */
+    @media (prefers-reduced-motion: no-preference) {
+      :global(.js) .hc [data-hc-in] { opacity: 0; animation: hc-failsafe 1ms 2.5s forwards; }
+    }
+  }
+  @keyframes hc-failsafe { to { opacity: 1; } }
+</style>

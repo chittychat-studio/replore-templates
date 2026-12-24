@@ -1,0 +1,101 @@
+/*
+  theme.css: the Racket palette and type, in the engine's role names.
+  Palette "racket": five flat clashing solids (tomato, mint, butter, sky, bubblegum) on paper (light)
+  or on deep indigo with a dot pattern (dark). Solids keep the same values in both themes; the ground,
+  ink and outlines swap.
+  Type pairing "racket": Bricolage Grotesque at heavy weights and small optical size for the shouting,
+  Fraunces at black weight and large optical size for the soft serif words, Bricolage for text.
+  Both SIL OFL 1.1, self-hosted from engine/fonts/.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../engine/fonts/bricolage-grotesque-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../engine/fonts/fraunces-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-type="racket"] {
+  --font-display: "Bricolage Grotesque", "Arial Black", sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-text: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 800;
+  --display-tracking: -0.04em;
+  --display-leading: 0.86;
+  --heading-weight: 800;
+  --heading-tracking: -0.035em;
+  --text-weight: 400;
+  --strong-weight: 700;
+}
+
+[data-palette="racket"] {
+  color-scheme: light;
+  --tomato: #FF4A2E;
+  --mint: #3EE6B0;
+  --butter: #FFD93D;
+  --sky: #6EC1FF;
+  --gum: #FF8AD8;
+  --indigo: #17123A;
+  --paper: #FFF6E6;
+  --bg: #FFF6E6;
+  --surface: #FFEBC7;
+  --surface-2: #FFE0A8;
+  --ink: #17123A;
+  --muted: #4B4566;
+  --accent: #FF4A2E;
+  --accent-ink: #17123A;
+  --accent-text: #C42A12;
+  --line: #17123A;
+  --dot: rgb(23 18 58 / 0.12);
+  --field: #17123A;
+  --field-ink: #FFF6E6;
+  --border: #17123A;
+  --focus: #17123A;
+}
+
+[data-palette="racket"][data-theme="dark"],
+[data-theme="dark"] [data-palette="racket"] {
+  color-scheme: dark;
+  --bg: #17123A;
+  --surface: #221B52;
+  --surface-2: #2E2566;
+  --ink: #FFF6E6;
+  --muted: #C9C2E8;
+  --accent: #FF4A2E;
+  --accent-ink: #17123A;
+  --accent-text: #FF7A62;
+  --line: #0B0820;
+  --dot: rgb(255 246 230 / 0.13);
+  --field: #FFF6E6;
+  --field-ink: #17123A;
+  --border: #FFF6E6;
+  --focus: #FFD93D;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="racket"] {
+    color-scheme: dark;
+    --bg: #17123A;
+    --surface: #221B52;
+    --surface-2: #2E2566;
+    --ink: #FFF6E6;
+    --muted: #C9C2E8;
+    --accent: #FF4A2E;
+    --accent-ink: #17123A;
+    --accent-text: #FF7A62;
+    --line: #0B0820;
+    --dot: rgb(255 246 230 / 0.13);
+    --field: #FFF6E6;
+    --field-ink: #17123A;
+    --border: #FFF6E6;
+    --focus: #FFD93D;
+  }
+}

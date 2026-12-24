@@ -1,0 +1,73 @@
+/*
+  Palette: mochi (template-local). Oat ground, cocoa ink, four matte clay colours.
+  Light and dark, same roles as the engine themes, plus --peach, --butter, --mint, --lilac for the clay.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="mochi"] {
+  color-scheme: light;
+  --bg: #F6EFE6;
+  --surface: #FFFAF4;
+  --surface-2: #EFE5D8;
+  --ink: #3B2A26;
+  --muted: #6E5A52;
+  --accent: #F4A98A;
+  --accent-ink: #3B2A26;
+  --accent-text: #A4472A;
+  --field: #3B2A26;
+  --field-ink: #F6EFE6;
+  --border: #9C877C;
+  --focus: #A4472A;
+  --peach: #F4A98A;
+  --butter: #F6D67A;
+  --mint: #A9DCC4;
+  --lilac: #C9C3E6;
+  --cast: 59 42 38;      /* shadow tint (rgb) */
+  --lift: 255 255 255;   /* highlight tint (rgb) */
+}
+[data-palette="mochi"][data-theme="dark"],
+[data-theme="dark"] [data-palette="mochi"] {
+  color-scheme: dark;
+  --bg: #1F1916;
+  --surface: #2B231F;
+  --surface-2: #362C27;
+  --ink: #F6EFE6;
+  --muted: #C9B8AD;
+  --accent: #F4A98A;
+  --accent-ink: #2A1C17;
+  --accent-text: #F7B79D;
+  --field: #F6EFE6;
+  --field-ink: #1F1916;
+  --border: #8C776C;
+  --focus: #F7B79D;
+  --peach: #E99878;
+  --butter: #E9C764;
+  --mint: #93CCB2;
+  --lilac: #B3ACD9;
+  --cast: 0 0 0;
+  --lift: 255 240 228;
+  --lift-a: .07;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="mochi"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1F1916;
+    --surface: #2B231F;
+    --surface-2: #362C27;
+    --ink: #F6EFE6;
+    --muted: #C9B8AD;
+    --accent: #F4A98A;
+    --accent-ink: #2A1C17;
+    --accent-text: #F7B79D;
+    --field: #F6EFE6;
+    --field-ink: #1F1916;
+    --border: #8C776C;
+    --focus: #F7B79D;
+    --peach: #E99878;
+    --butter: #E9C764;
+    --mint: #93CCB2;
+    --lilac: #B3ACD9;
+    --cast: 0 0 0;
+    --lift: 255 240 228;
+  --lift-a: .07;
+  }
+}

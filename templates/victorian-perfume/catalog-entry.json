@@ -1,0 +1,23 @@
+{
+  "slug": "victorian-perfume",
+  "title": "Pellow & Thorne",
+  "category": "Perfume house",
+  "style": "Victorian Style",
+  "family": "Nostalgic",
+  "tags": [
+    "perfume",
+    "shop",
+    "fragrance",
+    "appointment",
+    "victorian",
+    "dark",
+    "light"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), Motion 14.6.0, anime.js 4.5.0",
+  "pages": [
+    "Home",
+    "Night Rose (product)",
+    "404"
+  ],
+  "signature": "Press the bulb: the engraved atomiser squeezes, a stipple of mist leaves the nozzle and the house scent's top, heart and base notes arrive on its label one by one; then a pinned pyramid draws bergamot, rose and sandalwood engravings as you scroll while a dial runs through the hours"
+}

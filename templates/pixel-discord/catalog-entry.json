@@ -1,0 +1,23 @@
+{
+  "slug": "pixel-discord",
+  "title": "Moss Club",
+  "category": "Chat community",
+  "style": "Pixel Art",
+  "family": "Nostalgic",
+  "tags": [
+    "community",
+    "chat server",
+    "pixel art",
+    "creators",
+    "events",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Code of conduct",
+    "404"
+  ],
+  "signature": "The hero is a working pixel chat client: a campfire banner loops in 8 fps steps with members sitting round it, the sample conversation types itself in, and you can post; every avatar is a 16 x 16 creature made from its handle, so typing your handle in the join window builds your creature live and joining seats it at the campfire"
+}

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldline: release like the light comes in</title>
+<meta name="description" content="Fieldline releases a feature to one percent of your users, watches it, then widens it to everyone, with a kill switch that works in under a second. Sample site built with the Fieldline template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0B2233" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#03080D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("fl-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");setTimeout(function(){if(!document.documentElement.classList.contains("ready"))document.documentElement.classList.remove("js")},2500)})();</script>
+<link rel="preload" href="engine/fonts/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Header: sits on the night sky, turns solid once you scroll past the hero. -->
+<header class="fl-head" id="top" data-head>
+  <div class="fl-head__in fl-shell">
+    <a class="fl-mark" href="index.html" aria-label="Fieldline, home">
+      <svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><path d="M2 18V9M7 18V4M12 18V7M17 18V2M22 18V6M26 18v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Fieldline
+    </a>
+    <nav aria-label="Main">
+      <ul role="list" class="fl-nav" id="fl-nav">
+        <li><a href="#release">How a release runs</a></li>
+        <li><a href="#flags">Flags</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </nav>
+    <div class="fl-head__end">
+      <button class="fl-theme" type="button" data-theme-toggle aria-label="Switch to light theme">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g class="fl-theme__sun" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g><path class="fl-theme__moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="fl-btn fl-btn--small" href="#start">Start free</a>
+      <button class="fl-menu" type="button" aria-expanded="false" aria-controls="fl-nav" data-menu><span class="sr-only">Menu</span><span class="fl-menu__bars" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: a night sky over still water. The aurora is the rollout: the console's slider spreads it across the sky. -->
+  <section class="fl-hero" aria-labelledby="hero-title" data-hero>
+    <div class="fl-sky" aria-hidden="true">
+      <canvas class="fl-sky__gl" data-sky></canvas>
+      <svg class="fl-ridge" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 90V70l52-8 46 6 64-22 42 12 40-10 60 20 52-6 38-18 36 6 56-28 34 14 46 4 50-16 40 12 64-8 30 12 56-20 44 10 40-6 60 22 50-14 46 8 58-18 38 12 58 6 50-12 40 16 54-4 38 10 58-8V90Z"/></svg>
+    </div>
+
+    <div class="fl-hero__in fl-shell">
+      <div class="fl-hero__copy">
+        <h1 class="fl-hero__title" id="hero-title"><span class="fl-line"><span>Release like the</span></span> <span class="fl-line"><span>light comes in.</span></span></h1>
+        <p class="fl-hero__lead">Fieldline turns a new feature on for one percent of your users, watches the numbers, then widens it to everyone. If anything looks wrong, one switch turns it off.</p>
+        <div class="fl-hero__cta">
+          <a class="fl-btn" href="#start">Start with one percent</a>
+          <a class="fl-btn fl-btn--ghost" href="#release">Watch a release run</a>
+        </div>
+      </div>
+
+      <!-- The console: a working sample. Drag the slider and the light follows. -->
+      <aside class="fl-console" aria-label="Sample rollout console" data-console>
+        <div class="fl-console__top">
+          <span class="fl-console__flag"><i class="fl-dot" data-console-dot></i>new-checkout</span>
+          <span class="fl-console__env">production</span>
+        </div>
+        <label class="fl-console__label" for="rollout">Rollout <output class="fl-console__pct" for="rollout" data-console-pct>60%</output></label>
+        <input class="fl-range" id="rollout" type="range" min="0" max="100" step="1" value="60" data-rollout aria-describedby="rollout-note">
+        <dl class="fl-console__stats">
+          <div><dt>Users seeing it</dt><dd data-console-users>25,200</dd></div>
+          <div><dt>Error rate</dt><dd data-console-err>0.21%</dd></div>
+        </dl>
+        <div class="fl-console__row">
+          <button class="fl-kill" type="button" aria-pressed="false" data-kill>Kill switch</button>
+          <p class="fl-console__note" id="rollout-note">Sample flag, 42,000 users.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 01 A release, hour by hour: the sticky meter of 100 rays lights up stop by stop as you scroll. -->
+  <section class="fl-release fl-paper" id="release" aria-labelledby="release-title">
+    <div class="fl-shell fl-release__grid">
+      <div class="fl-release__stick">
+        <p class="fl-num">01 &nbsp;A release, hour by hour</p>
+        <h2 id="release-title" class="fl-h2">One feature, one Tuesday.</h2>
+        <div class="fl-meter-card">
+          <div class="fl-bigpct" aria-live="polite"><span data-rel-pct>1</span><small>%</small></div>
+          <div class="fl-rays fl-rays--big" data-rays="100" data-rel-rays aria-hidden="true"></div>
+          <p class="fl-meter-card__cap">Each ray is one percent of your users. <span data-rel-users>420 people</span> see the new checkout.</p>
+        </div>
+      </div>
+      <ol class="fl-stops" role="list" data-stops>
+        <li class="fl-stop" data-pct="1" data-users="420">
+          <p class="fl-stop__time"><time>09:00</time><span>1%</span></p>
+          <h3>Staff and the beta list first.</h3>
+          <p>The flag goes on for 420 people who asked to see things early. Fieldline compares them with everyone else, minute by minute.</p>
+          <dl class="fl-stop__m"><div><dt>Errors</dt><dd>0.18%</dd></div><div><dt>p95 response</dt><dd>212 ms</dd></div><div><dt>Decision</dt><dd>Widen</dd></div></dl>
+        </li>
+        <li class="fl-stop" data-pct="5" data-users="2,100">
+          <p class="fl-stop__time"><time>11:00</time><span>5%</span></p>
+          <h3>A random five percent, every region.</h3>
+          <p>Fieldline picks users at random but keeps each one in or out for the whole day, so nobody flips between two checkouts.</p>
+          <dl class="fl-stop__m"><div><dt>Errors</dt><dd>0.20%</dd></div><div><dt>p95 response</dt><dd>218 ms</dd></div><div><dt>Decision</dt><dd>Widen</dd></div></dl>
+        </li>
+        <li class="fl-stop" data-pct="25" data-users="10,500">
+          <p class="fl-stop__time"><time>14:00</time><span>25%</span></p>
+          <h3>A quarter of traffic, one alert held.</h3>
+          <p>Card errors in one region rise past the guard you set. Fieldline holds the rollout and pings the payments channel instead of going further.</p>
+          <dl class="fl-stop__m"><div><dt>Errors</dt><dd class="is-warn">0.41%</dd></div><div><dt>p95 response</dt><dd>226 ms</dd></div><div><dt>Decision</dt><dd>Hold, fix</dd></div></dl>
+        </li>
+        <li class="fl-stop" data-pct="100" data-users="42,000">
+          <p class="fl-stop__time"><time>17:30</time><span>100%</span></p>
+          <h3>Fixed, widened, done before dinner.</h3>
+          <p>A one-line fix ships at 16:10, the guard clears, and the light spreads across everyone. The old checkout can be deleted on Friday.</p>
+          <dl class="fl-stop__m"><div><dt>Errors</dt><dd>0.19%</dd></div><div><dt>p95 response</dt><dd>209 ms</dd></div><div><dt>Decision</dt><dd>Everyone</dd></div></dl>
+        </li>
+      </ol>
+    </div>
+    <p class="fl-shell fl-sample">All figures on this page are sample data for a fictional shop with 42,000 daily users.</p>
+  </section>
+
+  <!-- 02 The kill switch: a dark band; turning the flag off drops every ray. -->
+  <section class="fl-kill-band fl-night" aria-labelledby="kill-title" data-killband>
+    <div class="fl-rays fl-rays--band" data-rays="140" aria-hidden="true"></div>
+    <div class="fl-shell fl-killgrid">
+      <div>
+        <p class="fl-num">02 &nbsp;The kill switch</p>
+        <h2 id="kill-title" class="fl-h2">Off means off. Everywhere, in under a second.</h2>
+        <p class="fl-body">Every server and app keeps a live line open to Fieldline. Flip the switch and the change arrives over that line, not on the next deploy or the next cache refresh.</p>
+      </div>
+      <div class="fl-switchbox">
+        <button class="fl-bigswitch" type="button" role="switch" aria-checked="true" data-bigswitch>
+          <span class="fl-bigswitch__track"><span class="fl-bigswitch__knob"></span></span>
+          <span class="fl-bigswitch__label"><span class="mono">new-checkout</span> <b data-bigswitch-state>On</b></span>
+        </button>
+        <ol class="fl-log" role="list" aria-live="polite" data-log>
+          <li><time>--:--:--.---</time> waiting for a change</li>
+        </ol>
+        <p class="fl-sample">Sample log. Times are from your own clock.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Flags ledger: every flag in one table, with a filter. Data in js/content.js. -->
+  <section class="fl-flags fl-paper" id="flags" aria-labelledby="flags-title">
+    <div class="fl-shell">
+      <div class="fl-flags__head">
+        <div>
+          <p class="fl-num">03 &nbsp;Every flag, one ledger</p>
+          <h2 id="flags-title" class="fl-h2">Who turned what on, and for whom.</h2>
+        </div>
+        <div class="fl-chips" role="group" aria-label="Filter flags" data-flag-filter>
+          <button type="button" aria-pressed="true" data-f="all">All <span data-count="all"></span></button>
+          <button type="button" aria-pressed="false" data-f="rolling">Rolling <span data-count="rolling"></span></button>
+          <button type="button" aria-pressed="false" data-f="full">Everyone <span data-count="full"></span></button>
+          <button type="button" aria-pressed="false" data-f="off">Off <span data-count="off"></span></button>
+        </div>
+      </div>
+      <div class="fl-table-wrap">
+        <table class="fl-table">
+          <caption class="sr-only">Sample feature flags</caption>
+          <thead><tr><th scope="col">Flag</th><th scope="col">Team</th><th scope="col">Audience</th><th scope="col" class="fl-col-bar">Rollout</th><th scope="col">State</th></tr></thead>
+          <tbody data-flag-rows></tbody>
+        </table>
+      </div>
+      <p class="fl-sample">Sample flags for a fictional team.</p>
+    </div>
+  </section>
+
+  <!-- 04 Code: the SDK in three languages, evaluation stays local. -->
+  <section class="fl-code fl-paper" aria-labelledby="code-title">
+    <div class="fl-shell fl-code__grid">
+      <div>
+        <p class="fl-num">04 &nbsp;Five lines in your code</p>
+        <h2 id="code-title" class="fl-h2">Your users never wait on us.</h2>
+        <ol class="fl-points" role="list">
+          <li><b>Rules live in your process.</b> The SDK keeps a copy of every rule in memory and decides on the spot, with no network call per check.</li>
+          <li><b>Changes arrive by stream.</b> When someone moves a slider, the new rule reaches each SDK over one open connection.</li>
+          <li><b>No user data leaves.</b> The SDK hashes the user key locally; Fieldline sees counts, not people.</li>
+        </ol>
+      </div>
+      <div class="fl-editor">
+        <div class="fl-editor__bar" role="tablist" aria-label="Language" data-code-tabs>
+          <button role="tab" type="button" aria-selected="true" data-lang="js">JavaScript</button>
+          <button role="tab" type="button" aria-selected="false" data-lang="py" tabindex="-1">Python</button>
+          <button role="tab" type="button" aria-selected="false" data-lang="go" tabindex="-1">Go</button>
+          <button class="fl-copy" type="button" data-copy>Copy</button>
+        </div>
+        <pre class="fl-editor__pre" role="tabpanel" tabindex="0" data-code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Pricing: one calculator instead of plan cards. Prices in js/content.js. -->
+  <section class="fl-price fl-paper" id="pricing" aria-labelledby="price-title">
+    <div class="fl-shell fl-price__grid">
+      <div class="fl-price__calc">
+        <p class="fl-num">05 &nbsp;Pricing</p>
+        <h2 id="price-title" class="fl-h2">Pay for the people you reach.</h2>
+        <label class="fl-price__label" for="mau">Monthly active users <output for="mau" data-mau-out>50,000</output></label>
+        <input class="fl-range fl-range--paper" id="mau" type="range" min="0" max="100" step="1" value="45" data-mau>
+        <div class="fl-price__ticks" aria-hidden="true"><span>1k</span><span>10k</span><span>100k</span><span>1M</span><span>2M</span></div>
+        <div class="fl-bill" role="group" aria-label="Billing period" data-bill>
+          <button type="button" aria-pressed="true" data-period="month">Monthly</button>
+          <button type="button" aria-pressed="false" data-period="year">Yearly, two months free</button>
+        </div>
+      </div>
+      <div class="fl-quote" aria-live="polite">
+        <p class="fl-quote__plan" data-plan>Team</p>
+        <p class="fl-quote__price"><span data-price>$81</span><small data-per>per month</small></p>
+        <p class="fl-quote__how" data-how>$49 base with 25,000 users, then $8 for each 10,000 more.</p>
+        <ul class="fl-quote__list" role="list" data-includes></ul>
+        <a class="fl-btn" href="#start" data-plan-cta>Start a 30-day trial</a>
+        <p class="fl-sample">Sample prices in US dollars, before tax.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Closing band: a real aurora over a mountain, with the one action. -->
+  <section class="fl-close" id="start" aria-labelledby="close-title">
+    <video class="fl-close__vid" muted playsinline loop preload="none" poster="assets/aurora-peak-poster.webp" aria-hidden="true" data-close-video>
+      <source src="assets/aurora-peak.mp4" type="video/mp4">
+    </video>
+    <div class="fl-close__in fl-shell">
+      <h2 id="close-title" class="fl-close__title">Start with one percent.</h2>
+      <form class="fl-signup" data-signup novalidate>
+        <label class="sr-only" for="email">Work email</label>
+        <input class="fl-signup__input" id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+        <button class="fl-btn" type="submit">Create a free project</button>
+        <p class="fl-signup__msg" role="status" data-signup-msg>Free up to 10,000 monthly users. No card.</p>
+      </form>
+    </div>
+    <p class="fl-close__credit">Video: TungArt7 on Pixabay.</p>
+  </section>
+
+</main>
+
+<footer class="fl-foot">
+  <div class="fl-shell fl-foot__grid">
+    <div class="fl-foot__brand">
+      <a class="fl-mark" href="index.html">
+        <svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><path d="M2 18V9M7 18V4M12 18V7M17 18V2M22 18V6M26 18v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        Fieldline
+      </a>
+      <p>Progressive delivery for small teams that ship every day.</p>
+      <dl class="fl-spectrum" aria-label="The colours of the page, after a real aurora">
+        <div><dt><i style="background:var(--au-green)"></i>Oxygen green</dt><dd>557.7 nm</dd></div>
+        <div><dt><i style="background:var(--au-crimson)"></i>Oxygen red</dt><dd>630.0 nm</dd></div>
+        <div><dt><i style="background:var(--au-blue)"></i>Nitrogen blue</dt><dd>427.8 nm</dd></div>
+      </dl>
+    </div>
+    <div><h3>Product</h3><ul role="list"><li><a href="#release">Rollouts</a></li><li><a href="#flags">Flags</a></li><li><a href="#pricing">Pricing</a></li><li><a href="changelog.html">Changelog</a></li></ul></div>
+    <div><h3>Developers</h3><ul role="list"><li><a href="#flags">SDKs</a></li><li><a href="changelog.html">Release notes</a></li><li><a href="404.html">API reference</a></li></ul></div>
+    <div><h3>Company</h3><ul role="list"><li><a href="404.html">About</a></li><li><a href="404.html">Security</a></li><li><a href="404.html">Privacy</a></li></ul></div>
+  </div>
+  <div class="fl-shell fl-foot__base">
+    <p>Fieldline is a sample brand. Every name, figure and price on this site is sample content.</p>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+</body>
+</html>

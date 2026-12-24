@@ -1,0 +1,23 @@
+{
+  "slug": "editorial-magazine",
+  "title": "Lowland",
+  "category": "Magazine / blog",
+  "style": "Editorial",
+  "family": "Clean and structured",
+  "tags": [
+    "magazine",
+    "blog",
+    "editorial",
+    "long-form",
+    "serif",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Front page",
+    "Article",
+    "404"
+  ],
+  "signature": "The pull quote reads along with you: each word inks in from proof grey as the line passes the middle of the screen; the nameplate is set letter by letter on load"
+}

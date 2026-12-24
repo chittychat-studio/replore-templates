@@ -1,0 +1,111 @@
+/*
+  theme.css: the "Sundial" palette and type. Loaded after engine/tokens/base.css, in place of an engine theme and
+  type file.
+
+  Dark is the desk at dusk: deep ink with soft fields of light behind everything. Light is the same desk in daylight:
+  warm bone paper with paler fields. The fields' colours are the lamp's own through a day: daylight blue, sage, amber
+  and clay rose; never neon, never the purple-pink "AI" gradient. --lamp is set live by js/render.js from the
+  black-body colour of the lamp's current kelvin.
+
+  Type: Fraunces (soft optical serif, light weights) for headings; Albert Sans for text; Atkinson Hyperlegible Mono
+  for the countdown, readouts and labels. All SIL Open Font License 1.1 (NOTICE.md).
+  Original work for Cardzo. MIT licence.
+*/
+@font-face {
+  font-family: "Fraunces";
+  src: url("../assets/fonts/fraunces-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Albert Sans";
+  src: url("../assets/fonts/albert-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("../assets/fonts/atkinson-hyperlegible-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --lamp: rgb(255, 180, 107);        /* set live from the lamp's kelvin */
+  --dawn: #BFD9FF;
+  --sage: #9CC9B0;
+  --amber: #FFB35C;
+  --clay: #E98A6E;
+
+  --bg: #F4EFE6;
+  --surface: #FBF8F2;
+  --surface-2: #EAE3D6;
+  --ink: #17181C;
+  --muted: #4E4F57;
+  --accent: #17181C;
+  --accent-ink: #F4EFE6;
+  --accent-text: #9A4A1E;
+  --field: #FFFFFF;
+  --field-ink: #17181C;
+  --border: rgba(23, 24, 28, 0.18);
+  --focus: #9A4A1E;
+  --rule: rgba(23, 24, 28, 0.14);
+  --panel: rgba(255, 255, 255, 0.55);
+  --panel-line: rgba(23, 24, 28, 0.1);
+  --field-strength: 0.55;
+  --lamp-line: #2A2C33;
+
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-text: "Albert Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --display-weight: 300;
+  --display-tracking: -0.025em;
+  --display-leading: 1;
+  --heading-weight: 300;
+  --heading-tracking: -0.02em;
+  --display-settings: "opsz" 144;
+  --strong-weight: 600;
+  --leading-body: 1.6;
+  --radius-control: 999px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12141A;
+  --surface: #191C23;
+  --surface-2: #222630;
+  --ink: #F1ECE3;
+  --muted: #A9A8A6;
+  --accent: #F1ECE3;
+  --accent-ink: #12141A;
+  --accent-text: #FFC386;
+  --field: #191C23;
+  --field-ink: #F1ECE3;
+  --border: rgba(241, 236, 227, 0.2);
+  --focus: #FFC386;
+  --rule: rgba(241, 236, 227, 0.12);
+  --panel: rgba(25, 28, 35, 0.6);
+  --panel-line: rgba(241, 236, 227, 0.1);
+  --field-strength: 0.42;
+  --lamp-line: #C9CDD6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #12141A;
+    --surface: #191C23;
+    --surface-2: #222630;
+    --ink: #F1ECE3;
+    --muted: #A9A8A6;
+    --accent: #F1ECE3;
+    --accent-ink: #12141A;
+    --accent-text: #FFC386;
+    --field: #191C23;
+    --field-ink: #F1ECE3;
+    --border: rgba(241, 236, 227, 0.2);
+    --focus: #FFC386;
+    --rule: rgba(241, 236, 227, 0.12);
+    --panel: rgba(25, 28, 35, 0.6);
+    --panel-line: rgba(241, 236, 227, 0.1);
+    --field-strength: 0.42;
+    --lamp-line: #C9CDD6;
+  }
+}

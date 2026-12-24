@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart docs: Wirelatch (sample site)</title>
+<meta name="description" content="Install Wirelatch, record a trace, replay it locally and diff two runs. Sample documentation.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06070A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},5200)}</script>
+<link rel="preload" href="assets/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/latch.css">
+<script defer src="js/site.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="cells" aria-label="Release facts">
+  <div class="wrap cells__row">
+    <span><i class="sq" aria-hidden="true"></i>Wirelatch v2.4 (sample)</span>
+    <span>Licence: MIT</span>
+    <span class="hide-s">Linux / macOS / Windows via WSL</span>
+    <span class="cells__end hide-s">HTTP/1.1 / HTTP/2 / gRPC</span>
+  </div>
+</div>
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="logo" href="index.html">Wirelatch<i class="sq" aria-hidden="true"></i></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html#workflow">Workflow</a>
+      <a href="index.html#diff">Diff</a>
+      <a href="index.html#commands">Commands</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="docs.html">Docs</a>
+    </nav>
+    <a class="btn btn--red btn--small" href="docs.html#install">Install</a>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="docs__hero" aria-labelledby="docs-title">
+    <img src="assets/img/rain-glass.webp" alt="" width="1600" height="600">
+    <div class="wrap">
+      <p class="label"><span>Docs // Quickstart</span><span class="hatch" aria-hidden="true"></span></p>
+      <h1 class="head__title" id="docs-title">From install to first diff</h1>
+      <p class="head__lede">About ten minutes. You need a service you can run locally and a place where it gets real traffic. Sample docs.</p>
+    </div>
+  </section>
+  <div class="wrap docs">
+    <nav class="docs__nav" aria-label="On this page">
+      <p>Start</p>
+      <a href="#install" aria-current="true">Install</a>
+      <a href="#record">Record a trace</a>
+      <a href="#replay">Replay it locally</a>
+      <a href="#diff">Diff two runs</a>
+      <p>Going further</p>
+      <a href="#redact">Redaction rules</a>
+      <a href="#team">Team traces</a>
+      <a href="#source">Source and licence</a>
+    </nav>
+    <article class="docs__body">
+      <h2 id="install">Install</h2>
+      <p>One static binary for Linux and macOS, and for Windows through WSL. The script checks the checksum before it installs anything.</p>
+      <div class="codeblock"><pre><code>curl -sSL https://get.wirelatch.example | sh
+wirelatch --version</code></pre><button class="copy" type="button" data-copy aria-label="Copy this code">Copy</button></div>
+      <p>Prefer a package manager? The binary is also published to the usual Linux and macOS package managers under the name <code>wirelatch</code> (sample).</p>
+
+      <h2 id="record">Record a trace</h2>
+      <p>Put the recorder in front of the service. It listens on one port and forwards to another, writing every request and response to a trace file.</p>
+      <div class="codeblock"><pre><code><span class="c"># listen on 8080, forward to the service on 3000</span>
+wirelatch record --port 8080 --to localhost:3000 --out prod-trace.wlg</code></pre><button class="copy" type="button" data-copy aria-label="Copy this code">Copy</button></div>
+      <div class="callout">Redaction runs before anything is written. Add your own rules in <code>wirelatch.yml</code> before you record real traffic.</div>
+
+      <h2 id="replay">Replay it locally</h2>
+      <p>Copy the trace to your laptop and point it at your local build. Clocks, random seeds and outbound calls come from the recording, so the run is repeatable.</p>
+      <div class="codeblock"><pre><code>wirelatch replay prod-trace.wlg --target localhost:3000 --name run-b</code></pre><button class="copy" type="button" data-copy aria-label="Copy this code">Copy</button></div>
+
+      <h2 id="diff">Diff two runs</h2>
+      <p>Every replay is saved as a run. Compare the production recording with your local run, or two local runs before and after a fix.</p>
+      <div class="codeblock"><pre><code>wirelatch diff run-a run-b --only-changed</code></pre><button class="copy" type="button" data-copy aria-label="Copy this code">Copy</button></div>
+      <ol>
+        <li>Responses are matched by order and route.</li>
+        <li>Bodies are compared as JSON, text or bytes, whichever fits.</li>
+        <li>The first changed byte in each response is marked.</li>
+      </ol>
+
+      <h2 id="redact">Redaction rules</h2>
+      <p>Rules are field names, header names or patterns. Matching values are replaced by a stable placeholder, so replays still line up.</p>
+      <div class="codeblock"><pre><code><span class="k">redact</span>:
+  headers: [authorization, cookie]
+  fields: [email, card_number]
+  patterns: ["sk_live_[a-z0-9]+"]</code></pre><button class="copy" type="button" data-copy aria-label="Copy this code">Copy</button></div>
+
+      <h2 id="team">Team traces</h2>
+      <p>On the Team plan, <code>wirelatch share run-b</code> uploads a run to your workspace and prints a link. Teammates open it in the browser or pull it into their CLI.</p>
+
+      <h2 id="source">Source and licence</h2>
+      <p>The CLI is MIT licensed. Link your repository here. (This is a sample product: there is no real repository behind this page.)</p>
+      <p style="margin-top:1.6rem"><a class="btn btn--line" href="index.html">Back to the overview</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__mark" aria-hidden="true">WIRELATCH</p>
+    <div class="foot__row">
+      <nav class="foot__nav" aria-label="Footer"><a href="docs.html">Docs</a><a href="docs.html#install">Install</a><a href="index.html#commands">Commands</a><a href="index.html#pricing">Pricing</a><a href="index.html#log">Changelog</a></nav>
+      <p class="foot__fine">&copy; <span data-year>2026</span> Wirelatch (sample product). Names, versions, prices and terminal output are sample content. Built with the Latch template by Cardzo.</p>
+    </div>
+  </div>
+</footer>
+<p class="toast" data-toast role="status" hidden></p>
+</body>
+</html>

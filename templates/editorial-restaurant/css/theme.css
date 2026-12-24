@@ -1,0 +1,91 @@
+/*
+  theme.css: the Folio palette and type, in the engine's role names.
+  Palette "sorrel": cream paper, warm ink, a warm grey, one sorrel green for links and small marks.
+  Dark: the dining room after service, a green-black ground with cream ink and a lighter leaf green.
+  Type pairing "folio": Young Serif for headlines and numerals, Albert Sans for text and
+  letter-spaced capitals. Both SIL OFL 1.1, self-hosted from engine/fonts/.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face {
+  font-family: "Young Serif";
+  src: url("../engine/fonts/young-serif-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Albert Sans";
+  src: url("../engine/fonts/albert-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-type="folio"] {
+  --font-display: "Young Serif", Georgia, "Times New Roman", serif;
+  --font-text: "Albert Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-leading: 1.04;
+  --heading-weight: 400;
+  --heading-tracking: -0.015em;
+  --text-weight: 400;
+  --strong-weight: 600;
+}
+
+[data-palette="sorrel"] {
+  color-scheme: light;
+  --bg: #F4EFE4;
+  --surface: #EBE4D5;
+  --surface-2: #E0D8C6;
+  --ink: #1D1B16;
+  --muted: #645E52;
+  --accent: #3E5A2C;
+  --accent-ink: #F4EFE4;
+  --accent-text: #3E5A2C;
+  --field: #1D1B16;
+  --field-ink: #F4EFE4;
+  --border: #8C8576;
+  --rule: #CFC6B3;
+  --focus: #3E5A2C;
+  --card: #FBF8F1;
+}
+
+[data-palette="sorrel"][data-theme="dark"],
+[data-theme="dark"] [data-palette="sorrel"] {
+  color-scheme: dark;
+  --bg: #13150F;
+  --surface: #1C1F17;
+  --surface-2: #272B20;
+  --ink: #EEE8DA;
+  --muted: #ABA493;
+  --accent: #A9C08A;
+  --accent-ink: #13150F;
+  --accent-text: #B6CB98;
+  --field: #EEE8DA;
+  --field-ink: #13150F;
+  --border: #6F7062;
+  --rule: #33372B;
+  --focus: #B6CB98;
+  --card: #191C14;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="sorrel"] {
+    color-scheme: dark;
+    --bg: #13150F;
+    --surface: #1C1F17;
+    --surface-2: #272B20;
+    --ink: #EEE8DA;
+    --muted: #ABA493;
+    --accent: #A9C08A;
+    --accent-ink: #13150F;
+    --accent-text: #B6CB98;
+    --field: #EEE8DA;
+    --field-ink: #13150F;
+    --border: #6F7062;
+    --rule: #33372B;
+    --focus: #B6CB98;
+    --card: #191C14;
+  }
+}

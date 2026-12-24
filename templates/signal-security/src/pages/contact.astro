@@ -1,0 +1,154 @@
+---
+/*
+  Contact: book the free assessment. The form on the left, what happens on the call and the
+  offices on the right. A plan chosen on the pricing page arrives as ?plan=respond and is
+  noted on the form. Form behaviour: src/scripts/forms.ts.
+*/
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { contact, forms, pricing, site } from "../content";
+---
+<BaseLayout title="Book an assessment" description={contact.intro} current="contact">
+  <header class="page-head shell">
+    <h1>{contact.title}</h1>
+    <p class="page-intro">{contact.intro}</p>
+  </header>
+
+  <section class="band band--tight contact-band" aria-label="Assessment request">
+    <div class="shell contact-grid">
+      <form
+        class="form contact-form"
+        method="post"
+        action={forms.contactAction || undefined}
+        data-form
+        data-success={contact.form.success}
+      >
+        <p class="form-plan" data-plan-note data-plans={JSON.stringify(pricing.plans.map((p) => ({ id: p.id, name: p.name })))} hidden></p>
+        <input type="hidden" name="plan" value="" data-plan-field />
+        <div class="form-row form-row--two">
+          <div class="form-item">
+            <label for="c-name">Your name</label>
+            <input class="input" id="c-name" name="name" autocomplete="name" required data-check="required" data-label="your name" />
+          </div>
+          <div class="form-item">
+            <label for="c-email">Work email</label>
+            <input class="input" id="c-email" name="email" type="email" autocomplete="email" required data-check="email" />
+          </div>
+        </div>
+        <div class="form-row form-row--two">
+          <div class="form-item">
+            <label for="c-company">Company</label>
+            <input class="input" id="c-company" name="company" autocomplete="organization" required data-check="required" data-label="your company's name" />
+          </div>
+          <div class="form-item">
+            <label for="c-size">Size</label>
+            <div class="select-wrap">
+              <select class="input" id="c-size" name="size" required data-check="choice" data-label="a size">
+                <option value="">Choose one</option>
+                {contact.form.sizes.map((s) => <option>{s}</option>)}
+              </select>
+              <Icon name="chevron-down" />
+            </div>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="c-worry">What worries you most? <span class="optional">Optional</span></label>
+          <textarea class="input" id="c-worry" name="message" rows="4" aria-describedby="c-worry-hint"></textarea>
+          <p class="hint" id="c-worry-hint">For example: a recent near miss, an audit coming up, or an insurer asking questions.</p>
+        </div>
+        <div class="form-actions">
+          <button class="button button--large" type="submit" data-idle="Request the call">
+            <span class="spinner" hidden aria-hidden="true"></span>
+            <span data-label>Request the call</span>
+          </button>
+          {!forms.contactAction && <p class="form-note">{contact.form.demoNote}</p>}
+        </div>
+        <p class="form-status" data-status role="status" tabindex="-1" hidden></p>
+      </form>
+
+      <aside class="contact-aside">
+        <h2 class="aside-h">{contact.expect.heading}</h2>
+        <ul class="dot-list">{contact.expect.items.map((x) => <li>{x}</li>)}</ul>
+
+        <div class="urgent">
+          <p><strong>Under attack right now?</strong> Do not wait for a reply. Call the incident line.</p>
+          <a class="urgent__phone" href={site.emergency.phoneHref}>{site.emergency.phone}</a>
+        </div>
+
+        <figure class="office-photo">
+          <img
+            src={`${contact.photo.src}-640.webp`}
+            srcset={`${contact.photo.src}-640.webp 640w, ${contact.photo.src}-1120.webp 1120w`}
+            sizes="(min-width: 64em) 30vw, 100vw"
+            width="640"
+            height="480"
+            alt={contact.photo.alt}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>{contact.photo.caption}</figcaption>
+        </figure>
+
+        <div class="offices">
+          {site.offices.map((o) => (
+            <div>
+              <h2 class="aside-h">{o.city}</h2>
+              <address>{o.lines.map((l) => <span>{l}</span>)}<span>{o.phone}</span></address>
+            </div>
+          ))}
+        </div>
+        <p class="mail">Or email <a href={`mailto:${site.email.sales}`}>{site.email.sales}</a></p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import "../scripts/forms";
+
+  // A plan picked on the pricing page: note it on the form and send it along.
+  const id = new URLSearchParams(location.search).get("plan");
+  const note = document.querySelector<HTMLElement>("[data-plan-note]");
+  const field = document.querySelector<HTMLInputElement>("[data-plan-field]");
+  const plans: { id: string; name: string }[] = JSON.parse(note?.dataset.plans ?? "[]");
+  const plan = plans.find((p) => p.id === id);
+  if (plan && note && field) {
+    note.textContent = `You are asking about the ${plan.name} plan. We will cover it on the call.`;
+    note.hidden = false;
+    field.value = plan.id;
+  }
+</script>
+
+<style>
+  .contact-band { padding-top: 0; }
+  .contact-grid { display: grid; gap: var(--space-2xl); }
+  .contact-form { padding: var(--space-l); background: var(--surface); }
+  .contact-form .input { background: var(--bg); }
+  .optional { font-weight: 400; color: var(--muted); font-size: var(--text-small); margin-left: 0.4em; }
+  .form-plan { padding: var(--space-xs) var(--space-s); background: var(--bg); font-weight: var(--strong-weight); }
+  .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-l); }
+  .form-actions .form-note { max-width: 36ch; }
+  .contact-aside { display: grid; gap: var(--space-l); align-content: start; }
+  .aside-h { font-family: var(--font-text); font-size: var(--text-body); font-weight: var(--strong-weight); letter-spacing: 0; margin-bottom: var(--space-2xs); }
+  .urgent { padding: var(--space-m); background: var(--field); color: var(--field-ink); display: grid; gap: var(--space-2xs); }
+  .urgent :global(:focus-visible) { outline-color: var(--field-ink); }
+  .urgent__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: var(--text-lead);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    min-height: 2.75rem;
+  }
+  .office-photo { margin: 0; }
+  .office-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--surface); }
+  .office-photo figcaption { margin-top: var(--space-2xs); font-size: var(--text-small); color: var(--muted); }
+  .offices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--space-m); }
+  address { font-style: normal; display: grid; gap: 0.3rem; }
+  @media (min-width: 64em) {
+    .contact-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: var(--space-2xl); align-items: start; }
+  }
+</style>

@@ -1,0 +1,27 @@
+{
+  "slug": "pocket-app",
+  "title": "Pocket",
+  "category": "Mobile app launch",
+  "style": "Swiss Design",
+  "family": "Clean and structured",
+  "tags": [
+    "app landing",
+    "mobile app",
+    "fintech",
+    "3d",
+    "light",
+    "dark"
+  ],
+  "stack": "Next.js 16, TypeScript, Tailwind CSS 4, three.js",
+  "pages": [
+    "Home",
+    "Features",
+    "Pricing",
+    "Support",
+    "Changelog",
+    "Privacy",
+    "Terms",
+    "404"
+  ],
+  "signature": "A procedural 3D phone that turns toward the text you are reading, with the live HTML app screen mapped onto its glass and swapping as you scroll"
+}

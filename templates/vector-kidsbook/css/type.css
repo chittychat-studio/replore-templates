@@ -1,0 +1,21 @@
+/*
+  Type pairing: lantern (template-local). Fredoka (soft, rounded, a picture-book title face) for display, and
+  Atkinson Hyperlegible Next for reading: drawn for legibility, with distinct letter shapes that help early
+  readers and the grown-ups reading aloud. Both SIL Open Font License 1.1 (fonts/LICENSE-*.txt).
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+@font-face { font-family: "Fredoka"; src: url("../fonts/fredoka-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+[data-type="lantern"] {
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-text: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 650;
+  --display-tracking: -0.01em;
+  --display-leading: 0.98;
+  --heading-weight: 600;
+  --heading-tracking: -0.005em;
+  --text-weight: 400;
+  --strong-weight: 700;
+  --text-display: clamp(2.9rem, 1.4rem + 5vw, 6rem);
+  --text-heading: clamp(2.125rem, 1.3rem + 2.8vw, 3.75rem);
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "maximal-festival",
+  "title": "Hothouse",
+  "category": "Music festival / event",
+  "style": "Maximalism",
+  "family": "Bold and expressive",
+  "tags": [
+    "festival",
+    "music",
+    "event",
+    "lineup",
+    "tickets",
+    "video",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Lineup",
+    "404"
+  ],
+  "signature": "The poster slams together on load: HOT drops in, HOUSE slides across, the italic strap stamps on and three star stickers punch in, over a duotone stage-light video"
+}

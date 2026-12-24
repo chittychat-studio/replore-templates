@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back issues: Foldover (sample site)</title>
+<meta name="description" content="All seven issues of Foldover, a photocopied zine about walking a city slowly. Sample content.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E7E3DA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},4000)}</script>
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/courier-prime-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/edges.css">
+<link rel="stylesheet" href="css/zine.css">
+<script defer src="js/site.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="brandmark" href="index.html" aria-label="Foldover, home">
+      <span class="rl rl--a" style="--r:-3deg" aria-hidden="true">F</span><span class="rl rl--b" style="--r:2deg" aria-hidden="true">O</span><span class="brandmark__rest" aria-hidden="true">LDOVER</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html#inside">Inside</a>
+      <a href="index.html#contents">Contents</a>
+      <a href="archive.html">Back issues</a>
+      <a href="index.html#submit">Submit</a>
+      <a href="index.html#stockists">Stockists</a>
+    </nav>
+    <a class="btn btn--small" href="index.html#subscribe">Subscribe</a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="wrap arch-head" aria-labelledby="arch-title">
+    <p class="folio">Archive / Issues 01 to 07</p>
+    <h1 id="arch-title">Every walk we have printed</h1>
+    <p>Seven issues so far, one ordinary thing each. Prices and seasons are sample content.</p>
+    <div class="filters" role="group" aria-label="Show issues">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All issues</button>
+      <button class="chip" type="button" data-filter="in" aria-pressed="false">In stock</button>
+      <button class="chip" type="button" data-filter="out" aria-pressed="false">Sold out</button>
+    </div>
+    <p class="sr-only" data-filter-status aria-live="polite"></p>
+  </section>
+  <section class="wrap arch-list" aria-label="Issues">
+      <article class="issue" id="issue-07" data-stock="in" data-pin>
+        <span class="mini__cover mini__cover--pink"><img src="assets/img/cover-shelter.webp" alt="" width="520" height="560" loading="lazy"><span class="mini__no">07</span></span>
+        <div class="issue__body">
+          <h2>Issue 07: Bus Stops</h2>
+          <p class="issue__meta"><span>Winter (sample)</span><span>32 pages, A5</span><span>In stock</span></p>
+          <p>Shelters, benches and the notes people write on timetables.</p>
+          <ul class="issue__stories" role="list"><li>04 Cold glass on Route 38</li><li>08 Twenty minutes on a bench</li><li>12 The night route in halftone</li><li>16 Timetables with notes</li></ul>
+          <p class="issue__buy"><a class="btn" href="index.html#subscribe">Order issue 07, 8 EUR</a></p>
+        </div>
+      </article>
+      <article class="issue" id="issue-06" data-stock="in" data-pin>
+        <span class="mini__cover mini__cover--pink"><img src="assets/img/pigeon.webp" alt="" width="520" height="560" loading="lazy"><span class="mini__no">06</span></span>
+        <div class="issue__body">
+          <h2>Issue 06: Pigeons</h2>
+          <p class="issue__meta"><span>Autumn (sample)</span><span>32 pages, A5</span><span>In stock</span></p>
+          <p>A month of mornings spent watching the birds that walk more than we do.</p>
+          <ul class="issue__stories" role="list"><li>03 Who feeds them, and when</li><li>10 The station roof census</li><li>18 A pigeon's map of the market</li></ul>
+          <p class="issue__buy"><a class="btn" href="index.html#subscribe">Order issue 06, 6 EUR</a></p>
+        </div>
+      </article>
+      <article class="issue" id="issue-05" data-stock="out" data-pin>
+        <span class="mini__cover mini__cover--yellow"><img src="assets/img/bench.webp" alt="" width="520" height="560" loading="lazy"><span class="mini__no">05</span><span class="sold">Sold out</span></span>
+        <div class="issue__body">
+          <h2>Issue 05: Benches</h2>
+          <p class="issue__meta"><span>Summer (sample)</span><span>32 pages, A5</span><span>Sold out</span></p>
+          <p>Every bench on the river path, sat on and measured.</p>
+          <ul class="issue__stories" role="list"><li>05 Plaques and who they remember</li><li>12 The bench that moved</li><li>22 Sitting rights</li></ul>
+          <p class="issue__buy"><span class="issue__gone">Sold out, reprint planned</span></p>
+        </div>
+      </article>
+      <article class="issue" id="issue-04" data-stock="in" data-pin>
+        <span class="mini__cover"><img src="assets/img/bridge.webp" alt="" width="520" height="560" loading="lazy"><span class="mini__no">04</span></span>
+        <div class="issue__body">
+          <h2>Issue 04: Bridges</h2>
+          <p class="issue__meta"><span>Spring (sample)</span><span>32 pages, A5</span><span>In stock</span></p>
+          <p>Seven crossings, walked at the hour they are busiest and the hour they are empty.</p>
+          <ul class="issue__stories" role="list"><li>04 Under the arches</li><li>14 The night the bridge was closed</li><li>26 Counting rivets</li></ul>
+          <p class="issue__buy"><a class="btn" href="index.html#subscribe">Order issue 04, 6 EUR</a></p>
+        </div>
+      </article>
+      <article class="issue" id="issue-03" data-stock="out" data-pin>
+        <span class="mini__cover mini__cover--yellow"><img src="assets/img/alley.webp" alt="" width="520" height="560" loading="lazy"><span class="mini__no">03</span><span class="sold">Sold out</span></span>
+        <div class="issue__body">
+          <h2>Issue 03: Street lamps</h2>
+          <p class="issue__meta"><span>Winter (sample)</span><span>32 pages, A5</span><span>Sold out</span></p>
+          <p>The year the council changed the bulbs, and what the streets looked like after.</p>
+          <ul class="issue__stories" role="list"><li>06 Orange to white</li><li>15 The lamplighter's route</li><li>24 Moths, a short field guide</li></ul>
+          <p class="issue__buy"><span class="issue__gone">Sold out, reprint planned</span></p>
+        </div>
+      </article>
+      <article class="issue" id="issue-02" data-stock="in" data-pin>
+        <span class="mini__cover mini__cover--pink"><img src="assets/img/facade.webp" alt="" width="520" height="560" loading="lazy"><span class="mini__no">02</span></span>
+        <div class="issue__body">
+          <h2>Issue 02: Corner shops</h2>
+          <p class="issue__meta"><span>Autumn (sample)</span><span>32 pages, A5</span><span>In stock</span></p>
+          <p>Twelve shops that sell a bit of everything, and the people behind the counter, in their words.</p>
+          <ul class="issue__stories" role="list"><li>02 Open until late</li><li>11 Handwritten price cards</li><li>20 What the window says</li></ul>
+          <p class="issue__buy"><a class="btn" href="index.html#subscribe">Order issue 02, 6 EUR</a></p>
+        </div>
+      </article>
+      <article class="issue" id="issue-01" data-stock="in" data-pin>
+        <span class="mini__cover"><img src="assets/img/stairs.webp" alt="" width="520" height="560" loading="lazy"><span class="mini__no">01</span></span>
+        <div class="issue__body">
+          <h2>Issue 01: Stairs</h2>
+          <p class="issue__meta"><span>Summer (sample)</span><span>32 pages, A5</span><span>In stock</span></p>
+          <p>Our first issue: public steps, counted, climbed and drawn.</p>
+          <ul class="issue__stories" role="list"><li>03 The steepest street</li><li>09 Steps with names</li><li>17 Going down is harder</li></ul>
+          <p class="issue__buy"><a class="btn" href="index.html#subscribe">Order issue 01, 6 EUR</a></p>
+        </div>
+      </article>
+    <div class="empty" data-empty hidden>
+      <p>No issues match this filter. Choose All issues to see the whole shelf.</p>
+    </div>
+  </section>
+</main>
+<script src="js/archive.js" defer></script>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__mast" aria-hidden="true">FOLDOVER</p>
+    <div class="foot__cols">
+      <p class="foot__colophon">Foldover is written, photocopied and stapled by a small group of walkers. Sample zine, sample content: every name, shop and price on this site is invented for the template.</p>
+      <nav class="foot__nav" aria-label="Footer">
+        <a href="index.html#inside">Inside issue 07</a>
+        <a href="archive.html">Back issues</a>
+        <a href="index.html#submit">Send us pages</a>
+        <a href="index.html#subscribe">Subscribe</a>
+      </nav>
+      <p class="foot__fine">&copy; <span data-year>2026</span> Foldover (sample).<br>Built with the Foldover template by Cardzo.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+/*
+  Type pairing: notebook (template-local). Kalam, a real handwriting face, for the name, headings and margin
+  notes (never for paragraphs or controls); Literata, a book serif made for long reading on screens, for text,
+  set on a 32px line so it sits on the ruled lines. Both SIL Open Font License 1.1 (fonts/LICENSE-*.txt).
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+@font-face { font-family: "Kalam"; src: url("../fonts/kalam-latin-300-normal.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Kalam"; src: url("../fonts/kalam-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Kalam"; src: url("../fonts/kalam-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("../fonts/literata-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("../fonts/literata-latin-wght-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+[data-type="notebook"] {
+  --font-display: "Kalam", "Segoe Print", "Bradley Hand", cursive;
+  --font-text: "Literata", Georgia, "Times New Roman", serif;
+  --display-weight: 700;
+  --display-tracking: 0;
+  --display-leading: 1;
+  --heading-weight: 700;
+  --heading-tracking: 0;
+  --text-weight: 400;
+  --strong-weight: 650;
+  --text-display: clamp(3.4rem, 1.4rem + 7vw, 8.5rem);
+  --text-heading: clamp(2.1rem, 1.5rem + 2vw, 3.2rem);
+}

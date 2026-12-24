@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gridnine: a spot exchange for the night shift (sample site)</title>
+<meta name="description" content="Gridnine is a keyboard-first spot exchange with cold storage, an address lock and a plain fee schedule. Sample site with sample prices, built with the Gridnine template.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04070A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok")}</script>
+<link rel="preload" href="assets/fonts/michroma-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="top__row">
+    <a class="logo" href="index.html" aria-label="Gridnine, home"><span class="logo__mark" aria-hidden="true"></span>GRIDNINE</a>
+    <p class="top__sys mono" aria-label="Exchange clock"><i class="dot"></i><span data-clock>00:00:00</span> UTC</p>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#markets">Markets</a>
+      <a href="#ticket">Trade</a>
+      <a href="#cold">Security</a>
+      <a href="#fees">Fees</a>
+      <a href="markets.html">All markets</a>
+    </nav>
+    <a class="btn btn--go btn--small" href="#join">Open account</a>
+    <button class="menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: the candle skyline -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="frame hero__frame">
+      <p class="frame__cap mono"><span>[00 // TERMINAL]</span><span>SAMPLE PRICES, NOT LIVE DATA</span></p>
+      <div class="hero__scene" data-scene>
+        <canvas class="hero__canvas" data-canvas aria-hidden="true"></canvas>
+        <svg class="hero__fallback" data-fallback aria-hidden="true" preserveAspectRatio="none"></svg>
+        <div class="scan" aria-hidden="true"></div>
+      </div>
+      <div class="hero__body">
+        <div class="hero__text">
+          <p class="chip mono" data-in><i class="dot"></i>Spot exchange, open all night</p>
+          <h1 class="hero__title" id="hero-title" data-in><span>TRADE</span> <span>AFTER DARK</span></h1>
+          <p class="hero__lede" data-in>A fast, plain terminal for people who trade when the office is empty. Keys in cold storage, a lock on every new address, and fees you can read in one table.</p>
+          <div class="actions" data-in>
+            <a class="btn btn--go" href="#join">Open an account</a>
+            <a class="btn btn--line" href="#ticket">Try the ticket <kbd>B</kbd></a>
+          </div>
+        </div>
+        <aside class="tick clip" aria-label="Sample pair" data-in>
+          <p class="tick__top mono"><span>// SAMPLE PAIR</span><span class="tag">SAMPLE DATA</span></p>
+          <p class="tick__sym" data-h-sym>SOL / USD</p>
+          <p class="tick__px mono"><b data-h-px>148.62</b><span data-h-chg>+6.42%</span></p>
+          <dl class="tick__row mono">
+            <div><dt>24H HIGH</dt><dd data-h-hi></dd></div>
+            <div><dt>24H LOW</dt><dd data-h-lo></dd></div>
+            <div><dt>24H VOL</dt><dd data-h-vol></dd></div>
+          </dl>
+          <div class="depth mono"><p><span>BIDS <b data-h-bid>58</b>%</span><span>ASKS <b data-h-ask>42</b>%</span></p><div class="depth__bar"><i data-h-depth></i></div></div>
+        </aside>
+      </div>
+    </div>
+    <div class="tape mono" aria-label="Sample ticker" data-tape><div class="tape__run" data-tape-run></div></div>
+  </section>
+
+  <!-- 01 Markets -->
+  <section class="sec wrap" id="markets" aria-labelledby="mk-title">
+    <div class="frame">
+      <div class="frame__head">
+        <h2 class="frame__title" id="mk-title"><span class="mono">[01 //</span> MARKETS<span class="mono">]</span></h2>
+        <div class="tabs mono" role="tablist" aria-label="Market lists" data-tabs>
+          <button role="tab" aria-selected="true" data-tab="spot">Spot</button>
+          <button role="tab" aria-selected="false" data-tab="gainers">Gainers</button>
+          <button role="tab" aria-selected="false" data-tab="new">New</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="mk">
+          <caption class="sr-only">Sample market prices</caption>
+          <thead class="mono"><tr><th scope="col">Pair</th><th scope="col" class="r">Last price</th><th scope="col" class="r">24h change</th><th scope="col" class="r">24h volume</th><th scope="col">Trend 24h</th><th scope="col" class="r"><span class="sr-only">Action</span></th></tr></thead>
+          <tbody data-mk></tbody>
+        </table>
+      </div>
+      <p class="frame__foot mono"><span>SAMPLE PRICES. NOT LIVE FINANCIAL DATA.</span><a href="markets.html">All 16 markets &gt;</a></p>
+    </div>
+  </section>
+
+  <!-- 02 Order ticket and book -->
+  <section class="sec wrap" id="ticket" aria-labelledby="tk-title">
+    <div class="frame">
+      <div class="frame__head">
+        <h2 class="frame__title" id="tk-title"><span class="mono">[02 //</span> THE TICKET<span class="mono">]</span></h2>
+        <p class="mono frame__meta">SPREAD <b data-spread>0.06</b> USD</p>
+      </div>
+      <div class="tk">
+        <form class="ticket" data-ticket novalidate>
+          <div class="ticket__top">
+            <p class="ticket__sym" data-t-sym>SOL / USD</p>
+            <p class="mono ticket__bal">BALANCE <b data-t-bal>10,000.00</b> USD (SAMPLE)</p>
+          </div>
+          <div class="seg seg--side" role="radiogroup" aria-label="Side">
+            <label><input type="radio" name="side" value="buy" checked><span>Buy <kbd>B</kbd></span></label>
+            <label><input type="radio" name="side" value="sell"><span>Sell <kbd>S</kbd></span></label>
+          </div>
+          <div class="seg seg--type mono" role="radiogroup" aria-label="Order type">
+            <label><input type="radio" name="type" value="limit" checked><span>LIMIT</span></label>
+            <label><input type="radio" name="type" value="market"><span>MARKET</span></label>
+          </div>
+          <label class="field-row"><span class="mono">PRICE</span><input class="mono" name="price" inputmode="decimal" data-t-price><em class="mono">USD</em></label>
+          <label class="field-row"><span class="mono">AMOUNT</span><input class="mono" name="amount" inputmode="decimal" value="10" data-t-amt><em class="mono" data-t-base>SOL</em></label>
+          <div class="pct mono" role="group" aria-label="Share of balance">
+            <button type="button" data-pct="25">25%</button><button type="button" data-pct="50">50%</button><button type="button" data-pct="75">75%</button><button type="button" data-pct="100">100%</button>
+          </div>
+          <dl class="fees mono">
+            <div><dt data-t-feel>Fee (taker 0.20%)</dt><dd data-t-fee>0.00 USD</dd></div>
+            <div class="fees__total"><dt>Total</dt><dd data-t-total>0.00 USD</dd></div>
+          </dl>
+          <p class="ticket__err mono" data-t-err role="alert" hidden></p>
+          <button class="btn btn--go ticket__go clip" type="submit" data-t-go>Buy SOL <kbd>Enter</kbd></button>
+          <p class="mono ticket__note">Sample ticket: orders stay on this page.</p>
+        </form>
+
+        <div class="book" aria-label="Order book, sample">
+          <p class="book__head mono"><span>PRICE (USD)</span><span>SIZE</span><span>TOTAL</span></p>
+          <ol class="book__side book__side--ask mono" data-asks></ol>
+          <p class="book__mid mono"><b data-mid>148.62</b><span data-mid-dir>LAST TICK</span></p>
+          <ol class="book__side book__side--bid mono" data-bids></ol>
+        </div>
+      </div>
+      <div class="orders">
+        <p class="orders__head mono"><span>OPEN ORDERS (<b data-o-count>0</b>)</span><span><kbd>Esc</kbd> CANCELS THE NEWEST</span></p>
+        <ol class="orders__list mono" data-orders><li class="orders__empty">No open orders. Fill the ticket and press Enter.</li></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Keys stay cold -->
+  <section class="sec wrap" id="cold" aria-labelledby="cold-title">
+    <div class="frame cold">
+      <div class="cold__photo" aria-hidden="true"><img src="assets/img/vault.webp" width="1280" height="448" alt="" loading="lazy" data-cold-img></div>
+      <div class="frame__head frame__head--over">
+        <h2 class="frame__title"><span class="mono">[03 //</span> CUSTODY<span class="mono">]</span></h2>
+      </div>
+      <div class="cold__body">
+        <h3 class="cold__title" id="cold-title">KEYS STAY COLD</h3>
+        <p class="cold__lede">Three rules guard every withdrawal. Scroll through them: the address lock below counts the 24 hours a new address has to wait.</p>
+        <div class="lock mono" aria-hidden="true">
+          <p><span>NEW ADDRESS LOCK</span><span data-lock-t>00:00 / 24:00</span></p>
+          <div class="lock__bar"><i data-lock></i></div>
+        </div>
+        <ol class="steps" data-cold></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Fees -->
+  <section class="sec wrap" id="fees" aria-labelledby="fee-title">
+    <div class="frame">
+      <div class="frame__head">
+        <h2 class="frame__title" id="fee-title"><span class="mono">[04 //</span> FEES<span class="mono">]</span></h2>
+        <p class="mono frame__meta">BY 30-DAY VOLUME (SAMPLE SCHEDULE)</p>
+      </div>
+      <div class="fee">
+        <div class="fee__calc">
+          <h3 class="fee__h">One table. No spread mark-up.</h3>
+          <label class="mono fee__l" for="vol">YOUR 30-DAY VOLUME</label>
+          <p class="fee__v mono"><b data-vol-out>250,000</b> USD</p>
+          <input id="vol" type="range" min="0" max="100" value="45" data-vol>
+          <p class="fee__ex">On a 1,000 USD taker order you pay <b class="mono" data-vol-fee>1.60 USD</b>.</p>
+        </div>
+        <table class="tiers mono">
+          <caption class="sr-only">Fee tiers by 30-day volume, sample</caption>
+          <thead><tr><th scope="col">Tier</th><th scope="col">30-day volume (USD)</th><th scope="col" class="r">Maker</th><th scope="col" class="r">Taker</th></tr></thead>
+          <tbody data-tiers></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Keyboard -->
+  <section class="sec wrap" id="keys" aria-labelledby="key-title">
+    <div class="frame">
+      <div class="frame__head">
+        <h2 class="frame__title" id="key-title"><span class="mono">[05 //</span> KEYBOARD FIRST<span class="mono">]</span></h2>
+        <p class="mono frame__meta">TRY THEM: THEY WORK ON THIS PAGE</p>
+      </div>
+      <ul class="keys" data-keys></ul>
+    </div>
+  </section>
+
+  <!-- 06 Questions -->
+  <section class="sec wrap" id="faq" aria-labelledby="faq-title">
+    <div class="frame">
+      <div class="frame__head">
+        <h2 class="frame__title" id="faq-title"><span class="mono">[06 //</span> QUESTIONS<span class="mono">]</span></h2>
+      </div>
+      <div class="faq" data-faq></div>
+    </div>
+  </section>
+
+  <!-- 07 Join -->
+  <section class="sec wrap" id="join" aria-labelledby="join-title">
+    <div class="frame join">
+      <p class="chip mono"><i class="dot"></i>About ten minutes to open</p>
+      <h2 class="join__title" id="join-title">ENTER THE NIGHT TERMINAL</h2>
+      <form class="join__form clip" data-join novalidate>
+        <label class="sr-only" for="j-email">Email</label>
+        <span class="mono join__prompt" aria-hidden="true">&gt;</span>
+        <input id="j-email" class="mono" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <button class="btn btn--go" type="submit">Open account</button>
+      </form>
+      <p class="join__msg mono" data-join-msg role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <div class="foot__row">
+    <div>
+      <p class="logo"><span class="logo__mark" aria-hidden="true"></span>GRIDNINE</p>
+      <p class="foot__note">Gridnine is a sample exchange. Every price, volume, fee and order on this site is sample data for the Gridnine template, not market data and not advice. Trading crypto assets carries a high risk of loss.</p>
+    </div>
+    <nav class="mono" aria-label="Footer"><a href="markets.html">ALL MARKETS</a><a href="#fees">FEES</a><a href="#cold">SECURITY</a><a href="#faq">QUESTIONS</a></nav>
+  </div>
+  <p class="foot__base mono"><span>&copy; 2026 GRIDNINE (SAMPLE)</span><span>BUILT WITH THE GRIDNINE TEMPLATE BY CARDZO</span></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-palette="anil" data-type="anil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooms: Casa Anil</title>
+<meta name="description" content="Every room at Casa Anil with photographs, beds, sizes and prices, and a form to request dates. Sample site built with the Casa Anil template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F1E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161B2C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/rooms.js"></script>
+</head>
+<body data-page="rooms">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+  <!-- EDIT: page head -->
+  <header class="container page-head">
+    <p class="caps kicker">All rooms</p>
+    <h1>Every room, and <em>how to ask</em> for one</h1>
+    <p>Eleven rooms in six kinds, on three floors around the courtyard. Prices are per night with breakfast, in the low season; the rates table on the home page has the rest. Pick a room and the form at the bottom fills itself in.</p>
+  </header>
+
+  <!-- EDIT: rooms (from content.js rooms) -->
+  <section class="container" id="suites" aria-label="Rooms" data-own-motion></section>
+
+  <!-- EDIT: request form -->
+  <section class="section request" id="request" aria-labelledby="request-title">
+    <div class="container request__grid">
+      <div>
+        <p class="caps kicker">Ask for dates</p>
+        <h2 id="request-title">We write back the same day</h2>
+        <p>Nothing is charged here. We hold the room for two days while you decide, then ask for a deposit of one night.</p>
+        <p>Sample form: nothing is sent.</p>
+      </div>
+      <form class="req" id="req" novalidate>
+        <label class="wide"><span class="caps">Room</span><select name="room" id="req-room"></select></label>
+        <label><span class="caps">Arrival</span><input type="date" name="arrive" id="req-arrive" required></label>
+        <label><span class="caps">Nights</span><select name="nights" id="req-nights"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>10</option><option>14</option></select></label>
+        <label><span class="caps">Guests</span><select name="guests" id="req-guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+        <label><span class="caps">Email</span><input type="email" name="email" id="req-email" autocomplete="email" placeholder="you@example.com" required></label>
+        <p class="caps req__msg" id="req-msg" role="status"></p>
+        <div class="req__held" id="req-held" aria-live="polite"></div>
+        <button class="button wide" type="submit" data-press style="background:var(--accent);color:var(--accent-ink)">Ask for these dates</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

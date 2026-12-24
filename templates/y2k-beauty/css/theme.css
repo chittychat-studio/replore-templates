@@ -1,0 +1,84 @@
+/*
+  theme.css: the Gloss Lab palette (light "candy" and dark "after party") and the type pairing.
+  Template-local, on the engine's colour roles. The boot script in each page's <head> always sets
+  data-theme="light" or "dark" (remembered choice first, then the OS).
+  Y2K: chrome, bubbles and pastel gradients are allowed here (owner's style list). No neon glows.
+*/
+
+@font-face {
+  font-family: "Unbounded";
+  src: url("../fonts/unbounded-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: "Unbounded", "Arial Rounded MT Bold", ui-rounded, system-ui, sans-serif;
+  --font-text: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.04em;
+  --display-leading: 0.98;
+  --heading-weight: 700;
+  --heading-tracking: -0.035em;
+  --text-weight: 500;
+  --strong-weight: 700;
+  --radius-control: var(--radius-pill);
+  --radius-card: 36px;
+
+  --pink: #FFC4E1;
+  --hot: #FF5FA8;
+  --peach: #FFD6BE;
+  --ice: #BDE7FF;
+  --mint: #C8F7DC;
+  --chrome-1: #F7F8FC;
+  --chrome-2: #C9CDD9;
+  --chrome-3: #8E94A6;
+  --chrome-4: #4E5466;
+
+  /* light: candy */
+  color-scheme: light;
+  --bg: #FFF4FA;
+  --surface: #FFE6F2;
+  --surface-2: #FFD5EA;
+  --ink: #1E1B2E;
+  --muted: #5A5470;
+  --accent: #E0207A;
+  --accent-ink: #FFFFFF;
+  --accent-text: #C2156A;
+  --field: #1E1B2E;
+  --field-ink: #FFF4FA;
+  --border: #9A8FA8;
+  --focus: #C2156A;
+  --line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --band-a: #FFE1EF;
+  --band-b: #E1F4FF;
+  --band-c: #E4FBEE;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #15131F;
+  --surface: #221E31;
+  --surface-2: #2E2942;
+  --ink: #FBEFF7;
+  --muted: #C2B8D2;
+  --accent: #FF7DBA;
+  --accent-ink: #2A0B1A;
+  --accent-text: #FF94C6;
+  --field: #FBEFF7;
+  --field-ink: #15131F;
+  --border: #7C7392;
+  --focus: #FF94C6;
+  --line: color-mix(in srgb, #FFFFFF 14%, transparent);
+  --band-a: #2A1A2A;
+  --band-b: #18222F;
+  --band-c: #172821;
+}

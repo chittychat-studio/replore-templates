@@ -1,0 +1,23 @@
+{
+  "slug": "handwritten-school",
+  "title": "Wren Lane School",
+  "category": "Primary school",
+  "style": "Handwritten",
+  "family": "Crafted and organic",
+  "tags": [
+    "school",
+    "education",
+    "kids",
+    "term dates",
+    "admissions",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, anime.js 4.5.0, Motion 14.6.0 (no build step)",
+  "pages": [
+    "Home",
+    "Starting school",
+    "404"
+  ],
+  "signature": "A paper aeroplane flies down a looping dotted path through the school day as you scroll, leaving a blue felt-tip line behind it and lighting each stop it passes; the hero's crayon drawing of the school draws itself and colours in"
+}

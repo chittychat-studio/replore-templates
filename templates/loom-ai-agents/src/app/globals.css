@@ -1,0 +1,388 @@
+@import "tailwindcss";
+
+/*
+  Engine layers. The engine's reset, type roles and palette go in Tailwind's base layer and its
+  motion and scene styles in the components layer, so any Tailwind utility on an element still wins.
+  Note: Tailwind 4's `container` utility would override the engine's `.container`; this template
+  uses `.shell` for the page frame instead.
+*/
+@import "../engine/tokens/base.css" layer(base);
+@import "../engine/tokens/themes/loom.css" layer(base);
+@import "../engine/motion/motion.css" layer(components);
+@import "../engine/three/scene.css" layer(components);
+
+/*
+  Type pairing: the engine's "loom" pairing (Instrument Serif over Albert Sans, from
+  engine/tokens/type/loom.css). The faces load with next/font/local in app/layout.tsx, which
+  preloads them and sizes a metric-matched fallback; their variables are named here.
+  Instrument Serif has one weight (400) and is condensed: hierarchy comes from size, never from a
+  faked bold, and tracking stays light (-0.015em display, -0.01em headings) so letters never touch.
+  Albert Sans has no tabular figures, so numbers never ask it for tnum: log times take the
+  fixed-width --font-figures face (.ui-time), and stats, prices and the plan comparison cells are
+  set in the display serif (.font-heading, .figures).
+*/
+[data-type="loom"] {
+  --font-display: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --font-text: var(--font-albert-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-figures: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.015em;
+  --display-leading: 0.98;
+  --display-settings: normal;
+  --display-stretch: normal;
+  --heading-weight: 400;
+  --heading-tracking: -0.01em;
+  --text-weight: 400;
+  --strong-weight: 600;
+}
+/* One weight only: never let the browser fake a bold on the serif. Emphasis is the italic. */
+[data-type="loom"] :is(h1, h2, h3, .hero-title, .font-heading) { font-synthesis: none; }
+
+/*
+  Template roles on top of the palette. Corners are crisp (3px, like a woven label), surfaces
+  step by tone with no outlines, and the status colours are flat.
+*/
+[data-palette="loom"] {
+  --danger: #A8261B;
+  --ok: #2F6B3F;
+  --line: color-mix(in srgb, var(--ink) 10%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 18%, transparent);
+  --accent-wash: color-mix(in srgb, var(--accent) 16%, var(--bg));
+  --field-muted: color-mix(in srgb, var(--field-ink) 72%, var(--field));
+  --field-step: color-mix(in srgb, var(--field-ink) 9%, var(--field));
+  --radius-control: var(--radius-s);
+  --radius-media: var(--radius-s);
+  --header-h: 4.25rem;
+  --scroll-offset: calc(var(--header-h) + 1.5rem);
+}
+[data-palette="loom"][data-theme="dark"] {
+  --danger: #FF8A78;
+  --ok: #8FD19E;
+  --accent-wash: color-mix(in srgb, var(--accent) 18%, var(--bg));
+  --field-muted: color-mix(in srgb, var(--field-ink) 74%, var(--field));
+  --field-step: color-mix(in srgb, var(--field-ink) 8%, var(--field));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="loom"] {
+    --danger: #FF8A78;
+    --ok: #8FD19E;
+    --accent-wash: color-mix(in srgb, var(--accent) 18%, var(--bg));
+    --field-muted: color-mix(in srgb, var(--field-ink) 74%, var(--field));
+    --field-step: color-mix(in srgb, var(--field-ink) 8%, var(--field));
+  }
+}
+
+/* Tailwind names for the engine roles. Components use only these. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-accent-wash: var(--accent-wash);
+  --color-field: var(--field);
+  --color-field-ink: var(--field-ink);
+  --color-field-muted: var(--field-muted);
+  --color-field-step: var(--field-step);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-control: var(--border);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+
+  --font-heading: var(--font-display);
+  --font-body: var(--font-text);
+
+  /* Five sizes, far apart, from the engine's fluid scale. */
+  --text-caption: var(--text-small);
+  --text-copy: var(--text-body);
+  --text-intro: var(--text-lead);
+  --text-title: var(--text-heading);
+  --text-hero: var(--text-display);
+
+  --radius-panel: var(--radius-s);
+  --radius-chip: var(--radius-s);
+
+  --ease-swift: var(--ease-out);
+  --ease-long: var(--ease-expo);
+}
+
+/* ---------------------------------------------------------------------------------------- */
+
+@layer base {
+  html { background: var(--bg); }
+  body { overflow-x: clip; }
+  summary { cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@layer components {
+  /* The page frame (not `.container`, which Tailwind 4 owns): equal outer margins at every width. */
+  .shell {
+    width: min(100% - 2 * var(--gutter), var(--shell, var(--container-l)));
+    margin-inline: auto;
+  }
+  .shell-text { --shell: var(--container-text); }
+  .shell-m { --shell: var(--container-m); }
+
+  /* Neighbouring sections add up to one generous gap. */
+  .band { padding-block: var(--space-2xl); }
+
+  /* The hero line: big, but four short lines at most at 1440 x 900 so the CTA stays on screen. */
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 1.2rem + 5.4vw, 5.75rem);
+    font-weight: var(--display-weight);
+    font-variation-settings: var(--display-settings);
+    line-height: var(--display-leading);
+    letter-spacing: var(--display-tracking);
+    text-wrap: balance;
+  }
+  .section-title {
+    font-size: clamp(2rem, 1.3rem + 2.7vw, 3.75rem);
+    line-height: 1;
+  }
+
+  /* Buttons: crisp 3px corners, one press feedback for all. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    min-height: 3rem;
+    padding: 0.7em 1.3em;
+    border: 0;
+    border-radius: var(--radius-s);
+    font-family: var(--font-text);
+    font-size: 1rem;
+    font-weight: var(--strong-weight);
+    line-height: 1.1;
+    white-space: nowrap;
+    text-decoration: none;
+    transition:
+      transform var(--dur-press) var(--ease-out),
+      background-color var(--dur-hover) ease,
+      color var(--dur-hover) ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn[disabled], .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+  .btn-sm { min-height: 2.5rem; padding: 0.55em 1em; font-size: 0.9375rem; }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-ink { background: var(--ink); color: var(--bg); }
+  .btn-quiet { background: var(--surface); color: var(--ink); }
+  .btn-on-field { background: var(--field-ink); color: var(--field); }
+  /* A typographic arrow (a character, not an icon) that nudges on hover. */
+  .btn .btn-arrow { display: inline-block; transition: transform var(--dur-hover) var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover { background: color-mix(in srgb, var(--accent) 86%, var(--ink)); }
+    .btn-ink:hover { background: color-mix(in srgb, var(--ink) 84%, var(--bg)); }
+    .btn-quiet:hover { background: var(--surface-2); }
+    .btn-on-field:hover { background: color-mix(in srgb, var(--field-ink) 86%, var(--field)); }
+    .btn:hover .btn-arrow { transform: translateX(3px); }
+  }
+
+  .link-quiet { text-decoration-line: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .link-quiet:hover { text-decoration-line: underline; }
+  }
+
+  /* Product fragments: the app's own small type and quiet tone steps. */
+  .ui {
+    font-family: var(--font-text);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .ui p { max-width: none; }
+  .ui-panel { background: var(--bg); border-radius: var(--radius-s); }
+  .ui-mono {
+    font-family: var(--font-figures);
+    font-size: 0.8125rem;
+    letter-spacing: -0.01em;
+  }
+  /* Times and counts in logs line up; running text keeps proportional figures. Albert Sans has no
+     tabular figures, so these take the fixed-width figures face instead of asking for tnum. */
+  .ui-time { font-family: var(--font-figures); font-size: 0.8125rem; letter-spacing: -0.01em; }
+  /* Figures in table columns (the plan comparison): the headline serif, so numbers read as
+     figures, not as monospace code. */
+  .figures { font-family: var(--font-display); font-size: 1.125rem; line-height: 1.2; }
+
+  /* An agent's name tag: the swatch is its thread colour. */
+  .agent-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .agent-tag::before {
+    content: "";
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background: var(--tag, var(--muted));
+    flex: none;
+  }
+
+  /* Status chips in logs and the demo. Flat tone, no outline. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    min-height: 1.6rem;
+    padding: 0.1rem 0.55rem;
+    border-radius: var(--radius-s);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .chip-accent { background: var(--accent); color: var(--accent-ink); }
+  .chip-wash { background: var(--accent-wash); color: var(--ink); }
+
+  /* Hero scene: canvas over the fallback; the fallback is hidden once the scene is live. */
+  .hero-scene { --scene-ratio: 5 / 4; }
+  .scene > .scene__canvas { z-index: 1; }
+  .scene[data-scene-state="live"] > .scene__fallback {
+    visibility: hidden;
+    transition: opacity 600ms var(--ease-out) 120ms, visibility 0s linear 760ms;
+  }
+  .weave-label {
+    position: absolute;
+    z-index: 2;
+    transform: translate(-50%, 0);
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius-s);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: background-color var(--dur-ui) ease, color var(--dur-ui) ease;
+  }
+  .weave-label[data-side] { transform: translate(0, -50%); }
+  .weave-label[data-active] { background: var(--accent); color: var(--accent-ink); }
+
+  /* The hero's proof row: three figures under a rule, right under the buttons. */
+  .hero-figures { border-top: 1px solid var(--line-strong); }
+
+  /* Hero copy arrives in reading order on load (CSS only, never waiting on script). */
+  .hero-in > * { animation: hero-rise var(--dur-reveal) var(--ease-expo) both; }
+  .hero-in > :nth-child(2) { animation-delay: 80ms; }
+  .hero-in > :nth-child(3) { animation-delay: 160ms; }
+  .hero-in > :nth-child(4) { animation-delay: 240ms; }
+  .hero-in > :nth-child(5) { animation-delay: 320ms; }
+  @keyframes hero-rise {
+    from { opacity: 0; transform: translate3d(0, calc(24px * var(--motion-travel)), 0); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Something new arriving in place (a step, an answer, a price). */
+  .arrive { animation: arrive var(--dur-ui) var(--ease-out) both; }
+  @keyframes arrive {
+    from { opacity: 0; transform: translate3d(0, calc(6px * var(--motion-travel)), 0); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* The demo's working step: three dots breathing, opacity only. */
+  .working-dots { display: inline-flex; gap: 3px; }
+  .working-dots > i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: working 900ms ease-in-out infinite alternate;
+  }
+  .working-dots > i:nth-child(2) { animation-delay: 150ms; }
+  .working-dots > i:nth-child(3) { animation-delay: 300ms; }
+  @keyframes working { from { opacity: 0.25; } to { opacity: 1; } }
+
+  /* A thread drawn down the left of a log: a solid run of colour, not a hairline. */
+  .thread-list { position: relative; }
+  .thread-list::before {
+    content: "";
+    position: absolute;
+    left: 0.5rem;
+    top: 0.9rem;
+    bottom: 0.9rem;
+    width: 4px;
+    border-radius: 2px;
+    background: var(--surface-2);
+  }
+  .thread-list > li { position: relative; padding-left: 2rem; }
+  .thread-list > li::before {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    top: 0.62rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--knot, var(--surface-2));
+    box-shadow: 0 0 0 3px var(--knot-ground, var(--bg));
+  }
+
+  /* FAQ disclosure: the plus becomes a minus. */
+  .disclosure > summary { list-style: none; }
+  .disclosure .disclosure-icon-v {
+    transition: transform var(--dur-ui) var(--ease-out);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .disclosure[open] .disclosure-icon-v { transform: scaleY(0); }
+  .disclosure[open] > .disclosure-body { animation: arrive var(--dur-ui) var(--ease-out) both; }
+
+  /* Header: a plain bar that gains its ground once the page scrolls under it. */
+  .site-header { transition: background-color var(--dur-ui) ease; }
+  .site-header[data-scrolled] { background: color-mix(in srgb, var(--bg) 96%, transparent); }
+
+  .menu-sheet {
+    transform-origin: top right;
+    animation: sheet-in var(--dur-ui) var(--ease-out) both;
+  }
+  @keyframes sheet-in {
+    from { opacity: 0; transform: translate3d(0, calc(-8px * var(--motion-travel)), 0) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Segmented switch (pricing period, team filter): a block slides under the active option. */
+  .segmented { position: relative; isolation: isolate; }
+  .segmented__block {
+    position: absolute;
+    z-index: -1;
+    inset-block: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    border-radius: var(--radius-s);
+    background: var(--ink);
+    transition: transform var(--dur-ui) var(--ease-in-out);
+  }
+  .segmented[data-value="yearly"] .segmented__block { transform: translateX(100%); }
+
+  /* Pinned story: the stage fits its frames; on a phone it sits under the fixed header. */
+  .pinned__stage { align-items: center; }
+  @media (max-width: 47.99em) {
+    .how-pinned { --pinned-top: var(--header-h); --pinned-height: auto; }
+    .how-pinned .pinned__stage { background: var(--surface); padding-block: 0.75rem; }
+  }
+
+  /* Full-width bars and tables must not inherit the engine's paragraph measure. */
+  .measure-none, .measure-none p { max-width: none; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .working-dots > i { animation: none; opacity: 0.7; }
+  .btn:active { transform: none; }
+}

@@ -1,0 +1,67 @@
+/*
+  theme.css: the Big Dot palette and type, in the engine's role names.
+  Palette "bigdot": four flat primaries (sunflower, pop red, cobalt, bubblegum) plus ink, on clean white by day. The
+  hero floods sunflower. Night turns the ground ink-black and floods the hero cobalt; the primaries keep their
+  values. No gradients and no blur: Ben-Day dots are flat repeating circles, shadows are hard offset blocks.
+  Type pairing "bigdot": Bowlby One (fat poster caps) and Onest (sturdy sans for everything else). SIL OFL 1.1,
+  self-hosted from engine/fonts/.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face { font-family: "Bowlby One"; src: url("../engine/fonts/bowlby-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Onest"; src: url("../engine/fonts/onest-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+[data-type="bigdot"] {
+  --font-display: "Bowlby One", "Arial Black", Impact, sans-serif;
+  --font-text: "Onest", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --display-weight: 400;
+  --display-tracking: 0;
+  --display-leading: 0.9;
+  --heading-weight: 400;
+  --heading-tracking: 0;
+  --text-weight: 450;
+  --strong-weight: 750;
+}
+
+[data-palette="bigdot"] {
+  color-scheme: light;
+  --yellow: #FFD60A;
+  --red: #FF2E3A;
+  --cobalt: #2B4BFF;
+  --pink: #FF8AC8;
+  --black: #111014;
+  --white: #FFFFFF;
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #F2F1EE;
+  --ink: #111014;
+  --muted: #3D3A44;
+  --flood: #FFD60A;
+  --flood-dot: #F2B800;
+  --flood-ink: #111014;
+  --dot: #111014;
+  --accent: #FF2E3A;
+  --accent-ink: #FFFFFF;
+  --accent-text: #D9101F;
+  --line: #111014;
+  --shadow: #111014;
+  --border: #111014;
+  --focus: #2B4BFF;
+  --field: #FFFFFF;
+  --field-ink: #111014;
+}
+[data-palette="bigdot"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111014;
+  --surface: #1C1A21;
+  --surface-2: #26232C;
+  --ink: #FFFFFF;
+  --muted: #D4D0DC;
+  --flood: #2B4BFF;
+  --flood-dot: #2340E0;
+  --flood-ink: #FFFFFF;
+  --dot: #FFFFFF;
+  --accent-text: #FF8A92;
+  --shadow: #FFD60A;
+  --border: #FFFFFF;
+  --focus: #FFD60A;
+}

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Token Room: arcade bar, insert coin and stay late</title>
+<meta name="description" content="The Token Room is a sample arcade bar with forty cabinets, pinball and a cocktail bar. Built with The Token Room template.">
+<meta name="theme-color" content="#15100E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");setTimeout(function(){var d=document.documentElement;if(!d.classList.contains("ready"))d.classList.remove("js")},2500);</script>
+<link rel="preload" href="engine/fonts/tiny5-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="engine/fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Header: coin wordmark, five links, one action, and a segmented progress bar that fills as you scroll. -->
+<header class="pa-head">
+  <div class="pa-shell pa-head__in">
+    <a class="pa-logo" href="index.html" aria-label="The Token Room, home"><span class="pa-logo__coin" data-icon="coin" aria-hidden="true"></span>TOKEN ROOM</a>
+    <nav aria-label="Main">
+      <ul role="list" class="pa-nav" id="pa-nav">
+        <li><a href="#floor">The floor</a></li>
+        <li><a href="#powerups">Power-ups</a></li>
+        <li><a href="#scores">High scores</a></li>
+        <li><a href="#week">The week</a></li>
+        <li><a href="games.html">Floor map</a></li>
+      </ul>
+    </nav>
+    <a class="pa-btn pa-btn--small" href="#book">Book a booth</a>
+    <button class="pa-burger" type="button" aria-expanded="false" aria-controls="pa-nav" data-menu><span class="sr-only">Menu</span><span aria-hidden="true"></span></button>
+  </div>
+  <div class="pa-progress" aria-hidden="true"><i data-progress></i></div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: one cabinet, front on. The screen holds the headline and runs an attract demo; insert a coin and the
+       screen becomes a menu you drive with the joystick (or the arrow keys). Tonight on the left, house rules on the right. -->
+  <section class="pa-hero" aria-labelledby="hero-title">
+    <div class="pa-carpet" data-carpet aria-hidden="true"></div>
+    <div class="pa-shell pa-hero__grid">
+      <aside class="pa-side pa-side--l" data-side aria-label="Tonight">
+        <p class="pa-side__h">TONIGHT</p>
+        <p class="pa-side__big" data-tonight-title>Late shift</p>
+        <p data-tonight-text>Open until 2:00. DJ from 21:00.</p>
+        <dl class="pa-side__list">
+          <div><dt>DOORS</dt><dd data-today-hours>16:00 to 23:00</dd></div>
+          <div><dt>TOKENS</dt><dd>&pound;1 each</dd></div>
+          <div><dt>ON THE FLOOR</dt><dd>17 cabinets, 2 pinball</dd></div>
+        </dl>
+      </aside>
+
+      <div class="pa-cab" data-cab>
+        <div class="pa-cab__marquee"><span class="pa-cab__bulbs" aria-hidden="true" data-bulbs></span><p>THE TOKEN ROOM</p></div>
+        <div class="pa-cab__bezel">
+          <div class="pa-screen" data-screen>
+            <div class="pa-screen__attract" data-attract>
+              <p class="pa-screen__kicker">ARCADE BAR / SAMPLE</p>
+              <h1 class="pa-screen__title" id="hero-title">INSERT COIN.<br>STAY LATE.</h1>
+              <p class="pa-screen__lead">Seventeen cabinets, two pinball tables and a proper bar. Tokens at the door, booths for groups, open late on weekends.</p>
+              <p class="pa-screen__open" data-open-line>OPEN TODAY</p>
+            </div>
+            <div class="pa-screen__menu" data-menu-screen hidden>
+              <p class="pa-screen__kicker">CREDIT <span data-credit>01</span> / SELECT</p>
+              <ol role="listbox" class="pa-menu" aria-label="Where to" tabindex="0" data-menu-list>
+                <li role="option" aria-selected="true" data-go="#floor">THE FLOOR</li>
+                <li role="option" aria-selected="false" data-go="#powerups">POWER-UPS</li>
+                <li role="option" aria-selected="false" data-go="#scores">HIGH SCORES</li>
+                <li role="option" aria-selected="false" data-go="#week">THE WEEK</li>
+                <li role="option" aria-selected="false" data-go="#book">BOOK A BOOTH</li>
+              </ol>
+              <p class="pa-screen__hint">STICK OR ARROWS TO MOVE / A TO GO / B TO GO BACK</p>
+            </div>
+            <canvas class="pa-demo" width="160" height="44" data-demo aria-hidden="true"></canvas>
+            <p class="pa-screen__foot"><span data-credit-line>CREDIT 00</span><span class="pa-blink" data-press>PRESS START</span></p>
+          </div>
+        </div>
+        <div class="pa-cab__panel">
+          <div class="pa-stick" role="group" aria-label="Joystick">
+            <button type="button" class="pa-stick__up" data-stick="up" aria-label="Joystick up"></button>
+            <span class="pa-stick__ball" data-stick-ball aria-hidden="true"></span>
+            <button type="button" class="pa-stick__down" data-stick="down" aria-label="Joystick down"></button>
+          </div>
+          <div class="pa-btns">
+            <button type="button" class="pa-round pa-round--a" data-btn="a" aria-label="A button, go">A</button>
+            <button type="button" class="pa-round pa-round--b" data-btn="b" aria-label="B button, back">B</button>
+          </div>
+          <div class="pa-slot">
+            <span class="pa-slot__coin" data-icon="coin" data-coin aria-hidden="true"></span>
+            <button type="button" class="pa-slot__btn" data-insert>INSERT COIN</button>
+          </div>
+        </div>
+        <div class="pa-cab__kick" aria-hidden="true"><span>1 TOKEN 1 PLAY</span></div>
+      </div>
+
+      <aside class="pa-side pa-side--r" data-side aria-label="House rules">
+        <p class="pa-side__h">HOUSE RULES</p>
+        <ol role="list" class="pa-rules">
+          <li><b>01</b> Winner stays on. Loser buys the next round of tokens.</li>
+          <li><b>02</b> Drinks on the shelves, never on the cabinets.</li>
+          <li><b>03</b> Over 18s only after 20:00.</li>
+          <li><b>04</b> Broken stick? Tell the bar, get a token back.</li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- STAGE 01 The floor: tonight's machines as marquee tiles. Filter by genre; pick one for the detail panel. Data in js/content.js. -->
+  <section class="pa-floor" id="floor" aria-labelledby="floor-title">
+    <div class="pa-shell">
+      <div class="pa-sechead" data-reveal>
+        <p class="pa-stage">STAGE 01</p>
+        <h2 id="floor-title" class="pa-h2">THE FLOOR</h2>
+        <p class="pa-sechead__aside">Every cabinet is on tonight. Pick a genre, then a machine to see what it costs and how many play.</p>
+      </div>
+      <div class="pa-filters" role="group" aria-label="Filter by genre" data-genres></div>
+      <div class="pa-floor__grid">
+        <ul role="list" class="pa-shelf" data-shelf></ul>
+        <aside class="pa-detail" data-detail aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 02 Power-ups: the menu, in tabs. Each item has a 12 by 12 pixel icon drawn from content.js. -->
+  <section class="pa-power" id="powerups" aria-labelledby="power-title">
+    <div class="pa-shell">
+      <div class="pa-sechead" data-reveal>
+        <p class="pa-stage">STAGE 02</p>
+        <h2 id="power-title" class="pa-h2">POWER-UPS</h2>
+        <p class="pa-sechead__aside">Order at the bar or from your booth. Sample prices.</p>
+      </div>
+      <div class="pa-tabs" role="tablist" aria-label="Menu" data-tabs></div>
+      <div class="pa-menu-panel" role="tabpanel" data-panel aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- STAGE 03 High scores: this week's board on Comet Cadets, plus a box to add yours (saved on this device). -->
+  <section class="pa-scores" id="scores" aria-labelledby="scores-title">
+    <div class="pa-shell pa-scores__grid">
+      <div class="pa-board" data-reveal>
+        <p class="pa-board__h">COMET CADETS / THIS WEEK</p>
+        <table class="pa-board__table">
+          <caption class="sr-only">High scores this week, sample scores</caption>
+          <thead><tr><th scope="col">RANK</th><th scope="col">SCORE</th><th scope="col">NAME</th></tr></thead>
+          <tbody data-scores></tbody>
+        </table>
+        <p class="pa-board__note">SAMPLE SCORES. THE REAL BOARD IS ON THE CABINET.</p>
+      </div>
+      <div class="pa-scores__copy" data-reveal>
+        <p class="pa-stage">STAGE 03</p>
+        <h2 id="scores-title" class="pa-h2">HIGH SCORES</h2>
+        <p>The board resets every Sunday at close. Top of the board on Saturday night drinks free until midnight.</p>
+        <form class="pa-form pa-scoreform" data-scoreform novalidate>
+          <label class="pa-field"><span>Initials</span><input name="ini" maxlength="3" autocomplete="off" placeholder="AAA" required></label>
+          <label class="pa-field"><span>Score</span><input name="score" inputmode="numeric" autocomplete="off" placeholder="125000" required></label>
+          <button class="pa-btn" type="submit">Enter score</button>
+          <p class="pa-form__msg" role="status" data-scoremsg>Three letters and a number. Saved on this device only.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 04 The week: seven tiles, tonight marked. A little player walks the week as you scroll through it. -->
+  <section class="pa-week" id="week" aria-labelledby="week-title">
+    <div class="pa-shell">
+      <div class="pa-sechead" data-reveal>
+        <p class="pa-stage">STAGE 04</p>
+        <h2 id="week-title" class="pa-h2">THE WEEK</h2>
+        <p class="pa-sechead__aside">One thing on every night. Leagues sign up at the bar, the rest you just turn up for.</p>
+      </div>
+      <div class="pa-week__track" aria-hidden="true"><span class="pa-walker" data-walker></span></div>
+      <ol role="list" class="pa-days" data-days></ol>
+    </div>
+  </section>
+
+  <!-- STAGE 05 Tokens: slide for how many, see the price and the bonus. -->
+  <section class="pa-tokens" aria-labelledby="tokens-title">
+    <div class="pa-shell pa-tokens__grid">
+      <div data-reveal>
+        <p class="pa-stage">STAGE 05</p>
+        <h2 id="tokens-title" class="pa-h2">TOKENS</h2>
+        <p>One pound a token. Buy twenty and get ten percent extra, fifty and get a fifth extra. Tokens never expire.</p>
+        <label class="pa-range">
+          <span class="pa-range__label">How many tokens</span>
+          <input type="range" min="5" max="100" step="5" value="20" data-tokens>
+        </label>
+      </div>
+      <div class="pa-tokencard" data-reveal>
+        <div class="pa-stack" data-stack aria-hidden="true"></div>
+        <dl class="pa-tokencard__sum">
+          <div><dt>YOU PAY</dt><dd data-pay>&pound;20</dd></div>
+          <div><dt>BONUS</dt><dd data-bonus>+2</dd></div>
+          <div class="pa-tokencard__total"><dt>YOU GET</dt><dd data-get>22 TOKENS</dd></div>
+        </dl>
+        <p class="pa-tokencard__note">Sample prices. Buy at the door or the bar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 06 Book a booth: date, group size, package; the total works itself out. Sample form, nothing is sent. -->
+  <section class="pa-book" id="book" aria-labelledby="book-title">
+    <div class="pa-shell pa-book__grid">
+      <div data-reveal>
+        <p class="pa-stage">STAGE 06</p>
+        <h2 id="book-title" class="pa-h2">BOOK A BOOTH</h2>
+        <p>Birthdays, leaving drinks, a team night out. Booths seat four to twenty and come with your own token tray.</p>
+      </div>
+      <form class="pa-form pa-bookform" data-bookform novalidate>
+        <div class="pa-form__row">
+          <label class="pa-field"><span>Your name</span><input name="name" autocomplete="name" required></label>
+          <label class="pa-field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="pa-form__row">
+          <label class="pa-field"><span>Date</span><input name="date" type="date" required data-date></label>
+          <div class="pa-field"><span id="group-l">Group size</span>
+            <div class="pa-stepper" role="group" aria-labelledby="group-l">
+              <button type="button" data-step="-1" aria-label="One fewer">-</button>
+              <output data-group aria-live="polite">6</output>
+              <button type="button" data-step="1" aria-label="One more">+</button>
+            </div>
+          </div>
+        </div>
+        <fieldset class="pa-packs"><legend>Package</legend><div data-packs></div></fieldset>
+        <div class="pa-bookform__foot">
+          <p class="pa-bookform__total">TOTAL <b data-total>&pound;60</b> <small data-total-note>6 x &pound;10</small></p>
+          <button class="pa-btn" type="submit">Request booth</button>
+        </div>
+        <p class="pa-form__msg" role="status" data-bookmsg></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- STAGE 07 Visit: address, the week's hours with today marked and an open-now line, the age rule. -->
+  <section class="pa-visit" aria-labelledby="visit-title">
+    <div class="pa-shell pa-visit__grid">
+      <div data-reveal>
+        <p class="pa-stage">STAGE 07</p>
+        <h2 id="visit-title" class="pa-h2">FIND THE DOOR</h2>
+        <address>Arch 14, Tannery Lane<br>Under the railway, next to the bike shop</address>
+        <p class="pa-visit__now" data-open-now>Open today.</p>
+        <p class="pa-visit__rule">All ages until 20:00 with a grown-up. Over 18s only after that, ID at the door.</p>
+        <p class="pa-visit__sample">Sample address.</p>
+      </div>
+      <table class="pa-hours" data-reveal>
+        <caption class="sr-only">Opening hours</caption>
+        <tbody data-hours></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pa-foot">
+  <div class="pa-skyline" aria-hidden="true">
+    <svg class="pa-skyline__far" data-sky-far viewBox="0 0 360 60" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges"></svg>
+    <svg class="pa-skyline__near" data-sky-near viewBox="0 0 360 60" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges"></svg>
+  </div>
+  <div class="pa-foot__body">
+    <div class="pa-shell pa-foot__grid">
+      <div><p class="pa-foot__word">TOKEN ROOM</p><p>An arcade bar under the railway. Sample brand.</p></div>
+      <div><h3>VISIT</h3><p>Arch 14, Tannery Lane</p></div>
+      <div><h3>PLAY</h3><ul role="list"><li><a href="games.html">Floor map</a></li><li><a href="#scores">High scores</a></li><li><a href="#book">Book a booth</a></li></ul></div>
+      <div><h3>WRITE</h3><p><a href="mailto:play@tokenroom.example">play@tokenroom.example</a></p></div>
+    </div>
+    <p class="pa-shell pa-foot__base">The Token Room is a sample brand. Games, drinks, scores, prices and the address are sample content. Every pixel is drawn in code.</p>
+  </div>
+</footer>
+</body>
+</html>

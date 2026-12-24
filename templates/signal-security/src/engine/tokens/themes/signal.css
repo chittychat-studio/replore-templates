@@ -1,0 +1,94 @@
+/*
+  Theme: signal (Ward, signal-security template)
+  Cool mineral ground, near-black ink, one flat guard green. In dark mode the night control room:
+  near-black ground and the green turns bright, and the colour field becomes the green band.
+  Same roles as the engine themes; contrast is checked by tokens/check_contrast.py
+  (run: npm run contrast).
+
+  Roles
+    --bg            the ground, most of the surface
+    --surface       one tone step from the ground: panels, inputs, tiles
+    --surface-2     a second step, for hover on a surface or a nested well
+    --ink           body text and the strongest marks
+    --muted         secondary text (AA on bg and surface)
+    --accent        the one accent, as a fill (the primary action, the protected zone)
+    --accent-ink    text on the accent fill
+    --accent-text   the accent when it is text on the ground (links)
+    --field         a whole-section colour field
+    --field-ink     text on the field
+    --border        input and control outlines (3:1 against the ground)
+    --focus         focus ring (3:1 against the ground)
+  Original work for Cardzo. MIT licence.
+*/
+
+/* light */
+[data-palette="signal"] {
+  color-scheme: light;
+  --bg: #EEF1EE;
+  --surface: #E1E6E2;
+  --surface-2: #D3DAD5;
+  --ink: #0E1614;
+  --muted: #4A5753;
+  --accent: #0B6B57;
+  --accent-ink: #F3F7F4;
+  --accent-text: #0B6B57;
+  --field: #0E1614;
+  --field-ink: #E8EEEA;
+  --border: #74817C;
+  --focus: #0B6B57;
+}
+
+/* dark, set explicitly */
+[data-palette="signal"][data-theme="dark"],
+[data-theme="dark"] [data-palette="signal"] {
+  color-scheme: dark;
+  --bg: #0A0F0E;
+  --surface: #121A18;
+  --surface-2: #1A2421;
+  --ink: #E5ECE8;
+  --muted: #97A6A0;
+  --accent: #4FD6A9;
+  --accent-ink: #05130E;
+  --accent-text: #63DDB4;
+  --field: #4FD6A9;
+  --field-ink: #05130E;
+  --border: #56645F;
+  --focus: #63DDB4;
+}
+
+/* dark, from the OS, unless light is set explicitly */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="signal"],
+  :root:not([data-theme="light"]) [data-palette="signal"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0A0F0E;
+    --surface: #121A18;
+    --surface-2: #1A2421;
+    --ink: #E5ECE8;
+    --muted: #97A6A0;
+    --accent: #4FD6A9;
+    --accent-ink: #05130E;
+    --accent-text: #63DDB4;
+    --field: #4FD6A9;
+    --field-ink: #05130E;
+    --border: #56645F;
+    --focus: #63DDB4;
+  }
+}
+
+/* light, set explicitly inside a dark page */
+[data-palette="signal"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #EEF1EE;
+  --surface: #E1E6E2;
+  --surface-2: #D3DAD5;
+  --ink: #0E1614;
+  --muted: #4A5753;
+  --accent: #0B6B57;
+  --accent-ink: #F3F7F4;
+  --accent-text: #0B6B57;
+  --field: #0E1614;
+  --field-ink: #E8EEEA;
+  --border: #74817C;
+  --focus: #0B6B57;
+}

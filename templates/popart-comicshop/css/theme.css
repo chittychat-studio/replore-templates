@@ -1,0 +1,95 @@
+/*
+  theme.css: the Pulp palette and type, in the engine's role names.
+  Palette "pulp": yellowed newsprint, ink, and three printed solids (pulp red, mustard, teal) with a pale pink
+  for halftone fills. The solids stay the same in both themes, like ink on paper; dark mode is the night print,
+  ink ground with newsprint type.
+  Type pairing "inkwell": Schibsted Grotesk at black weight in capitals for headlines and sound effects,
+  Geologica for text and captions. Both SIL OFL 1.1, self-hosted from engine/fonts/.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("../engine/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geologica";
+  src: url("../engine/fonts/geologica-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-type="inkwell"] {
+  --font-display: "Schibsted Grotesk", "Arial Black", sans-serif;
+  --font-text: "Geologica", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 900;
+  --display-tracking: -0.03em;
+  --display-leading: 0.88;
+  --heading-weight: 900;
+  --heading-tracking: -0.025em;
+  --text-weight: 400;
+  --strong-weight: 700;
+}
+
+[data-palette="pulp"] {
+  color-scheme: light;
+  --red: #E23B2E;
+  --mustard: #F4B41A;
+  --teal: #12898A;
+  --pink: #F6A3B5;
+  --inkc: #15131A;
+  --news: #F3EAD3;
+  --bg: #F3EAD3;
+  --surface: #EADDBF;
+  --surface-2: #E0D0AC;
+  --ink: #15131A;
+  --muted: #4E4A44;
+  --accent: #E23B2E;
+  --accent-ink: #15131A;
+  --accent-text: #B42519;
+  --line: #15131A;
+  --field: #15131A;
+  --field-ink: #F3EAD3;
+  --border: #15131A;
+  --focus: #15131A;
+}
+
+[data-palette="pulp"][data-theme="dark"],
+[data-theme="dark"] [data-palette="pulp"] {
+  color-scheme: dark;
+  --bg: #15131A;
+  --surface: #211E28;
+  --surface-2: #2D2935;
+  --ink: #F3EAD3;
+  --muted: #C9C0AA;
+  --accent: #E23B2E;
+  --accent-ink: #15131A;
+  --accent-text: #FF7468;
+  --line: #050407;
+  --field: #F3EAD3;
+  --field-ink: #15131A;
+  --border: #F3EAD3;
+  --focus: #F4B41A;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="pulp"] {
+    color-scheme: dark;
+    --bg: #15131A;
+    --surface: #211E28;
+    --surface-2: #2D2935;
+    --ink: #F3EAD3;
+    --muted: #C9C0AA;
+    --accent: #E23B2E;
+    --accent-ink: #15131A;
+    --accent-text: #FF7468;
+    --line: #050407;
+    --field: #F3EAD3;
+    --field-ink: #15131A;
+    --border: #F3EAD3;
+    --focus: #F4B41A;
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "boho-yoga",
+  "title": "Clay and Fern",
+  "category": "Yoga studio",
+  "style": "Bohemian",
+  "family": "Crafted and organic",
+  "tags": [
+    "yoga",
+    "wellness",
+    "studio",
+    "timetable",
+    "earthy",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Timetable",
+    "404"
+  ],
+  "signature": "The cut-paper hero assembles: rainbow arcs draw on, a half sun rises behind the arch photo, a leaf and a pebble are laid down, then every shape breathes slowly"
+}

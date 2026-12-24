@@ -1,0 +1,80 @@
+/*
+  theme.css: the Raster palette and type, in the engine's role names.
+  Palette "raster": paper, ink, one cobalt blue. Dark: blue-black ground, paper ink, a lifted cobalt.
+  Type "raster": Instrument Sans only, regular and medium, never bold: the Swiss way is size and
+  position, not weight. OFL 1.1, self-hosted from engine/fonts/.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../engine/fonts/instrument-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-type="raster"] {
+  --font-display: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.045em;
+  --display-leading: 0.9;
+  --heading-weight: 500;
+  --heading-tracking: -0.03em;
+  --text-weight: 400;
+  --strong-weight: 500;
+}
+
+[data-palette="raster"] {
+  color-scheme: light;
+  --bg: #F2F1EC;
+  --surface: #E6E5DF;
+  --surface-2: #DAD9D2;
+  --ink: #121212;
+  --muted: #625F58;
+  --accent: #1E3FD0;
+  --accent-ink: #FFFFFF;
+  --accent-text: #1E3FD0;
+  --field: #1E3FD0;
+  --field-ink: #FFFFFF;
+  --rule: color-mix(in srgb, #121212 22%, transparent);
+  --border: #8B8A84;
+  --focus: #1E3FD0;
+}
+
+[data-palette="raster"][data-theme="dark"],
+[data-theme="dark"] [data-palette="raster"] {
+  color-scheme: dark;
+  --bg: #0F1012;
+  --surface: #191A1D;
+  --surface-2: #232428;
+  --ink: #ECEBE6;
+  --muted: #A09F99;
+  --accent: #5E7BFF;
+  --accent-ink: #0F1012;
+  --accent-text: #8197FF;
+  --field: #1E3FD0;
+  --field-ink: #FFFFFF;
+  --rule: color-mix(in srgb, #ECEBE6 22%, transparent);
+  --border: #66655F;
+  --focus: #8197FF;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="raster"] {
+    color-scheme: dark;
+    --bg: #0F1012;
+    --surface: #191A1D;
+    --surface-2: #232428;
+    --ink: #ECEBE6;
+    --muted: #A09F99;
+    --accent: #5E7BFF;
+    --accent-ink: #0F1012;
+    --accent-text: #8197FF;
+    --field: #1E3FD0;
+    --field-ink: #FFFFFF;
+    --rule: color-mix(in srgb, #ECEBE6 22%, transparent);
+    --border: #66655F;
+    --focus: #8197FF;
+  }
+}

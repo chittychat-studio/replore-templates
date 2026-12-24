@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>Swatch: a token file, the generated swatches and a contrast report with one failure</title>
+<rect width="1600" height="1000" fill="#E2E7E9"/>
+<rect x="0" y="0" width="760" height="1000" rx="0" fill="#0D1B26"/>
+<text x="70" y="120" font-size="28" font-weight="400" fill="#CFDCE4" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">{</text>
+<text x="70" y="172" font-size="28" font-weight="400" fill="#CFDCE4" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">  "color": {</text>
+<text x="70" y="224" font-size="28" font-weight="400" fill="#CFDCE4" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">    "bg":      "#EEF1F2",</text>
+<text x="70" y="276" font-size="28" font-weight="400" fill="#CFDCE4" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">    "ink":     "#0D1B26",</text>
+<text x="70" y="328" font-size="28" font-weight="400" fill="#CFDCE4" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">    "accent":  "#F4B400",</text>
+<text x="70" y="380" font-size="28" font-weight="400" fill="#CFDCE4" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">    "muted":   "#4A5A66",</text>
+<text x="70" y="432" font-size="28" font-weight="400" fill="#CFDCE4" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">    "field":   "#0C2433"</text>
+<text x="70" y="484" font-size="28" font-weight="400" fill="#CFDCE4" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">  },</text>
+<text x="70" y="536" font-size="28" font-weight="400" fill="#CFDCE4" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">  "pairs": [</text>
+<text x="70" y="588" font-size="28" font-weight="400" fill="#CFDCE4" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">    ["ink", "bg"],</text>
+<text x="70" y="640" font-size="28" font-weight="400" fill="#CFDCE4" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">    ["muted", "bg"],</text>
+<text x="70" y="692" font-size="28" font-weight="400" fill="#CFDCE4" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">    ["muted", "field"]</text>
+<text x="70" y="744" font-size="28" font-weight="400" fill="#CFDCE4" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">  ]</text>
+<text x="70" y="796" font-size="28" font-weight="400" fill="#CFDCE4" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">}</text>
+<text x="70" y="900" font-size="26" font-weight="600" fill="#F6C21C" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">$ swatch build tokens.json</text>
+<text x="70" y="944" font-size="24" font-weight="400" fill="#9FB0BC" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">3 outputs, 1 contrast failure</text>
+<rect x="840" y="90" width="200" height="150" rx="0" fill="#EEF1F2" stroke="#C9D2D7" stroke-width="2"/>
+<text x="840" y="276" font-size="24" font-weight="700" fill="#0D1B26" text-anchor="start">bg</text>
+<text x="1040" y="276" font-size="20" font-weight="400" fill="#4A5A66" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">#EEF1F2</text>
+<rect x="1080" y="90" width="200" height="150" rx="0" fill="#0D1B26"/>
+<text x="1080" y="276" font-size="24" font-weight="700" fill="#0D1B26" text-anchor="start">ink</text>
+<text x="1280" y="276" font-size="20" font-weight="400" fill="#4A5A66" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">#0D1B26</text>
+<rect x="1320" y="90" width="200" height="150" rx="0" fill="#F4B400"/>
+<text x="1320" y="276" font-size="24" font-weight="700" fill="#0D1B26" text-anchor="start">accent</text>
+<text x="1520" y="276" font-size="20" font-weight="400" fill="#4A5A66" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">#F4B400</text>
+<rect x="840" y="320" width="200" height="150" rx="0" fill="#4A5A66"/>
+<text x="840" y="506" font-size="24" font-weight="700" fill="#0D1B26" text-anchor="start">muted</text>
+<text x="1040" y="506" font-size="20" font-weight="400" fill="#4A5A66" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">#4A5A66</text>
+<rect x="1080" y="320" width="200" height="150" rx="0" fill="#0C2433"/>
+<text x="1080" y="506" font-size="24" font-weight="700" fill="#0D1B26" text-anchor="start">field</text>
+<text x="1280" y="506" font-size="20" font-weight="400" fill="#4A5A66" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">#0C2433</text>
+<rect x="840" y="600" width="680" height="86" rx="8" fill="#FFFFFF"/>
+<text x="870" y="654" font-size="26" font-weight="600" fill="#0D1B26" text-anchor="start">ink on bg</text>
+<text x="1330" y="654" font-size="26" font-weight="700" fill="#0D1B26" text-anchor="end">15.4:1</text>
+<rect x="1370" y="622" width="120" height="42" rx="21" fill="#2C6633"/>
+<text x="1430" y="651" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">Pass</text>
+<rect x="840" y="710" width="680" height="86" rx="8" fill="#FFFFFF"/>
+<text x="870" y="764" font-size="26" font-weight="600" fill="#0D1B26" text-anchor="start">muted on bg</text>
+<text x="1330" y="764" font-size="26" font-weight="700" fill="#0D1B26" text-anchor="end">6.3:1</text>
+<rect x="1370" y="732" width="120" height="42" rx="21" fill="#2C6633"/>
+<text x="1430" y="761" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">Pass</text>
+<rect x="840" y="820" width="680" height="86" rx="8" fill="#FFFFFF"/>
+<text x="870" y="874" font-size="26" font-weight="600" fill="#0D1B26" text-anchor="start">muted on field</text>
+<text x="1330" y="874" font-size="26" font-weight="700" fill="#0D1B26" text-anchor="end">2.0:1</text>
+<rect x="1370" y="842" width="120" height="42" rx="21" fill="#B3261E"/>
+<text x="1430" y="871" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">Fail</text>
+</svg>

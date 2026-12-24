@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saddleback: five mountain huts, one booking (sample site)</title>
+<meta name="description" content="Book a bunk in every hut along a five-night high traverse in one request: see the route, pick your nights and bunks, and know the price before you go. Sample site built with the Saddleback template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E7EDF0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1419" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("sb-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok")}</script>
+<link rel="preload" href="assets/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="backdrop" aria-hidden="true"><i class="backdrop__img backdrop__img--day"></i><i class="backdrop__img backdrop__img--night"></i></div>
+
+<header class="top" data-top>
+  <div class="wrap top__row pane">
+    <a class="logo" href="index.html" aria-label="Saddleback, home">
+      <svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 18 9 7l4 5 6-9 12 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="19" cy="3" r="1.9" fill="var(--apricot)"/></svg>
+      <span>Saddleback</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#traverse">The traverse</a>
+      <a href="#nights">Night by night</a>
+      <a href="#bunks">Bunks</a>
+      <a href="#included">Included</a>
+      <a href="#tariffs">Tariffs</a>
+      <a href="plan.html">Your request</a>
+    </nav>
+    <div class="top__end">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn--sun btn--small" href="#search">Plan your traverse</a>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: the ridge at first light, a centred headline and the search bar -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__photo" aria-hidden="true" data-hero-photo>
+      <img class="hero__img hero__img--day" src="assets/img/ridge-dawn.webp" width="1280" height="853" alt="">
+      <img class="hero__img hero__img--night" src="assets/img/ridge-dusk.webp" width="1280" height="811" alt="">
+    </div>
+    <div class="wrap hero__inner">
+      <p class="tag" data-hero-in><i></i>Summer season, 20 June to 20 September (sample)</p>
+      <h1 class="hero__title" id="hero-title" data-hero-in>Five huts.<br>One booking.</h1>
+      <p class="hero__lede" data-hero-in>Reserve a bunk in every hut along the high traverse in one request. See the route, pick your nights and bunks, and know the price before you set off.</p>
+
+      <form class="search pane" id="search" data-search data-hero-in>
+        <label class="search__f">
+          <span>Start hut</span>
+          <select name="start" data-s-start></select>
+        </label>
+        <label class="search__f">
+          <span>First night</span>
+          <input type="date" name="date" data-s-date required>
+        </label>
+        <label class="search__f">
+          <span>Nights</span>
+          <select name="nights" data-s-nights></select>
+        </label>
+        <label class="search__f">
+          <span>Walkers</span>
+          <select name="walkers" data-s-walkers></select>
+        </label>
+        <button class="btn btn--sun search__go" type="submit">Check bunks</button>
+      </form>
+      <ul class="chips" data-chips aria-label="The five huts"></ul>
+      <p class="fine fine--center">Sample huts, altitudes and bunk counts.</p>
+    </div>
+  </section>
+
+  <!-- The traverse: pinned elevation profile; a walker follows your scroll from hut to hut -->
+  <section class="trav" id="traverse" aria-labelledby="trav-title">
+    <div class="trav__pin">
+      <div class="wrap">
+        <div class="head head--split">
+          <div>
+            <p class="eyebrow">Stage profile</p>
+            <h2 class="h2" id="trav-title">The traverse</h2>
+          </div>
+          <p class="lede">Forty kilometres of high path between two valleys, five nights under a roof. Scroll and walk it: the card follows you to each hut.</p>
+        </div>
+        <div class="trav__grid">
+          <div class="profile pane">
+            <div class="profile__top">
+              <div>
+                <p class="profile__t">Elevation profile</p>
+                <p class="profile__m mono" data-p-sum></p>
+              </div>
+              <p class="profile__now mono" aria-live="polite"><span data-p-km>0.0</span> km &middot; <span data-p-alt>1,240</span> m</p>
+            </div>
+            <svg class="profile__svg" viewBox="0 0 1000 380" preserveAspectRatio="none" role="img" aria-label="Elevation profile of the five-night traverse from Valley Gate to Tarn Bridge" data-profile>
+              <defs>
+                <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--glacier)" stop-opacity=".55"/><stop offset="1" stop-color="var(--glacier)" stop-opacity=".08"/></linearGradient>
+                <clipPath id="walked"><rect x="0" y="0" width="1000" height="380" data-p-clip/></clipPath>
+              </defs>
+              <g class="profile__grid" data-p-grid></g>
+              <path class="profile__area" fill="url(#snow)" data-p-area/>
+              <path class="profile__line" data-p-line/>
+              <path class="profile__walked" clip-path="url(#walked)" data-p-line2/>
+              <g data-p-huts></g>
+              <g class="walker" data-walker><circle r="13" class="walker__halo"/><circle r="6.5" class="walker__dot"/></g>
+            </svg>
+            <div class="profile__foot mono"><span data-p-start></span><span>Sample data</span><span data-p-finish></span></div>
+          </div>
+
+          <article class="hutcard pane" aria-live="polite" data-hutcard>
+            <div class="hutcard__top"><p class="pill" data-h-night>Night 1</p><p class="mono hutcard__km" data-h-km>km 6.5</p></div>
+            <h3 class="hutcard__name" data-h-name>Col Refuge</h3>
+            <p class="hutcard__note" data-h-note></p>
+            <dl class="stats">
+              <div><dt>Altitude</dt><dd class="mono" data-h-alt></dd></div>
+              <div><dt>Bunks free</dt><dd class="mono" data-h-free></dd></div>
+              <div><dt>Half board</dt><dd class="mono" data-h-price></dd></div>
+              <div><dt>Next stage</dt><dd class="mono" data-h-next></dd><small data-h-via></small></div>
+            </dl>
+            <p class="warden"><span>Warden</span><b data-h-warden></b></p>
+            <button class="btn btn--glass hutcard__go" type="button" data-h-go>Pick bunks at Col Refuge</button>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Night by night -->
+  <section class="sec wrap" id="nights" aria-labelledby="nights-title">
+    <div class="head head--split">
+      <div>
+        <p class="eyebrow">Your itinerary</p>
+        <h2 class="h2" id="nights-title">Night by night</h2>
+      </div>
+      <p class="lede" data-n-lede>Five nights from Col Refuge. Pick a night to choose its bunks; a full hut offers its waitlist.</p>
+    </div>
+    <ol class="nights" data-nights></ol>
+  </section>
+
+  <!-- Pick your bunk -->
+  <section class="sec wrap" id="bunks" aria-labelledby="bunks-title">
+    <div class="head head--split">
+      <div>
+        <p class="eyebrow">Sleeping plan</p>
+        <h2 class="h2" id="bunks-title">Pick your bunk</h2>
+      </div>
+      <p class="lede">Upper bunks are by the window, lower ones by the boot room. Your walkers stay together where the room allows.</p>
+    </div>
+    <div class="dorm pane">
+      <div class="dorm__top">
+        <div>
+          <h3 class="dorm__name" data-d-name>Col Refuge</h3>
+          <p class="dorm__sub" data-d-sub></p>
+        </div>
+        <ul class="legend" aria-label="Key">
+          <li><i class="k k--free"></i>Free</li><li><i class="k k--taken"></i>Taken</li><li><i class="k k--mine"></i>Yours (<span data-d-count>0</span>/<span data-d-need>2</span>)</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <p class="tier__l mono"><span>Upper tier, bunks 01 to 06</span><span>Window side, ladder access</span></p>
+        <div class="bunks" role="group" aria-label="Upper bunks" data-tier="0"></div>
+      </div>
+      <div class="tier">
+        <p class="tier__l mono"><span>Lower tier, bunks 07 to 12</span><span>Boot room side, storage below</span></p>
+        <div class="bunks" role="group" aria-label="Lower bunks" data-tier="1"></div>
+      </div>
+      <p class="dorm__full" data-d-full hidden>This night is full. Join the waitlist and the hut will offer you the first bunk that comes free.</p>
+      <div class="dorm__foot">
+        <p class="mono">Lights out 22:00. Breakfast from 05:30.</p>
+        <p class="mono">Sample data</p>
+      </div>
+    </div>
+
+    <div class="sumbar pane" data-sumbar>
+      <div class="sumbar__nights" data-sum-nights></div>
+      <p class="sumbar__total"><span>Half board, <b data-sum-walkers>2</b> walkers</span><b class="mono" data-sum-total>EUR 0</b></p>
+      <a class="btn btn--sun" href="plan.html" data-sum-go>Send booking request</a>
+    </div>
+  </section>
+
+  <!-- What a night includes -->
+  <section class="sec wrap" id="included" aria-labelledby="inc-title">
+    <div class="inc">
+      <div class="inc__text">
+        <p class="eyebrow">Half board</p>
+        <h2 class="h2" id="inc-title">What a night includes</h2>
+        <ol class="inc__list" data-included></ol>
+      </div>
+      <figure class="inc__fig">
+        <div class="inc__frame"><img src="assets/img/hut-window.webp" width="900" height="1155" alt="A dark hut window open onto green pasture and grey peaks" loading="lazy" data-inc-img></div>
+        <figcaption class="pane inc__cap"><span class="mono">From the bunk room</span>Morning at a hut window, the stage ahead in view.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Tariffs -->
+  <section class="sec wrap" id="tariffs" aria-labelledby="tar-title">
+    <div class="head head--split">
+      <div>
+        <p class="eyebrow">Tariffs</p>
+        <h2 class="h2" id="tar-title">Prices, hut by hut</h2>
+      </div>
+      <div class="member">
+        <p class="lede">Half board per walker per night. Alpine club members save at every hut.</p>
+        <label class="switch"><input type="checkbox" data-member><span class="switch__t" aria-hidden="true"></span>I am an alpine club member</label>
+      </div>
+    </div>
+    <div class="table pane">
+      <table>
+        <caption class="sr-only">Half board price per walker per night at each hut</caption>
+        <thead><tr><th scope="col">Hut</th><th scope="col">Altitude</th><th scope="col">Member</th><th scope="col">Non-member</th><th scope="col">You pay</th></tr></thead>
+        <tbody data-tariffs></tbody>
+      </table>
+      <p class="table__foot mono"><span>Tourist tax collected at each hut, about EUR 2 a night</span><span>Sample prices</span></p>
+    </div>
+  </section>
+
+  <!-- Questions -->
+  <section class="sec wrap" id="questions" aria-labelledby="faq-title">
+    <div class="faqgrid">
+      <div>
+        <p class="eyebrow">Before you go</p>
+        <h2 class="h2" id="faq-title">Questions</h2>
+        <p class="lede">The wardens answer the rest by email, usually the same evening.</p>
+      </div>
+      <div class="faq" data-faq></div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="sec wrap" aria-labelledby="end-title">
+    <div class="end">
+      <div class="end__photo" aria-hidden="true"><img src="assets/img/alpenglow.webp" width="1280" height="960" alt="" loading="lazy" data-end-img></div>
+      <div class="end__panel pane">
+        <p class="eyebrow eyebrow--center">Five nights, one request</p>
+        <h2 class="h2" id="end-title">Plan your traverse</h2>
+        <p class="lede">Choose a first night and the walkers; Saddleback asks all five huts at once and confirms within two days.</p>
+        <div class="actions actions--center">
+          <a class="btn btn--sun" href="#search">Plan your traverse</a>
+          <a class="btn btn--glass" href="plan.html">See the stages</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <div class="foot__row pane">
+    <div>
+      <p class="logo logo--foot">Saddleback</p>
+      <p class="foot__note">Saddleback is a sample brand. Every hut, altitude, price and bunk on this site is sample content for the Saddleback template.</p>
+    </div>
+    <nav aria-label="Footer"><a href="#traverse">The traverse</a><a href="#tariffs">Tariffs</a><a href="#questions">Questions</a><a href="plan.html">Stages and request</a></nav>
+  </div>
+  <p class="foot__base">&copy; 2026 Saddleback (sample). Built with the Saddleback template by Cardzo.</p>
+</footer>
+</body>
+</html>

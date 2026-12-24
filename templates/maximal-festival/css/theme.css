@@ -1,0 +1,89 @@
+/*
+  theme.css: the Hothouse palette and type, in the engine's role names plus four loud brights.
+  Palette "riot": cream paper, black ink, and four clashing flats (hot pink, acid lime, electric blue,
+  signal orange). Dark: a night-black ground with the same brights and cream ink.
+  Type pairing "riot": Archivo at its narrowest and heaviest for the poster type, Archivo at normal
+  width for text, and Instrument Serif italic as the clashing second voice. OFL 1.1, self-hosted.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face { font-family: "Archivo"; src: url("../engine/fonts/archivo-latin-standard-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("../engine/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+[data-type="riot"] {
+  --font-display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --font-text: "Archivo", Arial, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --display-weight: 900;
+  --display-tracking: -0.01em;
+  --display-leading: 0.82;
+  --heading-weight: 850;
+  --heading-tracking: 0;
+  --text-weight: 450;
+  --strong-weight: 700;
+}
+
+[data-palette="riot"] {
+  color-scheme: light;
+  --bg: #FFF3DF;
+  --surface: #FFE7C2;
+  --surface-2: #FFD9A0;
+  --ink: #120F14;
+  --muted: #4A4350;
+  --accent: #FF2D87;
+  --accent-ink: #120F14;
+  --accent-text: #C8005C;
+  --field: #120F14;
+  --field-ink: #FFF3DF;
+  --border: #120F14;
+  --focus: #2D34FF;
+  --pink: #FF2D87;
+  --acid: #D6FF1F;
+  --blue: #2D34FF;
+  --orange: #FF5A14;
+  --on-blue: #FFF3DF;
+}
+
+[data-palette="riot"][data-theme="dark"],
+[data-theme="dark"] [data-palette="riot"] {
+  color-scheme: dark;
+  --bg: #0F0B14;
+  --surface: #1C1524;
+  --surface-2: #2A2035;
+  --ink: #FFF3DF;
+  --muted: #C9BCCF;
+  --accent: #FF2D87;
+  --accent-ink: #120F14;
+  --accent-text: #FF5CA3;
+  --field: #FFF3DF;
+  --field-ink: #120F14;
+  --border: #FFF3DF;
+  --focus: #D6FF1F;
+  --pink: #FF2D87;
+  --acid: #D6FF1F;
+  --blue: #4A50FF;
+  --orange: #FF5A14;
+  --on-blue: #FFF3DF;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="riot"] {
+    color-scheme: dark;
+    --bg: #0F0B14;
+    --surface: #1C1524;
+    --surface-2: #2A2035;
+    --ink: #FFF3DF;
+    --muted: #C9BCCF;
+    --accent: #FF2D87;
+    --accent-ink: #120F14;
+    --accent-text: #FF5CA3;
+    --field: #FFF3DF;
+    --field-ink: #120F14;
+    --border: #FFF3DF;
+    --focus: #D6FF1F;
+    --pink: #FF2D87;
+    --acid: #D6FF1F;
+    --blue: #4A50FF;
+    --orange: #FF5A14;
+    --on-blue: #FFF3DF;
+  }
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-palette="raster" data-type="raster">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rates, Saldo</title>
+<meta name="description" content="Saldo is a business account for small studios that bill in CHF, EUR, USD and GBP. Sample site made with the Raster template by Cardzo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F1EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="engine/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="rates">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="grid bar__in">
+    <a class="word" href="index.html" aria-label="Saldo, home">Saldo</a>
+    <p class="bar__meta cap">Business accounts, Zurich</p>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#accounts">Accounts</a>
+      <a href="rates.html" aria-current="page">Rates</a>
+      <a href="index.html#pricing">Pricing</a>
+    </nav>
+    <button class="toggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+    </button>
+    <a class="btn btn--ink bar__cta" href="index.html#open">Open an account</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="rp-head grid" aria-labelledby="rp-title">
+  <p class="label cap"><span>R1</span><span>Rates</span></p>
+  <h1 id="rp-title" data-split="lines">Thirty days, five pairs, one fee.</h1>
+  <p>The rate on this page is the rate in the app. We add one fee, shown before you confirm, and nothing inside the rate. <span data-rates-note>Sample rates, not live.</span></p>
+  <div class="pairs" role="group" aria-label="Choose a currency pair" data-pairs></div>
+  <figure class="chart">
+    <svg viewBox="0 0 860 360" role="img" data-chart></svg>
+    <figcaption class="cap"><span>Fig. R1</span><span data-chart-pair>EUR / CHF</span><span>Daily close, sample data</span></figcaption>
+  </figure>
+  <dl class="chart__facts">
+    <div><dt class="cap">We buy</dt><dd data-f-buy>0.9361</dd></div>
+    <div><dt class="cap">We sell</dt><dd data-f-sell>0.9407</dd></div>
+    <div><dt class="cap">Thirty-day range</dt><dd data-f-range>0.9350 to 0.9440</dd></div>
+  </dl>
+</section>
+
+<section class="rp-all" aria-labelledby="all-title">
+  <div class="grid">
+    <p class="label cap"><span>R2</span><span id="all-title">All pairs today</span></p>
+    <div class="tablewrap rates__wrap" role="region" aria-label="All sample rates" tabindex="0">
+      <table class="rtable">
+        <thead><tr><th scope="col">Pair</th><th scope="col" class="num">We buy</th><th scope="col" class="num">We sell</th><th scope="col" class="num">Change</th><th scope="col">Thirty days</th></tr></thead>
+        <tbody data-rates></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="alert grid" aria-labelledby="alert-title">
+  <p class="label cap"><span>R3</span><span>Rate alerts</span></p>
+  <h2 id="alert-title">Tell me when it gets there.</h2>
+  <form data-alert novalidate>
+    <label><span class="cap">Pair</span><select data-alert-pair></select></label>
+    <label><span class="cap">Target rate</span><input class="input" type="text" inputmode="decimal" placeholder="0.9450" data-alert-rate></label>
+    <label><span class="cap">Email</span><input class="input" type="email" placeholder="you@studio.example" autocomplete="email" data-alert-mail></label>
+    <button class="btn btn--ink" type="submit">Set alert</button>
+    <p class="alert__msg" data-alert-msg role="status"></p>
+  </form>
+  <figure data-reveal="mask">
+    <img src="assets/img/windows.webp" width="1225" height="514" alt="Rows of identical office windows casting short diagonal shadows, in black and white." loading="lazy" decoding="async">
+    <figcaption class="cap"><span>Fig. R2</span><span>Window grid. Sample photo.</span></figcaption>
+  </figure>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="grid foot__in">
+    <p class="foot__word">Saldo</p>
+    <div class="foot__col"><p class="cap">Product</p><a href="index.html#accounts">Accounts</a><a href="rates.html">Rates</a><a href="index.html#pricing">Pricing</a></div>
+    <div class="foot__col"><p class="cap">Legal</p><span>Licence details go here</span><span>Sample: Saldo holds none</span></div>
+    <div class="foot__col"><p class="cap">Contact</p><a href="mailto:hello@saldo.example">hello@saldo.example</a><span>Langstrasse 10, 8004 Zurich</span></div>
+    <p class="foot__note" data-sample>Saldo is an invented company. Every name, rate, fee and balance on this site is sample content for the Raster template by Cardzo.</p>
+  </div>
+</footer>
+</body>
+</html>

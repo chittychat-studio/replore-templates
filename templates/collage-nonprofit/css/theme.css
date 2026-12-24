@@ -1,0 +1,122 @@
+/*
+  theme.css: the "Mend Club" palette and type. Loaded after engine/tokens/base.css, in place of an engine theme
+  and type file.
+
+  Light is a community noticeboard in a church hall: newsprint, ink, denim, one safety orange and a mint label.
+  Dark is the same hall after the lights go down: deep denim-black, with the paper objects (tickets, tags,
+  notes, the torn sheet) keeping their own paper colours, the way real paper would.
+
+  Type: Gloock (a heavy high-contrast display serif) for headings and the hero; Courier Prime (a typewriter
+  monospace) for tickets, dates, labels and captions; Public Sans for running text. All SIL Open Font
+  License 1.1 (NOTICE.md).
+  Original work for Cardzo. MIT licence.
+*/
+@font-face {
+  font-family: "Gloock";
+  src: url("../assets/fonts/gloock-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url("../assets/fonts/courier-prime-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url("../assets/fonts/courier-prime-latin-700-normal.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("../assets/fonts/public-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  /* paper and inks: the same in both themes */
+  --paper: #F7F2E8;        /* tickets, tags, notes */
+  --paper-2: #EDE5D5;
+  --manila: #E3CFA3;       /* luggage tags */
+  --manila-ink: #3A2E17;
+  --mint: #BFD8C2;
+  --mint-ink: #183A22;
+  --orange: #E8662A;
+  --orange-deep: #B5461A;  /* orange for small text on paper (AA) */
+  --denim: #2E4A6B;
+  --denim-2: #243B57;
+  --ink-fixed: #1C1B19;
+  --tape: rgba(233, 224, 199, 0.82);
+  --tape-edge: rgba(110, 96, 62, 0.2);
+
+  /* page roles */
+  --bg: #F1ECE2;
+  --surface: #F7F2E8;
+  --surface-2: #E6DECF;
+  --ink: #1C1B19;
+  --muted: #4F4A42;
+  --accent: #1C1B19;
+  --accent-ink: #F7F2E8;
+  --accent-text: #B5461A;
+  --field: #FFFCF6;
+  --field-ink: #1C1B19;
+  --border: #1C1B19;
+  --focus: #B5461A;
+  --rule: rgba(28, 27, 25, 0.22);
+  --grain-opacity: 0.28;
+  --hard: 4px 4px 0 var(--ink-fixed);
+  --drop: drop-shadow(0 1px 0 rgba(28, 27, 25, 0.16)) drop-shadow(3px 7px 6px rgba(50, 38, 18, 0.16));
+
+  --font-display: "Gloock", "Bodoni 72", Didot, Georgia, serif;
+  --font-text: "Public Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Courier Prime", "Courier New", ui-monospace, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.015em;
+  --display-leading: 0.98;
+  --heading-weight: 400;
+  --heading-tracking: -0.01em;
+  --strong-weight: 650;
+  --leading-body: 1.6;
+  --radius-control: 0;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #13171D;
+  --surface: #1B2129;
+  --surface-2: #252D37;
+  --ink: #F1ECE2;
+  --muted: #B8B1A4;
+  --accent: #F1ECE2;
+  --accent-ink: #13171D;
+  --accent-text: #F2895A;
+  --field: #1B2129;
+  --field-ink: #F1ECE2;
+  --border: #F1ECE2;
+  --focus: #F2895A;
+  --rule: rgba(241, 236, 226, 0.2);
+  --grain-opacity: 0.45;
+  --hard: 4px 4px 0 #05070A;
+  --drop: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.5)) drop-shadow(4px 9px 8px rgba(0, 0, 0, 0.5));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #13171D;
+    --surface: #1B2129;
+    --surface-2: #252D37;
+    --ink: #F1ECE2;
+    --muted: #B8B1A4;
+    --accent: #F1ECE2;
+    --accent-ink: #13171D;
+    --accent-text: #F2895A;
+    --field: #1B2129;
+    --field-ink: #F1ECE2;
+    --border: #F1ECE2;
+    --focus: #F2895A;
+    --rule: rgba(241, 236, 226, 0.2);
+    --grain-opacity: 0.45;
+    --hard: 4px 4px 0 #05070A;
+    --drop: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.5)) drop-shadow(4px 9px 8px rgba(0, 0, 0, 0.5));
+  }
+}

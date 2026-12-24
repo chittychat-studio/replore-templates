@@ -1,0 +1,13 @@
+---
+/*
+  Severity: signal strength in three dots, always with the word, so it never relies on colour.
+  Styles in global.css (.severity).
+*/
+import { severityLabel, type Severity } from "../content";
+interface Props { level: Severity }
+const { level } = Astro.props;
+---
+<span class:list={["severity", `severity--${level}`]}>
+  <span class="severity__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span><span class="sr-only">Severity: </span>{severityLabel[level]}</span>
+</span>

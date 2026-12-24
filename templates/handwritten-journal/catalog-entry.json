@@ -1,0 +1,23 @@
+{
+  "slug": "handwritten-journal",
+  "title": "Linewise",
+  "category": "Journal app",
+  "style": "Handwritten",
+  "family": "Crafted and organic",
+  "tags": [
+    "app",
+    "journal",
+    "landing",
+    "waitlist",
+    "pricing",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, anime.js 4.5.0, Motion 14.6.0 (no build step)",
+  "pages": [
+    "Home",
+    "Prompts",
+    "404"
+  ],
+  "signature": "Write today's line: type a sentence and it is written into the open notebook letter by letter in the app's hand while a fountain-pen nib rides the ink; then a 365-dot year fills in day by day as you scroll"
+}

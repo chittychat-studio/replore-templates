@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>Maasline stop display listing the next trams with minutes to departure</title>
+<rect width="1600" height="1000" fill="#D3DADE"/>
+<rect x="170" y="120" width="1260" height="760" rx="22" fill="#101317"/>
+<rect x="170" y="120" width="1260" height="110" rx="22" fill="#191D22"/>
+<rect x="170" y="200" width="1260" height="30" rx="0" fill="#191D22"/>
+<text x="230" y="195" font-size="44" font-weight="700" fill="#F2E8CF" text-anchor="start">Beurs</text>
+<text x="1370" y="195" font-size="44" font-weight="700" fill="#F6C21C" text-anchor="end">14:32</text>
+<rect x="230" y="290" width="84" height="72" rx="8" fill="#D84A2B"/>
+<text x="272" y="340" font-size="36" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="350" y="340" font-size="40" font-weight="600" fill="#F2E8CF" text-anchor="start">Molenlaan</text>
+<text x="1370" y="340" font-size="40" font-weight="700" fill="#F6C21C" text-anchor="end">1 min</text>
+<rect x="230" y="402" width="84" height="72" rx="8" fill="#2B78C2"/>
+<text x="272" y="452" font-size="36" font-weight="800" fill="#FFFFFF" text-anchor="middle">8</text>
+<text x="350" y="452" font-size="40" font-weight="600" fill="#F2E8CF" text-anchor="start">Spangen</text>
+<text x="1370" y="452" font-size="40" font-weight="700" fill="#F6C21C" text-anchor="end">4 min</text>
+<rect x="230" y="514" width="84" height="72" rx="8" fill="#2E9A5B"/>
+<text x="272" y="564" font-size="36" font-weight="800" fill="#FFFFFF" text-anchor="middle">21</text>
+<text x="350" y="564" font-size="40" font-weight="600" fill="#F2E8CF" text-anchor="start">De Esch</text>
+<text x="1370" y="564" font-size="40" font-weight="700" fill="#F6C21C" text-anchor="end">7 min</text>
+<rect x="230" y="626" width="84" height="72" rx="8" fill="#D84A2B"/>
+<text x="272" y="676" font-size="36" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="350" y="676" font-size="40" font-weight="600" fill="#F2E8CF" text-anchor="start">Marconiplein</text>
+<text x="1370" y="676" font-size="40" font-weight="700" fill="#F6C21C" text-anchor="end">11 min</text>
+<rect x="230" y="738" width="84" height="72" rx="8" fill="#8C5BB5"/>
+<text x="272" y="788" font-size="36" font-weight="800" fill="#FFFFFF" text-anchor="middle">23</text>
+<text x="350" y="788" font-size="40" font-weight="600" fill="#F2E8CF" text-anchor="start">Beverwaard</text>
+<text x="1370" y="788" font-size="40" font-weight="700" fill="#8A8F96" text-anchor="end">Planned 14:51</text>
+<text x="230" y="940" font-size="24" font-weight="400" fill="#4A5560" text-anchor="start">Live from the vehicle feed. Planned times show only when a vehicle has not reported.</text>
+</svg>

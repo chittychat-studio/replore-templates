@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game over: page not found</title>
+<meta name="description" content="Remy Calder builds fast web tools and the occasional game. Projects, work history and contact. Sample portfolio built with the Remy Calder template.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A0C0A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="fonts/silkscreen-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="404">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="masthead__inner shell">
+    <a class="wordmark" href="index.html" aria-label="Remy Calder, home"><span class="wordmark__px" aria-hidden="true"></span>REMY.CALDER</a>
+    <nav class="nav" aria-label="Main">
+      <ul role="list" class="nav__list" id="nav-list">
+        <li><a class="nav__link" href="index.html#levels">Levels</a></li>
+        <li><a class="nav__link" href="index.html#quests">Quests</a></li>
+        <li><a class="nav__link" href="index.html#side">Side quests</a></li>
+        <li><a class="nav__link nav__link--cta" href="index.html#save">Save point</a></li>
+      </ul>
+    </nav>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-list" data-menu><span class="sr-only">Menu</span><span class="menu-button__bars" aria-hidden="true"></span></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="over" aria-labelledby="over-title">
+    <div>
+      <canvas width="64" height="32" data-over role="img" aria-label="A tiny pixel hero sitting on the grass, a few stars spinning above"></canvas>
+      <h1 id="over-title" data-rise>Game over</h1>
+      <p data-rise>This page isn't on the map. It may have moved, or the link took a wrong turn.</p>
+      <p class="over__count" aria-live="off" data-count>9</p>
+      <p class="small" data-continue-note>Continue?</p>
+      <div class="over__actions"><a class="btn btn--solid" href="index.html">Yes, back to start</a><a class="btn" href="index.html#levels">Level select</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer__inner">
+    <p class="footer__name">REMY.CALDER<span class="blink" aria-hidden="true">_</span></p>
+    <ul role="list" class="footer__links"><li><a href="index.html#levels">Levels</a></li><li><a href="case.html">Case study</a></li><li><a href="index.html#quests">Quests</a></li><li><a href="mailto:remy@calder.example">Email</a></li></ul>
+    <p class="footer__note">Sample content: Remy Calder, the projects and companies are fictional. Every pixel drawn in code.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-palette="mochi" data-type="mochi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mochi: small habits, shaped by hand</title>
+<meta name="description" content="Mochi is a habit tracker where every habit is a clay pebble you smooth a little each day. Sample site built with the Mochi template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6EFE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F1916" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+  <!-- EDIT: hero -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <h1 class="display hero__title">Small habits, shaped by hand</h1>
+        <p class="lead hero__lead">Mochi turns each habit into a soft clay pebble. Do the thing, press the pebble, and watch it smooth a little more every day.</p>
+        <div class="hero__actions" id="get">
+          <a class="store" href="#get" data-press><span class="store__small">Download on the</span><span class="store__big">App Store</span></a>
+          <a class="store store--alt" href="#get" data-press><span class="store__small">Get it on</span><span class="store__big">Google Play</span></a>
+        </div>
+        <p class="hero__note small">Free for up to three habits. No account needed.</p>
+      </div>
+
+      <div class="hero__stage">
+        <figure class="clayscene" data-clay-scene aria-hidden="true">
+          <img class="clayscene__still" src="assets/clay-hero.webp" width="869" height="791" alt="">
+          <canvas class="clayscene__canvas"></canvas>
+        </figure>
+        <div class="phone" aria-label="The Mochi app: today's habits as clay pebbles">
+          <div class="phone__notch" aria-hidden="true"></div>
+          <div class="phone__screen">
+            <p class="phone__kicker">Thursday</p>
+            <p class="phone__title">Your shelf</p>
+            <ul class="tray" role="list">
+              <li class="tray__item"><span class="pb pb--peach pb--l"></span><b>Water</b><small>Day 18</small></li>
+              <li class="tray__item"><span class="pb pb--mint pb--l"></span><b>Walk outside</b><small>Day 9</small></li>
+              <li class="tray__item"><span class="pb pb--butter pb--l"></span><b>Read 10 pages</b><small>Day 27</small></li>
+              <li class="tray__item"><span class="pb pb--lilac pb--l is-rough"></span><b>Stretch</b><small>Not yet</small></li>
+            </ul>
+            <div class="phone__week" aria-hidden="true"><p>This week <span>5 of 7</span></p><div><span class="pb pb--peach"></span><span class="pb pb--mint"></span><span class="pb pb--butter"></span><span class="pb pb--lilac"></span><span class="pb pb--peach"></span><span class="pb is-empty"></span><span class="pb is-empty"></span></div></div>
+            <p class="phone__press"><span class="pb pb--peach pb--s"></span>Press and hold to smooth</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: how it works -->
+  <section class="section how" id="how" aria-labelledby="how-h">
+    <div class="container">
+      <div class="center-head">
+        <h2 id="how-h">Three steps, no pressure</h2>
+        <p class="lead muted">A habit is a lump of clay. Every day you show up, it gets a little rounder.</p>
+      </div>
+      <ol class="steps" role="list">
+        <li class="step clay" data-rise="0">
+          <div class="step__obj" aria-hidden="true"><span class="lump lump--rough pb--peach"></span></div>
+          <p class="step__n">1</p>
+          <h3>Pick a pebble</h3>
+          <p>Name the habit, choose a colour and a time of day. Keep it small: one glass of water, ten pages.</p>
+        </li>
+        <li class="step clay" data-rise="1">
+          <div class="step__obj" aria-hidden="true"><span class="lump pb--butter"></span></div>
+          <p class="step__n">2</p>
+          <h3>Press to smooth</h3>
+          <p>Done it? Press and hold the pebble. It squashes, springs back and loses one rough edge.</p>
+        </li>
+        <li class="step clay" data-rise="2">
+          <div class="step__obj step__obj--stack" aria-hidden="true"><span class="lump lump--s pb--lilac"></span><span class="lump lump--m pb--mint"></span><span class="lump pb--peach"></span></div>
+          <p class="step__n">3</p>
+          <h3>Stack your week</h3>
+          <p>Each Sunday the week's pebbles stack into a little cairn on your shelf. Proof you kept going.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- EDIT: feature split -->
+  <section class="section feature" aria-labelledby="feature-h">
+    <div class="container feature__grid">
+      <div class="phone phone--flat" aria-label="Habit detail screen: Read 10 pages, day 27">
+        <div class="phone__notch" aria-hidden="true"></div>
+        <div class="phone__screen">
+          <p class="phone__kicker">Habit</p>
+          <p class="phone__title">Read 10 pages</p>
+          <div class="detail clay-inset"><span class="pb pb--butter pb--xl"></span><p><b>Day 27</b><small>Smooth as a river stone</small></p></div>
+          <div class="detail__row clay-inset"><span>This month</span><b>22 of 24</b></div>
+          <div class="detail__row clay-inset"><span>Reminder</span><b>9:30 pm</b></div>
+        </div>
+      </div>
+      <div>
+        <h2 id="feature-h">Made for calm, not for panic</h2>
+        <p class="lead muted">Most trackers shout. Mochi stays quiet and lets the clay show how you are doing.</p>
+        <ol class="feats" role="list">
+          <li class="clay" data-rise="0"><span class="feats__n pb--peach">1</span><div><h3>A press you can feel</h3><p>Smoothing a pebble gives a short, soft vibration, like pressing real clay.</p></div></li>
+          <li class="clay" data-rise="1"><span class="feats__n pb--mint">2</span><div><h3>No streak anxiety</h3><p>Miss a day and nothing breaks. The pebble just waits for you.</p></div></li>
+          <li class="clay" data-rise="2"><span class="feats__n pb--lilac">3</span><div><h3>Progress you can see</h3><p>Shape and shine replace scores and percentages. You can tell at a glance.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: week tray (rows come from content.js habits) -->
+  <section class="section week" id="week" aria-labelledby="week-h">
+    <div class="container">
+      <div class="center-head">
+        <h2 id="week-h">Your week on one tray</h2>
+        <p class="lead muted">Every habit, every day, as a row of pebbles. Press one to try it.</p>
+      </div>
+      <div class="weektray clay" data-week>
+        <div class="weektray__days" aria-hidden="true"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        <div class="weektray__rows" data-week-rows></div>
+        <p class="weektray__sum small" role="status" data-week-sum></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: widgets -->
+  <section class="section widgets" id="widgets" aria-labelledby="widgets-h">
+    <div class="container">
+      <div class="center-head">
+        <h2 id="widgets-h">On your home screen</h2>
+        <p class="lead muted">Three widget sizes, so a habit is one press away without opening the app.</p>
+      </div>
+      <div class="widgetrow">
+        <figure class="widget widget--s clay" data-rise="0">
+          <p class="widget__k">Focus</p>
+          <span class="pb pb--peach pb--xl"></span>
+          <p class="widget__t">Water</p>
+          <figcaption>Small</figcaption>
+        </figure>
+        <figure class="widget widget--m clay" data-rise="1">
+          <p class="widget__k">Today <b>3 of 4</b></p>
+          <ul class="mini" role="list"><li><span class="pb pb--peach pb--s"></span>Water</li><li><span class="pb pb--mint pb--s"></span>Walk</li><li><span class="pb pb--butter pb--s"></span>Read</li><li><span class="pb pb--lilac pb--s is-rough"></span>Stretch</li></ul>
+          <figcaption>Medium</figcaption>
+        </figure>
+        <figure class="widget widget--l clay" data-rise="2">
+          <p class="widget__k">This week's cairn</p>
+          <div class="cairn" aria-hidden="true"><span class="lump lump--s pb--lilac"></span><span class="lump lump--m pb--mint"></span><span class="lump lump--m pb--butter"></span><span class="lump pb--peach"></span></div>
+          <p class="widget__t">4 pebbles stacked</p>
+          <figcaption>Wide</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: pricing (plans live in content.js) -->
+  <section class="section pricing" id="pricing" aria-labelledby="pricing-h">
+    <div class="container container--m">
+      <div class="center-head">
+        <h2 id="pricing-h">Simple, honest plans</h2>
+        <p class="lead muted">No ads and no data brokers. Free for a few habits, Plus for a full shelf.</p>
+      </div>
+      <div class="plans" data-plans></div>
+    </div>
+  </section>
+
+  <!-- EDIT: questions (in content.js) -->
+  <section class="section faqs" id="faq" aria-labelledby="faq-h">
+    <div class="container container--text">
+      <h2 id="faq-h" class="center-h">Questions</h2>
+      <div class="faq" data-faq></div>
+    </div>
+  </section>
+
+  <!-- EDIT: closing -->
+  <section class="section closing" aria-labelledby="closing-h">
+    <div class="container">
+      <div class="closing__card clay">
+        <h2 id="closing-h">Start with one pebble</h2>
+        <p class="lead">Pick the smallest habit you can think of. Mochi will do the rest.</p>
+        <div class="hero__actions closing__actions">
+          <a class="store" href="#get" data-press><span class="store__small">Download on the</span><span class="store__big">App Store</span></a>
+          <a class="store store--alt" href="try.html" data-press><span class="store__small">Or first</span><span class="store__big">Try it here</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

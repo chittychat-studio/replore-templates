@@ -1,0 +1,68 @@
+/*
+  theme.css: Signal Candy's palette (light "sky" and dark "midnight modem") and type.
+  Y2K aero: gloss, bubbles and soft sky gradients are allowed for this style (owner's list). No purple, no pink fades.
+*/
+@font-face { font-family: "Michroma"; src: url("../fonts/michroma-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rubik"; src: url("../fonts/rubik-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Share Tech Mono"; src: url("../fonts/share-tech-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --font-display: "Michroma", "Eurostile", ui-sans-serif, sans-serif;
+  --font-text: "Rubik", ui-rounded, system-ui, sans-serif;
+  --font-mono: "Share Tech Mono", ui-monospace, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-leading: 1.02;
+  --heading-weight: 400;
+  --heading-tracking: -0.01em;
+  --text-weight: 400;
+  --strong-weight: 600;
+  --radius-control: 999px;
+
+  color-scheme: light;
+  --bg: #EEF8FF;
+  --sky-top: #CDEBFF;
+  --surface: #FFFFFF;
+  --surface-2: #E4F2FC;
+  --ink: #0B2340;
+  --muted: #3D5674;
+  --accent: #0B2340;
+  --accent-ink: #FFFFFF;
+  --accent-text: #0A6F89;
+  --field: #0B2340;
+  --field-ink: #EAF6FF;
+  --border: color-mix(in srgb, #0B2340 18%, transparent);
+  --rule: color-mix(in srgb, #0B2340 22%, transparent);
+  --focus: #2F6BFF;
+
+  --aqua: #22C3E6;
+  --lime: #B6F03C;
+  --tangerine: #FF8A1F;
+  --cobalt: #2F6BFF;
+  --sun: #FFD23F;
+  --navy: #0B2340;
+  --panel: rgb(255 255 255 / 0.72);
+  --panel-edge: rgb(255 255 255 / 0.95);
+  --halo: #9FE3F5;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #071428;
+  --sky-top: #0C2A4E;
+  --surface: #0E2240;
+  --surface-2: #10294C;
+  --ink: #EAF6FF;
+  --muted: #A3BCD6;
+  --accent: #B6F03C;
+  --accent-ink: #071428;
+  --accent-text: #7FE0F5;
+  --field: #EAF6FF;
+  --field-ink: #071428;
+  --border: color-mix(in srgb, #EAF6FF 16%, transparent);
+  --rule: color-mix(in srgb, #EAF6FF 22%, transparent);
+  --focus: #B6F03C;
+  --panel: rgb(14 34 64 / 0.78);
+  --panel-edge: rgb(127 224 245 / 0.35);
+  --halo: #1D6E93;
+}

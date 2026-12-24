@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side B Records: new and used vinyl, listening booths, Saturday sets</title>
+<meta name="description" content="Side B Records is an independent vinyl shop with listening booths and Saturday in-store sets. Sample site built with the Side B template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F1E6CF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11201F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();</script>
+<link rel="preload" href="fonts/righteous-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="frame" aria-hidden="true"></div>
+<p class="strip"><span>New arrivals every Tuesday at noon</span><span class="strip__mid">Saturday set from 15:00, free</span><span>We buy records, same-day cash</span></p>
+
+<header class="masthead" id="masthead">
+  <div class="masthead__inner shell">
+    <a class="wordmark" href="index.html" aria-label="Side B Records, home"><span class="wordmark__disc" aria-hidden="true"></span>Side B</a>
+    <nav class="nav" aria-label="Main">
+      <ul role="list" class="nav__list" id="nav-list">
+        <li><a class="nav__link" href="crates.html">Crates</a></li>
+        <li><a class="nav__link" href="index.html#booths">Booths</a></li>
+        <li><a class="nav__link" href="index.html#sell">Sell to us</a></li>
+        <li><a class="nav__link" href="index.html#sets">Sets</a></li>
+      </ul>
+    </nav>
+    <div class="masthead__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dark theme">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g class="theme-toggle__sun" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g><path class="theme-toggle__moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="basket-pill" href="crates.html#basket" data-basket-link>Basket <span data-basket-count>0</span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-list" data-menu><span class="sr-only">Menu</span><span class="menu-button__bars" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: headline left; a sleeve with the record sliding out of it on the right. -->
+  <section class="hero shell" aria-labelledby="hero-title">
+    <div class="hero__copy">
+      <h1 class="hero__title" id="hero-title" data-rise>Flip to<br><span class="hero__b">side B.</span></h1>
+      <p class="hero__lead" data-rise>New and used records, three listening booths and a Saturday set every week. Bring a list, or don't, and dig.</p>
+      <div class="hero__actions" data-rise>
+        <a class="button button--hard" href="crates.html">Dig the crates</a>
+        <a class="button button--line" href="#booths">Book a booth</a>
+      </div>
+      <p class="hero__hours small" data-rise>Open Tuesday to Sunday, 11:00 to 21:00. 42 Ferry Lane.</p>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <svg class="zig zig--a" viewBox="0 0 60 16"><path d="M2 14 L12 2 L22 14 L32 2 L42 14 L52 2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      <svg class="zig zig--b" viewBox="0 0 60 16"><path d="M2 14 L12 2 L22 14 L32 2 L42 14 L52 2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      <div class="hero__dot hero__dot--mustard"></div>
+      <div class="hero__set" data-hero-set>
+        <div class="disc disc--hero" data-hero-disc><div class="disc__label"><span>Side B<br>Sessions</span></div></div>
+        <div class="sleeve sleeve--hero" data-hero-sleeve>
+          <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="#1F5E5B"/><g id="hero-rays"></g><circle cx="0" cy="200" r="58" fill="#1F5E5B"/><circle cx="0" cy="200" r="42" fill="#E8A93A"/><rect x="0" y="0" width="200" height="46" fill="#1C1A17"/><text x="188" y="24" text-anchor="end" font-family="Righteous, sans-serif" font-size="17" fill="#F1E6CF">Side B</text><text x="188" y="37" text-anchor="end" font-family="Work Sans, sans-serif" font-size="7.5" font-weight="600" letter-spacing="1.4" fill="#E8A93A">SESSIONS VOL. 3</text></svg>
+        </div>
+      </div>
+      <div class="sticker" data-sticker>
+        <svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><circle cx="60" cy="60" r="58" fill="#E8A93A"/><text font-family="Righteous, sans-serif" font-size="11.5" letter-spacing="1" fill="#1C1A17"><textPath href="#ring" textLength="272" lengthAdjust="spacing">BOOTHS OPEN TILL NINE * LISTEN FIRST *</textPath></text><circle cx="60" cy="60" r="20" fill="#1C1A17"/><circle cx="60" cy="60" r="4" fill="#E8A93A"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 New in the crates -->
+  <section class="crates section-pad" id="new" aria-labelledby="new-title">
+    <div class="shell">
+      <div class="sec-head">
+        <p class="numeral" aria-hidden="true">01</p>
+        <h2 id="new-title" data-reveal>New in the crates</h2>
+        <p class="sec-head__note">Twelve to fifteen records come in every week, cleaned and graded by hand. These five landed on Tuesday.</p>
+      </div>
+      <div class="chips" role="group" aria-label="Filter by genre" data-filter>
+        <button type="button" class="chip" aria-pressed="true" data-genre="all">All</button>
+        <button type="button" class="chip" aria-pressed="false" data-genre="Soul">Soul</button>
+        <button type="button" class="chip" aria-pressed="false" data-genre="Jazz">Jazz</button>
+        <button type="button" class="chip" aria-pressed="false" data-genre="Folk">Folk</button>
+        <button type="button" class="chip" aria-pressed="false" data-genre="Disco">Disco</button>
+        <button type="button" class="chip" aria-pressed="false" data-genre="Kraut">Kraut</button>
+      </div>
+      <ul class="rack" role="list" data-rack="new"></ul>
+      <p class="rack__empty" data-rack-empty hidden>Nothing new in that one this week. <a href="crates.html">The full crates</a> go back further.</p>
+      <a class="link-slide crates__more" href="crates.html">Everything in the crates</a>
+    </div>
+  </section>
+
+  <!-- 02 Now spinning: the signature turntable. -->
+  <section class="spin section-pad" id="spin" aria-labelledby="spin-title">
+    <div class="shell spin__grid">
+      <div class="spin__copy">
+        <div class="sec-head sec-head--stack">
+          <p class="numeral" aria-hidden="true">02</p>
+          <h2 id="spin-title" data-reveal>Now spinning</h2>
+        </div>
+        <p class="spin__intro">Pick a record from the counter pile and we'll put it on. This is what's on the shop deck this week.</p>
+        <div class="pile" role="radiogroup" aria-label="Choose a record to play" data-pile></div>
+        <div class="tracks" data-tracks aria-live="polite"></div>
+      </div>
+      <div class="deck" data-deck>
+        <div class="deck__plinth">
+          <div class="deck__platter" data-platter>
+            <div class="disc-wrap" data-disc-wrap><div class="disc disc--deck" data-deck-disc><div class="disc__label" data-deck-label><span data-deck-title>Side B</span></div></div></div>
+          </div>
+          <div class="deck__arm" data-arm aria-hidden="true">
+            <svg viewBox="0 0 120 360"><circle cx="60" cy="40" r="30" fill="var(--deck-metal)"/><circle cx="60" cy="40" r="14" fill="var(--deck-dark)"/><path d="M60 40 L60 260 L34 316" fill="none" stroke="var(--deck-metal)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="304" width="36" height="46" rx="5" fill="var(--deck-dark)" transform="rotate(25 32 327)"/></svg>
+          </div>
+          <div class="deck__controls">
+            <div class="speed" role="group" aria-label="Speed">
+              <button type="button" class="speed__btn" aria-pressed="true" data-rpm="33">33</button>
+              <button type="button" class="speed__btn" aria-pressed="false" data-rpm="45">45</button>
+            </div>
+            <button type="button" class="deck__play" data-play aria-pressed="false">Play</button>
+          </div>
+          <p class="deck__readout mono" data-readout aria-live="off">Needle up</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Listening booths -->
+  <section class="booths section-pad" id="booths" aria-labelledby="booths-title">
+    <div class="shell booths__grid">
+      <figure class="booths__media" data-reveal>
+        <video muted playsinline loop preload="none" poster="assets/booth-loop-poster.webp" data-lazy-video aria-label="A record turning on a deck in a dim booth">
+          <source src="assets/booth-loop.mp4" type="video/mp4">
+        </video>
+        <figcaption>Booth 2, Thursday night. Sample footage.</figcaption>
+      </figure>
+      <div class="booths__body">
+        <div class="sec-head sec-head--stack">
+          <p class="numeral" aria-hidden="true">03</p>
+          <h2 id="booths-title" data-reveal>Three booths, one hour each</h2>
+        </div>
+        <p>Take a stack in, close the door, listen properly. Free with any purchase, or five pounds for the hour.</p>
+        <div class="booth-list" data-booths></div>
+        <div class="hold" data-hold role="status" aria-live="polite"><p class="hold__text" data-hold-text>Pick a free hour in a booth above.</p><button type="button" class="button button--hard button--small" data-hold-btn disabled>Hold it for me</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Sell us your records -->
+  <section class="sell section-pad" id="sell" aria-labelledby="sell-title">
+    <div class="shell">
+      <div class="sec-head">
+        <p class="numeral" aria-hidden="true">04</p>
+        <h2 id="sell-title" data-reveal>Sell us your records</h2>
+        <p class="sec-head__note">A box from the loft or a whole collection. We grade in front of you and pay the same day.</p>
+      </div>
+      <div class="sell__grid">
+        <ol class="steps" role="list">
+          <li data-reveal><span class="steps__n" aria-hidden="true">1</span><h3>Bring them in, or send a list</h3><p>Up to three boxes, just walk in. For more, email a rough list and we'll come to you within the city.</p></li>
+          <li data-reveal><span class="steps__n" aria-hidden="true">2</span><h3>We grade every record with you</h3><p>Sleeve and vinyl, under the lamp at the counter. You see each grade and why.</p></li>
+          <li data-reveal><span class="steps__n" aria-hidden="true">3</span><h3>Cash, or more in credit</h3><p>Cash the same day, or a fifth more as shop credit that never runs out.</p></li>
+        </ol>
+        <figure class="sell__photo" data-reveal>
+          <img src="assets/digging.webp" alt="Hands flipping through a crate of records" width="1400" height="1000" loading="lazy">
+          <figcaption>The counter crate, where trade-ins wait to be graded.</figcaption>
+        </figure>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="How we grade" data-reveal>
+        <table class="grades">
+          <caption>How we grade, in plain words</caption>
+          <thead><tr><th scope="col">Grade</th><th scope="col">The record looks</th><th scope="col">It sounds</th><th scope="col">We pay, of our shelf price</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="stamp">M</span> Mint</th><td>Sealed or never played</td><td>Perfect</td><td>Half</td></tr>
+            <tr><th scope="row"><span class="stamp">NM</span> Near Mint</th><td>Glossy, maybe a hairline under the lamp</td><td>Silent between tracks</td><td>Up to half</td></tr>
+            <tr><th scope="row"><span class="stamp">VG+</span> Very Good Plus</th><td>Light marks, a little sleeve wear</td><td>A soft crackle in quiet parts</td><td>Up to two fifths</td></tr>
+            <tr><th scope="row"><span class="stamp">VG</span> Very Good</th><td>Visible marks, ring wear on the sleeve</td><td>Surface noise, no skips</td><td>Up to a quarter</td></tr>
+            <tr><th scope="row"><span class="stamp">G</span> Good</th><td>Well loved</td><td>Plays through, noisy</td><td>We'll tell you honestly</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Saturday sets: a gig poster on the black band. -->
+  <section class="sets section-pad" id="sets" aria-labelledby="sets-title">
+    <div class="shell sets__grid">
+      <div>
+        <div class="sec-head sec-head--stack">
+          <p class="numeral" aria-hidden="true">05</p>
+          <h2 id="sets-title" data-reveal>Saturday sets</h2>
+        </div>
+        <p class="sets__intro">Every Saturday from three, someone plays records they love, all vinyl, by the window. Free, all ages, coffee from next door.</p>
+        <img class="sets__photo" src="assets/deck.webp" alt="A record on a deck with an orange label and the tonearm resting" width="1400" height="1000" loading="lazy">
+      </div>
+      <ol class="gigs" role="list">
+        <li class="gig" data-reveal><p class="gig__date"><span class="gig__day">08</span><span class="gig__mon">Nov</span></p><div><h3>Mara Quint</h3><p>Northern soul and B-sides from the shop wall</p></div><p class="gig__time">15:00 to 18:00</p></li>
+        <li class="gig" data-reveal><p class="gig__date"><span class="gig__day">15</span><span class="gig__mon">Nov</span></p><div><h3>Teddy Lowe</h3><p>Spiritual jazz, mostly on small labels</p></div><p class="gig__time">15:00 to 18:00</p></li>
+        <li class="gig" data-reveal><p class="gig__date"><span class="gig__day">22</span><span class="gig__mon">Nov</span></p><div><h3>Ines and Paulo</h3><p>Brazilian folk and tropicalia, back to back</p></div><p class="gig__time">15:00 to 19:00</p></li>
+        <li class="gig" data-reveal><p class="gig__date"><span class="gig__day">29</span><span class="gig__mon">Nov</span></p><div><h3>The shop staff</h3><p>Our Christmas crate, played front to back</p></div><p class="gig__time">14:00 to 18:00</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 06 Visit and the newsletter, on the tomato band. -->
+  <section class="visit" id="visit" aria-labelledby="visit-title">
+    <div class="shell visit__grid">
+      <div>
+        <h2 id="visit-title" data-reveal>Come and dig</h2>
+        <p class="visit__addr">42 Ferry Lane, by the old tram depot</p>
+        <dl class="hours">
+          <div><dt>Tuesday to Friday</dt><dd>11:00 to 21:00</dd></div>
+          <div><dt>Saturday</dt><dd>10:00 to 21:00</dd></div>
+          <div><dt>Sunday</dt><dd>12:00 to 18:00</dd></div>
+          <div><dt>Monday</dt><dd>Closed, we're at the record fairs</dd></div>
+        </dl>
+      </div>
+      <form class="news" data-news novalidate>
+        <h3>The Tuesday list</h3>
+        <p>What came in, in one plain email every Tuesday at noon. No sales, no tracking.</p>
+        <label class="sr-only" for="email">Email address</label>
+        <div class="news__row">
+          <input class="news__input" id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <button class="button button--black" type="submit">Sign me up</button>
+        </div>
+        <p class="news__msg" data-news-msg role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__top">
+      <p class="footer__line">Records for people who flip them over.</p>
+      <ul role="list" class="footer__links"><li><a href="crates.html">Crates</a></li><li><a href="index.html#booths">Booths</a></li><li><a href="index.html#sell">Sell to us</a></li><li><a href="index.html#sets">Saturday sets</a></li><li><a href="mailto:dig@sideb.example">dig@sideb.example</a></li></ul>
+    </div>
+    <p class="footer__word" aria-hidden="true">SIDE B</p>
+    <div class="footer__base small"><p>&copy; 2026 Side B Records</p><p>Sample content: Side B, its records, artists, selectors and prices are fictional.</p></div>
+  </div>
+</footer>
+</body>
+</html>

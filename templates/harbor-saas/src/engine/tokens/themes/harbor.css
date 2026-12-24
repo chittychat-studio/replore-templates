@@ -1,0 +1,88 @@
+/*
+  Theme: harbor
+  Concrete-floor paper and graphite ink with one signal orange, the colour of the tape on a
+  factory floor and the tag on a pallet that has to go today. Added for the harbor-saas template.
+  In dark mode the whole-section field turns from graphite to the signal orange, so the two
+  modes read differently from the first screen down.
+  Light and dark palettes as CSS custom properties. Flat colours only.
+  Contrast is checked by tokens/check_contrast.py (run: python tokens/check_contrast.py).
+
+  Use: <html data-palette="harbor">            light, or dark when the OS asks for it
+       <html data-palette="harbor" data-theme="dark">   always dark
+       <html data-palette="harbor" data-theme="light">  always light
+
+  Roles: see cobalt.css for the role list. --field is graphite in light and signal orange in dark.
+  Original work for the Cardzo template engine. MIT licence.
+*/
+
+/* light */
+[data-palette="harbor"] {
+  color-scheme: light;
+  --bg: #F1EFEA;
+  --surface: #E6E3DC;
+  --surface-2: #D9D5CC;
+  --ink: #15181C;
+  --muted: #50545B;
+  --accent: #E85412;
+  --accent-ink: #15181C;
+  --accent-text: #AE3A06;
+  --field: #15181C;
+  --field-ink: #F1EFEA;
+  --border: #80858D;
+  --focus: #AE3A06;
+}
+
+/* dark, set explicitly */
+[data-palette="harbor"][data-theme="dark"],
+[data-theme="dark"] [data-palette="harbor"] {
+  color-scheme: dark;
+  --bg: #0E1013;
+  --surface: #16191E;
+  --surface-2: #1F232A;
+  --ink: #ECEAE5;
+  --muted: #A0A5AD;
+  --accent: #FF6B2C;
+  --accent-ink: #15181C;
+  --accent-text: #FF8A55;
+  --field: #FF6B2C;
+  --field-ink: #15181C;
+  --border: #5E646D;
+  --focus: #FF8A55;
+}
+
+/* dark, from the OS, unless light is set explicitly */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="harbor"],
+    :root:not([data-theme="light"]) [data-palette="harbor"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0E1013;
+    --surface: #16191E;
+    --surface-2: #1F232A;
+    --ink: #ECEAE5;
+    --muted: #A0A5AD;
+    --accent: #FF6B2C;
+    --accent-ink: #15181C;
+    --accent-text: #FF8A55;
+    --field: #FF6B2C;
+    --field-ink: #15181C;
+    --border: #5E646D;
+    --focus: #FF8A55;
+  }
+}
+
+/* light, set explicitly inside a dark page */
+[data-palette="harbor"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #F1EFEA;
+  --surface: #E6E3DC;
+  --surface-2: #D9D5CC;
+  --ink: #15181C;
+  --muted: #50545B;
+  --accent: #E85412;
+  --accent-ink: #15181C;
+  --accent-text: #AE3A06;
+  --field: #15181C;
+  --field-ink: #F1EFEA;
+  --border: #80858D;
+  --focus: #AE3A06;
+}

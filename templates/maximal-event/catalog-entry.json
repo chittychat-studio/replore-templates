@@ -1,0 +1,25 @@
+{
+  "slug": "maximal-event",
+  "title": "Top Deck",
+  "category": "Event",
+  "style": "Maximalism",
+  "family": "Bold and expressive",
+  "tags": [
+    "event",
+    "night market",
+    "festival",
+    "food",
+    "tickets",
+    "maximal",
+    "colourful",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "My night",
+    "404"
+  ],
+  "signature": "When night falls on the deck: a pinned drawn scene of the car park roof where scrolling runs the evening from 17:00 to midnight, the sky steps from day to sunset to night, the sun sinks behind the skyline, windows and four hundred bulbs switch on, awnings roll open, a brass band marches up the ramp and the clock and programme stickers follow"
+}

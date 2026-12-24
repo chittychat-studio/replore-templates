@@ -1,0 +1,91 @@
+/*
+  theme.css: the Raster palette and type, in the engine's role names.
+  Palette "raster": warm paper, ink, one signal orange used as flat blocks and circles.
+  Orange is too light for small text on paper, so --accent-text is a deeper burnt orange.
+  Dark: near-black paper, warm white ink, the same orange a touch brighter.
+  Type pairing "raster": Public Sans for everything (variable 100 to 900), tabular figures for money.
+  Public Sans is SIL OFL 1.1, self-hosted from engine/fonts/.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face {
+  font-family: "Public Sans";
+  src: url("../engine/fonts/public-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-type="raster"] {
+  --font-display: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.045em;
+  --display-leading: 0.92;
+  --heading-weight: 700;
+  --heading-tracking: -0.035em;
+  --text-weight: 400;
+  --strong-weight: 600;
+}
+
+[data-palette="raster"] {
+  color-scheme: light;
+  --bg: #F2F1EC;
+  --surface: #E8E7E1;
+  --surface-2: #DCDBD4;
+  --ink: #0B0B0B;
+  --muted: #5F5F59;
+  --accent: #FF5A1F;
+  --accent-ink: #0B0B0B;
+  --accent-text: #B83A0C;
+  --field: #0B0B0B;
+  --field-ink: #F2F1EC;
+  --border: #0B0B0B;
+  --rule: #0B0B0B;
+  --hair: #C9C8C1;
+  --grey-1: #B9B8B1;
+  --grey-2: #8E8D86;
+  --focus: #0B0B0B;
+}
+
+[data-palette="raster"][data-theme="dark"],
+[data-theme="dark"] [data-palette="raster"] {
+  color-scheme: dark;
+  --bg: #0E0E0D;
+  --surface: #191917;
+  --surface-2: #252522;
+  --ink: #EDECE6;
+  --muted: #A3A29B;
+  --accent: #FF6A33;
+  --accent-ink: #0E0E0D;
+  --accent-text: #FF8452;
+  --field: #EDECE6;
+  --field-ink: #0E0E0D;
+  --border: #EDECE6;
+  --rule: #EDECE6;
+  --hair: #34342F;
+  --grey-1: #4A4A45;
+  --grey-2: #77766F;
+  --focus: #FF8452;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="raster"] {
+    color-scheme: dark;
+    --bg: #0E0E0D;
+    --surface: #191917;
+    --surface-2: #252522;
+    --ink: #EDECE6;
+    --muted: #A3A29B;
+    --accent: #FF6A33;
+    --accent-ink: #0E0E0D;
+    --accent-text: #FF8452;
+    --field: #EDECE6;
+    --field-ink: #0E0E0D;
+    --border: #EDECE6;
+    --rule: #EDECE6;
+    --hair: #34342F;
+    --grey-1: #4A4A45;
+    --grey-2: #77766F;
+    --focus: #FF8452;
+  }
+}

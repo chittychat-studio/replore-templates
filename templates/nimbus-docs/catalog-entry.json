@@ -1,0 +1,26 @@
+{
+  "slug": "nimbus-docs",
+  "title": "Nimbus",
+  "category": "Documentation site",
+  "style": "Minimalism",
+  "family": "Clean and structured",
+  "tags": [
+    "docs",
+    "developer",
+    "search",
+    "changelog",
+    "light and dark",
+    "three.js"
+  ],
+  "stack": "Astro 5, TypeScript, plain CSS, Motion, anime.js, three.js",
+  "pages": [
+    "Home",
+    "Docs article",
+    "Quick start",
+    "API reference",
+    "Changelog",
+    "Search",
+    "404"
+  ],
+  "signature": "Scattered points gather into the product's mark, the way the docs gather scattered knowledge into one place"
+}

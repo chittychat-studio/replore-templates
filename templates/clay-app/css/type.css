@@ -1,0 +1,20 @@
+/*
+  Type pairing: mochi (template-local). Fredoka (rounded, soft terminals) for display, Figtree for text.
+  Both SIL Open Font License 1.1 (fonts/LICENSE-*.txt).
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+@font-face { font-family: "Fredoka"; src: url("../fonts/fredoka-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("../fonts/figtree-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+[data-type="mochi"] {
+  --font-display: "Fredoka", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-text: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display-weight: 600;
+  --display-tracking: -0.025em;
+  --display-leading: 1;
+  --heading-weight: 600;
+  --heading-tracking: -0.02em;
+  --text-weight: 400;
+  --strong-weight: 650;
+  --text-display: clamp(2.75rem, 1.2rem + 5vw, 5.5rem);
+  --text-heading: clamp(2rem, 1.4rem + 2.2vw, 3.4rem);
+}

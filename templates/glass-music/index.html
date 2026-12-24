@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driftline: a music player for the records you own (sample site)</title>
+<meta name="description" content="Driftline plays your own lossless library on phone and desktop: a player whose glass takes its light from the record, lyrics that keep time, gapless crossfade, a ten-band equaliser. Sample app built with the Driftline template.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0C0F12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF0EE" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("dl-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok")}</script>
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="field" aria-hidden="true" data-field></div>
+
+<header class="top">
+  <div class="wrap top__row glass">
+    <a class="logo" href="index.html" aria-label="Driftline, home">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="14" r="3.2" fill="currentColor"/><path d="M5 18c4-1 6-6 9-6s5 5 9 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span>Driftline</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#lyrics">Lyrics</a>
+      <a href="#crossfade">Crossfade</a>
+      <a href="#eq">Equaliser</a>
+      <a href="#library">Library</a>
+      <a href="#plans">Plans</a>
+      <a href="album.html">An album</a>
+    </nav>
+    <div class="top__end">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn--solid btn--small" href="#get">Get Driftline</a>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: the glass player; the field behind the page takes the record's colours -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero__text">
+      <p class="eyebrow">A player for the music you own</p>
+      <h1 class="hero__title" id="hero-title">Every record brings its <em>own</em> light</h1>
+      <p class="hero__lede">Driftline plays your lossless library on phone and desktop, and the whole screen takes its colour from the cover. Press play: this one is live.</p>
+      <div class="actions">
+        <a class="btn btn--solid" href="#get">Get Driftline</a>
+        <a class="btn btn--glass" href="album.html">Open an album</a>
+      </div>
+      <dl class="facts">
+        <div><dt>Formats</dt><dd>FLAC, ALAC, WAV</dd></div>
+        <div><dt>Up to</dt><dd>24-bit, 192 kHz</dd></div>
+        <div><dt>Account</dt><dd>Not needed</dd></div>
+      </dl>
+      <p class="fine">Sample app. The music on this page is generated in your browser.</p>
+    </div>
+
+    <div class="player glass" data-player>
+      <div class="player__art">
+        <img class="player__cover" src="assets/img/copper-hours.webp" width="720" height="720" alt="Cover of Copper Hours: orange and rust paint" data-cover>
+        <div class="player__glow" aria-hidden="true" data-glow></div>
+      </div>
+      <div class="player__body">
+        <p class="player__now">Now playing <span data-quality>FLAC 24/96</span></p>
+        <h2 class="player__title" data-title>Kiln Light</h2>
+        <p class="player__artist" data-artist>Mara Velde, Copper Hours</p>
+        <div class="spec" aria-hidden="true" data-spec></div>
+        <div class="scrub">
+          <span class="t" data-t-now>0:00</span>
+          <div class="scrub__bar"><i data-progress></i></div>
+          <span class="t" data-t-len>3:42</span>
+        </div>
+        <div class="ctl">
+          <button class="ctl__btn" type="button" data-prev aria-label="Previous record"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M18 6l-8 6 8 6z"/></svg></button>
+          <button class="ctl__play" type="button" data-play aria-label="Play" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+          <button class="ctl__btn" type="button" data-next aria-label="Next record"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12M6 6l8 6-8 6z"/></svg></button>
+        </div>
+      </div>
+      <div class="player__queue" role="group" aria-label="Choose a record">
+        <p class="queue__label">Up next, tap to switch</p>
+        <div class="queue" data-queue></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lyrics that keep time: scroll-linked -->
+  <section class="lyr" id="lyrics" aria-labelledby="lyr-title">
+    <div class="lyr__pin">
+      <div class="wrap lyr__grid">
+        <div class="lyr__text">
+          <p class="eyebrow">Lyrics</p>
+          <h2 class="h2" id="lyr-title">Words that <em>keep time</em></h2>
+          <p class="lede">Synced lyrics come with the file or from your own text, and the current line lifts as the song moves. Scroll to sing along.</p>
+          <p class="fine">Lyrics: Kiln Light, an original sample song.</p>
+        </div>
+        <ol class="lyr__panel glass" data-lyrics aria-label="Lyrics of Kiln Light"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gapless and crossfade -->
+  <section class="sec wrap" id="crossfade" aria-labelledby="xf-title">
+    <div class="sec__head">
+      <p class="eyebrow">Gapless and crossfade</p>
+      <h2 class="h2" id="xf-title">No silence between <em>the songs</em> you love</h2>
+      <p class="lede">Live albums stay gapless. Everything else can overlap by as much as you like: drag to set the crossfade and watch the next song slide under the last.</p>
+    </div>
+    <div class="xf glass">
+      <div class="xf__tracks" aria-hidden="true" data-xf-box>
+        <i class="xf__end"></i>
+        <i class="xf__mark" data-xf-mark><span data-xf-mark-t>Overlap 6 s</span></i>
+        <div class="xf__row"><span class="xf__name">Patina<small>Fading out</small></span><svg class="wave wave--a" viewBox="0 0 600 60" preserveAspectRatio="none" data-wave="a"></svg></div>
+        <div class="xf__row xf__row--b" data-xf-b><span class="xf__name">The Long Table<small>Fading in</small></span><svg class="wave wave--b" viewBox="0 0 600 60" preserveAspectRatio="none" data-wave="b"></svg></div>
+      </div>
+      <div class="xf__ctl">
+        <label for="xf">Crossfade</label>
+        <input id="xf" type="range" min="0" max="12" step="1" value="6" data-xf>
+        <output for="xf" data-xf-out>6 s</output>
+      </div>
+      <p class="xf__note" data-xf-note>The Long Table starts 6 seconds before Patina ends.</p>
+    </div>
+  </section>
+
+  <!-- Ten-band equaliser -->
+  <section class="sec wrap" id="eq" aria-labelledby="eq-title">
+    <div class="eqgrid">
+      <div class="sec__head">
+        <p class="eyebrow">Equaliser</p>
+        <h2 class="h2" id="eq-title">Ten bands, <em>your</em> room</h2>
+        <p class="lede">Shape the sound for headphones, a kitchen speaker or a late night. It is a real equaliser: press play on the record above and move the sliders.</p>
+        <div class="presets" role="group" aria-label="Presets" data-presets></div>
+      </div>
+      <div class="eq glass">
+        <svg class="eq__curve" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true"><path data-curve/></svg>
+        <div class="eq__bands" data-bands></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Library shelf: scroll-linked -->
+  <section class="sec shelf" id="library" aria-labelledby="lib-title">
+    <div class="wrap sec__head sec__head--split">
+      <div>
+        <p class="eyebrow">Your library</p>
+        <h2 class="h2" id="lib-title">Your records, <em>not a feed</em></h2>
+      </div>
+      <p class="lede">FLAC, ALAC and WAV up to 24-bit, 192 kHz, from a folder, a drive or your own server. No ads, nothing chosen for you.</p>
+    </div>
+    <div class="shelf__rail glass">
+      <ol class="shelf__row" data-shelf></ol>
+    </div>
+    <p class="wrap fine">Sample shelf: covers are abstract paint photographs standing in for your albums.</p>
+  </section>
+
+  <!-- Plans -->
+  <section class="sec wrap" id="plans" aria-labelledby="plans-title">
+    <div class="sec__head sec__head--center">
+      <p class="eyebrow">Plans</p>
+      <h2 class="h2" id="plans-title">Free to play, <em>Plus</em> to sync</h2>
+    </div>
+    <div class="plans">
+      <article class="plan glass">
+        <h3>Free</h3>
+        <p class="plan__price"><b>0</b> EUR</p>
+        <ul><li>Your whole library on one device</li><li>Gapless playback and crossfade</li><li>Synced lyrics</li><li>Four equaliser presets</li></ul>
+        <a class="btn btn--glass" href="#get">Get Driftline</a>
+      </article>
+      <article class="plan plan--plus glass">
+        <h3>Plus <span class="badge">Most picked</span></h3>
+        <p class="plan__price"><b data-plus>3</b> EUR a month</p>
+        <ul><li>Everything in Free</li><li>Library and playlists on every device</li><li>Your own equaliser presets</li><li>Stream from your home server</li></ul>
+        <a class="btn btn--solid" href="#get">Try Plus for 30 days</a>
+      </article>
+    </div>
+    <p class="fine fine--center">Sample prices. Cancel any time from the app.</p>
+  </section>
+
+  <!-- Get the app -->
+  <section class="sec wrap" id="get" aria-labelledby="get-title">
+    <div class="get glass">
+      <img src="assets/img/kelp-lantern.webp" width="720" height="720" alt="" class="get__cover get__cover--a" loading="lazy">
+      <img src="assets/img/red-signal.webp" width="720" height="720" alt="" class="get__cover get__cover--b" loading="lazy">
+      <p class="eyebrow">Get Driftline</p>
+      <h2 class="h2" id="get-title">Put your records <em>back in the light</em></h2>
+      <p class="lede">For iPhone, Android, Mac, Windows and Linux. Bring the folder you already have.</p>
+      <div class="actions actions--center">
+        <a class="btn btn--solid" href="#get">Download for desktop</a>
+        <a class="btn btn--glass" href="#get">Get it on your phone</a>
+      </div>
+      <p class="fine">Sample buttons: link them to your own store pages.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <div class="foot__row glass">
+    <p><b>Driftline</b> is a sample app. Every artist, album, lyric and price on this site is sample content for the Driftline template.</p>
+    <nav aria-label="Footer"><a href="album.html">An album</a><a href="#eq">Equaliser</a><a href="#plans">Plans</a><a href="#get">Download</a></nav>
+  </div>
+  <p class="foot__base">&copy; 2026 Driftline (sample). Built with the Driftline template by Cardzo.</p>
+</footer>
+</body>
+</html>

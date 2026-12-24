@@ -1,0 +1,74 @@
+/*
+  theme.css: The Brass Chair palette (light "shop card" putty and dark "after hours" espresso) and the type.
+  Template-local, on the engine's colour roles. Retro: flat fills only, fine grain, no glows or soft gradients.
+*/
+@font-face {
+  font-family: "Antonio";
+  src: url("../fonts/antonio-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mulish";
+  src: url("../fonts/mulish-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+:root {
+  --font-display: "Antonio", "Arial Narrow", sans-serif-condensed, sans-serif;
+  --font-text: "Mulish", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 600;
+  --display-tracking: -0.01em;
+  --display-leading: 0.9;
+  --heading-weight: 600;
+  --heading-tracking: 0;
+  --text-weight: 450;
+  --strong-weight: 750;
+  --radius-control: 999px;
+
+  color-scheme: light;
+  --bg: #E3DAC9;
+  --surface: #EEE7D8;
+  --surface-2: #D8CDB8;
+  --ink: #2B2522;
+  --muted: #5E544C;
+  --accent: #2B2522;
+  --accent-ink: #F3ECDD;
+  --accent-text: #8E2F25;
+  --field: #2B2522;
+  --field-ink: #EEE7D8;
+  --border: color-mix(in srgb, #2B2522 26%, transparent);
+  --rule: color-mix(in srgb, #2B2522 30%, transparent);
+  --focus: #8E2F25;
+
+  --mustard: #E1A73B;
+  --oxblood: #8E2F25;
+  --teal: #5E8C7E;
+  --cream: #F3ECDD;
+  --paper: #F1EADB;
+  --grain-alpha: 0.07;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1F1A17;
+  --surface: #2A2320;
+  --surface-2: #342B27;
+  --ink: #EDE4D3;
+  --muted: #B8AC9C;
+  --accent: #E1A73B;
+  --accent-ink: #1F1A17;
+  --accent-text: #E79A7E;
+  --field: #EDE4D3;
+  --field-ink: #1F1A17;
+  --border: color-mix(in srgb, #EDE4D3 22%, transparent);
+  --rule: color-mix(in srgb, #EDE4D3 26%, transparent);
+  --focus: #E1A73B;
+
+  --mustard: #D99B2B;
+  --oxblood: #A63A2C;
+  --teal: #4F7C6F;
+  --paper: #2A2320;
+  --grain-alpha: 0.05;
+}

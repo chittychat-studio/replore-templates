@@ -1,0 +1,82 @@
+---
+/*
+  Recognition: awards and press as a real table (year, what, from whom, for which project).
+  Tables keep their rules; nothing else on the page has any.
+*/
+import { recognition } from "../data/content";
+---
+<section class="recognition section" aria-labelledby="recognition-title">
+  <div class="wrap recognition__grid">
+    <h2 id="recognition-title" class="recognition__heading" data-split="lines">{recognition.heading}</h2>
+    <div class="recognition__table-wrap" data-reveal="fade">
+      <table class="recognition__table">
+        <caption class="visually-hidden">{recognition.caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Year</th>
+            <th scope="col">Recognition</th>
+            <th scope="col">From</th>
+            <th scope="col">Project</th>
+          </tr>
+        </thead>
+        <tbody>
+          {recognition.items.map((r) => (
+            <tr>
+              <td class="recognition__year">{r.year}</td>
+              <th scope="row" class="recognition__title">{r.title}</th>
+              <td>{r.source}</td>
+              <td>{r.project}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+  .recognition__grid { display: grid; gap: var(--space-l) var(--grid-gap); }
+  .recognition__table-wrap { min-width: 0; }
+  .recognition__table {
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+  .recognition__table th, .recognition__table td {
+    padding: 0.95rem 1rem 0.95rem 0;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, var(--bg));
+  }
+  .recognition__table thead th {
+    padding-top: 0;
+    font-size: var(--text-small);
+    font-weight: var(--strong-weight);
+    color: var(--muted);
+    border-bottom-color: var(--ink);
+    border-bottom-width: 2px;
+  }
+  .recognition__title { font-weight: var(--strong-weight); }
+  .recognition__year { width: 5.5rem; color: var(--muted); }
+
+  /* Phones: each row becomes a short block, year and project under the title. */
+  @media (max-width: 39.99em) {
+    .recognition__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .recognition__table, .recognition__table tbody, .recognition__table tr { display: block; }
+    .recognition__table tr {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.1rem var(--space-s);
+      padding-block: var(--space-s);
+      border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, var(--bg));
+    }
+    .recognition__table th, .recognition__table td { display: block; padding: 0; border: 0; width: auto; }
+    .recognition__year { grid-row: 1 / span 3; }
+    .recognition__table td:nth-child(3), .recognition__table td:nth-child(4) { grid-column: 2; color: var(--muted); }
+  }
+
+  @media (min-width: 56em) {
+    .recognition__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+    .recognition__heading { grid-column: 1 / span 4; }
+    .recognition__table-wrap { grid-column: 5 / span 8; }
+  }
+</style>

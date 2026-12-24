@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipyard 48: a 48-hour hackathon in a harbour warehouse</title>
+<meta name="description" content="Shipyard 48 is a free 48-hour hackathon in a harbour warehouse for students and early-career developers building tools for small towns. Sample site built with the Shipyard 48 template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#8FD3FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11152E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();</script>
+<link rel="preload" href="fonts/jersey-10-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead" id="masthead">
+  <div class="masthead__inner shell">
+    <a class="wordmark" href="index.html" aria-label="Shipyard 48, home"><span data-sprite="crane"></span>Shipyard 48</a>
+    <nav class="nav" aria-label="Main">
+      <ul role="list">
+        <li><a href="#brief">Brief</a></li>
+        <li><a href="#hours">48 hours</a></li>
+        <li><a href="#tracks">Tracks</a></li>
+        <li><a href="#kit">Kit</a></li>
+        <li><a href="schedule.html">Schedule</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+    </nav>
+    <div class="masthead__tools">
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="Switch between day and night">
+        <svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path class="i-sun" d="M3 0h2v1H3zM3 7h2v1H3zM0 3h1v2H0zM7 3h1v2H7zM2 2h4v4H2z" fill="currentColor"/><path class="i-moon" d="M3 0h3v1H3zM2 1h2v1H2zM1 2h2v4H1zM2 6h2v1H2zM3 7h3v-1H3zM4 5h3v1H4z" fill="currentColor"/></svg>
+      </button>
+      <a class="btn btn--sun btn--small" href="#register">Register</a>
+      <button class="iconbtn menu-btn" type="button" data-menu aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 1h8v1H0zM0 3.5h8v1H0zM0 6h8v1H0z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero: the name over a pixel harbour that works all weekend. -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__scene" aria-hidden="true"><canvas data-harbour="hero"></canvas></div>
+    <div class="shell hero__inner">
+      <p class="hero__kicker mono">A free 48-hour hackathon <span>/</span> Harlow Bay <span>/</span> sample event</p>
+      <h1 class="hero__title" id="hero-title"><span class="hero__word" data-drop>Shipyard</span> <span class="hero__num" data-drop>48</span></h1>
+      <p class="hero__lead">Two nights in an old harbour warehouse, building tools for small towns. Teams of two to four. Free, and we feed you.</p>
+      <div class="hero__row">
+        <div class="countdown px-box" data-countdown aria-live="off">
+          <p class="countdown__label mono">Doors open Fri 12 March 2027, 18:00</p>
+          <div class="countdown__cells" role="timer" aria-label="Time until doors open">
+            <span><b data-cd="d">00</b><i>days</i></span>
+            <span><b data-cd="h">00</b><i>hrs</i></span>
+            <span><b data-cd="m">00</b><i>min</i></span>
+            <span><b data-cd="s">00</b><i>sec</i></span>
+            <span class="cursor" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="hero__cta">
+          <a class="btn btn--tomato" href="#register">Register a team</a>
+          <a class="btn btn--cream" href="#hours">See the 48 hours</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stage 01: the brief. -->
+  <section class="brief section" id="brief" aria-labelledby="brief-title">
+    <div class="shell brief__grid">
+      <div class="brief__copy">
+        <p class="stage mono" data-reveal>Stage 01</p>
+        <h2 id="brief-title" data-reveal>The brief</h2>
+        <p class="brief__statement" data-reveal>Small towns run on ferry timetables, market stalls, council minutes and storm warnings. Spend a weekend making one of them work better, then hand it to the people who use it.</p>
+        <p class="brief__who" data-reveal>For students, people in their first developer job and anyone changing careers. First hackathon? Most of the room will be on theirs too.</p>
+      </div>
+      <ul class="facts" role="list">
+        <li class="fact fact--big px-box" data-reveal><b>48</b><span>hours, Friday 18:00 to Sunday 18:00, in one warehouse on the quay.</span></li>
+        <li class="fact fact--grass px-box" data-reveal><b>2 to 4</b><span>people per team. Come alone and we will find you a crew.</span></li>
+        <li class="fact fact--tomato px-box" data-reveal><b>Free</b><span>entry, with every meal from Friday dinner to Sunday breakfast.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Stage 02: the 48 hours. The sky in the window follows the hour you scroll to (the signature). -->
+  <section class="hours section" id="hours" aria-labelledby="hours-title">
+    <div class="shell">
+      <div class="sec-head">
+        <p class="stage mono" data-reveal>Stage 02</p>
+        <h2 id="hours-title" data-reveal>The 48 hours</h2>
+        <p class="sec-head__aside" data-reveal>Scroll the timetable and watch the harbour. The sun sets over the cranes on Friday, comes up on Saturday breakfast and sets again before the second night.</p>
+      </div>
+      <div class="hours__grid">
+        <div class="clock">
+          <div class="clock__frame px-box">
+            <div class="clock__hud">
+              <p class="clock__time" data-clock-time>Fri 18:00</p>
+              <p class="clock__hour mono" data-clock-hour>Hour 00 of 48</p>
+            </div>
+            <div class="clock__window"><canvas data-harbour="clock" aria-label="The harbour at the selected hour" role="img"></canvas></div>
+            <div class="clock__bar" aria-hidden="true" data-clock-bar></div>
+            <p class="clock__now mono" data-clock-now>Doors open, dinner on the quay</p>
+          </div>
+        </div>
+        <ol class="timeline" role="list" data-timeline></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stage 03: the four tracks, as cartridges. -->
+  <section class="tracks section" id="tracks" aria-labelledby="tracks-title">
+    <div class="shell">
+      <div class="sec-head">
+        <p class="stage mono" data-reveal>Stage 03</p>
+        <h2 id="tracks-title" data-reveal>Pick a track</h2>
+        <p class="sec-head__aside" data-reveal>Four real problems from the town, each brought by the people who live with it. Slot a cartridge in to read its brief.</p>
+      </div>
+      <div class="tracks__grid">
+        <div class="console px-box" data-reveal>
+          <div class="console__screen" data-screen aria-live="polite"></div>
+          <div class="console__base" aria-hidden="true"><span class="console__slot"></span><span class="console__led"></span><span class="mono">Shipyard 48</span></div>
+        </div>
+        <ul class="carts" role="list" data-carts></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stage 04: what to bring, as an inventory. -->
+  <section class="kit section" id="kit" aria-labelledby="kit-title">
+    <div class="shell kit__grid">
+      <div class="kit__head">
+        <p class="stage mono" data-reveal>Stage 04</p>
+        <h2 id="kit-title" data-reveal>Pack your bag</h2>
+        <p data-reveal>Eight things that make the second night easier. Pick a slot to read why, and tick it off when it is in your bag. Your list stays on this device.</p>
+      </div>
+      <div class="inventory px-box" data-reveal>
+        <div class="inventory__bar"><span class="mono">Inventory</span><span class="mono" data-packed>0 / 8 packed</span></div>
+        <ul class="slots" role="list" data-slots></ul>
+        <div class="iteminfo" data-iteminfo aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stage 05: register a team. -->
+  <section class="register section" id="register" aria-labelledby="register-title">
+    <div class="shell register__grid">
+      <div class="register__head">
+        <p class="stage mono" data-reveal>Stage 05</p>
+        <h2 id="register-title" data-reveal>Sign on your crew</h2>
+        <p data-reveal>One form per team. Not sure about a team yet? Register on your own and pick a team size of one; we will match you on Friday night.</p>
+        <p class="register__note mono" data-reveal>Sample form: nothing is sent. Connect it to your own inbox or sheet in js/site.js.</p>
+      </div>
+      <div class="formwrap px-box" data-reveal>
+        <form class="form" data-form novalidate>
+          <div class="field-row">
+            <label for="team">Team name</label>
+            <input id="team" name="team" type="text" autocomplete="off" maxlength="40" placeholder="The Night Shift" required>
+            <p class="err" data-err="team" hidden>Give your team a name, even a silly one.</p>
+          </div>
+          <fieldset class="field-row">
+            <legend>Team size</legend>
+            <div class="seg" data-size>
+              <label><input type="radio" name="size" value="1"><span>1</span></label>
+              <label><input type="radio" name="size" value="2" checked><span>2</span></label>
+              <label><input type="radio" name="size" value="3"><span>3</span></label>
+              <label><input type="radio" name="size" value="4"><span>4</span></label>
+            </div>
+          </fieldset>
+          <div class="players" data-players></div>
+          <fieldset class="field-row">
+            <legend>Track you lean towards</legend>
+            <div class="trackpick" data-trackpick></div>
+          </fieldset>
+          <div class="field-row">
+            <label for="needs">Anything we should know? <span class="opt">optional</span></label>
+            <textarea id="needs" name="needs" rows="3" placeholder="Access needs, dietary needs, a laptop to borrow"></textarea>
+          </div>
+          <label class="check"><input type="checkbox" name="code" required><span>We have read the code of conduct and will look after each other.</span></label>
+          <p class="err" data-err="code" hidden>Tick the code of conduct to sign on.</p>
+          <div class="form__foot">
+            <button class="btn btn--tomato" type="submit">Sign on</button>
+            <p class="form__status mono" data-status role="status"></p>
+          </div>
+        </form>
+        <div class="ticket" data-ticket hidden tabindex="-1"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stage 06: questions. -->
+  <section class="faq section" id="faq" aria-labelledby="faq-title">
+    <div class="shell">
+      <div class="sec-head">
+        <p class="stage mono" data-reveal>Stage 06</p>
+        <h2 id="faq-title" data-reveal>Questions</h2>
+        <p class="sec-head__aside" data-reveal>Still stuck? Write to <a href="mailto:crew@shipyard48.example">crew@shipyard48.example</a>.</p>
+      </div>
+      <div class="faq__list" data-faq></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer__grid">
+    <div class="footer__name"><span data-sprite="crane"></span><p>Shipyard 48</p></div>
+    <div class="footer__col">
+      <p class="mono">Where</p>
+      <p>Shed 4, North Quay<br>Harlow Bay</p>
+      <p class="small">Ten minutes' walk from the station, follow the cranes.</p>
+    </div>
+    <div class="footer__col">
+      <p class="mono">When</p>
+      <p>Fri 12 March 2027, 18:00<br>to Sun 14 March, 18:00</p>
+    </div>
+    <div class="footer__col">
+      <p class="mono">Pages</p>
+      <ul role="list"><li><a href="schedule.html">Full schedule and floor plan</a></li><li><a href="#register">Register</a></li><li><a href="mailto:crew@shipyard48.example">crew@shipyard48.example</a></li></ul>
+    </div>
+  </div>
+  <div class="shell footer__base"><p class="small">Sample content. Shipyard 48, Harlow Bay and every name, prize and address here are invented. Every pixel drawn in code.</p></div>
+</footer>
+<div class="toast mono" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>

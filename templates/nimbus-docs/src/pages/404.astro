@@ -1,0 +1,48 @@
+---
+/*
+  404: the mark drifting apart (the hero's dots, scattered), a short line, search, and three
+  ways back. Static: no scene, nothing to load.
+*/
+import Base from "../layouts/Base.astro";
+import { notFound } from "../content";
+import { MARK, markDots } from "../lib/mark";
+import { withBase } from "../lib/docs";
+
+// The mark's dots, pushed outward from the centre: the cloud coming apart.
+const [vx, vy, vw, vh] = MARK.viewBox;
+const cx = vx + vw / 2, cy = vy + vh / 2;
+const dots = markDots(520, 11).map((d, i) => {
+  const dx = d.x - cx, dy = d.y - cy;
+  const push = 0.25 + ((i * 37) % 100) / 220;
+  return { x: +(cx + dx * (1 + push)).toFixed(1), y: +(cy + dy * (1 + push * 0.8)).toFixed(1), accent: d.accent };
+});
+---
+<Base title="Page not found" description={notFound.text}>
+  <div class="shell nf">
+    <svg class="nf__art" viewBox={`${vx - 20} ${vy - 16} ${vw + 40} ${vh + 32}`} aria-hidden="true">
+      {dots.map((d) => <circle cx={d.x} cy={d.y} r="0.55" class={d.accent ? "nf__a" : "nf__i"} />)}
+    </svg>
+    <p class="nf__code">404</p>
+    <h1 class="nf__title">{notFound.title}</h1>
+    <p class="nf__text">{notFound.text}</p>
+    <div class="nf__actions">
+      <a class="button button--large" href={withBase("/search/")} data-search-open>Search the docs</a>
+      <ul role="list" class="nf__links">
+        {notFound.links.map((l) => <li><a class="text-link" href={withBase(l.href)}>{l.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .nf { display: grid; justify-items: center; text-align: center; padding-top: var(--space-xl); }
+  .nf__art { width: min(100%, 26rem); height: auto; }
+  .nf__i { fill: var(--ink); opacity: 0.8; }
+  .nf__a { fill: var(--accent); }
+  .nf__code { margin-top: var(--space-s); font-family: var(--font-mono); font-weight: 600; color: var(--muted); }
+  .nf__title { margin-top: var(--space-2xs); font-size: clamp(2.25rem, 1.4rem + 3vw, 4rem); line-height: 1.02; letter-spacing: -0.025em; font-weight: 700; text-wrap: balance; }
+  .nf__text { margin-top: var(--space-s); color: var(--muted); font-size: 1.125rem; max-width: 44ch; }
+  .nf__actions { display: grid; justify-items: center; gap: var(--space-m); margin-top: var(--space-l); }
+  .nf__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem var(--space-m); margin: 0; padding: 0; }
+  .nf__links .text-link { min-height: 2.75rem; }
+</style>

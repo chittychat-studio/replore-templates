@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-palette="loudmouth" data-type="loudmouth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found, Mudlark</title>
+<meta name="description" content="This page does not exist.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#B9A4FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15121A" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="engine/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="404">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="logo" href="index.html" aria-label="Mudlark, home"><span class="logo__star" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 2 L24 14 L37 14 L27 22 L31 35 L20 27 L9 35 L13 22 L3 14 L16 14Z" fill="#FFD21F" stroke="#15121A" stroke-width="2.5" stroke-linejoin="round"/></svg></span>Mudlark</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#drop">Shop</a>
+      <a href="product.html">Drop 04</a>
+      <a href="index.html#look">Lookbook</a>
+      <a href="index.html#dibs-t">First dibs</a>
+    </nav>
+    <button class="toggle" type="button" data-theme-toggle aria-label="After hours (dark theme)" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#FFD21F" stroke="#15121A" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="#15121A"/></svg></button>
+    <a class="pill pill--bag" href="index.html#bag" data-bag-btn>Bag (<span data-bag-n>0</span>)</a>
+  </div>
+</header>
+<div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+
+<main id="main" tabindex="-1">
+  <section class="lost" aria-labelledby="lost-t">
+    <p class="lost__n" aria-hidden="true">404</p>
+    <h1 class="lost__t" id="lost-t">Sold out of this page. It may never restock.</h1>
+    <p class="lost__links"><a class="pill pill--ink" href="index.html#drop">Shop Drop 04</a><a class="pill" href="index.html">Home</a></p>
+  </section>
+</main>
+
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__stickers" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><path d="M60 6 L72 44 L112 44 L80 68 L92 108 L60 84 L28 108 L40 68 L8 44 L48 44Z" fill="#FF5233" stroke="#F4EFE6" stroke-width="4" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#B9A4FF" stroke="#F4EFE6" stroke-width="4"/><text x="60" y="68" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-size="24" fill="#15121A">loud</text></svg>
+      <svg viewBox="0 0 120 120"><rect x="14" y="30" width="92" height="60" rx="30" fill="#FFD21F" stroke="#F4EFE6" stroke-width="4" transform="rotate(-12 60 60)"/><text x="60" y="66" text-anchor="middle" font-family="Funnel Display, Arial, sans-serif" font-weight="800" font-size="20" fill="#15121A" transform="rotate(-12 60 60)">D04</text></svg>
+    </div>
+    <p class="foot__word">Mudlark</p>
+    <nav class="foot__cols" aria-label="Footer">
+      <div><p class="label">Shop</p><a href="index.html#drop">Drop 04</a><a href="product.html">Static Bloom hoodie</a><a href="index.html#look">Lookbook</a></div>
+      <div><p class="label">Help</p><a href="product.html#sizes">Size guide</a><a href="mailto:help@mudlark.example">Returns</a><a href="mailto:help@mudlark.example">Contact</a></div>
+      <div><p class="label">Find us</p><p>Unit 9, Arch Lane, London (sample)</p><p>Fridays 6 pm to 9 pm</p></div>
+    </nav>
+    <p class="foot__small">Mudlark is a sample label. Products, prices and dates are invented. Photos are Pixabay demo images. Loudmouth template by Cardzo.</p>
+  </div>
+</footer>
+</body>
+</html>

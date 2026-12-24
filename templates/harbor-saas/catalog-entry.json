@@ -1,0 +1,29 @@
+{
+  "slug": "harbor-saas",
+  "title": "Harbor",
+  "category": "B2B SaaS",
+  "style": "Swiss Design",
+  "family": "Clean and structured",
+  "tags": [
+    "landing",
+    "saas",
+    "b2b",
+    "app shell",
+    "dashboard",
+    "light",
+    "dark",
+    "three.js"
+  ],
+  "stack": "Next.js 16, TypeScript, Tailwind CSS 4, Motion, anime.js, three.js",
+  "pages": [
+    "Home",
+    "Pricing",
+    "Sign in",
+    "App overview",
+    "Orders",
+    "Order detail",
+    "Settings",
+    "404"
+  ],
+  "signature": "Wide flat ribbons travel slowly across the hero like orders moving down warehouse lanes, with the live count at each stage pinned beneath them"
+}

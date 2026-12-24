@@ -1,0 +1,27 @@
+---
+/* One line on the menu: name, what is on the plate, dietary marks, price. */
+import { site, suits, type Dish, type Diet } from "../content";
+import { money } from "../lib/format";
+import DietTags from "./DietTags.astro";
+
+interface Props {
+  dish: Dish;
+  /** Heading level for the dish name. */
+  level?: 3 | 4;
+}
+const { dish, level = 3 } = Astro.props;
+const H = `h${level}` as "h3" | "h4";
+const filters: Diet[] = ["v", "vg", "gf", "df"];
+const matches = filters.filter((d) => suits(dish, d)).join(" ");
+---
+<li class="dish-row" data-dish data-diet={matches}>
+  <div class="dish-row__text">
+    <H class="dish-row__name">{dish.name}</H>
+    <p class="dish-row__desc">{dish.description}</p>
+    {dish.note && <p class="dish-row__note">{dish.note}</p>}
+  </div>
+  <div class="dish-row__meta">
+    <p class="dish-row__price tabular">{money(dish.price, site.locale, site.currency)}</p>
+    <DietTags diet={dish.diet} />
+  </div>
+</li>

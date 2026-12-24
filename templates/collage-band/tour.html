@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tour dates: Saltmarsh Radio, winter on the coast (sample band site)</title>
+<meta name="description" content="All twelve winter tour dates for Saltmarsh Radio, with tickets, sold-out nights and past shows. Sample band site built with the Cut-up template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E9E1D2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},4500)}</script>
+<link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/edges.css">
+<link rel="stylesheet" href="css/band.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/render.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="wordmark" href="index.html" aria-label="Saltmarsh Radio, home"><span class="wordmark__strip torn-strip2">Saltmarsh Radio</span></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#dates">Tour</a>
+      <a href="index.html#record">Record</a>
+      <a href="index.html#live">Live</a>
+      <a href="index.html#band">Band</a>
+      <a href="index.html#merch">Merch</a>
+      <a href="tour.html" aria-current="page">All dates</a>
+    </nav>
+    <a class="bag-link" href="index.html#merch" data-bag-link>Bag <span data-bag-count>0</span></a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="page-head wrap" aria-labelledby="page-title">
+    <p class="label">Tour / winter</p>
+    <h1 class="page-title" id="page-title"><span class="namestrip namestrip--page torn-strip1">Twelve nights</span> <span class="page-title__rest">on the coast</span></h1>
+    <p class="page-lede">From the harbour hall where we started to a ballroom on a pier, then home again. Doors at 19:00 unless the date says otherwise. Every venue has step-free access to the floor; ask the venue about the balcony.</p>
+  </section>
+
+  <section class="tourpage wrap" id="dates" aria-labelledby="dates-title">
+    <h2 class="sr-only" id="dates-title">All dates</h2>
+    <div class="filters" data-tour-filter role="group" aria-label="Filter dates">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="on-sale" aria-pressed="false">Tickets left</button>
+      <button type="button" data-filter="few-left" aria-pressed="false">Few left</button>
+      <button type="button" data-filter="sold-out" aria-pressed="false">Sold out</button>
+      <button type="button" data-filter="festival" aria-pressed="false">Festivals</button>
+      <p class="filters__count" aria-live="polite"><span data-tour-count>12 shows</span></p>
+    </div>
+    <ol class="dates dates--page" role="list" data-dates="all" aria-label="Tour dates"></ol>
+    <noscript><p class="dates__none">The dates list needs JavaScript. Ask the venue box offices for tickets, or write to the booking address below.</p></noscript>
+    <div class="empty torn-all1" data-tour-empty hidden>
+      <p class="empty__k">Nothing here yet</p>
+      <p class="hand">No festival dates this winter. Letters from the van will tell you first when there are.</p>
+      <a class="btn btn--small" href="index.html#letters">Get the letters</a>
+    </div>
+  </section>
+
+  <section class="past wrap" aria-labelledby="past-title">
+    <p class="label">Kept in the glovebox</p>
+    <h2 id="past-title">Where we have been</h2>
+    <ul class="pstubs" role="list" data-past></ul>
+  </section>
+</main>
+
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__name" aria-hidden="true"><span class="namestrip torn-strip2">Saltmarsh</span> <span class="namestrip namestrip--light torn-strip4">Radio</span></p>
+    <div class="foot__row">
+      <p class="small">Saltmarsh Radio is a sample band. Every name, date, venue and price on this site is invented for the Cut-up template.</p>
+      <nav class="foot__nav" aria-label="Footer">
+        <a href="tour.html">Tour</a>
+        <a href="index.html#record">Record</a>
+        <a href="index.html#merch">Merch</a>
+        <a href="index.html#letters">Letters</a>
+      </nav>
+      <p class="small">Booking: agent@saltmarsh.example (sample) &middot; <span data-year>2026</span></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

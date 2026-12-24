@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <!-- Static stand-in for the 3D phone (src/scenes/phone.js), same size and framing as its first
+       frame. The live HTML app screen is laid over the screen area by the page. Original artwork
+       for the Cardzo pocket-app template. -->
+  <g>
+    <rect x="190.9" y="206.6" width="10.1" height="38.1" rx="5" fill="#3A403C"/>
+    <rect x="190.9" y="279.4" width="10.1" height="71.7" rx="5" fill="#3A403C"/>
+    <rect x="190.9" y="369.0" width="10.1" height="71.7" rx="5" fill="#3A403C"/>
+    <rect x="599.0" y="279.4" width="10.1" height="105.3" rx="5" fill="#3A403C"/>
+    <rect x="197.64" y="80" width="404.72" height="840" rx="57.4" fill="#2C312E"/>
+    <rect x="199.14" y="81.5" width="401.72" height="837" rx="56" fill="none" stroke="#5A615C" stroke-width="2"/>
+    <rect x="201.84" y="84.2" width="396.32" height="831.6" rx="53.2" fill="#050607"/>
+    <rect x="213.04" y="95.4" width="373.92" height="809.2" rx="42" fill="#0B0D0C"/>
+  </g>
+</svg>

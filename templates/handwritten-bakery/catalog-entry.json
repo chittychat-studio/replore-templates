@@ -1,0 +1,23 @@
+{
+  "slug": "handwritten-bakery",
+  "title": "Crumb and Co",
+  "category": "Bakery",
+  "style": "Handwritten",
+  "family": "Crafted and organic",
+  "tags": [
+    "bakery",
+    "food",
+    "menu",
+    "order ahead",
+    "chalkboard",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, anime.js 4.5.0, Motion 14.6.0 (no build step)",
+  "pages": [
+    "Home",
+    "Everything we bake",
+    "404"
+  ],
+  "signature": "Today's board is written in chalk line by line as you arrive, then the sold-out lines are struck through and 'sold out' is scribbled beside them, the red ring is drawn round 'two' and a pencil arrow points at the board"
+}

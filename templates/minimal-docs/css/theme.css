@@ -1,0 +1,95 @@
+/*
+  theme.css: the Index palette and type, in the engine's role names.
+  Palette "index": pure white, ink, a pale stone tone for code and panels, one signal blue accent.
+  Dark: a blue-black ground with a lighter blue.
+  Type pairing "index": Instrument Sans in two weights (400 text, 600 headings) and Atkinson
+  Hyperlegible Mono for code, keys and labels. Both SIL OFL 1.1, self-hosted from engine/fonts/.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../engine/fonts/instrument-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("../engine/fonts/atkinson-hyperlegible-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-type="index"] {
+  --font-display: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-text: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-leading: 1.02;
+  --heading-weight: 500;
+  --heading-tracking: -0.025em;
+  --text-weight: 400;
+  --strong-weight: 600;
+}
+
+[data-palette="index"] {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --surface: #F4F4F2;
+  --surface-2: #E9E9E6;
+  --ink: #18181A;
+  --muted: #5E5E62;
+  --accent: #2B4BD9;
+  --accent-ink: #FFFFFF;
+  --accent-text: #2442C4;
+  --accent-soft: #EBEFFC;
+  --field: #18181A;
+  --field-ink: #FFFFFF;
+  --border: #8E8E92;
+  --rule: #E4E4E0;
+  --focus: #2B4BD9;
+  --code-comment: #6E6E73;
+}
+
+[data-palette="index"][data-theme="dark"],
+[data-theme="dark"] [data-palette="index"] {
+  color-scheme: dark;
+  --bg: #0F1013;
+  --surface: #17181C;
+  --surface-2: #212328;
+  --ink: #ECECEE;
+  --muted: #A3A4AA;
+  --accent: #8FA4FF;
+  --accent-ink: #0F1013;
+  --accent-text: #9DB0FF;
+  --accent-soft: #1A2040;
+  --field: #ECECEE;
+  --field-ink: #0F1013;
+  --border: #6A6B72;
+  --rule: #26282D;
+  --focus: #9DB0FF;
+  --code-comment: #8D8E95;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="index"] {
+    color-scheme: dark;
+    --bg: #0F1013;
+    --surface: #17181C;
+    --surface-2: #212328;
+    --ink: #ECECEE;
+    --muted: #A3A4AA;
+    --accent: #8FA4FF;
+    --accent-ink: #0F1013;
+    --accent-text: #9DB0FF;
+    --accent-soft: #1A2040;
+    --field: #ECECEE;
+    --field-ink: #0F1013;
+    --border: #6A6B72;
+    --rule: #26282D;
+    --focus: #9DB0FF;
+    --code-comment: #8D8E95;
+  }
+}

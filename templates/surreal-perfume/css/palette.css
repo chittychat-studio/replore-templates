@@ -1,0 +1,73 @@
+/*
+  Palette: oneiro (template-local). Bone by day, umber night by night; amber is the light that comes from the
+  bottle, dusk rose and fog grey are the only other colours. --hero-bg also fills the hero behind the photograph.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="oneiro"] {
+  color-scheme: light;
+  --bg: #EDE6DA;
+  --surface: #E4DBCC;
+  --surface-2: #D8CDBB;
+  --ink: #1B1715;
+  --muted: #5E5650;
+  --accent: #1B1715;
+  --accent-ink: #EDE6DA;
+  --accent-text: #8A4F2A;
+  --field: #1B1715;
+  --field-ink: #EDE6DA;
+  --border: rgba(27,23,21,.22);
+  --focus: #8A4F2A;
+  --hero-bg: #E3DACC;
+  --hero-ink: #1B1715;
+  --amber: #E7A75B;
+  --rose: #C9A3A0;
+  --fog: #8E8A86;
+  --moon: #F6F0E6;
+  --moon-shade: rgba(27,23,21,.18);
+}
+[data-palette="oneiro"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #120F0E;
+  --surface: #1B1715;
+  --surface-2: #262120;
+  --ink: #EDE6DA;
+  --muted: #A9A199;
+  --accent: #EDE6DA;
+  --accent-ink: #120F0E;
+  --accent-text: #E7A75B;
+  --field: #EDE6DA;
+  --field-ink: #120F0E;
+  --border: rgba(237,230,218,.2);
+  --focus: #E7A75B;
+  --hero-bg: #120F0E;
+  --hero-ink: #EDE6DA;
+  --amber: #E7A75B;
+  --rose: #C9A3A0;
+  --fog: #8E8A86;
+  --moon: #EDE6DA;
+  --moon-shade: rgba(0,0,0,.5);
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="oneiro"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #120F0E;
+    --surface: #1B1715;
+    --surface-2: #262120;
+    --ink: #EDE6DA;
+    --muted: #A9A199;
+    --accent: #EDE6DA;
+    --accent-ink: #120F0E;
+    --accent-text: #E7A75B;
+    --field: #EDE6DA;
+    --field-ink: #120F0E;
+    --border: rgba(237,230,218,.2);
+    --focus: #E7A75B;
+    --hero-bg: #120F0E;
+    --hero-ink: #EDE6DA;
+    --amber: #E7A75B;
+    --rose: #C9A3A0;
+    --fog: #8E8A86;
+    --moon: #EDE6DA;
+    --moon-shade: rgba(0,0,0,.5);
+  }
+}

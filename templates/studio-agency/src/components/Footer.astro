@@ -1,0 +1,129 @@
+---
+/*
+  Footer: a designed close. Contact first, then the two studios, then the studio's name at
+  the full width of the page.
+*/
+import { footer, nav, site, socials, studios } from "../data/content";
+import { url } from "../data/paths";
+
+// Size the name so it spans the page whatever its length (condensed capitals are about
+// 0.47em wide each). Container query units keep it inside the frame at every width.
+const chars = Math.max(site.name.length, 3);
+const nameSize = `${Math.min(48, 190 / chars).toFixed(2)}cqi`;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div class="site-footer__hello">
+        <h2 class="site-footer__heading">{footer.heading}</h2>
+        <p><a class="site-footer__mail wrap-anywhere" href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+
+      {studios.map((s) => (
+        <address class="site-footer__studio">
+          <strong>{s.city}</strong>
+          <span>{s.street}</span>
+          <span>{s.postcode}</span>
+          <span>{s.country}</span>
+          <a href={`tel:${s.phone.replace(/[^+\d]/g, "")}`}>{s.phone}</a>
+        </address>
+      ))}
+
+      <nav class="site-footer__links" aria-label="Footer">
+        <ul role="list">
+          {nav.map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)}
+        </ul>
+        <ul role="list">
+          {socials.map((item) => <li><a href={item.href} rel="noopener">{item.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="site-footer__name-box" aria-hidden="true">
+      <p class="site-footer__name" style={`--name-size: ${nameSize}`}>{site.name}</p>
+    </div>
+
+    <div class="site-footer__legal">
+      <p>&copy; {year} {site.name}. {footer.credit}.</p>
+      {site.sampleNotice && <p>{site.sampleNotice}</p>}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--surface);
+    padding-top: var(--space-2xl);
+    margin-top: auto;
+  }
+  .site-footer__grid {
+    display: grid;
+    gap: var(--space-xl) var(--grid-gap);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .site-footer__hello { grid-column: 1 / -1; }
+  .site-footer__heading {
+    font-size: var(--text-heading);
+    margin-bottom: var(--space-2xs);
+  }
+  .site-footer__mail {
+    font-size: var(--text-lead);
+    font-weight: var(--strong-weight);
+    color: var(--accent-text);
+  }
+  .site-footer__studio {
+    display: grid;
+    font-style: normal;
+    align-content: start;
+  }
+  .site-footer__studio strong { margin-bottom: var(--space-3xs); }
+  .site-footer__studio a { margin-top: var(--space-2xs); justify-self: start; }
+  .site-footer__links {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: var(--space-xl);
+  }
+  .site-footer__links ul { display: grid; gap: var(--space-3xs); align-content: start; }
+  .site-footer__links a { display: inline-block; padding-block: 0.3rem; font-weight: var(--strong-weight); text-decoration: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .site-footer__links a:hover { text-decoration: underline; }
+  }
+
+  @media (min-width: 56em) {
+    .site-footer__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .site-footer__hello { grid-column: 1 / span 5; }
+    .site-footer__studio:nth-of-type(1) { grid-column: 6 / span 2; }
+    .site-footer__studio:nth-of-type(2) { grid-column: 8 / span 2; }
+    .site-footer__links { grid-column: 10 / span 3; justify-content: space-between; }
+  }
+
+  .site-footer__name-box {
+    container-type: inline-size;
+    margin-top: var(--space-2xl);
+  }
+  .site-footer__name {
+    max-width: none;
+    font-size: var(--name-size);
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-stretch: var(--display-stretch);
+    text-transform: uppercase;
+    line-height: 0.8;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    overflow: clip;
+    user-select: none;
+  }
+
+  .site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2xs) var(--space-l);
+    padding-block: var(--space-m) var(--space-l);
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+  .site-footer__legal p { max-width: 70ch; }
+</style>

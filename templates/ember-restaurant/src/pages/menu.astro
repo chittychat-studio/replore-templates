@@ -1,0 +1,83 @@
+---
+import Base from "../layouts/Base.astro";
+import DishRow from "../components/DishRow.astro";
+import { site, dietLabels, type Diet } from "../content";
+import { money } from "../lib/format";
+
+const m = site.menu;
+const filters: Diet[] = ["v", "vg", "gf", "df"];
+const total = m.sections.reduce((n, s) => n + s.dishes.length, 0);
+---
+<Base title={m.title} description={`${m.season.title}. ${m.intro}`}>
+  <div class="page-head container">
+    <h1 class="page-title" data-split="lines">{m.title}</h1>
+    <p class="page-lead">{m.intro}</p>
+  </div>
+
+  <div class="container menu-layout">
+    <aside class="menu-aside" aria-labelledby="season-title">
+      <div class="season">
+        <h2 class="season__title" id="season-title">{m.season.title}</h2>
+        <p>{m.season.body}</p>
+      </div>
+
+      <div class="menu-filter" data-menu-filter hidden>
+        <p class="menu-filter__label" id="filter-label">{m.filterLabel}</p>
+        <div class="menu-filter__chips" role="group" aria-labelledby="filter-label">
+          {filters.map((d) => (
+            <button class="chip" type="button" aria-pressed="false" data-filter={d}>{dietLabels[d].long}</button>
+          ))}
+        </div>
+        <p class="menu-filter__count" data-filter-count aria-live="polite">Showing all {total} dishes</p>
+        <button class="text-button" type="button" data-filter-clear hidden>Clear filters</button>
+      </div>
+
+      <dl class="diet-key" aria-label="Dietary marks">
+        {filters.map((d) => (
+          <div class="diet-key__row"><dt>{dietLabels[d].short}</dt><dd>{dietLabels[d].long}</dd></div>
+        ))}
+      </dl>
+
+      <button class="button button--quiet menu-print" type="button" data-print hidden>{m.printLabel}</button>
+    </aside>
+
+    <div class="menu-body">
+      <p class="menu-empty" data-menu-empty role="status" hidden>
+        <span>{m.emptyFiltered}</span>
+        <button class="text-button" type="button" data-filter-clear>Clear filters</button>
+      </p>
+
+      {m.sections.map((s) => (
+        <section class="menu-section" aria-labelledby={`m-${s.id}`} data-menu-section hidden={s.dishes.length === 0}>
+          <h2 class="menu-section__title" id={`m-${s.id}`}>{s.title}</h2>
+          {s.intro && <p class="menu-section__intro">{s.intro}</p>}
+          <ul role="list" class="dish-rows">
+            {s.dishes.map((d) => <DishRow dish={d} />)}
+          </ul>
+        </section>
+      ))}
+
+      <section class="tasting" aria-labelledby="tasting-title">
+        <h2 class="tasting__title" id="tasting-title">{m.tasting.title}</h2>
+        <p class="tasting__desc">{m.tasting.description}</p>
+        <p class="tasting__price">
+          <span class="tasting__amount tabular">{money(m.tasting.price, site.locale, site.currency)}</span>
+          <span>{m.tasting.priceNote}</span>
+        </p>
+        <p class="tasting__note">{m.tasting.pairing}. {m.tasting.note}</p>
+        <a class="button" href="/reservations/">{site.bookLabel}</a>
+      </section>
+
+      <div class="menu-small">
+        <p>{m.allergens}</p>
+        <p>{m.serviceNote}</p>
+        <p>Prices in {site.currency}, sample only.</p>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { initMenuFilter } from "../scripts/menu-filter";
+  initMenuFilter();
+</script>

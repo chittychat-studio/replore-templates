@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing: Kepler Nine (sample AI product)</title>
+<meta name="description" content="Kepler Nine reads your specs, drawings and test logs and answers with the page it came from. Sample AI product site built with the Kepler template.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#07080A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF1F5" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="assets/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/three/scene.css">
+<link rel="stylesheet" href="css/kepler.css">
+<script defer src="js/site.js"></script>
+<script defer src="js/answers.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="shell masthead__row">
+    <a class="brand" href="index.html">Kepler Nine <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0 9.4 6.6 16 8 9.4 9.4 8 16 6.6 9.4 0 8 6.6 6.6Z"/></svg></a>
+    <nav class="nav mono" id="site-nav" aria-label="Main">
+      <a href="index.html#how">01 / How it works</a>
+      <a href="index.html#console">02 / Console</a>
+      <a href="index.html#reads">03 / Sources</a>
+      <a href="index.html#security">04 / Security</a>
+      <a href="pricing.html" aria-current="page">05 / Pricing</a>
+    </nav>
+    <span class="status mono"><span class="live" aria-hidden="true"></span>Sample status: online</span>
+    <button class="icon-btn" type="button" data-theme-toggle aria-pressed="true" aria-label="Switch to light theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="btn btn--primary" href="index.html#access">Request access</a>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="shell page-head" aria-labelledby="p-title">
+    <p class="section__bar mono"><span class="acc">Pricing</span><span>Sample prices, in US dollars</span></p>
+    <h1 class="display" id="p-title">Pay per lab, not per question</h1>
+    <p>Every plan includes all source types, citations on every answer and installation in your own cloud.</p>
+    <div class="plans">
+      <div class="plan plan--lead"><span class="plan__tier mono">Plan 01</span><span class="mono acc">For one lab</span><h2 class="h3" style="font-size:1.3rem">Team</h2><p class="plan__price">$3,200 <small>/ lab / month</small></p><ul><li>Up to 30 engineers</li><li>All source types</li><li>Runs in your cloud</li><li>Email support, next working day</li></ul><a class="btn btn--primary" href="index.html#access">Start a pilot</a></div>
+      <div class="plan"><span class="plan__tier mono">Plan 02</span><span class="mono">For many labs</span><h2 class="h3" style="font-size:1.3rem">Enterprise</h2><p class="plan__price">Talk to us</p><ul><li>Every lab and site</li><li>Offline install</li><li>Custom parsers for your formats</li><li>A named support engineer</li></ul><a class="btn" href="mailto:hello@keplernine.example">Talk to us</a></div>
+    </div>
+    <table class="compare">
+      <caption class="sr-only">Plan comparison</caption>
+      <thead><tr><th scope="col">Feature</th><th scope="col">Team</th><th scope="col">Enterprise</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Engineers</th><td>Up to 30</td><td>No limit</td></tr>
+        <tr><th scope="row">Labs and sites</th><td>One</td><td>All</td></tr>
+        <tr><th scope="row">Source types</th><td>All five</td><td>All five plus custom parsers</td></tr>
+        <tr><th scope="row">Install</th><td>Your cloud account</td><td>Your cloud or offline servers</td></tr>
+        <tr><th scope="row">Answer log</th><td>12 months</td><td>As long as you set</td></tr>
+        <tr><th scope="row">Support</th><td>Email, next working day</td><td>Named engineer</td></tr>
+      </tbody>
+    </table>
+    <div class="faq">
+      <details><summary>Does it work without an internet connection?</summary><p>On Enterprise, yes. It installs on your own servers and needs no outside connection to answer.</p></details>
+      <details><summary>Can it change our files?</summary><p>No. It connects with read-only access and keeps its index inside your cloud account.</p></details>
+      <details><summary>How long does a pilot take?</summary><p>Most pilots connect one project archive in a day and run for four weeks.</p></details>
+      <details><summary>What happens to our questions?</summary><p>They stay in your answer log, in your account. They are never used to train a shared model.</p></details>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__top">
+      <div><a class="brand" href="index.html">Kepler Nine <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0 9.4 6.6 16 8 9.4 9.4 8 16 6.6 9.4 0 8 6.6 6.6Z"/></svg></a><p class="mono" style="color:var(--muted); margin-top:0.6rem">Answers with the page they came from</p></div>
+      <nav class="mono" aria-label="Footer"><a href="index.html#how">How it works</a><a href="index.html#security">Security</a><a href="pricing.html">Pricing</a><a href="mailto:hello@keplernine.example">Contact</a></nav>
+    </div>
+    <div class="footer__base mono"><span>&copy; <span data-year>2026</span> Kepler Nine. Sample company, sample content.</span><span>Built with the Kepler template by Cardzo</span></div>
+  </div>
+</footer>
+</body>
+</html>

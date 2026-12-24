@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-palette="moss" data-type="moss">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moss Club: a chat server for learning pixel art</title>
+<meta name="description" content="Moss Club is a friendly chat server where beginners share 16 by 16 sketches and get kind, specific feedback. See the channels, this week's events, today's prompt and the house rules.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F1E7D0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B2420" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/dotgothic16-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+  <!-- EDIT: hero. The chat window plays the sample conversation (content.js: chat) and you can post into it -->
+  <section class="hero" aria-labelledby="hero-title" data-own-motion>
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="chip-tag"><span class="sq" aria-hidden="true"></span>A chat server for pixel beginners</p>
+        <h1 id="hero-title" class="hero__title"><span class="hero__l1">Draw small.</span> <span class="hero__l2">Post often.</span></h1>
+        <p class="hero__line">A chat server where beginners share 16x16 sketches and get kind, specific feedback. Swap tiny palettes, join small game jams, learn in public without the pressure.</p>
+        <div class="hero__ctas">
+          <a class="button" href="#join" data-press>Join the server</a>
+          <a class="button button--quiet" href="#channels" data-press>Look at the channels</a>
+        </div>
+        <ul class="facts">
+          <li><b>16x16</b><span>canvas size</span></li>
+          <li><b>Daily</b><span>drawing prompt</span></li>
+          <li><b>By hand</b><span>no AI images</span></li>
+        </ul>
+      </div>
+
+      <div class="win chat" aria-label="Sample chat: the campfire channel">
+        <div class="win__bar"><span class="win__title"><span class="sq sq--moss" aria-hidden="true"></span>moss club / #campfire</span><span class="win__btns" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="chat__banner"><canvas class="px chat__fire" data-fire aria-hidden="true"></canvas><div class="chat__about"><b>#campfire</b><span>Say hello. Warm feedback only.</span></div></div>
+        <div class="chat__body">
+          <nav class="chat__side" aria-label="Sample channels">
+            <p class="px-label">Text channels</p>
+            <ul data-side></ul>
+          </nav>
+          <div class="chat__main">
+            <ol class="feed" data-feed aria-live="polite" aria-label="Messages"></ol>
+            <form class="say" data-say novalidate>
+              <label class="sr-only" for="say-in">Message #campfire</label>
+              <input id="say-in" maxlength="120" autocomplete="off" placeholder="Say hello to #campfire" data-say-in>
+              <button class="button button--sm" type="submit">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: channels (content.js: channels). Pick a channel to preview it -->
+  <section class="section" id="channels" aria-labelledby="ch-title">
+    <div class="container">
+      <div class="win">
+        <div class="win__bar"><span class="win__title">window / browse channels</span><span class="win__btns" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="ch">
+          <div class="ch__list">
+            <h2 id="ch-title" class="win-h">Server rooms</h2>
+            <p class="muted small">Five rooms, each with one job.</p>
+            <div class="ch__btns" role="tablist" aria-label="Channels" data-ch-tabs></div>
+          </div>
+          <div class="ch__preview" role="tabpanel" data-ch-panel aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: this week (content.js: week). Today is marked from the visitor's clock -->
+  <section class="section section--tight" id="week" aria-labelledby="week-title">
+    <div class="container">
+      <div class="win">
+        <div class="win__bar"><span class="win__title">calendar / this week</span><span class="win__btns" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="win__pad">
+          <div class="win__head"><h2 id="week-title" class="win-h">Something small every day</h2><p class="px-label" data-today></p></div>
+          <ol class="week" data-week></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: today's prompt. A working 16x16 drawing grid; Post sends it to #daily-sketch -->
+  <section class="section" id="prompt" aria-labelledby="prompt-title">
+    <div class="container">
+      <div class="win">
+        <div class="win__bar"><span class="win__title">canvas / today's prompt</span><span class="win__btns" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="draw">
+          <div class="draw__left">
+            <p class="px-label" data-prompt-k>Daily prompt</p>
+            <h2 id="prompt-title" class="draw__word" data-prompt>A lantern</h2>
+            <p class="muted">16 by 16 pixels. Use three colours or fewer. Leave a pixel of air around the outline.</p>
+            <p class="px-label">Palette</p>
+            <div class="swatches" role="radiogroup" aria-label="Colour" data-swatches></div>
+            <div class="draw__btns">
+              <button type="button" class="button button--quiet button--sm" data-tool="erase" aria-pressed="false">Eraser</button>
+              <button type="button" class="button button--quiet button--sm" data-new-prompt>Another prompt</button>
+              <button type="button" class="button button--quiet button--sm" data-clear>Clear</button>
+            </div>
+            <div class="draw__btns">
+              <button type="button" class="button" data-post>Post to #daily-sketch</button>
+              <button type="button" class="button button--quiet" data-save-png>Save as PNG</button>
+            </div>
+            <p class="draw__msg" data-draw-msg aria-live="polite"></p>
+          </div>
+          <div class="draw__right">
+            <div class="grid16" data-grid role="grid" aria-label="Drawing grid, 16 by 16. Arrow keys move, Space paints."></div>
+            <p class="px-label draw__hint">A lantern to start from. Click or drag to paint; arrow keys and Space work too.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: roles (content.js: roles). Pick up to two -->
+  <section class="section section--tight" id="roles" aria-labelledby="roles-title">
+    <div class="container">
+      <div class="win">
+        <div class="win__bar"><span class="win__title">guild / roles</span><span class="win__btns" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="win__pad">
+          <div class="win__head"><h2 id="roles-title" class="win-h">Pick your badges</h2><p class="px-label" data-role-count>Up to two</p></div>
+          <div class="roles" data-roles role="group" aria-label="Roles"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: rules summary and questions -->
+  <section class="section" aria-labelledby="rules-title">
+    <div class="container two">
+      <div class="win">
+        <div class="win__bar"><span class="win__title">moss club / house rules</span><span class="win__btns" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="win__pad">
+          <h2 id="rules-title" class="win-h">Six house rules</h2>
+          <ol class="rules" data-rules></ol>
+          <a class="button button--quiet button--sm" href="rules.html">Read the full code of conduct</a>
+        </div>
+      </div>
+      <div class="win faq">
+        <div class="win__bar"><span class="win__title">help desk / questions</span><span class="win__btns" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="win__pad">
+          <h2 class="win-h">Questions</h2>
+          <div data-faq></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: join. Type a handle and your creature is made from it; joining seats it at the campfire -->
+  <section class="section" id="join" aria-labelledby="join-title">
+    <div class="container">
+      <div class="win join">
+        <div class="win__bar"><span class="win__title">invite / free, always</span><span class="win__btns" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="join__in">
+          <div>
+            <h2 id="join-title" class="join__h">Pull up a log.</h2>
+            <p class="lead muted">Pick a handle. Your creature is made from it: same handle, same creature, every time.</p>
+            <form class="join__form" data-join novalidate>
+              <label class="fld"><span class="px-label">Handle</span><input name="handle" maxlength="16" autocomplete="off" placeholder="for example: mossbit" aria-describedby="join-err" data-handle></label>
+              <button class="button" type="submit">Join Moss Club</button>
+            </form>
+            <p class="join__err" id="join-err" aria-live="polite" data-join-err></p>
+          </div>
+          <figure class="join__you" aria-live="polite">
+            <canvas class="px join__ava" width="16" height="16" data-you aria-hidden="true"></canvas>
+            <figcaption data-you-name>guest</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot" id="footer"></footer>
+</body>
+</html>

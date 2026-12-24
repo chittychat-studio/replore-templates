@@ -1,0 +1,23 @@
+{
+  "slug": "aurora-meditation",
+  "title": "Stillwater",
+  "category": "Meditation and sleep app landing",
+  "style": "Aurora",
+  "family": "Tech and future",
+  "tags": [
+    "landing",
+    "app",
+    "wellness",
+    "meditation",
+    "aurora",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), Motion 14.6.0, anime.js 4.5.0",
+  "pages": [
+    "Home",
+    "Sessions",
+    "404"
+  ],
+  "signature": "A breathing ring paced in 4, 4 and 6 seconds: the disc swells and settles, a dot travels the ring, and the aurora behind the page lifts with every breath in"
+}

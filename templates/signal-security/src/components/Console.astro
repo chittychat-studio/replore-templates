@@ -1,0 +1,285 @@
+---
+/*
+  Console: the dashboard that pairs with the site. The customer's own read-only view, the same
+  one our analysts work in: four figures, the week's alerts against "your normal" with the two
+  incident days marked, what is left for the customer, and the actions they agreed in advance.
+
+  This is the page's night band: the ink ground in light mode, a tone step in dark mode, so the
+  long light page has one dark moment before the closing field.
+
+  anime.js v4 runs the one sequence here, once, when the console scrolls into view: the bars
+  rise, the "your normal" line draws across, the incident markers land. Without script, with
+  reduced motion, or if the console is already on screen, the finished chart simply shows.
+  The chart has a text table for screen readers.
+*/
+import { home, site } from "../content";
+import Mark from "./Mark.astro";
+
+const c = home.console;
+const days = c.chart.days;
+const max = 30; // top of the scale, in alerts
+const W = 560, H = 220, base = 200, slot = W / days.length, barW = 34;
+const yFor = (v: number) => base - (v / max) * (base - 10);
+const total = days.reduce((n, d) => n + d.alerts, 0);
+const normal = total / days.length;
+const normalY = yFor(normal);
+const summary = `${c.chart.label}: ${days.map((d) => `${d.day} ${d.alerts}${d.incident ? ` (${c.chart.incidentLabel.toLowerCase()})` : ""}`).join(", ")}. ${c.chart.normalLabel}: ${normal.toFixed(1)} a day.`;
+---
+<section class="band console-band" aria-labelledby="console-title">
+  <div class="shell">
+    <div class="band-head">
+      <h2 id="console-title">{c.heading}</h2>
+      <p>{c.intro}</p>
+    </div>
+
+    <div class="console" data-ui data-console role="group" aria-label={`Sample console for ${c.org}`}>
+      <div class="console__bar">
+        <span class="console__brand"><Mark /><span>{site.name} console</span></span>
+        <span class="console__org">{c.org}{site.sample && <span class="console__muted"> (sample)</span>}</span>
+        <span class="console__period">{c.period}</span>
+      </div>
+
+      <dl class="console__kpis">
+        {c.kpis.map((k) => (
+          <div class="kpi"><dt>{k.label}</dt><dd>{k.value}</dd></div>
+        ))}
+      </dl>
+
+      <div class="console__body">
+        <figure class="chart">
+          <figcaption class="chart__head">
+            <span class="chart__title">{c.chart.label}</span>
+            <span class="chart__legend" aria-hidden="true">
+              <span class="chart__key chart__key--line">{c.chart.normalLabel}</span>
+              <span class="chart__key chart__key--dot">{c.chart.incidentLabel}</span>
+            </span>
+          </figcaption>
+          <div class="chart__plot">
+          <svg class="chart__svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={summary} preserveAspectRatio="none">
+            {[10, 20, 30].map((v) => (
+              <line class="chart__grid" x1="0" x2={W} y1={yFor(v)} y2={yFor(v)} />
+            ))}
+            {days.map((d, i) => (
+              <rect
+                class:list={["chart__bar", { "chart__bar--incident": d.incident }]}
+                x={i * slot + (slot - barW) / 2}
+                y={yFor(d.alerts)}
+                width={barW}
+                height={base - yFor(d.alerts)}
+                data-bar
+              />
+            ))}
+            <line class="chart__base" x1="0" x2={W} y1={base} y2={base} />
+            <line class="chart__normal" x1="0" x2={W} y1={normalY} y2={normalY} data-normal />
+          </svg>
+          <div class="chart__markers" aria-hidden="true">
+            {days.map((d) => (
+              <span class="chart__marker" style={`--top: ${((yFor(d.alerts) / H) * 100).toFixed(2)}%`}>
+                {d.incident && <i data-marker></i>}
+              </span>
+            ))}
+          </div>
+          </div>
+          <div class="chart__days" aria-hidden="true">
+            {days.map((d) => <span>{d.day}</span>)}
+          </div>
+          <table class="sr-only">
+            <caption>{c.chart.label}</caption>
+            <thead><tr><th scope="col">Day</th><th scope="col">Alerts</th><th scope="col">{c.chart.incidentLabel}</th></tr></thead>
+            <tbody>
+              {days.map((d) => <tr><th scope="row">{d.day}</th><td>{d.alerts}</td><td>{d.incident ? "Yes" : "No"}</td></tr>)}
+            </tbody>
+          </table>
+        </figure>
+
+        <div class="console__side">
+          <div class="panel">
+            <h3 class="panel__h">{c.left.heading}</h3>
+            <ul class="panel__list" role="list">
+              {c.left.items.map((x) => (
+                <li data-row>
+                  <span>{x.text}</span>
+                  <span class:list={["chip", { "chip--done": x.state === "Done" }]}>{x.state}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="panel">
+            <h3 class="panel__h">{c.actions.heading}</h3>
+            <ul class="panel__list" role="list">
+              {c.actions.items.map((x) => (
+                <li data-row>
+                  <span>{x.text}</span>
+                  <span class:list={["chip", { "chip--done": x.allowed }]}>{x.allowed ? c.actions.allowedLabel : c.actions.askLabel}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {site.sample && <p class="sample-note console-note">{c.note}</p>}
+  </div>
+</section>
+
+<script>
+  import { createTimeline, cubicBezier, stagger, svg, utils } from "animejs";
+
+  const root = document.querySelector<HTMLElement>("[data-console]");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (root && !reduced && "IntersectionObserver" in window) {
+    const r = root.getBoundingClientRect();
+    const onScreen = r.top < window.innerHeight && r.bottom > 0;
+    if (!onScreen) {
+      const bars = root.querySelectorAll<SVGRectElement>("[data-bar]");
+      const markers = root.querySelectorAll<HTMLElement>("[data-marker]");
+      const rows = root.querySelectorAll<HTMLElement>("[data-row]");
+      const line = svg.createDrawable(root.querySelector<SVGLineElement>("[data-normal]")!);
+      const out = cubicBezier(0.22, 1, 0.36, 1);
+
+      // The resting state before the sequence: set here, so the chart is whole without script.
+      // (createDrawable above already starts the line at "0 0".)
+      utils.set(bars, { scaleY: 0 });
+      utils.set(markers, { scale: 0, opacity: 0 });
+      utils.set(rows, { opacity: 0, translateY: 8 });
+
+      const io = new IntersectionObserver(
+        ([e]) => {
+          if (!e?.isIntersecting) return;
+          io.disconnect();
+          createTimeline({ defaults: { ease: out } })
+            .add(bars, { scaleY: [0, 1], duration: 620, delay: stagger(55) })
+            .add(line, { draw: ["0 0", "0 1"], duration: 820, ease: "inOutQuad" }, "-=260")
+            .add(markers, { scale: [0, 1], opacity: [0, 1], duration: 260, delay: stagger(140) }, "-=380")
+            .add(rows, { opacity: [0, 1], translateY: [8, 0], duration: 280, delay: stagger(60) }, 200);
+        },
+        { threshold: 0.35 },
+      );
+      io.observe(root);
+    }
+  }
+</script>
+
+<style>
+  /* The night band: ink ground in light mode, a tone step in dark mode. */
+  .console-band {
+    --band-bg: var(--field);
+    --band-ink: var(--field-ink);
+    --band-muted: color-mix(in srgb, var(--field-ink) 74%, var(--field));
+    background: var(--band-bg);
+    color: var(--band-ink);
+  }
+  :global([data-theme="dark"]) .console-band {
+    --band-bg: var(--surface);
+    --band-ink: var(--ink);
+    --band-muted: var(--muted);
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .console-band {
+      --band-bg: var(--surface);
+      --band-ink: var(--ink);
+      --band-muted: var(--muted);
+    }
+  }
+  .console-band .band-head p, .console-note { color: var(--band-muted); }
+  .console-band ::selection { background: var(--band-ink); color: var(--band-bg); }
+  .console-band :global(:focus-visible) { outline-color: var(--band-ink); }
+  .console-note { margin-top: var(--space-m); font-size: var(--text-small); }
+
+  .console {
+    background: var(--bg);
+    color: var(--ink);
+    padding: var(--space-s);
+    display: grid;
+    gap: var(--space-s);
+    font-size: var(--text-small);
+  }
+  .console__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs) var(--space-m);
+    padding-bottom: var(--space-s);
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  }
+  .console__brand { display: inline-flex; align-items: center; gap: 0.5em; font-weight: var(--strong-weight); }
+  .console .console__brand :global(.mark) { width: 1.5rem; height: 1.5rem; }
+  .console__org { font-weight: var(--strong-weight); }
+  .console__muted, .console__period { color: var(--muted); font-weight: 400; }
+  .console__period { margin-left: auto; padding: 0.3em 0.7em; background: var(--surface); color: var(--ink); }
+
+  .console__kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; margin: 0; }
+  .kpi { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.35em; padding: var(--space-s); background: var(--surface); }
+  .kpi dt { color: var(--muted); }
+  .kpi dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--text-lead);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .console__body { display: grid; gap: var(--space-s); }
+  .chart { margin: 0; padding: var(--space-s); background: var(--surface); }
+  .chart__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2xs) var(--space-m); margin-bottom: var(--space-s); }
+  .chart__title { font-weight: var(--strong-weight); }
+  .chart__legend { display: inline-flex; gap: var(--space-s); color: var(--muted); }
+  .chart__key { display: inline-flex; align-items: center; gap: 0.45em; }
+  .chart__key--line::before { content: ""; width: 1.1rem; height: 2px; background: var(--ink); }
+  .chart__key--dot::before { content: ""; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--accent); }
+  .chart__plot { position: relative; }
+  .chart__svg { display: block; width: 100%; height: clamp(10rem, 18vw, 14rem); overflow: visible; }
+  .chart__grid { stroke: color-mix(in srgb, var(--ink) 10%, transparent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .chart__base { stroke: color-mix(in srgb, var(--ink) 35%, transparent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .chart__bar { fill: color-mix(in srgb, var(--ink) 52%, var(--surface)); transform-box: fill-box; transform-origin: 50% 100%; }
+  .chart__bar--incident { fill: var(--accent); }
+  .chart__normal { stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  /* Markers sit in HTML over the SVG so they stay round when the chart stretches. */
+  .chart__markers {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    pointer-events: none;
+  }
+  .chart__marker { position: relative; }
+  .chart__marker i {
+    position: absolute;
+    left: 50%;
+    top: var(--top);
+    width: 0.75rem;
+    height: 0.75rem;
+    margin: -1.35rem 0 0 -0.375rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--surface);
+  }
+  .chart__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: var(--space-2xs); color: var(--muted); text-align: center; }
+
+  .console__side { display: grid; gap: var(--space-s); align-content: start; }
+  .panel { padding: var(--space-s); background: var(--surface); }
+  .panel__h { font-family: var(--font-text); font-size: var(--text-small); font-weight: var(--strong-weight); letter-spacing: 0; margin-bottom: var(--space-2xs); }
+  .panel__list { display: grid; gap: 2px; margin: 0; }
+  .panel__list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-s);
+    min-height: 2.5rem;
+    padding: 0.35em var(--space-2xs);
+    background: var(--bg);
+  }
+  .chip { flex: none; padding: 0.15em 0.6em; background: var(--surface-2); font-weight: var(--strong-weight); white-space: nowrap; }
+  .chip--done { background: var(--accent); color: var(--accent-ink); }
+
+  @media (min-width: 48em) {
+    .console { padding: var(--space-m); gap: var(--space-m); }
+    .console__kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (min-width: 64em) {
+    .console__body { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  }
+</style>

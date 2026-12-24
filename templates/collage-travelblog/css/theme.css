@@ -1,0 +1,80 @@
+/*
+  theme.css: Far Margins colours, faces and paper.
+  Light is the writing desk by day; dark is the same desk under a lamp at night. The paper objects
+  (stamps, tickets, tags, the postcard) stay paper-coloured in both, as real paper would.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face { font-family: "DM Serif Display"; src: url("../engine/fonts/dm-serif-display-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Serif Display"; src: url("../engine/fonts/dm-serif-display-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("../engine/fonts/dm-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("../engine/fonts/dm-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("../engine/fonts/figtree-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
+:root {
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --display-weight: 400;
+  --heading-weight: 400;
+  --display-tracking: -0.015em;
+  --heading-tracking: -0.01em;
+  --display-leading: 0.94;
+
+  /* the desk */
+  --bg: #EFE7D8;
+  --surface: #E6DCC9;
+  --surface-2: #DACDB4;
+  --ink: #1F2A2E;
+  --muted: #5A5F5C;
+  --border: #9C8F78;
+  --accent: #1F2A2E;
+  --accent-ink: #F6F1E7;
+  --accent-text: #B5341F;
+  --focus: #B5341F;
+
+  /* paper objects keep these in both themes */
+  --paper: #F6F1E7;
+  --paper-ink: #1F2A2E;
+  --paper-muted: #5F625D;
+  --kraft: #C8A57B;
+  --kraft-deep: #A9845A;
+  --red: #D2412B;
+  --red-ink: #B5341F;   /* the red for text on paper: 4.9:1 on --paper */
+  --teal: #2E6E72;
+  --tape: rgba(236, 226, 196, 0.72);
+  --grain-opacity: 0.35;
+  --lift: 0 1px 1px rgba(31, 42, 46, .10), 0 10px 24px -10px rgba(31, 42, 46, .35);
+}
+
+[data-theme="dark"] {
+  --bg: #161B1D;
+  --surface: #1E2528;
+  --surface-2: #273034;
+  --ink: #EDE6D8;
+  --muted: #A9ADA6;
+  --border: #4F5A5C;
+  --accent: #EDE6D8;
+  --accent-ink: #161B1D;
+  --accent-text: #F08A6E;
+  --focus: #F08A6E;
+  --tape: rgba(222, 210, 178, 0.62);
+  --grain-opacity: 0.18;
+  --lift: 0 1px 1px rgba(0,0,0,.4), 0 14px 30px -12px rgba(0,0,0,.75);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161B1D;
+    --surface: #1E2528;
+    --surface-2: #273034;
+    --ink: #EDE6D8;
+    --muted: #A9ADA6;
+    --border: #4F5A5C;
+    --accent: #EDE6D8;
+    --accent-ink: #161B1D;
+    --accent-text: #F08A6E;
+    --focus: #F08A6E;
+    --tape: rgba(222, 210, 178, 0.62);
+    --grain-opacity: 0.18;
+    --lift: 0 1px 1px rgba(0,0,0,.4), 0 14px 30px -12px rgba(0,0,0,.75);
+  }
+}

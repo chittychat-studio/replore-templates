@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import NumbersBand from "../components/NumbersBand.astro";
+import FeaturedSpeakers from "../components/FeaturedSpeakers.astro";
+import AgendaTeaser from "../components/AgendaTeaser.astro";
+import TicketTiers from "../components/TicketTiers.astro";
+import VenueTeaser from "../components/VenueTeaser.astro";
+import SponsorWall from "../components/SponsorWall.astro";
+import Faq from "../components/Faq.astro";
+import Newsletter from "../components/Newsletter.astro";
+import { home, tickets } from "../data/event";
+import { prospectus } from "../data/sponsors";
+---
+<BaseLayout>
+  <Hero />
+  <NumbersBand />
+  <FeaturedSpeakers />
+  <AgendaTeaser />
+
+  <section class="section" aria-labelledby="tickets-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="tickets-title">{home.ticketsHeading}</h2>
+        <p>{tickets.group.text.split(". ")[0]}. <a href="/tickets/">Group rates and what is included</a></p>
+      </div>
+      <TicketTiers />
+    </div>
+  </section>
+
+  <VenueTeaser />
+
+  <section class="section" aria-labelledby="sponsors-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="sponsors-title">{home.sponsorsHeading}</h2>
+        <a class="text-link" href="/sponsors/">{prospectus.heading}</a>
+      </div>
+      <SponsorWall />
+    </div>
+  </section>
+
+  <Faq />
+  <Newsletter />
+</BaseLayout>

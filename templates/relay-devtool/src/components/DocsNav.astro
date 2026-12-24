@@ -1,0 +1,32 @@
+---
+/* DocsNav: the docs sidebar, grouped as in content.ts. On small screens it folds into a menu. */
+import { docs, docsGroups } from "../content";
+interface Props { current?: string }
+const { current } = Astro.props;
+---
+<aside class="docs-aside">
+  <nav class="docs-nav" aria-label="Documentation">
+    <details data-docs-nav open>
+      <summary>Documentation pages</summary>
+      <ul role="list"><li><a href="/docs/" aria-current={current === "" ? "page" : undefined}>Overview</a></li></ul>
+      {docsGroups.map((g) => (
+        <>
+          <h2>{g}</h2>
+          <ul role="list">
+            {docs.filter((d) => d.group === g).map((d) => (
+              <li><a href={`/docs/${d.slug}/`} aria-current={current === d.slug ? "page" : undefined}>{d.title}</a></li>
+            ))}
+          </ul>
+        </>
+      ))}
+    </details>
+  </nav>
+</aside>
+<script>
+  // Wide screens show the sidebar open; small screens start folded.
+  const nav = document.querySelector<HTMLDetailsElement>("[data-docs-nav]");
+  const wide = matchMedia("(min-width: 56em)");
+  const sync = () => { if (nav) nav.open = wide.matches; };
+  sync();
+  wide.addEventListener("change", sync);
+</script>

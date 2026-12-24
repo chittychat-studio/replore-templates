@@ -1,0 +1,472 @@
+---
+/*
+  Contact: the project form and the studios.
+  The form validates in the browser, then either POSTs JSON to `contact.form.endpoint`
+  (Formspree, Basin, your own function) or, with no endpoint, opens the visitor's email app with
+  everything filled in. Without script it still submits natively to the same place.
+  States: idle, field errors with a summary, sending, sent, network error with an email fallback.
+*/
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { contact, site, studios } from "../data/content";
+
+const f = contact.form;
+const action = f.endpoint || `mailto:${site.email}?subject=${encodeURIComponent(f.subject)}`;
+const config = JSON.stringify({
+  endpoint: f.endpoint,
+  email: site.email,
+  subject: f.subject,
+  errors: f.errors,
+  labels: { submit: f.labels.submit, sending: f.labels.sending },
+});
+---
+<Base title={contact.heading} description={contact.lead}>
+  <section class="contact section--tight" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-head contact__head">
+        <h1 id="contact-title" class="display" data-split="lines">{contact.heading}</h1>
+        <p class="lead">{contact.lead}</p>
+      </div>
+
+      <div class="contact__grid">
+        <div class="contact__form-col">
+          <form
+            class="form"
+            action={action}
+            method="post"
+            enctype={f.endpoint ? undefined : "text/plain"}
+            data-contact-form
+            data-config={config}
+          >
+            <div class="form__summary" role="alert" tabindex="-1" data-summary hidden>
+              <Icon name="alert" />
+              <div>
+                <p class="form__summary-title">{f.errors.summary}</p>
+                <ul role="list" data-summary-list></ul>
+              </div>
+            </div>
+
+            <div class="form__row form__row--2">
+              <div class="form__field">
+                <label class="field-label" for="cf-name">{f.labels.name}</label>
+                <input class="input" id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="cf-name-error" />
+                <p class="form__error" id="cf-name-error" data-error-for="name" hidden></p>
+              </div>
+              <div class="form__field">
+                <label class="field-label" for="cf-email">{f.labels.email}</label>
+                <input class="input" id="cf-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="cf-email-error" spellcheck="false" />
+                <p class="form__error" id="cf-email-error" data-error-for="email" hidden></p>
+              </div>
+            </div>
+
+            <div class="form__field">
+              <label class="field-label" for="cf-company">{f.labels.company}</label>
+              <span class="field-hint" id="cf-company-hint">{f.labels.companyHint}</span>
+              <input class="input" id="cf-company" name="company" type="text" autocomplete="organization" maxlength="160" aria-describedby="cf-company-hint" />
+            </div>
+
+            <fieldset class="form__field form__chips">
+              <legend class="field-label">{f.labels.types}</legend>
+              <div class="chips">
+                {f.types.map((t, i) => (
+                  <label class="chip">
+                    <input type="checkbox" name="types" value={t} id={`cf-type-${i}`} />
+                    <span>{t}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="form__row form__row--2">
+              <div class="form__field">
+                <label class="field-label" for="cf-budget">{f.labels.budget}</label>
+                <div class="select">
+                  <select class="input" id="cf-budget" name="budget">
+                    {f.budgets.map((b) => <option value={b}>{b}</option>)}
+                  </select>
+                  <svg class="icon select__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </div>
+              </div>
+              <div class="form__field">
+                <label class="field-label" for="cf-timeline">{f.labels.timeline}</label>
+                <div class="select">
+                  <select class="input" id="cf-timeline" name="timeline">
+                    {f.timelines.map((t) => <option value={t}>{t}</option>)}
+                  </select>
+                  <svg class="icon select__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="form__field">
+              <label class="field-label" for="cf-message">{f.labels.message}</label>
+              <span class="field-hint" id="cf-message-hint">{f.labels.messageHint}</span>
+              <textarea class="input" id="cf-message" name="message" rows="6" required minlength="20" maxlength="5000" aria-describedby="cf-message-hint cf-message-error"></textarea>
+              <p class="form__error" id="cf-message-error" data-error-for="message" hidden></p>
+            </div>
+
+            <!-- Spam trap: people never see or fill this; most bots do. -->
+            <div class="form__trap" aria-hidden="true">
+              <label for="cf-website">Website</label>
+              <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="form__actions">
+              <button class="button form__submit" type="submit" data-submit>
+                <span data-submit-label>{f.labels.submit}</span>
+              </button>
+            </div>
+
+            <div class="form__network" role="alert" data-network hidden>
+              <Icon name="alert" />
+              <div>
+                <p>{f.errors.network}</p>
+                <a class="arrow-link" data-network-mailto href={`mailto:${site.email}`}><span>{f.errors.networkAction}</span><Icon name="mail" /></a>
+              </div>
+            </div>
+          </form>
+
+          <div class="form-done" data-done tabindex="-1" hidden>
+            <Icon name="check" class="form-done__icon" />
+            <h2 class="form-done__title" data-done-title>{f.success.heading}</h2>
+            <p data-done-text>{f.success.text}</p>
+            <div class="form-done__actions">
+              <button class="button button--ghost" type="button" data-copy hidden>
+                <Icon name="copy" />
+                <span data-copy-label>{f.mailtoSuccess.copy}</span>
+              </button>
+              <button class="arrow-link form-done__again" type="button" data-again><span>{f.success.again}</span></button>
+            </div>
+            <template data-mailto-copy>
+              <span data-heading>{f.mailtoSuccess.heading}</span>
+              <span data-text>{f.mailtoSuccess.text}</span>
+              <span data-copied>{f.mailtoSuccess.copied}</span>
+            </template>
+          </div>
+        </div>
+
+        <aside class="contact__aside" aria-label="Studios and email">
+          <div class="contact__block">
+            <h2 class="contact__label">{contact.emailHeading}</h2>
+            <p><a class="contact__mail wrap-anywhere" href={`mailto:${site.email}`}>{site.email}</a></p>
+            <p class="muted">{contact.pressLabel}: <a href={`mailto:${contact.pressEmail}`}>{contact.pressEmail}</a></p>
+          </div>
+          <div class="contact__block">
+            <h2 class="contact__label">{contact.studiosHeading}</h2>
+            {studios.map((s) => (
+              <address class="studio">
+                <strong class="studio__city">{s.city}</strong>
+                <span>{s.street}</span>
+                <span>{s.postcode}, {s.country}</span>
+                <a href={`tel:${s.phone.replace(/[^+\d]/g, "")}`}>{s.phone}</a>
+                <span class="muted">{s.hours}</span>
+              </address>
+            ))}
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact { padding-bottom: var(--space-3xl); }
+  .contact__grid { display: grid; gap: var(--space-2xl) var(--grid-gap); }
+  @media (min-width: 56em) {
+    .contact__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+    .contact__form-col { grid-column: 1 / span 7; }
+    .contact__aside { grid-column: 9 / span 4; position: sticky; top: calc(var(--header-h) + var(--space-l)); }
+  }
+
+  .form { display: grid; gap: var(--space-l); }
+  .form__row { display: grid; gap: var(--space-l) var(--grid-gap); }
+  @media (min-width: 40em) {
+    .form__row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .form__field { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .form__field .input { font-size: var(--text-body); }
+  textarea.input { resize: vertical; min-height: 9rem; }
+
+  .form__error {
+    display: flex;
+    gap: 0.4em;
+    margin-top: var(--space-3xs);
+    color: var(--danger);
+    font-size: var(--text-small);
+    font-weight: var(--strong-weight);
+  }
+
+  .form__summary, .form__network {
+    display: flex;
+    gap: var(--space-s);
+    padding: var(--space-m);
+    background: var(--surface);
+  }
+  .form__summary :global(.icon), .form__network :global(.icon) { color: var(--danger); margin-top: 0.15em; }
+  .form__network :global(.arrow-link .icon) { color: inherit; }
+  .form__summary-title { font-weight: var(--strong-weight); color: var(--danger); }
+  .form__summary ul { margin-top: var(--space-3xs); display: grid; gap: 0.15em; }
+  .form__summary a { color: var(--ink); }
+  .form__summary:focus-visible { outline-offset: 4px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin-top: var(--space-2xs); }
+  .chip { position: relative; display: inline-flex; cursor: pointer; }
+  .chip input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5em 1em;
+    background: var(--surface);
+    font-weight: var(--strong-weight);
+    transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out);
+  }
+  .chip input:checked + span { background: var(--ink); color: var(--bg); }
+  .chip input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) {
+    .chip:hover input:not(:checked) + span { background: var(--surface-2); }
+  }
+
+  .select { position: relative; }
+  .select .icon.select__icon {
+    position: absolute;
+    right: 0.85rem;
+    top: 50%;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+
+  .form__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+  .form__actions { display: flex; align-items: center; gap: var(--space-m); }
+  .form__submit[aria-busy="true"] { cursor: progress; }
+  /* Busy: the label breathes (a loop, opacity only) while the message sends. */
+  .form__submit[aria-busy="true"] [data-submit-label] { animation: busy 700ms var(--ease-out) infinite alternate; }
+  @keyframes busy {
+    from { opacity: 1; }
+    to { opacity: 0.55; }
+  }
+
+  .form-done {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-s);
+    padding: var(--space-xl);
+    background: var(--surface);
+  }
+  .form-done:focus-visible { outline-offset: 4px; }
+  .form-done :global(.form-done__icon) { width: 2.5rem; height: 2.5rem; color: var(--accent-text); }
+  .form-done__title { font-size: var(--text-heading); }
+  .form-done__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-m); margin-top: var(--space-2xs); }
+  .form-done__again { background: none; border: 0; padding: 0; color: var(--ink); }
+
+  .contact__aside { display: grid; gap: var(--space-xl); }
+  .contact__block { display: grid; gap: var(--space-xs); }
+  .contact__label { font-size: var(--text-lead); font-family: var(--font-text); font-stretch: normal; text-transform: none; font-weight: 700; letter-spacing: -0.01em; }
+  .contact__mail { font-size: var(--text-lead); font-weight: var(--strong-weight); color: var(--accent-text); }
+  .studio { display: grid; font-style: normal; gap: 0.1em; }
+  .studio + .studio { margin-top: var(--space-m); }
+  .studio__city { font-size: var(--text-body); }
+  .studio a { justify-self: start; }
+</style>
+
+<script>
+  type Config = {
+    endpoint: string;
+    email: string;
+    subject: string;
+    errors: Record<string, string>;
+    labels: { submit: string; sending: string };
+  };
+
+  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+  const done = document.querySelector<HTMLElement>("[data-done]");
+
+  if (form && done) {
+    const config = JSON.parse(form.dataset.config || "{}") as Config;
+    const summary = form.querySelector<HTMLElement>("[data-summary]")!;
+    const summaryList = form.querySelector<HTMLElement>("[data-summary-list]")!;
+    const network = form.querySelector<HTMLElement>("[data-network]")!;
+    const networkMailto = form.querySelector<HTMLAnchorElement>("[data-network-mailto]")!;
+    const submit = form.querySelector<HTMLButtonElement>("[data-submit]")!;
+    const submitLabel = form.querySelector<HTMLElement>("[data-submit-label]")!;
+    const copyButton = done.querySelector<HTMLButtonElement>("[data-copy]")!;
+    const copyLabel = done.querySelector<HTMLElement>("[data-copy-label]")!;
+    const again = done.querySelector<HTMLButtonElement>("[data-again]")!;
+    const mailtoCopy = done.querySelector<HTMLTemplateElement>("[data-mailto-copy]")!;
+    const doneTitle = done.querySelector<HTMLElement>("[data-done-title]")!;
+    const doneText = done.querySelector<HTMLElement>("[data-done-text]")!;
+    const originalDone = { title: doneTitle.textContent || "", text: doneText.textContent || "" };
+
+    // The script validates and reports; the browser's own bubbles are turned off.
+    form.noValidate = true;
+
+    const fields = {
+      name: form.elements.namedItem("name") as HTMLInputElement,
+      email: form.elements.namedItem("email") as HTMLInputElement,
+      message: form.elements.namedItem("message") as HTMLTextAreaElement,
+    };
+    type FieldName = keyof typeof fields;
+    const touched = new Set<FieldName>();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    const check = (name: FieldName): string => {
+      const value = fields[name].value.trim();
+      if (name === "name") return value.length > 0 ? "" : config.errors.name || "";
+      if (name === "email") return emailPattern.test(value) ? "" : config.errors.email || "";
+      return value.length >= 20 ? "" : config.errors.message || "";
+    };
+
+    const show = (name: FieldName, message: string) => {
+      const field = fields[name];
+      const error = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`)!;
+      field.setAttribute("aria-invalid", message ? "true" : "false");
+      error.textContent = message;
+      error.hidden = !message;
+    };
+
+    // After a field has been left once, it re-checks as you type, so errors clear the moment they are fixed.
+    (Object.keys(fields) as FieldName[]).forEach((name) => {
+      fields[name].addEventListener("blur", () => {
+        if (fields[name].value.trim() === "" && !touched.has(name)) return;
+        touched.add(name);
+        show(name, check(name));
+      });
+      fields[name].addEventListener("input", () => {
+        if (touched.has(name)) show(name, check(name));
+      });
+    });
+
+    const payload = () => {
+      const data = new FormData(form);
+      return {
+        name: String(data.get("name") || "").trim(),
+        email: String(data.get("email") || "").trim(),
+        company: String(data.get("company") || "").trim(),
+        types: data.getAll("types").map(String),
+        budget: String(data.get("budget") || ""),
+        timeline: String(data.get("timeline") || ""),
+        message: String(data.get("message") || "").trim(),
+        website: String(data.get("website") || ""),
+      };
+    };
+
+    const mailtoHref = (p: ReturnType<typeof payload>) => {
+      const body = [
+        `Name: ${p.name}`,
+        `Email: ${p.email}`,
+        p.company ? `Company: ${p.company}` : "",
+        p.types.length ? `Needs: ${p.types.join(", ")}` : "",
+        `Budget: ${p.budget}`,
+        `Timeline: ${p.timeline}`,
+        "",
+        p.message,
+      ].filter((line, i, all) => line !== "" || all[i - 1] !== "").join("\n");
+      return `mailto:${config.email}?subject=${encodeURIComponent(`${config.subject}: ${p.name}`)}&body=${encodeURIComponent(body)}`;
+    };
+
+    const setSending = (on: boolean) => {
+      submit.disabled = on;
+      submit.setAttribute("aria-busy", String(on));
+      submitLabel.textContent = on ? config.labels.sending : config.labels.submit;
+    };
+
+    const finish = (mode: "sent" | "mailto") => {
+      if (mode === "mailto") {
+        const t = mailtoCopy.content;
+        doneTitle.textContent = t.querySelector("[data-heading]")?.textContent || "";
+        doneText.textContent = t.querySelector("[data-text]")?.textContent || "";
+        copyButton.hidden = !navigator.clipboard;
+      } else {
+        doneTitle.textContent = originalDone.title;
+        doneText.textContent = originalDone.text;
+        copyButton.hidden = true;
+      }
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      network.hidden = true;
+
+      const names = Object.keys(fields) as FieldName[];
+      const problems = names.map((n) => ({ name: n, message: check(n) })).filter((p) => p.message);
+      names.forEach((n) => { touched.add(n); show(n, check(n)); });
+
+      if (problems.length) {
+        summaryList.replaceChildren(...problems.map((p) => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = `#${fields[p.name].id}`;
+          a.textContent = p.message;
+          a.addEventListener("click", (e) => { e.preventDefault(); fields[p.name].focus(); });
+          li.append(a);
+          return li;
+        }));
+        summary.hidden = false;
+        summary.focus();
+        return;
+      }
+      summary.hidden = true;
+
+      const data = payload();
+      // A filled spam trap gets a quiet "sent" and nothing else.
+      if (data.website) { finish("sent"); return; }
+
+      if (!config.endpoint) {
+        window.location.href = mailtoHref(data);
+        finish("mailto");
+        return;
+      }
+
+      setSending(true);
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 15000);
+      try {
+        const response = await fetch(config.endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ ...data, _subject: `${config.subject}: ${data.name}` }),
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error(`Form service answered ${response.status}`);
+        form.reset();
+        finish("sent");
+      } catch {
+        networkMailto.href = mailtoHref(data);
+        network.hidden = false;
+        network.scrollIntoView({ block: "nearest" });
+      } finally {
+        window.clearTimeout(timer);
+        setSending(false);
+      }
+    });
+
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(config.email);
+        copyLabel.textContent = mailtoCopy.content.querySelector("[data-copied]")?.textContent || "Copied";
+      } catch {
+        /* Clipboard blocked: the address is still on the page to copy by hand. */
+      }
+    });
+
+    again.addEventListener("click", () => {
+      done.hidden = true;
+      form.hidden = false;
+      touched.clear();
+      (Object.keys(fields) as FieldName[]).forEach((n) => show(n, ""));
+      fields.name.focus();
+    });
+  }
+</script>

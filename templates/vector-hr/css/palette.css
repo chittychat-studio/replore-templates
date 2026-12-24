@@ -1,0 +1,90 @@
+/*
+  Palette: teamhouse (template-local). Day: warm paper, warm ink outlines, cobalt as the one action colour,
+  marigold, blush and mint as flat fills for the drawings. Night: the same house after dark, rooms still lit,
+  on a deep ink ground.
+  Contrast: paper on cobalt 6.2:1; ink on marigold 9.9:1; ink on paper 16.4:1; night text on night ground 14.8:1.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="teamhouse"] {
+  color-scheme: light;
+  --bg: #FBF8F2;
+  --surface: #FFFFFF;
+  --surface-2: #F1ECE2;
+  --band: #E4F3EC;
+  --ink: #1E1B18;
+  --muted: #57514A;
+  --line: #1E1B18;
+  --accent: #3156D3;
+  --accent-ink: #FFFFFF;
+  --accent-text: #2747B5;
+  --border: #1E1B18;
+  --focus: #3156D3;
+  --rule: rgba(30,27,24,.16);
+  --cobalt: #3156D3;
+  --marigold: #F2B135;
+  --blush: #F5B9A5;
+  --mint: #A9DCC6;
+  --sky: #CFE3F7;
+  --wall: #FFFDF8;
+  --wall-up: #FCE6DC;
+  --wall-kitchen: #E2F2EA;
+  --wall-down: #FFF3DA;
+  --ground: #A9DCC6;
+  --night-sky: transparent;
+  --sun: #F2B135;
+  --shadow: #1E1B18;
+  --ink-band: #1E1B18;
+  --ink-band-text: #FBF8F2;
+}
+[data-palette="teamhouse"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17161A;
+  --surface: #222027;
+  --surface-2: #2C2A32;
+  --band: #1D2321;
+  --ink: #F4EFE6;
+  --muted: #BDB5A9;
+  --line: #0E0D10;
+  --accent: #6F8CF5;
+  --accent-ink: #0E0D10;
+  --accent-text: #9DB1FA;
+  --border: #F4EFE6;
+  --focus: #9DB1FA;
+  --rule: rgba(244,239,230,.18);
+  --wall: #FFF8EA;
+  --wall-up: #F9DCCF;
+  --wall-kitchen: #D7EEE3;
+  --wall-down: #FFEFC9;
+  --ground: #2F5A4C;
+  --sun: #F4EFE6;
+  --shadow: #000000;
+  --ink-band: #0E0D10;
+  --ink-band-text: #F4EFE6;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="teamhouse"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #17161A;
+    --surface: #222027;
+    --surface-2: #2C2A32;
+    --band: #1D2321;
+    --ink: #F4EFE6;
+    --muted: #BDB5A9;
+    --line: #0E0D10;
+    --accent: #6F8CF5;
+    --accent-ink: #0E0D10;
+    --accent-text: #9DB1FA;
+    --border: #F4EFE6;
+    --focus: #9DB1FA;
+    --rule: rgba(244,239,230,.18);
+    --wall: #FFF8EA;
+    --wall-up: #F9DCCF;
+    --wall-kitchen: #D7EEE3;
+    --wall-down: #FFEFC9;
+    --ground: #2F5A4C;
+    --sun: #F4EFE6;
+    --shadow: #000000;
+    --ink-band: #0E0D10;
+    --ink-band-text: #F4EFE6;
+  }
+}

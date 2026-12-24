@@ -1,0 +1,22 @@
+{
+  "slug": "y2k-accessories",
+  "title": "Signal Candy",
+  "category": "Phone accessory shop",
+  "style": "Y2K",
+  "family": "Nostalgic",
+  "tags": [
+    "shop",
+    "ecommerce",
+    "product builder",
+    "y2k",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), Motion 14.6.0, anime.js 4.5.0",
+  "pages": [
+    "Home",
+    "Shop",
+    "404"
+  ],
+  "signature": "Strap studio: thread beads onto a charm strap that swings from the phone's lug, harder as it gets heavier, while the jelly case changes colour"
+}

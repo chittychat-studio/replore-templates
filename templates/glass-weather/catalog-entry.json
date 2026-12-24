@@ -1,0 +1,22 @@
+{
+  "slug": "glass-weather",
+  "title": "Fairweather",
+  "category": "Weather app / mobile app landing",
+  "style": "Glassmorphism",
+  "family": "Tech and future",
+  "tags": [
+    "app",
+    "weather",
+    "glass",
+    "data",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0, canvas 2D (no build step)",
+  "pages": [
+    "Home",
+    "Cities",
+    "404"
+  ],
+  "signature": "Rain on the window: the hero is seen through a wet pane (canvas beads and running drops); Play the next hour time-lapses the minute forecast so the rain thins and stops at 15:40"
+}

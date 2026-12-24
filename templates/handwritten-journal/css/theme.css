@@ -1,0 +1,62 @@
+/*
+  theme.css: Linewise's inks and type on top of the engine tokens.
+  Day (light): dot-grid notebook paper, blue-black fountain-pen ink, a peach highlighter, pencil grey, teal links.
+  Night (dark): writing in bed by a reading lamp: ink-blue paper, cream ink, the same peach.
+*/
+@font-face { font-family: "Nanum Brush Script"; src: url("../fonts/nanum-brush-script-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nanum Pen Script"; src: url("../fonts/nanum-pen-script-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("../fonts/instrument-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("../fonts/instrument-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
+:root {
+  --font-display: "Nanum Brush Script", "Segoe Script", cursive;
+  --font-hand: "Nanum Pen Script", "Segoe Print", cursive;
+  --font-text: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 400;
+  --heading-weight: 400;
+  --display-tracking: 0;
+  --heading-tracking: 0;
+  --display-leading: 0.9;
+  --text-weight: 400;
+  --strong-weight: 600;
+  --text-body: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --text-display: clamp(4.2rem, 1.6rem + 8vw, 9.4rem);
+  --text-heading: clamp(3rem, 1.8rem + 3.8vw, 5.4rem);
+
+  --peach: #FFB38A;
+  --bg: #F4EFE4;
+  --dot: rgba(30, 36, 48, 0.16);
+  --page: #FBF8F1;
+  --surface: #ECE5D6;
+  --ink: #1E2430;
+  --muted: #5C6270;
+  --pencil: #7D838D;
+  --teal: #1F6F78;
+  --accent: #1E2430;
+  --accent-ink: #FBF8F1;
+  --accent-text: #1F6F78;
+  --focus: #1F6F78;
+  --rule: rgba(30, 36, 48, 0.22);
+  --line-blue: rgba(31, 111, 120, 0.22);
+  --tape: rgba(127, 183, 168, 0.55);
+  --tape2: rgba(255, 179, 138, 0.6);
+}
+
+[data-theme="dark"] {
+  --bg: #161B26;
+  --dot: rgba(240, 232, 214, 0.12);
+  --page: #1E2533;
+  --surface: #1B2130;
+  --ink: #F0E8D6;
+  --muted: #B5B8C0;
+  --pencil: #9AA0AA;
+  --teal: #7FC4BE;
+  --accent: #F0E8D6;
+  --accent-ink: #161B26;
+  --accent-text: #8ED0C9;
+  --focus: #FFB38A;
+  --rule: rgba(240, 232, 214, 0.2);
+  --line-blue: rgba(127, 196, 190, 0.2);
+  --tape: rgba(127, 183, 168, 0.4);
+  --tape2: rgba(255, 179, 138, 0.45);
+}

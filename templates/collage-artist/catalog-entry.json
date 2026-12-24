@@ -1,0 +1,21 @@
+{
+  "slug": "collage-artist",
+  "title": "Paste-up",
+  "category": "Artist portfolio",
+  "style": "Collage Art",
+  "family": "Bold and expressive",
+  "tags": [
+    "portfolio",
+    "artist",
+    "collage",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Archive",
+    "404"
+  ],
+  "signature": "The paste-up: hero scraps are laid down one by one and settle at their own angles, then the tape presses on and the highlighter swipes under the key word"
+}

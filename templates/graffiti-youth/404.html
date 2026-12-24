@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page buffed, Open Wall</title>
+<meta name="description" content="This page does not exist. Back to Open Wall.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EDEBE6">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="assets/fonts/league-gothic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="js/content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="lost">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="logo" href="index.html"><span class="logo__sq" aria-hidden="true"></span>Open Wall</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#tonight">Tonight</a><a href="index.html#rooms">Rooms</a><a href="index.html#rota">Wall rota</a><a href="index.html#week">This week</a><a href="index.html#parents">Parents</a><a href="index.html#join">Join</a>
+    </nav>
+    <div class="bar__end">
+      <button class="toggle" type="button" data-theme-toggle aria-label="Lights on after six (dark theme)" aria-pressed="false"><span class="toggle__bulb" aria-hidden="true"></span><span class="toggle__txt">After 6</span></button>
+      <span class="tape-tag">Free, 11 to 18</span>
+      <a class="btn btn--green bar__cta" href="index.html#join">Drop in</a>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="wrap lost" aria-labelledby="lost-title">
+    <div class="lost__wall" aria-hidden="true"><p class="lost__no">404</p><span class="lost__buff" data-buff></span></div>
+    <div class="lost__body">
+      <p class="kicker">Page not found</p>
+      <h1 id="lost-title">This bit of wall got buffed</h1>
+      <p>The page you wanted has been painted over. The rest of the wall is still open.</p>
+      <a class="btn btn--tar" href="index.html">Back to Open Wall</a>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__mark" aria-hidden="true">Open Wall</p>
+    <div class="foot__grid">
+      <div><p class="foot__lbl">Hours</p><p>Monday to Friday, <span data-hours></span>. Closed bank holidays.</p></div>
+      <div><p class="foot__lbl">Find us</p><p data-address></p></div>
+      <div><p class="foot__lbl">Duty desk</p><p><a data-phone-link data-phone href="index.html#"></a><br><a data-email-link data-email href="index.html#"></a></p></div>
+      <nav class="foot__nav" aria-label="Footer"><a href="whats-on.html">What's on</a><a href="index.html#rota">Wall rota</a><a href="index.html#parents">Parents</a><a href="index.html#join">Join</a></nav>
+    </div>
+    <p class="small foot__note" data-footnote></p>
+  </div>
+</footer>
+</body>
+</html>

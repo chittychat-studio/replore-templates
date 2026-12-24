@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-palette="fern" data-type="fern">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Clay and Fern</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module">
+  import { animate } from "./vendor/anime/anime.esm.min.js";
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    animate(".lost .pebble-out", { translateX: [0, 26], rotate: [0, 18], duration: 2400, ease: "inOutSine", loop: true, alternate: true });
+  }
+</script>
+</head>
+<body data-page="404">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+<main id="main" tabindex="-1">
+  <section class="container lost">
+    <svg viewBox="0 0 340 200" role="img" aria-label="A row of cut-paper shapes with one pebble rolling away">
+      <path d="M10 190V120a60 60 0 0 1 120 0v70Z" fill="var(--terracotta)"/>
+      <path d="M150 190c-2-50 20-90 70-100-2 54-26 88-70 100Z" fill="var(--olive)"/>
+      <g class="pebble-out" style="transform-box: fill-box; transform-origin: center"><path d="M276 120c26-2 46 16 44 38-2 22-26 34-48 30-22-4-34-20-30-38 4-18 16-30 34-30Z" fill="var(--clay)"/></g>
+    </svg>
+    <p class="label">Error 404</p>
+    <h1 class="display" style="font-size: clamp(2.6rem, 1.4rem + 3.8vw, 5rem)">This page has wandered off</h1>
+    <p class="lead">It may have moved, or never existed. The studio is still here.</p>
+    <p><a class="button" href="index.html">Back to Clay and Fern</a></p>
+  </section>
+</main>
+<div class="weave" aria-hidden="true"></div>
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

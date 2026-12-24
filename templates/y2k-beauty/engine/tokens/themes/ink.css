@@ -1,0 +1,98 @@
+/*
+  Theme: ink
+  Mono editorial: paper white, true black ink, the accent is the ink itself. For writers, studios and anything that wants the words to lead.
+  Light and dark palettes as CSS custom properties. Flat colours only.
+  Contrast is checked by tokens/check_contrast.py (run: python tokens/check_contrast.py).
+
+  Use: <html data-palette="ink">            light, or dark when the OS asks for it
+       <html data-palette="ink" data-theme="dark">   always dark
+       <html data-palette="ink" data-theme="light">  always light
+  Any element can carry data-palette / data-theme to set a section in another palette.
+
+  Roles
+    --bg            the ground, most of the surface
+    --surface       one tone step from the ground: panels, inputs, tiles
+    --surface-2     a second step, for hover on a surface or a nested well
+    --ink           body text and the strongest marks
+    --muted         secondary text (AA on bg and surface)
+    --accent        the one accent, as a fill (buttons, the live thing)
+    --accent-ink    text on the accent fill
+    --accent-text   the accent when it is text on the ground (links)
+    --field         a whole-section colour field
+    --field-ink     text on the field
+    --border        input and control outlines (3:1 against the ground)
+    --focus         focus ring (3:1 against the ground)
+  Original work for the Cardzo template engine. MIT licence.
+*/
+
+/* light */
+[data-palette="ink"] {
+  color-scheme: light;
+  --bg: #F6F6F4;
+  --surface: #ECECE9;
+  --surface-2: #E1E1DD;
+  --ink: #111111;
+  --muted: #55554F;
+  --accent: #111111;
+  --accent-ink: #F6F6F4;
+  --accent-text: #111111;
+  --field: #111111;
+  --field-ink: #F6F6F4;
+  --border: #8A8A84;
+  --focus: #111111;
+}
+
+/* dark, set explicitly */
+[data-palette="ink"][data-theme="dark"],
+[data-theme="dark"] [data-palette="ink"] {
+  color-scheme: dark;
+  --bg: #0F0F0F;
+  --surface: #1A1A1A;
+  --surface-2: #252525;
+  --ink: #EDEDE9;
+  --muted: #A6A6A0;
+  --accent: #EDEDE9;
+  --accent-ink: #0F0F0F;
+  --accent-text: #EDEDE9;
+  --field: #EDEDE9;
+  --field-ink: #0F0F0F;
+  --border: #6B6B66;
+  --focus: #EDEDE9;
+}
+
+/* dark, from the OS, unless light is set explicitly */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="ink"],
+    :root:not([data-theme="light"]) [data-palette="ink"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0F0F0F;
+    --surface: #1A1A1A;
+    --surface-2: #252525;
+    --ink: #EDEDE9;
+    --muted: #A6A6A0;
+    --accent: #EDEDE9;
+    --accent-ink: #0F0F0F;
+    --accent-text: #EDEDE9;
+    --field: #EDEDE9;
+    --field-ink: #0F0F0F;
+    --border: #6B6B66;
+    --focus: #EDEDE9;
+  }
+}
+
+/* light, set explicitly inside a dark page */
+[data-palette="ink"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #F6F6F4;
+  --surface: #ECECE9;
+  --surface-2: #E1E1DD;
+  --ink: #111111;
+  --muted: #55554F;
+  --accent: #111111;
+  --accent-ink: #F6F6F4;
+  --accent-text: #111111;
+  --field: #111111;
+  --field-ink: #F6F6F4;
+  --border: #8A8A84;
+  --focus: #111111;
+}

@@ -1,0 +1,20 @@
+/*
+  Type pairing: tumble (template-local). Baloo 2, a fat rounded display face, for headlines and prices;
+  Nunito, a soft rounded sans, for text. Both SIL Open Font License 1.1 (fonts/LICENSE-*.txt).
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+@font-face { font-family: "Baloo 2"; src: url("../fonts/baloo-2-latin-wght-normal.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("../fonts/nunito-latin-wght-normal.woff2") format("woff2"); font-weight: 200 1000; font-style: normal; font-display: swap; }
+[data-type="tumble"] {
+  --font-display: "Baloo 2", ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Nunito", ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 800;
+  --display-tracking: -0.02em;
+  --display-leading: 0.92;
+  --heading-weight: 800;
+  --heading-tracking: -0.015em;
+  --text-weight: 500;
+  --strong-weight: 800;
+  --text-display: clamp(3rem, 1.2rem + 6vw, 6.75rem);
+  --text-heading: clamp(2.2rem, 1.4rem + 2.8vw, 4rem);
+}

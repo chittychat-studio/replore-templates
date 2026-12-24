@@ -1,0 +1,63 @@
+/* theme.css: Driftline fonts and colour roles. Night by default for a dark OS, day otherwise.
+   Original work for Cardzo. MIT licence. */
+@font-face { font-family: "Instrument Serif"; src: url("../assets/fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("../assets/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Mono"; src: url("../assets/fonts/atkinson-hyperlegible-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Albert Sans"; src: url("../assets/fonts/albert-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-text: "Albert Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --display-weight: 400;
+  --heading-weight: 400;
+  --display-tracking: -0.01em;
+  --heading-tracking: -0.005em;
+  --radius-glass: 28px;
+  --radius-pill: 999px;
+
+  /* night */
+  --bg: #0C0F12;
+  --surface: rgba(255, 255, 255, .09);
+  --surface-2: rgba(255, 255, 255, .14);
+  --ink: #F4F2EE;
+  --muted: rgba(244, 242, 238, .72);
+  --line: rgba(255, 255, 255, .16);
+  --edge: rgba(255, 255, 255, .34);
+  --accent: #F4F2EE;
+  --accent-ink: #0C0F12;
+  --accent-text: #F4F2EE;
+  --glass-shadow: 0 30px 80px -30px rgba(0, 0, 0, .65);
+  --field-opacity: .9;
+  --field-veil: rgba(12, 15, 18, .28);
+  --solid: rgba(22, 26, 30, .86);
+  --focus: #F4F2EE;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #EEF0EE;
+  --surface: rgba(255, 255, 255, .5);
+  --surface-2: rgba(255, 255, 255, .7);
+  --ink: #15181B;
+  --muted: rgba(21, 24, 27, .7);
+  --line: rgba(21, 24, 27, .12);
+  --edge: rgba(255, 255, 255, .95);
+  --accent: #15181B;
+  --accent-ink: #F7F6F2;
+  --accent-text: #15181B;
+  --glass-shadow: 0 30px 70px -34px rgba(40, 30, 20, .35);
+  --field-opacity: .55;
+  --field-veil: rgba(238, 240, 238, .3);
+  --solid: rgba(246, 246, 242, .92);
+  --focus: #15181B;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #EEF0EE; --surface: rgba(255, 255, 255, .5); --surface-2: rgba(255, 255, 255, .7); --ink: #15181B;
+    --muted: rgba(21, 24, 27, .7); --line: rgba(21, 24, 27, .12); --edge: rgba(255, 255, 255, .95); --accent: #15181B;
+    --accent-ink: #F7F6F2; --accent-text: #15181B; --glass-shadow: 0 30px 70px -34px rgba(40, 30, 20, .35);
+    --field-opacity: .55; --field-veil: rgba(238, 240, 238, .3); --solid: rgba(246, 246, 242, .92); --focus: #15181B;
+    color-scheme: light;
+  }
+}

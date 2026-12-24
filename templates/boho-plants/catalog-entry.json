@@ -1,0 +1,24 @@
+{
+  "slug": "boho-plants",
+  "title": "Fern and Clay",
+  "category": "Plant shop",
+  "style": "Bohemian",
+  "family": "Crafted and organic",
+  "tags": [
+    "shop",
+    "ecommerce",
+    "plants",
+    "basket",
+    "filters",
+    "earthy",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Shop",
+    "404"
+  ],
+  "signature": "A drawn room with a sunny window: drag a little potted plant away from the window and the light zones change, the sunbeams that swung in on scroll fall short of it, and the shelf below swaps to plants that will be happy there; up top, three plants drop onto an arched shelf and their string price tags swing"
+}

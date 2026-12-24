@@ -1,0 +1,23 @@
+{
+  "slug": "futuristic-space",
+  "title": "Perigee",
+  "category": "Space startup",
+  "style": "Futuristic",
+  "family": "Tech and future",
+  "tags": [
+    "space",
+    "satellite",
+    "booking",
+    "three.js",
+    "calculator",
+    "dark",
+    "light"
+  ],
+  "stack": "HTML, CSS, ES modules, three.js 0.186.1, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Manifest",
+    "404"
+  ],
+  "signature": "Pick an orbit: a dotted three.js Earth whose gold orbit eases to the altitude and tilt you choose while the satellite laps at its true relative speed, with real period, speed, laps a day and sun-synchronous tilt, and the ground track redrawn over the night map"
+}

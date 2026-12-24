@@ -1,0 +1,23 @@
+{
+  "slug": "glass-booking",
+  "title": "Saddleback",
+  "category": "Booking app landing (huts, stays, multi-night trips)",
+  "style": "Glassmorphism",
+  "family": "Tech and future",
+  "tags": [
+    "booking",
+    "travel",
+    "outdoors",
+    "reservation",
+    "landing",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Stages and request",
+    "404"
+  ],
+  "signature": "A pinned elevation profile of a five-night hut traverse: scroll and a walker follows the trail, the walked path lights in apricot and a frosted hut card switches as each hut is reached; then pick nights and bunks on a working dorm plan with a running total and waitlist"
+}

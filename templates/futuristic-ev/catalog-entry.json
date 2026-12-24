@@ -1,0 +1,22 @@
+{
+  "slug": "futuristic-ev",
+  "title": "Arc",
+  "category": "Electric car / mobility",
+  "style": "Futuristic",
+  "family": "Tech and future",
+  "tags": [
+    "automotive",
+    "ev",
+    "configurator",
+    "three.js",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, three.js 0.186.1, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Configure",
+    "404"
+  ],
+  "signature": "A code-built coupe on a studio turntable in front of a giant extended wordmark: it rises into place as its light bars sweep on, turns slowly, leans to the pointer and repaints live from the swatches"
+}

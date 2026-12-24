@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linewise: one line a day</title>
+<meta name="description" content="Linewise is a journal that asks for one handwritten line a day: a gentle prompt, a mood, one photo, and a year of lines you can search. Private by default. Sample site built with the Linewise template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4EFE4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161B26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();</script>
+<link rel="preload" href="fonts/nanum-brush-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nanum-pen-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="inky"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead" id="masthead">
+  <div class="masthead__inner shell">
+    <a class="wordmark" href="index.html">Linewise</a>
+    <nav class="nav" aria-label="Main">
+      <ul role="list">
+        <li><a href="index.html#try">Try it</a></li>
+        <li><a href="index.html#year">A year of lines</a></li>
+        <li><a href="index.html#inside">Inside</a></li>
+        <li><a href="prompts.html">Prompts</a></li>
+        <li><a href="index.html#pricing">Pricing</a></li>
+      </ul>
+    </nav>
+    <div class="masthead__tools">
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="Switch between day and night">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-sun" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM12 1v3M12 20v3M1 12h3M20 12h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="i-moon" d="M12 3c-1 4 0 9 6 11-1 4-5 7-9 6.5A9 9 0 0 1 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+      <a class="btn btn--small masthead__cta" href="index.html#join">Get early access</a>
+      <button class="iconbtn menu-btn" type="button" data-menu aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero: the headline beside a phone where today's line is being written. -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__grid shell">
+      <div class="hero__copy">
+        <p class="kicker" data-rise><span>a journal for people who stopped journaling</span></p>
+        <h1 class="hero__title" id="hero-title" data-rise><span class="swiped"><span data-swipe></span><span class="swiped__w">One line</span></span> a day.</h1>
+        <p class="hero__lead" data-rise>You bought the notebook. You filled three pages. Linewise asks for one sentence before you sleep, and keeps them all.</p>
+        <form class="join" data-join data-rise novalidate>
+          <label class="visually-hidden" for="join-email">Email address</label>
+          <input id="join-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <button class="btn" type="submit">Get early access</button>
+          <p class="join__msg" data-join-msg role="status"></p>
+        </form>
+        <p class="pencil hero__note" data-rise><span data-arrow="r"></span> free for the first year</p>
+      </div>
+      <div class="phone-wrap" data-rise>
+        <div class="phone" aria-label="The Linewise app showing today's page" role="img">
+          <span class="ribbon" aria-hidden="true"></span>
+          <div class="phone__bar"><span data-clock>22:41</span><span>Linewise</span></div>
+          <div class="phone__page">
+            <p class="phone__date" data-today>Saturday, 17 October</p>
+            <p class="phone__prompt">What was the weather doing?</p>
+            <div class="writing" data-writing>
+              <p class="writing__text" data-hero-line></p>
+              <span class="writing__cover" aria-hidden="true"></span>
+              <span class="writing__nib" aria-hidden="true" data-nib></span>
+            </div>
+            <div class="phone__mood"><span data-hero-mood></span><span>calm</span></div>
+            <div class="phone__lines" aria-hidden="true"></div>
+          </div>
+          <div class="phone__tabs" aria-hidden="true"><span class="is-on">Today</span><span>Year</span><span>Search</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Try it: the visitor's words are written into the notebook. -->
+  <section class="try" id="try" aria-labelledby="try-title">
+    <div class="shell">
+      <header class="head" data-reveal>
+        <h2 id="try-title">Try it right now.</h2>
+        <p class="pencil">one line. no pressure to be good.</p>
+      </header>
+      <div class="try__grid">
+        <form class="tryform" data-try data-reveal>
+          <label for="try-line" class="tryform__k">Write today's line</label>
+          <textarea id="try-line" name="line" rows="2" maxlength="90" placeholder="the bus was late, so I noticed the trees"></textarea>
+          <div class="tryform__foot"><span data-count>0 of 90</span><button class="btn" type="submit">Write it in</button></div>
+          <p class="pencil tryform__hint">nothing is sent anywhere: it stays in this page</p>
+        </form>
+        <div class="book" data-reveal>
+          <span class="tape tape--a" aria-hidden="true"></span>
+          <div class="book__page book__page--l">
+            <p class="book__date" data-yesterday>Friday, 16 October</p>
+            <p class="book__line">finished the library book on the bus, missed my stop on purpose</p>
+            <p class="book__foot">page 112</p>
+          </div>
+          <div class="book__page book__page--r">
+            <p class="book__date book__date--today" data-today>Saturday, 17 October</p>
+            <div class="writing writing--book" data-book-writing>
+              <p class="writing__text book__line" data-book-line>your line will be written here</p>
+              <span class="writing__cover" aria-hidden="true"></span>
+              <span class="writing__nib" aria-hidden="true"></span>
+            </div>
+            <p class="book__foot">page 113</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A year of lines: the dot grid fills in as you scroll. -->
+  <section class="year" id="year" aria-labelledby="year-title">
+    <div class="shell">
+      <header class="head" data-reveal>
+        <h2 id="year-title"><span class="swiped"><span data-swipe></span><span class="swiped__w">A year</span></span> of lines.</h2>
+        <p class="pencil">one dot for every evening. three of them, opened:</p>
+      </header>
+      <div class="year__grid">
+        <figure class="dots" data-reveal>
+          <div class="dots__head"><span>a sample year, 365 evenings</span><span data-year-count>0 written</span></div>
+          <div class="dots__grid" data-dots role="img" aria-label="A grid of 365 dots, one per day of a sample year, coloured by mood"></div>
+          <figcaption class="dots__legend" data-legend></figcaption>
+        </figure>
+        <ol class="opened" data-opened role="list"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's inside: one app screen with annotations round it. -->
+  <section class="inside" id="inside" aria-labelledby="inside-title">
+    <div class="shell">
+      <header class="head head--centre" data-reveal>
+        <h2 id="inside-title">What's inside.</h2>
+        <p class="pencil">five things, and nothing else</p>
+      </header>
+      <div class="annotated" data-annotated>
+        <ul class="notes notes--l" role="list" data-notes-l></ul>
+        <div class="screen" data-reveal aria-label="The Linewise app's day view" role="img">
+          <span class="tape tape--b" aria-hidden="true"></span><span class="tape tape--c" aria-hidden="true"></span>
+          <div class="screen__prompt"><span class="screen__k">prompt</span> What made you take a slow breath today?</div>
+          <div class="screen__row">
+            <div class="screen__entry">
+              <p class="screen__date">Wednesday, 21 October</p>
+              <p class="screen__line">stood under the awning with a coffee while the lorry unloaded crates of clementines</p>
+            </div>
+            <div class="screen__photo" aria-hidden="true"><svg viewBox="0 0 120 90"><path class="pen" pathLength="1" d="M8 70L40 40l22 20 18-14 32 24"/><circle class="pen" pathLength="1" cx="88" cy="24" r="9"/></svg></div>
+          </div>
+          <div class="screen__foot"><span class="screen__moods" data-screen-moods></span><span class="screen__search">search your years</span><span class="screen__lock">locked</span></div>
+        </div>
+        <ul class="notes notes--r" role="list" data-notes-r></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prompts: the card shuffle. -->
+  <section class="prompts" id="prompts" aria-labelledby="prompts-title">
+    <div class="shell prompts__grid">
+      <header class="head" data-reveal>
+        <h2 id="prompts-title">When the page feels too quiet.</h2>
+        <p>Linewise offers one small question when you open it. Skip it, swap it, or turn prompts off.</p>
+        <p class="pencil"><a class="link" href="prompts.html">all forty prompts</a></p>
+      </header>
+      <div class="deckwrap" data-reveal>
+        <div class="deck" data-deck aria-roledescription="carousel" aria-label="Sample prompts" aria-live="polite"></div>
+        <div class="deck__controls">
+          <button class="btn btn--line btn--small" type="button" data-prev>Previous</button>
+          <button class="btn btn--line btn--small" type="button" data-pause aria-pressed="false">Pause</button>
+          <button class="btn btn--small" type="button" data-next>Next prompt</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Private by default. -->
+  <section class="private" aria-labelledby="private-title">
+    <div class="shell private__grid">
+      <div class="private__lock" data-lock aria-hidden="true"></div>
+      <div>
+        <h2 id="private-title" data-reveal>Private by default.</h2>
+        <p class="private__lead" data-reveal>A diary is a locked drawer, not a feed.</p>
+        <ul class="privlist" role="list" data-private></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing. -->
+  <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="shell">
+      <header class="head head--centre" data-reveal>
+        <h2 id="pricing-title">Simple pricing.</h2>
+        <div class="billing" role="radiogroup" aria-label="Billing">
+          <label><input type="radio" name="billing" value="monthly"><span>monthly</span></label>
+          <label><input type="radio" name="billing" value="yearly" checked><span>yearly</span></label>
+          <span class="pencil billing__save" data-save></span>
+        </div>
+      </header>
+      <div class="plans" data-plans></div>
+      <p class="caption">Sample prices. Keeper is free for the first year for everyone on the early access list.</p>
+    </div>
+  </section>
+
+  <!-- Final call. -->
+  <section class="final" id="join" aria-labelledby="final-title">
+    <div class="shell final__inner">
+      <h2 id="final-title" class="final__title" data-final>See you tomorrow.</h2>
+      <p data-reveal>Start tonight with one sentence. Your future self is already reading.</p>
+      <form class="join join--centre" data-join data-reveal novalidate>
+        <label class="visually-hidden" for="join-email-2">Email address</label>
+        <input id="join-email-2" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <button class="btn" type="submit">Get early access</button>
+        <p class="join__msg" data-join-msg role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer__inner">
+    <p class="footer__mark">Linewise</p>
+    <ul class="footer__links" role="list">
+      <li><a href="prompts.html">Prompts</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="mailto:hello@linewise.example">hello@linewise.example</a></li>
+    </ul>
+    <p class="footer__small">Linewise is an invented sample app; every entry, prompt and price is sample content. Doodles drawn in code.</p>
+  </div>
+</footer>
+<p class="toast" data-toast role="status" aria-live="polite"></p>
+</body>
+</html>

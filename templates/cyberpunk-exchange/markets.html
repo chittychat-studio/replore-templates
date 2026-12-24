@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All markets | Gridnine (sample site)</title>
+<meta name="description" content="Every market on Gridnine with sample prices: search, filter by list and sort by any column. Sample site built with the Gridnine template.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04070A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok")}</script>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/markets.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script type="module" src="js/markets.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__row">
+    <a class="logo" href="index.html" aria-label="Gridnine, home"><span class="logo__mark" aria-hidden="true"></span>GRIDNINE</a>
+    <p class="top__sys mono" aria-label="Exchange clock"><i class="dot"></i><span data-clock>00:00:00</span> UTC</p>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html#markets">Markets</a>
+      <a href="index.html#ticket">Trade</a>
+      <a href="index.html#cold">Security</a>
+      <a href="index.html#fees">Fees</a>
+      <a href="markets.html" aria-current="page">All markets</a>
+    </nav>
+    <a class="btn btn--go btn--small" href="index.html#join">Open account</a>
+    <button class="menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="wrap mkp">
+  <div class="mkp__head">
+    <p class="chip mono"><i class="dot"></i>SAMPLE PRICES, NOT LIVE DATA</p>
+    <h1 class="mkp__title">ALL MARKETS</h1>
+    <p class="mkp__lede">Sixteen sample pairs. Search, pick a list, or sort by any column; the board keeps moving while you look.</p>
+  </div>
+
+  <div class="frame">
+    <div class="mkp__bar">
+      <label class="mkp__search mono" for="search"><span aria-hidden="true">&gt;</span><span class="sr-only">Search markets</span>
+        <input id="search" type="search" placeholder="Search a pair or name, like SOL or Cosmos" autocomplete="off" data-q>
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <div class="tabs mono" role="tablist" aria-label="Lists" data-filter>
+        <button role="tab" aria-selected="true" data-f="all">All</button>
+        <button role="tab" aria-selected="false" data-f="up">Up today</button>
+        <button role="tab" aria-selected="false" data-f="down">Down today</button>
+        <button role="tab" aria-selected="false" data-f="new">New</button>
+      </div>
+      <p class="mono mkp__count" aria-live="polite"><b data-count>16</b> PAIRS</p>
+    </div>
+    <div class="table-wrap">
+      <table class="mk mk--all">
+        <caption class="sr-only">All markets, sample prices. Column headers sort the table.</caption>
+        <thead class="mono"><tr>
+          <th scope="col" aria-sort="none"><button type="button" data-sort="sym">Pair</button></th>
+          <th scope="col" class="r" aria-sort="none"><button type="button" data-sort="price">Last price</button></th>
+          <th scope="col" class="r" aria-sort="none"><button type="button" data-sort="chg">24h change</button></th>
+          <th scope="col" class="r" aria-sort="descending"><button type="button" data-sort="vol">24h volume</button></th>
+          <th scope="col">Trend 24h</th>
+          <th scope="col" class="r"><span class="sr-only">Action</span></th>
+        </tr></thead>
+        <tbody data-rows></tbody>
+      </table>
+    </div>
+    <div class="mkp__empty" data-empty hidden>
+      <p class="mono">NO PAIR MATCHES "<span data-empty-q></span>"</p>
+      <p>Try a ticker like BTC or a name like Polkadot, or clear the list filter.</p>
+      <button class="btn btn--line" type="button" data-clear>Clear search and filter</button>
+    </div>
+    <p class="frame__foot mono"><span>SAMPLE PRICES. NOT LIVE FINANCIAL DATA.</span><span>VOLUME IN USD</span></p>
+  </div>
+</main>
+
+<footer class="foot wrap">
+  <div class="foot__row">
+    <div>
+      <p class="logo"><span class="logo__mark" aria-hidden="true"></span>GRIDNINE</p>
+      <p class="foot__note">Gridnine is a sample exchange. Every price, volume, fee and order on this site is sample data for the Gridnine template, not market data and not advice. Trading crypto assets carries a high risk of loss.</p>
+    </div>
+    <nav class="mono" aria-label="Footer"><a href="index.html#markets">MARKETS</a><a href="index.html#fees">FEES</a><a href="index.html#cold">SECURITY</a><a href="index.html#faq">QUESTIONS</a></nav>
+  </div>
+  <p class="foot__base mono"><span>&copy; 2026 GRIDNINE (SAMPLE)</span><span>BUILT WITH THE GRIDNINE TEMPLATE BY CARDZO</span></p>
+</footer>
+</body>
+</html>

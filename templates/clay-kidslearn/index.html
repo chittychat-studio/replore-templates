@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-palette="littlelump" data-type="littlelump">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Lump: squish a letter, learn its sound</title>
+<meta name="description" content="Little Lump is a letters and numbers app for children aged 3 to 6, made of soft clay shapes they can press, count and trace. No ads, no timers. Sample site built with the Little Lump template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#D7F0E3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#22152B" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/grandstander-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+
+  <!-- EDIT: hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__copy">
+      <h1 id="hero-title" class="display hero__title">Squish a letter. <span>Learn its sound.</span></h1>
+      <p class="lead hero__lead">Short clay games for ages 3 to 6. No ads, no timers, no coins.</p>
+      <div class="hero__actions">
+        <a class="button" data-press href="lesson.html">Try a lesson</a>
+        <a class="button button--quiet" data-press href="#play">See the games</a>
+      </div>
+    </div>
+    <figure class="shelf" id="shelf" aria-labelledby="say">
+      <img class="shelf__still" src="assets/clay/hero.webp" width="1600" height="560" alt="Five clay pieces standing on a cream clay shelf: a tomato A, a sky blue b, a butter 3, a mint c and a pink 5">
+      <canvas class="shelf__canvas" aria-hidden="true"></canvas>
+      <div class="shelf__keys" id="shelf-keys"></div>
+    </figure>
+    <p class="hero__say" id="say" aria-live="polite">Press a letter to hear it.</p>
+  </section>
+
+  <!-- EDIT: three ways to play -->
+  <section class="section play" id="play" aria-labelledby="play-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="play-title">Three ways to play, all with your hands</h2>
+        <p class="lead">Every game is a lump of clay that does one thing. No menus to get lost in, nothing to read before you start.</p>
+      </div>
+      <div class="ways">
+        <article class="way way--tomato" data-rise="0">
+          <img src="assets/clay/play-press.webp" width="720" height="720" loading="lazy" alt="A tomato clay letter a, squashed flat on one side as if just pressed">
+          <div class="way__text">
+            <p class="way__n">Press</p>
+            <h3>Tap a letter, hear its sound</h3>
+            <p>The letter squashes under a finger and says its sound, then a word that starts with it. Again and again, as many times as they like.</p>
+          </div>
+        </article>
+        <article class="way way--butter" data-rise="1">
+          <img src="assets/clay/play-count.webp" width="720" height="720" loading="lazy" alt="A sky blue clay pot with three clay beads beside it">
+          <div class="way__text">
+            <p class="way__n">Count</p>
+            <h3>Drop beads into the pot</h3>
+            <p>Each bead lands with a plop and a number. Stop at five, or keep going.</p>
+          </div>
+        </article>
+        <article class="way way--sky" data-rise="2">
+          <img src="assets/clay/play-trace.webp" width="720" height="720" loading="lazy" alt="A mint clay snake curled into the shape of the letter s">
+          <div class="way__text">
+            <p class="way__n">Trace</p>
+            <h3>Follow the clay snake</h3>
+            <p>A finger slides along the snake and the letter is drawn underneath.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: a week of play (days from content.js week) -->
+  <section class="section week" id="week" aria-labelledby="week-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="week-title">One letter and one number a day</h2>
+        <p class="lead">A gentle week: the same five games, a new letter each school day, and today's tile lifted up. Weekends are for real clay.</p>
+      </div>
+      <ol class="days" id="days" role="list"></ol>
+    </div>
+  </section>
+
+  <!-- EDIT: for grown-ups -->
+  <section class="section grown" id="grown-ups" aria-labelledby="grown-title">
+    <div class="container grown__grid">
+      <div class="grown__note">
+        <h2 id="grown-title">A note for you, not a scoreboard for them</h2>
+        <p class="lead">Every Sunday on Family, a short note: what they played, what clicked, what to try next. No points, no rankings.</p>
+        <figure class="note">
+          <figcaption class="note__head"><span>Sunday note</span><span>Sample</span></figcaption>
+          <p class="note__hello">Mia's week</p>
+          <ul class="note__list">
+            <li><strong>Pressed</strong> s, a, t and p, and asked for a again four times.</li>
+            <li><strong>Counted</strong> beads up to seven without help on Wednesday.</li>
+            <li><strong>Traced</strong> the snake s. The a is still tricky at the top.</li>
+          </ul>
+          <p class="note__next">Next week: i and n, and counting back from five.</p>
+        </figure>
+      </div>
+      <div class="never">
+        <h3 class="never__title">What Little Lump never does</h3>
+        <ul class="never__list">
+          <li><s>Ads</s><span>Not before, during or after a game.</span></li>
+          <li><s>Streaks</s><span>Miss a day, a week, a month. Nothing is lost and nobody nags.</span></li>
+          <li><s>Buying inside the app</s><span>No coins, no gems, no locked colours.</span></li>
+          <li><s>Links out</s><span>A child can't tap their way to the web or a store.</span></li>
+          <li><s>Tracking</s><span>Progress stays on the device. Nothing is sold.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: plans (from content.js plans) -->
+  <section class="section plans" id="plans" aria-labelledby="plans-title">
+    <div class="container">
+      <div class="sec-head sec-head--center">
+        <h2 id="plans-title">Free for one child. Family for four.</h2>
+        <p class="lead">Prices are a sample. Paid by a grown-up, behind a grown-up check.</p>
+      </div>
+      <div class="plans__grid" data-plans></div>
+    </div>
+  </section>
+
+  <!-- EDIT: questions (from content.js faq) -->
+  <section class="section faq-sec" id="questions" aria-labelledby="faq-title">
+    <div class="container faq-sec__grid">
+      <h2 id="faq-title">Questions grown-ups ask</h2>
+      <div class="faq" data-faq></div>
+    </div>
+  </section>
+
+  <!-- EDIT: closing band -->
+  <section class="closer" aria-labelledby="closer-title">
+    <div class="container">
+      <div class="closer__in">
+        <img class="closer__art" src="assets/clay/blob.webp" width="480" height="480" loading="lazy" alt="">
+        <div>
+          <h2 id="closer-title">Start with one lump of clay</h2>
+          <p class="lead">The first lesson takes four minutes, and it doesn't need a grown-up to read anything.</p>
+        </div>
+        <a class="button button--dark" data-press href="lesson.html">Try a lesson</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

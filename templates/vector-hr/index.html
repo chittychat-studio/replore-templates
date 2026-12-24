@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en" data-palette="teamhouse" data-type="teamhouse">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teamhouse: HR for a company of ten to two hundred</title>
+<meta name="description" content="Teamhouse, a sample HR app: offers, onboarding, time off, the org chart and payroll for a small company, in one place. Built with the Teamhouse template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF8F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17161A" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+
+  <!-- EDIT: hero. The new hire walks in and the desk fills (js/home.js); the roof lifts as you scroll on -->
+  <section class="hero" aria-labelledby="hero-title" data-own-motion>
+    <div class="container hero__grid">
+      <figure class="house" aria-label="Drawing: a small two-floor office seen as a cut-away. Two people talk in the meeting room, one makes tea in the kitchen, two work at desks, and a new colleague walks in to an empty desk that fills with a laptop, a badge, a mug and a plant.">
+        <svg class="house__svg" viewBox="0 0 760 610" role="img" aria-hidden="true">
+          <g class="sky">
+            <circle class="sun" cx="664" cy="78" r="34" fill="var(--sun)" stroke="var(--line)" stroke-width="3"/>
+            <path class="cloud" d="M60 120h92a20 20 0 0 0-14-34 26 26 0 0 0-48-6 18 18 0 0 0-30 40z" fill="var(--wall)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+          <g class="roof" id="roof">
+            <rect x="556" y="96" width="34" height="70" fill="var(--blush)" stroke="var(--line)" stroke-width="3"/>
+            <polygon points="22,210 370,72 718,210" fill="var(--cobalt)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="370" cy="160" r="21" fill="var(--sky)" stroke="var(--line)" stroke-width="3"/>
+            <path d="M370 139v42M349 160h42" stroke="var(--line)" stroke-width="3"/>
+          </g>
+          <g class="floor-up">
+            <rect x="40" y="206" width="290" height="174" fill="var(--wall-up)" stroke="var(--line)" stroke-width="3"/>
+            <rect x="330" y="206" width="370" height="174" fill="var(--wall-kitchen)" stroke="var(--line)" stroke-width="3"/>
+            <!-- meeting room: whiteboard, two people at a table -->
+            <rect x="116" y="226" width="140" height="56" rx="4" fill="#FFFFFF" stroke="var(--line)" stroke-width="3"/>
+            <rect class="bar" x="136" y="256" width="16" height="16" fill="var(--blush)" stroke="var(--line)" stroke-width="2.5"/>
+            <rect class="bar" x="162" y="246" width="16" height="26" fill="var(--marigold)" stroke="var(--line)" stroke-width="2.5"/>
+            <rect class="bar" x="188" y="238" width="16" height="34" fill="var(--cobalt)" stroke="var(--line)" stroke-width="2.5"/>
+            <path d="M214 262l14-12 14 6" fill="none" stroke="var(--line)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <g transform="translate(130 350)">
+              <path d="M-21 2L-17-38Q-16-47-6-47H6Q16-47 17-38L21 2Z" fill="var(--mint)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="-5" y="-55" width="10" height="9" fill="#9C6644" stroke="var(--line)" stroke-width="3"/>
+              <circle cx="0" cy="-66" r="15" fill="#9C6644" stroke="var(--line)" stroke-width="3"/>
+              <path d="M-15-66A15 15 0 0 1 15-66Z" fill="var(--line)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="0" cy="-85" r="7" fill="var(--line)"/>
+            </g>
+            <g transform="translate(240 350)">
+              <path d="M-21 2L-17-38Q-16-47-6-47H6Q16-47 17-38L21 2Z" fill="var(--marigold)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="-5" y="-55" width="10" height="9" fill="#F2CDA9" stroke="var(--line)" stroke-width="3"/>
+              <circle cx="0" cy="-66" r="15" fill="#F2CDA9" stroke="var(--line)" stroke-width="3"/>
+              <path d="M-16-63A16 16 0 0 1 16-66L16-58Q4-66-16-60Z" fill="#7A4B2A" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+            </g>
+            <rect x="96" y="340" width="180" height="10" rx="3" fill="var(--wall)" stroke="var(--line)" stroke-width="3"/>
+            <rect x="110" y="350" width="152" height="30" fill="var(--blush)" stroke="var(--line)" stroke-width="3"/>
+            <!-- kitchen: window, cupboard, counter, a person with a mug -->
+            <rect x="372" y="234" width="92" height="72" rx="4" fill="var(--sky)" stroke="var(--line)" stroke-width="3"/>
+            <path d="M418 234v72M372 270h92" stroke="var(--line)" stroke-width="3"/>
+            <rect x="556" y="230" width="124" height="40" fill="var(--marigold)" stroke="var(--line)" stroke-width="3"/>
+            <path d="M618 230v40" stroke="var(--line)" stroke-width="3"/>
+            <rect x="534" y="322" width="156" height="10" fill="var(--wall)" stroke="var(--line)" stroke-width="3"/>
+            <rect x="540" y="332" width="144" height="48" fill="var(--cobalt)" stroke="var(--line)" stroke-width="3"/>
+            <path d="M612 332v48" stroke="var(--line)" stroke-width="3"/>
+            <path d="M566 322v-20a8 8 0 0 1 8-8h14a8 8 0 0 1 8 8v20z" fill="var(--blush)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M596 304q10 0 8 10" fill="none" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+            <g class="steam"><path d="M578 288q-6-8 0-16q6-8 0-16" fill="none" stroke="var(--line)" stroke-width="2.5" stroke-linecap="round"/></g>
+            <rect x="644" y="300" width="26" height="22" fill="var(--blush)" stroke="var(--line)" stroke-width="3"/>
+            <path d="M657 300c-14-10-14-26-2-34 4 12 6 22 2 34zM657 300c10-8 22-8 26-2-10 6-18 6-26 2z" fill="#3E9C74" stroke="var(--line)" stroke-width="2.5" stroke-linejoin="round"/>
+            <g transform="translate(490 378)">
+              <rect x="-14" y="-50" width="12" height="50" rx="3" fill="var(--line)"/>
+              <rect x="2" y="-50" width="12" height="50" rx="3" fill="var(--line)"/>
+              <path d="M-19-46L-16-92Q-15-101-6-101H6Q15-101 16-92L19-46Z" fill="var(--blush)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="-5" y="-109" width="10" height="9" fill="#6B4428" stroke="var(--line)" stroke-width="3"/>
+              <circle cx="0" cy="-120" r="15" fill="#6B4428" stroke="var(--line)" stroke-width="3"/>
+              <path d="M-15-120A15 15 0 0 1 15-120L15-112Q8-124-15-116Z" fill="var(--line)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="16" y="-80" width="14" height="16" rx="2" fill="var(--wall)" stroke="var(--line)" stroke-width="3"/>
+            </g>
+          </g>
+          <rect x="34" y="378" width="672" height="14" fill="var(--line)"/>
+          <g class="floor-down">
+            <rect x="40" y="392" width="660" height="168" fill="var(--wall-down)" stroke="var(--line)" stroke-width="3"/>
+            <!-- door the new hire comes through -->
+            <rect x="56" y="446" width="64" height="114" fill="#2B2724" stroke="var(--line)" stroke-width="3"/>
+            <rect x="56" y="446" width="20" height="114" fill="var(--cobalt)" stroke="var(--line)" stroke-width="3"/>
+            <!-- wall clock: the hands run from 08:55 to 09:00 -->
+            <g transform="translate(330 424)">
+              <circle r="17" fill="#FFFFFF" stroke="var(--line)" stroke-width="3"/>
+              <rect class="clock-h" x="-1.5" y="-10" width="3" height="11" rx="1.5" fill="var(--line)"/>
+              <rect class="clock-m" x="-1.5" y="-14" width="3" height="15" rx="1.5" fill="var(--cobalt)"/>
+            </g>
+            <rect x="172" y="408" width="72" height="44" rx="3" fill="#FFFFFF" stroke="var(--line)" stroke-width="3"/>
+            <path d="M208 418v8M190 426h36M190 426v8M208 426v8M226 426v8" fill="none" stroke="var(--line)" stroke-width="2.5"/>
+            <circle cx="208" cy="417" r="3" fill="var(--cobalt)"/><circle cx="190" cy="438" r="3" fill="var(--marigold)"/><circle cx="208" cy="438" r="3" fill="var(--marigold)"/><circle cx="226" cy="438" r="3" fill="var(--blush)"/>
+            <!-- stairs -->
+            <polygon points="700,560 592,560 592,536 610,536 610,508 628,508 628,480 646,480 646,452 664,452 664,424 682,424 682,396 700,396" fill="var(--blush)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+            <!-- desk 1 -->
+            <g transform="translate(206 490)">
+              <path d="M-21 2L-17-38Q-16-47-6-47H6Q16-47 17-38L21 2Z" fill="var(--cobalt)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="-5" y="-55" width="10" height="9" fill="#E8B48F" stroke="var(--line)" stroke-width="3"/>
+              <circle cx="0" cy="-66" r="15" fill="#E8B48F" stroke="var(--line)" stroke-width="3"/>
+              <path d="M-15-66A15 15 0 0 1 15-66Z" fill="#C2552F" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+            </g>
+            <rect x="184" y="460" width="46" height="30" rx="3" fill="#D8D2C8" stroke="var(--line)" stroke-width="3"/>
+            <rect x="148" y="488" width="116" height="10" rx="2" fill="var(--marigold)" stroke="var(--line)" stroke-width="3"/>
+            <rect x="156" y="498" width="7" height="62" fill="var(--line)"/><rect x="249" y="498" width="7" height="62" fill="var(--line)"/>
+            <!-- desk 2 -->
+            <g transform="translate(356 490)">
+              <path d="M-21 2L-17-38Q-16-47-6-47H6Q16-47 17-38L21 2Z" fill="var(--mint)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="-5" y="-55" width="10" height="9" fill="#6B4428" stroke="var(--line)" stroke-width="3"/>
+              <circle cx="0" cy="-66" r="15" fill="#6B4428" stroke="var(--line)" stroke-width="3"/>
+              <path d="M-16-62A16 16 0 0 1 16-62L18-50Q12-60 0-62Q-12-60-18-50Z" fill="var(--line)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+            </g>
+            <rect x="334" y="460" width="46" height="30" rx="3" fill="#D8D2C8" stroke="var(--line)" stroke-width="3"/>
+            <rect x="298" y="488" width="116" height="10" rx="2" fill="var(--marigold)" stroke="var(--line)" stroke-width="3"/>
+            <rect x="306" y="498" width="7" height="62" fill="var(--line)"/><rect x="399" y="498" width="7" height="62" fill="var(--line)"/>
+            <!-- floor plant -->
+            <path d="M432 528c-16-14-18-40-4-52 6 16 8 34 4 52zM432 528c12-22 30-28 36-22-8 14-22 20-36 22z" fill="#3E9C74" stroke="var(--line)" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M418 528h28l-4 32h-20z" fill="var(--blush)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+            <!-- desk 3: empty until Monday -->
+            <rect class="chair" x="490" y="448" width="34" height="42" rx="6" fill="var(--cobalt)" stroke="var(--line)" stroke-width="3"/>
+            <g class="hire-seated" transform="translate(507 490)">
+              <path d="M-21 2L-17-38Q-16-47-6-47H6Q16-47 17-38L21 2Z" fill="var(--marigold)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="-5" y="-55" width="10" height="9" fill="#C68B5E" stroke="var(--line)" stroke-width="3"/>
+              <circle cx="0" cy="-66" r="15" fill="#C68B5E" stroke="var(--line)" stroke-width="3"/>
+              <path d="M-15-66A15 15 0 0 1 15-66L15-60Q2-70-15-62Z" fill="var(--line)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+            </g>
+            <g class="item item-laptop"><rect x="486" y="462" width="44" height="28" rx="3" fill="#D8D2C8" stroke="var(--line)" stroke-width="3"/></g>
+            <g class="item item-mug"><rect x="462" y="472" width="15" height="17" rx="2" fill="var(--blush)" stroke="var(--line)" stroke-width="3"/><path d="M477 476q7 0 6 7" fill="none" stroke="var(--line)" stroke-width="2.5"/></g>
+            <g class="item item-plant"><path d="M545 488h16l-2-12h-12z" fill="var(--blush)" stroke="var(--line)" stroke-width="2.5" stroke-linejoin="round"/><path d="M553 476c-8-6-8-18 0-22 6 6 6 16 0 22z" fill="#3E9C74" stroke="var(--line)" stroke-width="2.5" stroke-linejoin="round"/></g>
+            <rect x="448" y="488" width="116" height="10" rx="2" fill="var(--marigold)" stroke="var(--line)" stroke-width="3"/>
+            <rect x="456" y="498" width="7" height="62" fill="var(--line)"/><rect x="549" y="498" width="7" height="62" fill="var(--line)"/>
+            <g class="item item-badge"><path d="M520 498v14" stroke="var(--line)" stroke-width="2.5"/><rect x="510" y="510" width="22" height="28" rx="3" fill="#FFFFFF" stroke="var(--line)" stroke-width="3"/><rect x="515" y="516" width="12" height="4" fill="var(--cobalt)"/></g>
+            <g class="tag tag-monday"><rect x="468" y="506" width="38" height="0" fill="none"/><path d="M474 498v10" stroke="var(--line)" stroke-width="2.5"/><rect x="458" y="506" width="44" height="20" rx="4" fill="#FFFFFF" stroke="var(--line)" stroke-width="2.5"/><text x="480" y="520" text-anchor="middle" class="svg-label">Mon</text></g>
+            <!-- the new hire, walking in (hidden once seated) -->
+            <g class="hire-walk" transform="translate(88 560)">
+              <g class="walker">
+                <rect class="leg leg-a" x="-13" y="-50" width="12" height="50" rx="3" fill="var(--line)"/>
+                <rect class="leg leg-b" x="1" y="-50" width="12" height="50" rx="3" fill="var(--line)"/>
+                <path d="M-19-46L-16-92Q-15-101-6-101H6Q15-101 16-92L19-46Z" fill="var(--marigold)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+                <rect x="-5" y="-109" width="10" height="9" fill="#C68B5E" stroke="var(--line)" stroke-width="3"/>
+                <circle cx="0" cy="-120" r="15" fill="#C68B5E" stroke="var(--line)" stroke-width="3"/>
+                <path d="M-15-120A15 15 0 0 1 15-120L15-114Q2-124-15-116Z" fill="var(--line)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+                <rect x="-26" y="-74" width="12" height="20" rx="3" fill="var(--cobalt)" stroke="var(--line)" stroke-width="3"/>
+              </g>
+            </g>
+          </g>
+          <rect x="0" y="560" width="760" height="50" fill="var(--ground)" stroke="var(--line)" stroke-width="3"/>
+          <circle cx="16" cy="560" r="22" fill="#3E9C74" stroke="var(--line)" stroke-width="3"/>
+          <circle cx="742" cy="562" r="18" fill="#3E9C74" stroke="var(--line)" stroke-width="3"/>
+        </svg>
+      </figure>
+
+      <div class="hero__copy">
+        <h1 id="hero-title" class="display">Everyone's first day, already sorted.</h1>
+        <p class="lead hero__lead">Offer, laptop, payroll and a buddy, set up before Monday. HR for a company of ten to two hundred people.</p>
+        <div class="hero__ctas">
+          <a class="button" href="#pricing" data-press>Try it free</a>
+          <a class="button button--quiet" href="onboarding.html" data-press>See a sample checklist</a>
+        </div>
+        <div class="ready card" aria-live="polite">
+          <p class="ready__k caps">Rui starts Monday</p>
+          <ul class="ready__list" role="list">
+            <li data-step="0"><span class="tick" aria-hidden="true"></span>Offer signed</li>
+            <li data-step="1"><span class="tick" aria-hidden="true"></span>Laptop delivered</li>
+            <li data-step="2"><span class="tick" aria-hidden="true"></span>Added to payroll</li>
+            <li data-step="3"><span class="tick" aria-hidden="true"></span>Buddy: Kai, lunch Wednesday</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: what it replaces. Strike lines draw as the row arrives (Motion inView) -->
+  <section class="section replaces" aria-labelledby="rep-title" data-own-motion>
+    <div class="container replaces__grid">
+      <div>
+        <h2 id="rep-title">Five files you can close.</h2>
+        <p class="replaces__line">The offer is signed in Teamhouse, the holidays count themselves, and payroll reads the same records. Nobody keeps the real copy on their laptop.</p>
+      </div>
+      <ul class="files" role="list" data-files></ul>
+    </div>
+  </section>
+
+  <!-- EDIT: the first thirty days. Pinned while you scroll; the desk fills (Motion scroll) -->
+  <section class="month" id="month" aria-labelledby="month-title" data-own-motion>
+    <div class="month__pin">
+      <div class="container month__grid">
+        <div class="month__art">
+          <div class="month__ruler" aria-hidden="true"><span class="month__fill"></span></div>
+          <svg class="month__svg" viewBox="0 0 560 440" role="img" aria-label="Drawing: a desk that collects a laptop and badge on day one, a lunch tray on day three, a payslip on day ten and a check-in card on day thirty.">
+            <rect x="0" y="0" width="560" height="440" rx="18" fill="var(--wall-down)" stroke="var(--line)" stroke-width="3"/>
+            <rect x="40" y="40" width="150" height="110" rx="6" fill="var(--sky)" stroke="var(--line)" stroke-width="3"/>
+            <path d="M115 40v110M40 95h150" stroke="var(--line)" stroke-width="3"/>
+            <g class="m-cal"><rect x="380" y="44" width="120" height="96" rx="8" fill="#FFFFFF" stroke="var(--line)" stroke-width="3"/><rect x="380" y="44" width="120" height="26" rx="8" fill="var(--cobalt)" stroke="var(--line)" stroke-width="3"/><text class="m-day svg-big" x="440" y="122" text-anchor="middle">1</text></g>
+            <rect x="30" y="300" width="500" height="18" rx="4" fill="var(--marigold)" stroke="var(--line)" stroke-width="3"/>
+            <rect x="60" y="318" width="10" height="122" fill="var(--line)"/><rect x="490" y="318" width="10" height="122" fill="var(--line)"/>
+<g class="m-item" data-at="0"><rect x="222" y="58" width="122" height="78" rx="4" fill="#FFFFFF" stroke="var(--line)" stroke-width="3" transform="rotate(-3 283 97)"/><circle cx="283" cy="62" r="6" fill="var(--blush)" stroke="var(--line)" stroke-width="2.5"/><text x="283" y="98" text-anchor="middle" class="svg-note" transform="rotate(-3 283 97)">Welcome, Rui</text><path d="M244 114h78" stroke="var(--line)" stroke-width="2.5" stroke-linecap="round" transform="rotate(-3 283 97)"/></g><g class="m-item" data-at="0"><path d="M528 392c-30-22-34-50-22-72 10 18 18 34 22 50 2-24 10-44 24-56 6 26 0 52-24 78z" fill="var(--mint)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/><path d="M510 392h38l-5 44h-28z" fill="var(--blush)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/></g>
+            <g class="m-item" data-at="0"><path d="M150 300l10-80h120l10 80z" fill="#D8D2C8" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/><rect x="132" y="292" width="176" height="10" rx="3" fill="#BDB5A9" stroke="var(--line)" stroke-width="3"/><circle cx="220" cy="258" r="9" fill="var(--wall)" stroke="var(--line)" stroke-width="3"/></g>
+            <g class="m-item" data-at="0"><path d="M352 300v-24" stroke="var(--line)" stroke-width="3"/><rect x="334" y="250" width="40" height="50" rx="5" fill="#FFFFFF" stroke="var(--line)" stroke-width="3"/><rect x="342" y="258" width="24" height="7" fill="var(--cobalt)"/><path d="M342 274h24M342 284h16" stroke="var(--line)" stroke-width="2.5"/></g>
+            <g class="m-item" data-at="1"><rect x="392" y="282" width="110" height="18" rx="6" fill="var(--blush)" stroke="var(--line)" stroke-width="3"/><ellipse cx="424" cy="278" rx="22" ry="8" fill="#FFFFFF" stroke="var(--line)" stroke-width="3"/><ellipse cx="472" cy="278" rx="22" ry="8" fill="#FFFFFF" stroke="var(--line)" stroke-width="3"/><circle cx="424" cy="272" r="7" fill="var(--mint)" stroke="var(--line)" stroke-width="2.5"/><circle cx="472" cy="272" r="7" fill="var(--marigold)" stroke="var(--line)" stroke-width="2.5"/></g>
+            <g class="m-item" data-at="2"><rect x="56" y="210" width="76" height="90" rx="4" fill="#FFFFFF" stroke="var(--line)" stroke-width="3"/><path d="M68 228h50M68 244h36M68 258h44M68 280h28" stroke="var(--line)" stroke-width="2.5"/><rect x="100" y="272" width="22" height="14" fill="var(--mint)" stroke="var(--line)" stroke-width="2.5"/></g>
+            <g class="m-item" data-at="3"><rect x="236" y="168" width="128" height="60" rx="10" fill="var(--mint)" stroke="var(--line)" stroke-width="3"/><path d="M256 190h88M256 208h56" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/><path d="M260 228l-8 16 22-16" fill="var(--mint)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/></g>
+          </svg>
+        </div>
+        <div class="month__copy">
+          <h2 id="month-title">The first thirty days, in one plan.</h2>
+          <ol class="steps" role="list" data-month></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: time off. A working calendar (js/home.js); the days settle in as it arrives -->
+  <section class="section band timeoff" id="timeoff" aria-labelledby="to-title" data-own-motion>
+    <div class="container timeoff__grid">
+      <div class="timeoff__copy">
+        <h2 id="to-title">Ask for days off in two taps.</h2>
+        <p>Pick the days. Weekends and public holidays are not counted, the balance updates, and the request goes to the right manager. Try it with Rui's November.</p>
+        <dl class="balance">
+          <div><dt class="caps">Allowance</dt><dd data-allow>25</dd></div>
+          <div><dt class="caps">Taken</dt><dd data-taken>9</dd></div>
+          <div><dt class="caps">Left after this</dt><dd data-left>16</dd></div>
+        </dl>
+        <ul class="away" role="list" data-away></ul>
+      </div>
+      <div class="cal card" data-cal>
+        <div class="cal__head">
+          <p class="cal__month" data-cal-title>November 2026</p>
+          <p class="cal__hint small" data-cal-hint>Pick a first and last day.</p>
+        </div>
+        <div class="cal__dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        <div class="cal__days" role="grid" aria-label="November 2026" data-days></div>
+        <div class="cal__foot">
+          <p class="cal__sum" data-sum>No days picked yet.</p>
+          <button class="button" type="button" data-send disabled data-press>Send request</button>
+        </div>
+        <div class="stamp" data-stamp aria-hidden="true">Approved</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: team. The org chart's connectors grow with the scroll (Motion scroll) -->
+  <section class="section team" id="team" aria-labelledby="team-title" data-own-motion>
+    <div class="container">
+      <div class="team__head">
+        <h2 id="team-title">Who does what, always current.</h2>
+        <div class="chips" role="group" aria-label="Show a team" data-chips></div>
+      </div>
+      <div class="org" data-org></div>
+      <div class="person card" data-person aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- EDIT: payroll. The payslip prints out of the slot when the section arrives (Motion inView) -->
+  <section class="section band payroll" id="payroll" aria-labelledby="pay-title" data-own-motion>
+    <div class="container payroll__grid">
+      <div class="slot" aria-hidden="false">
+        <div class="slot__mouth" aria-hidden="true"></div>
+        <div class="slip" data-slip></div>
+      </div>
+      <div class="payroll__copy">
+        <h2 id="pay-title">Payday runs from the same records.</h2>
+        <p>New starters, leavers, unpaid days and the laptop stipend are already in. You check one list and press run.</p>
+        <ol class="run" role="list">
+          <li data-run="0"><span class="run__n">1</span><div><strong>Draft</strong><span class="small muted">Built from this month's changes</span></div></li>
+          <li data-run="1"><span class="run__n">2</span><div><strong>Checked</strong><span class="small muted">One person reviews, a second approves</span></div></li>
+          <li data-run="2"><span class="run__n">3</span><div><strong>Paid</strong><span class="small muted">Payslips appear in everyone's app</span></div></li>
+        </ol>
+        <button class="button" type="button" data-runbtn data-press>Run the sample payroll</button>
+        <p class="small muted run__status" data-runstatus aria-live="polite">Sample pay run for November 2026. Nothing is sent.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: pricing. One slider, two plans; totals are real maths -->
+  <section class="section pricing" id="pricing" aria-labelledby="price-title">
+    <div class="container">
+      <div class="pricing__head" data-r>
+        <h2 id="price-title">Priced per person, nothing else.</h2>
+        <div class="seats">
+          <label for="seats" class="caps">People on the team</label>
+          <output class="seats__n" for="seats" data-seats-out>24</output>
+          <input id="seats" type="range" min="5" max="200" step="1" value="24" data-seats>
+          <div class="toggle" role="group" aria-label="Billing">
+            <button type="button" aria-pressed="true" data-bill="month">Monthly</button>
+            <button type="button" aria-pressed="false" data-bill="year">Yearly, two months free</button>
+          </div>
+        </div>
+      </div>
+      <div class="plans" data-plans data-r></div>
+    </div>
+  </section>
+
+  <!-- EDIT: questions -->
+  <section class="section faq band" aria-labelledby="faq-title">
+    <div class="container faq__grid">
+      <h2 id="faq-title" data-r>Questions people ask first.</h2>
+      <div class="faq" data-faq data-r></div>
+    </div>
+  </section>
+
+  <!-- EDIT: closing band. The door swings open as the band arrives (Motion scroll) -->
+  <section class="close" aria-labelledby="close-title" data-own-motion>
+    <div class="container close__grid">
+      <div>
+        <h2 id="close-title">Next Monday, be ready.</h2>
+        <p class="lead">Thirty days free with every feature. No card.</p>
+        <a class="button button--ink" href="onboarding.html" data-press>Start with a checklist</a>
+      </div>
+      <svg class="door" viewBox="0 0 300 300" aria-hidden="true">
+        <rect x="60" y="30" width="180" height="260" fill="var(--wall-down)" stroke="var(--line)" stroke-width="3"/>
+        <rect x="96" y="196" width="108" height="10" rx="2" fill="var(--marigold)" stroke="var(--line)" stroke-width="3"/>
+        <rect x="104" y="206" width="6" height="84" fill="var(--line)"/><rect x="190" y="206" width="6" height="84" fill="var(--line)"/>
+        <rect x="128" y="168" width="44" height="28" rx="3" fill="#D8D2C8" stroke="var(--line)" stroke-width="3"/>
+        <path d="M176 196c-10-8-10-22 0-28 6 8 6 20 0 28z" fill="#3E9C74" stroke="var(--line)" stroke-width="2.5"/>
+        <g class="door__leaf"><rect x="60" y="30" width="180" height="260" fill="var(--cobalt)" stroke="var(--line)" stroke-width="3"/><circle cx="216" cy="166" r="8" fill="var(--marigold)" stroke="var(--line)" stroke-width="3"/><rect x="92" y="60" width="116" height="54" rx="4" fill="var(--sky)" stroke="var(--line)" stroke-width="3"/></g>
+        <rect x="40" y="286" width="220" height="12" rx="3" fill="var(--blush)" stroke="var(--line)" stroke-width="3"/>
+      </svg>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot" id="footer"></footer>
+</body>
+</html>

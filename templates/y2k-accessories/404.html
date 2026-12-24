@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No signal: Signal Candy</title>
+<meta name="description" content="Signal Candy makes see-through jelly phone cases, beaded charm straps and grip rings. Build your own strap bead by bead. Sample site built with the Signal Candy template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E4F5FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#071428" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();</script>
+<link rel="preload" href="fonts/michroma-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="lost">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="defs" aria-hidden="true" focusable="false"><defs>
+  <radialGradient id="gloss" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gloss-soft" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0B2340" stop-opacity=".18"/></radialGradient>
+</defs></svg>
+
+<header class="masthead" id="masthead">
+  <div class="masthead__inner shell">
+    <a class="wordmark" href="index.html" aria-label="Signal Candy, home"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1C13.5 8 16 10.5 23 12 16 13.5 13.5 16 12 23 10.5 16 8 13.5 1 12 8 10.5 10.5 8 12 1Z" fill="currentColor"/></svg>Signal Candy</a>
+    <nav class="nav" aria-label="Main">
+      <ul role="list" class="nav__list" id="nav-list">
+        <li><a class="nav__link" href="index.html#studio">Build a strap</a></li>
+        <li><a class="nav__link" href="index.html#best">Best sellers</a></li>
+        <li><a class="nav__link" href="index.html#library">Beads</a></li>
+        <li><a class="nav__link" href="shop.html">Shop all</a></li>
+      </ul>
+    </nav>
+    <div class="masthead__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dark theme">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g class="theme-toggle__sun" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g><path class="theme-toggle__moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="bag" href="shop.html#bag">Bag <span class="mono" data-bag-count>0</span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-list" data-menu><span class="sr-only">Menu</span><span class="menu-button__bars" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="lost" aria-labelledby="lost-title">
+    <div class="lost__inner shell">
+      <svg class="phone-svg" viewBox="-40 0 440 860" role="img" aria-label="A phone in a clear jelly case with a short strap" data-phone="lost"></svg>
+      <p class="mono num">Error 404</p>
+      <h1 id="lost-title">No signal here</h1>
+      <p>This page wandered off. The shop is one tap away.</p>
+      <p><a class="gloss gloss--aqua" href="index.html">Back to the shop</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer__grid">
+    <p class="footer__mark">Signal Candy</p>
+    <nav aria-label="Footer"><ul role="list"><li><a href="index.html#studio">Build a strap</a></li><li><a href="shop.html">Shop all</a></li><li><a href="index.html#library">Bead library</a></li><li><a href="404.html">Help</a></li></ul></nav>
+    <p class="small">hello@signalcandy.example<br>Sample shop. Signal Candy is an invented brand; prices and products are examples.</p>
+  </div>
+  <div class="shell footer__base mono small"><span>Photos: Pixabay demo media. Phone, cases and beads drawn in SVG.</span><span>Sample content</span></div>
+</footer>
+<div class="toast mono" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>

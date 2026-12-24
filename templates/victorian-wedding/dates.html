@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dates and viewings: Hollowmere Hall</title>
+<meta name="description" content="See which 2027 wedding dates are open at Hollowmere Hall and ask to hold one, or book a viewing. Sample site.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F0E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1714" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();</script>
+<link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/dates.js"></script>
+</head>
+<body data-page="dates">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead" id="masthead">
+  <div class="masthead__inner shell">
+    <a class="wordmark" href="index.html"><span class="wordmark__mono" aria-hidden="true">H</span><span>Hollowmere Hall</span></a>
+    <nav class="nav" aria-label="Main">
+      <ul role="list">
+        <li><a href="index.html#rooms">The rooms</a></li>
+        <li><a href="index.html#day">The day</a></li>
+        <li><a href="index.html#invitation">Invitation</a></li>
+        <li><a href="index.html#tariff">Tariff</a></li>
+        <li><a href="dates.html">Dates</a></li>
+      </ul>
+    </nav>
+    <div class="masthead__tools">
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="Switch between day and candlelight">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-sun" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM12 1v3M12 20v3M1 12h3M20 12h3" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="i-moon" d="M12 3c-1 4 0 9 6 11-1 4-5 7-9 6.5A9 9 0 0 1 12 3Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <a class="btn btn--solid btn--small" href="dates.html">Request a date</a>
+      <button class="iconbtn menu-btn" type="button" data-menu aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head shell" aria-labelledby="page-title">
+    <p class="label">Dates and viewings</p>
+    <h1 id="page-title">Choose your day</h1>
+    <div data-rule-slot></div>
+    <p>Saturdays from May to September go first. Pick a month, choose a date that is still open and send us a note; we hold it for you for a fortnight while you visit. Sample diary.</p>
+  </section>
+  <section class="dates" aria-label="Calendar and enquiry">
+    <div class="shell dates__grid">
+      <div class="cal" data-reveal>
+        <div class="cal__head">
+          <h2 class="cal__month" data-cal-month aria-live="polite">May 2027</h2>
+          <div class="cal__nav"><button type="button" data-cal-prev aria-label="Previous month">&lsaquo;</button><button type="button" data-cal-next aria-label="Next month">&rsaquo;</button></div>
+        </div>
+        <div class="cal__grid" data-cal-grid role="group" aria-label="Days of the month"></div>
+        <p class="cal__key"><span><b>Open</b> free to ask for</span><span><b>Held</b> pencilled in by another couple, ask to be next</span><span><b>Struck through</b> taken</span></p>
+      </div>
+      <div class="enquiry card-frame" id="enquire" data-reveal>
+        <span class="cf cf--tl"></span><span class="cf cf--tr"></span><span class="cf cf--bl"></span><span class="cf cf--br"></span>
+        <p class="label">Write to us</p>
+        <h2>Ask about a date</h2>
+        <p class="enquiry__chosen" data-chosen>No date chosen yet. Pick one on the calendar, or just ask for a viewing.</p>
+        <form class="invite__form" data-enquiry novalidate>
+          <div class="pair">
+            <label class="fld"><span>Your names</span><input name="names" type="text" autocomplete="name" placeholder="Eleanor and Thomas"></label>
+            <label class="fld"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+          </div>
+          <label class="fld"><span>Guests, roughly</span><input name="guests" type="text" inputmode="numeric" placeholder="90"></label>
+          <fieldset class="fld"><legend>We would like</legend>
+            <div class="choices"><label><input type="radio" name="kind" value="date" checked><span>To hold the date</span></label><label><input type="radio" name="kind" value="viewing"><span>A viewing first</span></label></div>
+          </fieldset>
+          <label class="fld"><span>Anything else</span><textarea name="note" rows="3" placeholder="The sort of day you have in mind"></textarea></label>
+          <p class="err" data-enq-err role="alert" hidden></p>
+          <div class="invite__actions"><button class="btn btn--solid" type="submit">Send the letter</button></div>
+          <p class="small muted">Sample form: nothing is sent. Connect it to your own inbox in js/dates.js.</p>
+        </form>
+        <div class="letter" data-letter hidden tabindex="-1"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer__inner">
+    <div data-fern class="footer__fern"></div>
+    <p class="footer__name">Hollowmere Hall</p>
+    <p class="footer__line"><em>Weddings under glass, near Ashcombe</em></p>
+    <ul class="footer__links" role="list">
+      <li><a href="index.html#rooms">The rooms</a></li><li><a href="index.html#tariff">Tariff</a></li><li><a href="dates.html">Dates and viewings</a></li><li><a href="mailto:weddings@hollowmerehall.example">weddings@hollowmerehall.example</a></li>
+    </ul>
+    <p class="small footer__note">Sample content. Hollowmere Hall, its rooms, prices and dates are invented. Photographs from Pixabay; drawings made for this template.</p>
+  </div>
+</footer>
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>

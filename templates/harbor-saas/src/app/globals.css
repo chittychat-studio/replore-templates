@@ -1,0 +1,392 @@
+@import "tailwindcss";
+
+/*
+  Engine layers. The engine's reset, type roles and palette go in Tailwind's base layer and its
+  motion and scene styles in the components layer, so any Tailwind utility on an element still wins.
+*/
+@import "../engine/tokens/base.css" layer(base);
+@import "../engine/tokens/themes/harbor.css" layer(base);
+@import "../engine/motion/motion.css" layer(components);
+@import "../engine/three/scene.css" layer(components);
+
+/*
+  Type pairing: the engine's "harbor" pairing (Red Hat Display over Red Hat Text, from
+  engine/tokens/type/harbor.css). The faces load with next/font/local in app/layout.tsx, which
+  preloads them and sizes a metric matched fallback so the swap does not shift text; their
+  variables are named here. Red Hat Display is wider than a condensed grotesk, so display tracking
+  sits at -0.025em and headings at -0.015em: tight, but letters never touch.
+*/
+[data-type="harbor"] {
+  --font-display: var(--font-red-hat-display), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-text: var(--font-red-hat-text), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.025em;
+  --display-leading: 1;
+  --display-settings: normal;
+  --display-stretch: normal;
+  --heading-weight: 650;
+  --heading-tracking: -0.015em;
+  --text-weight: 400;
+  --strong-weight: 600;
+}
+
+/*
+  Template roles on top of the palette: status colours for the app, quiet lines, and the
+  controls' radius. Same light and dark switching as the palette file.
+*/
+[data-palette="harbor"] {
+  --danger: #B42318;
+  --danger-wash: #F6DED9;
+  --ok: #1F6B3A;
+  --ok-wash: #DCEBDF;
+  --line: color-mix(in srgb, var(--ink) 12%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 22%, transparent);
+  --accent-wash: color-mix(in srgb, var(--accent) 18%, var(--bg));
+  --radius-control: var(--radius-m);
+  --radius-media: 0;
+  --header-h: 4.25rem;
+  --scroll-offset: calc(var(--header-h) + 1.5rem);
+  --scene-ground: transparent;
+}
+[data-palette="harbor"][data-theme="dark"] {
+  --danger: #FF8E80;
+  --danger-wash: #3A1A17;
+  --ok: #7FD39A;
+  --ok-wash: #15291C;
+  --accent-wash: color-mix(in srgb, var(--accent) 16%, var(--bg));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="harbor"] {
+    --danger: #FF8E80;
+    --danger-wash: #3A1A17;
+    --ok: #7FD39A;
+    --ok-wash: #15291C;
+    --accent-wash: color-mix(in srgb, var(--accent) 16%, var(--bg));
+  }
+}
+
+/* Tailwind names for the engine roles. Components use only these. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-accent-wash: var(--accent-wash);
+  --color-field: var(--field);
+  --color-field-ink: var(--field-ink);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-control: var(--border);
+  --color-danger: var(--danger);
+  --color-danger-wash: var(--danger-wash);
+  --color-ok: var(--ok);
+  --color-ok-wash: var(--ok-wash);
+
+  --font-heading: var(--font-display);
+  --font-body: var(--font-text);
+
+  /* Five sizes, far apart, from the engine's fluid scale. */
+  --text-caption: var(--text-small);
+  --text-copy: var(--text-body);
+  --text-intro: var(--text-lead);
+  --text-title: var(--text-heading);
+  --text-hero: var(--text-display);
+
+  --radius-panel: var(--radius-m);
+  --radius-chip: var(--radius-s);
+
+  --ease-swift: var(--ease-out);
+  --ease-long: var(--ease-expo);
+}
+
+/* ---------------------------------------------------------------------------------------- */
+
+@layer base {
+  html { background: var(--bg); }
+  body { overflow-x: clip; }
+  summary { cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@layer components {
+  /* The page frame. Named .shell, not .container: Tailwind 4's container utility would win. */
+  .shell {
+    width: min(100% - 2 * var(--gutter), var(--shell, var(--container-l)));
+    margin-inline: auto;
+  }
+  .shell-m { --shell: var(--container-m); }
+  .shell-text { --shell: var(--container-text); }
+
+  /* Vertical rhythm between marketing sections. */
+  .band { padding-block: var(--space-3xl); }
+  .band-tight { padding-block: var(--space-2xl); }
+
+  /* A full-width field band: graphite in light, signal orange in dark. */
+  .band-field { background: var(--field); color: var(--field-ink); }
+  .band-field ::selection { background: var(--field-ink); color: var(--field); }
+  .band-field p { max-width: none; }
+
+  /* Small label over a heading: plain words, no rule, no dot. */
+  .eyebrow {
+    font-family: var(--font-text);
+    font-size: var(--text-small);
+    font-weight: var(--strong-weight);
+    letter-spacing: 0.01em;
+    color: var(--accent-text);
+  }
+  .band-field .eyebrow { color: inherit; opacity: 0.8; }
+
+  /* The hero line, capped so six words hold to three lines at 1440. */
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 1.2rem + 5.4vw, 6.25rem);
+    font-weight: var(--display-weight);
+    font-variation-settings: var(--display-settings);
+    line-height: var(--display-leading);
+    letter-spacing: var(--display-tracking);
+    text-wrap: balance;
+  }
+
+  /* Buttons. One press feedback for all; colours only from roles. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    min-height: 3rem;
+    padding: 0.7em 1.3em;
+    border: 0;
+    border-radius: var(--radius-control);
+    font-family: var(--font-text);
+    font-size: 1rem;
+    font-weight: var(--strong-weight);
+    line-height: 1.1;
+    white-space: nowrap;
+    text-decoration: none;
+    transition:
+      transform var(--dur-press) var(--ease-out),
+      background-color var(--dur-hover) ease,
+      color var(--dur-hover) ease,
+      box-shadow var(--dur-hover) ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn[disabled], .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+  .btn-sm { min-height: 2.5rem; padding: 0.5em 0.95em; font-size: 0.9375rem; }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-quiet { background: var(--surface); color: var(--ink); }
+  .btn-ink { background: var(--ink); color: var(--bg); }
+  .btn-line { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover { background: color-mix(in srgb, var(--accent) 86%, var(--ink)); }
+    .btn-quiet:hover { background: var(--surface-2); }
+    .btn-ink:hover { background: color-mix(in srgb, var(--ink) 84%, var(--bg)); }
+    .btn-line:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+  }
+  /* On the orange field in dark mode the primary button turns graphite so it still reads. */
+  .band-field .btn-primary { background: var(--field-ink); color: var(--field); }
+  @media (hover: hover) and (pointer: fine) {
+    .band-field .btn-primary:hover { background: color-mix(in srgb, var(--field-ink) 86%, var(--field)); }
+  }
+
+  /* Nav links drop the engine underline until hovered. */
+  .link-quiet { text-decoration-line: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .link-quiet:hover { text-decoration-line: underline; }
+  }
+
+  /* Form controls (named .control so they never meet the engine's .input or .field). */
+  .control {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.6em 0.8em;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-control);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 1rem;
+    transition: border-color var(--dur-hover) ease;
+  }
+  .control::placeholder { color: var(--muted); opacity: 1; }
+  .control:focus-visible { outline-offset: 1px; border-color: var(--focus); }
+  .control[aria-invalid="true"] { border-color: var(--danger); }
+  select.control { appearance: none; padding-right: 2.25em; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 1.15em) 55%, calc(100% - 0.8em) 55%; background-size: 0.35em 0.35em; background-repeat: no-repeat; }
+  .control-label { display: block; margin-bottom: 0.4rem; font-size: 0.9375rem; font-weight: var(--strong-weight); }
+  .control-hint { margin-top: 0.4rem; font-size: var(--text-small); color: var(--muted); }
+  .control-error { margin-top: 0.4rem; font-size: var(--text-small); font-weight: 500; color: var(--danger); }
+
+  /* App type: interface size, quiet panels and chips. Tabular figures only inside tables and counters. */
+  .ui {
+    font-family: var(--font-text);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .ui p { max-width: none; }
+  .ui-panel {
+    background: var(--bg);
+    border-radius: var(--radius-m);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .ui-num { font-variant-numeric: tabular-nums; }
+
+  /* Stage chips: one flat tint each, never colour alone (the word is always there). */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.18em 0.55em;
+    border-radius: var(--radius-s);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.35;
+    white-space: nowrap;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .chip::before { content: ""; width: 0.45em; height: 0.45em; background: currentColor; flex: none; }
+  .chip[data-stage="received"] { background: var(--surface); color: var(--muted); }
+  .chip[data-stage="picking"] { background: var(--accent-wash); color: var(--accent-text); }
+  .chip[data-stage="packed"] { background: var(--surface-2); color: var(--ink); }
+  .chip[data-stage="dispatched"] { background: var(--ok-wash); color: var(--ok); }
+  .chip[data-stage="held"] { background: var(--danger-wash); color: var(--danger); }
+  .chip-plain::before { content: none; }
+
+  /* Loading rows: opacity only. */
+  .skeleton {
+    display: block;
+    height: 0.75rem;
+    border-radius: var(--radius-s);
+    background: var(--surface-2);
+    animation: skeleton 1.1s ease-in-out infinite alternate;
+  }
+  @keyframes skeleton { from { opacity: 0.45; } to { opacity: 1; } }
+
+  /* Something arriving in place: a short rise and fade. */
+  .arrive { animation: arrive var(--dur-ui) var(--ease-out) both; }
+  @keyframes arrive {
+    from { opacity: 0; transform: translate3d(0, calc(6px * var(--motion-travel)), 0); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* FAQ disclosure: the plus becomes a minus. */
+  .disclosure > summary { list-style: none; }
+  .disclosure .disclosure-v { transition: transform var(--dur-ui) var(--ease-out); transform-box: fill-box; transform-origin: center; }
+  .disclosure[open] .disclosure-v { transform: scaleY(0); }
+  .disclosure[open] > .disclosure-body { animation: arrive var(--dur-ui) var(--ease-out) both; }
+
+  /* Header: plain until the page scrolls under it. */
+  .site-header { transition: background-color var(--dur-ui) ease, box-shadow var(--dur-ui) ease; }
+  .site-header[data-scrolled] { background: var(--bg); box-shadow: 0 1px 0 var(--line); }
+
+  /* Menus and sheets. */
+  .sheet-in { transform-origin: top right; animation: sheet-in var(--dur-ui) var(--ease-out) both; }
+  @keyframes sheet-in {
+    from { opacity: 0; transform: translate3d(0, calc(-8px * var(--motion-travel)), 0) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  .drawer-in { animation: drawer-in 320ms var(--ease-drawer) both; }
+  @keyframes drawer-in {
+    from { transform: translate3d(calc(-100% * var(--motion-travel)), 0, 0); opacity: 0.6; }
+    to { transform: none; opacity: 1; }
+  }
+
+  /* Segmented switch (billing period, product tabs, preview state): the pill slides under the choice. */
+  .segmented { position: relative; isolation: isolate; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: var(--radius-m); background: var(--surface); }
+  .segmented__pill {
+    position: absolute;
+    z-index: -1;
+    inset-block: 4px;
+    left: 4px;
+    width: calc((100% - 8px) / var(--segments, 2));
+    border-radius: var(--radius-s);
+    background: var(--ink);
+    transform: translateX(calc(100% * var(--index, 0)));
+    transition: transform var(--dur-ui) var(--ease-in-out);
+  }
+  .segmented button { padding: 0.5em 1em; border: 0; background: none; font-size: 0.9375rem; font-weight: 600; color: var(--ink); transition: color var(--dur-ui) ease; }
+  .segmented button[aria-pressed="true"], .segmented button[aria-selected="true"] { color: var(--bg); }
+
+  /* Tabs (Radix, shadcn pattern): same look as the segmented switch, but the pill is a Motion
+     shared layout element that glides between triggers. */
+  .tabs-list { display: inline-flex; gap: 2px; padding: 4px; border-radius: var(--radius-m); background: var(--surface); }
+  .tabs-trigger { position: relative; isolation: isolate; padding: 0.5em 1.1em; border: 0; border-radius: var(--radius-s); background: none; font-size: 0.9375rem; font-weight: 600; color: var(--ink); transition: color var(--dur-ui) ease; }
+  .tabs-trigger[data-state="active"] { color: var(--bg); }
+  .tabs-trigger:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .tabs-pill { position: absolute; inset: 0; z-index: -1; border-radius: var(--radius-s); background: var(--ink); }
+
+  /* Hero: words arrive in reading order on load (CSS only, so they never wait on script). */
+  .hero-in > * { animation: hero-rise var(--dur-reveal) var(--ease-expo) both; }
+  .hero-in > :nth-child(2) { animation-delay: 80ms; }
+  .hero-in > :nth-child(3) { animation-delay: 160ms; }
+  .hero-in > :nth-child(4) { animation-delay: 240ms; }
+  .hero-in > :nth-child(5) { animation-delay: 300ms; }
+  @keyframes hero-rise {
+    from { opacity: 0; transform: translate3d(0, calc(24px * var(--motion-travel)), 0); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* The signature scene sits on the page's own ground. Once live, the drawn fallback leaves
+     the stacking order completely (hidden, under the canvas), so it can never show through. */
+  .flow-scene { --scene-ratio: 6 / 5; }
+  .flow-scene > .scene__fallback { z-index: 0; color: var(--ink); }
+  .flow-scene > .scene__canvas { z-index: 1; }
+  .flow-scene[data-scene-state="live"] > .scene__fallback {
+    visibility: hidden;
+    transition: opacity 600ms var(--ease-out) 120ms, visibility 0s linear 720ms;
+  }
+  .flow-lanes { position: absolute; z-index: 2; inset-inline: 0; bottom: 0; }
+
+  /* How it works: the route between step markers (drawn by anime.js, complete without it). */
+  .how-route { display: none; }
+  @media (min-width: 48em) {
+    .how-route { display: block; position: absolute; left: calc(3rem + 12px); right: calc(-2.5rem + 12px); top: 22px; width: auto; height: 4px; overflow: visible; }
+    .how-route line { stroke: var(--accent); stroke-width: 2px; }
+  }
+
+  /* Card shuffle deck: cards pivot about a point below the deck when they fan. */
+  .quote-card { background: var(--bg); border-radius: var(--radius-m); box-shadow: 0 0 0 1px var(--line); transform-origin: 50% 120%; will-change: transform; }
+
+  /* Pieces of the app laid over the hero scene: flat ground, one quiet line, no shadow. */
+  .hero-card { background: var(--bg); border-radius: var(--radius-m); box-shadow: 0 0 0 1px var(--line-strong); }
+
+  /* Bar chart bars grow from the baseline once, on reveal. */
+  .bar { transform-origin: bottom; transform-box: fill-box; }
+  [data-reveal-state="pending"] .bar { transform: scaleY(calc(1 - var(--motion-travel))); }
+  [data-reveal-state="in"] .bar { transition: transform 900ms var(--ease-expo); transition-delay: calc(var(--i, 0) * 40ms); }
+
+  /* App shell. */
+  .app-grid { display: grid; min-height: 100svh; grid-template-columns: 1fr; }
+  @media (min-width: 64em) { .app-grid { grid-template-columns: 15.5rem 1fr; } }
+  .app-nav-link { display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0.7rem; border-radius: var(--radius-m); font-weight: 500; text-decoration: none; color: var(--muted); transition: background-color var(--dur-hover) ease, color var(--dur-hover) ease; }
+  .app-nav-link[aria-current="page"] { background: var(--bg); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+  @media (hover: hover) and (pointer: fine) { .app-nav-link:hover { color: var(--ink); } }
+
+  /* Data table. */
+  .data-table { width: 100%; font-variant-numeric: tabular-nums; }
+  .data-table th { padding: 0.65rem 0.9rem; text-align: left; font-size: 0.8125rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .data-table td { padding: 0.75rem 0.9rem; border-top: 1px solid var(--line); vertical-align: middle; }
+  .data-table tbody tr { transition: background-color var(--dur-hover) ease; }
+  @media (hover: hover) and (pointer: fine) { .data-table tbody tr:hover { background: var(--surface); } }
+  .data-table .num { text-align: right; }
+
+  /* Switch for settings toggles: a real checkbox, restyled. */
+  .toggle { appearance: none; position: relative; flex: none; width: 2.5rem; height: 1.5rem; border-radius: var(--radius-pill); background: var(--surface-2); box-shadow: inset 0 0 0 1.5px var(--border); transition: background-color var(--dur-ui) ease; cursor: pointer; }
+  .toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: var(--ink); transition: transform var(--dur-ui) var(--ease-out); }
+  .toggle:checked { background: var(--accent); box-shadow: none; }
+  .toggle:checked::after { transform: translateX(1rem); background: var(--accent-ink); }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+  .measure-none { max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; opacity: 0.8; }
+  .btn:active { transform: none; }
+}

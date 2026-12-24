@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perigee Rideshare: a seat on the next ride to orbit (sample site)</title>
+<meta name="description" content="Perigee books small satellites onto shared launches and drops them in the orbit they need. Manifest, orbit picker, timeline, dispenser and pricing. Sample company built with the Perigee template.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#05070B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ECEEF1" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("pg-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok")}</script>
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="engine/three/scene.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="logo" href="index.html" aria-label="Perigee Rideshare, home">
+      <svg viewBox="0 0 40 24" aria-hidden="true"><ellipse cx="20" cy="12" rx="18" ry="7" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="12" r="4.2" fill="currentColor"/><circle class="logo__sat" cx="36.6" cy="9.4" r="2.2"/></svg>
+      <span>Perigee</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#manifest">Manifest</a>
+      <a href="#orbit">Pick an orbit</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#dispenser">Dispenser</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="top__end">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to light theme">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn--gold btn--small" href="#reserve">Reserve a port</a>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="tele" aria-label="Telemetry">
+    <div class="wrap tele__row mono">
+      <span><b class="dot" aria-hidden="true"></b> Ride <span data-next-ride>07</span> manifest open</span>
+      <span class="hide-s">UTC <time data-utc>--:--:--</time></span>
+      <span>Window opens in <span data-count-short>--</span></span>
+      <span class="hide-s">Sample company, sample data</span>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- 00 Hero: the limb of the Earth at orbital sunrise, framed in a three-column hairline grid -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__panel">
+      <img class="hero__img" src="assets/img/limb.webp" width="1600" height="1062" alt="The edge of the Earth from orbit at sunrise: a thin blue line of atmosphere and the sun just breaking it" fetchpriority="high">
+      <div class="hero__grid">
+        <div class="hero__cell hero__cell--title">
+          <p class="label mono">00 / 06 &nbsp; Rideshare to low Earth orbit</p>
+          <h1 class="hero__title" id="hero-title"><span class="ln">A seat on the</span> <span class="ln">next ride</span> <span class="ln">to orbit</span></h1>
+        </div>
+        <div class="hero__cell hero__cell--mid" aria-hidden="true">
+          <svg class="star" viewBox="0 0 40 40"><path d="M20 0 L22 18 L40 20 L22 22 L20 40 L18 22 L0 20 L18 18 Z"/></svg>
+        </div>
+        <aside class="hero__cell hero__cell--mission" aria-label="Next ride">
+          <div class="mission">
+            <p class="label mono"><span class="pill pill--filling"><b class="dot" aria-hidden="true"></b>Filling</span> <span class="hero__count mono">07 / 10</span></p>
+            <h2 class="mission__name">Ride 07</h2>
+            <dl class="mission__dl mono">
+              <div><dt>Orbit</dt><dd>Sun-synchronous, 550 km</dd></div>
+              <div><dt>Window</dt><dd>14 Mar 2027, 09:20 UTC</dd></div>
+              <div><dt>Ports</dt><dd>4 of 16 open</dd></div>
+            </dl>
+            <div class="count mono" role="timer" aria-label="Time until the launch window opens">
+              <div><b data-count="d">---</b><span>days</span></div>
+              <div><b data-count="h">--</b><span>hrs</span></div>
+              <div><b data-count="m">--</b><span>min</span></div>
+              <div><b data-count="s">--</b><span>sec</span></div>
+            </div>
+          </div>
+        </aside>
+        <div class="hero__cell hero__cell--lede">
+          <p class="hero__lede">We book small satellites onto shared launches and let each one off in the orbit it needs. You bring a CubeSat or a microsat; we handle the port, the paperwork and the ride.</p>
+          <div class="actions">
+            <a class="btn btn--gold" href="#reserve">Reserve a port</a>
+            <a class="btn btn--line" href="#orbit">Pick your orbit</a>
+          </div>
+        </div>
+        <div class="hero__cell hero__cell--foot mono" aria-hidden="true">
+          <span>Orbital sunrise</span><span>Photo: Pixabay, sample art</span>
+        </div>
+      </div>
+      <i class="cross cross--tl" aria-hidden="true"></i><i class="cross cross--tr" aria-hidden="true"></i><i class="cross cross--bl" aria-hidden="true"></i><i class="cross cross--br" aria-hidden="true"></i>
+    </div>
+  </section>
+
+  <!-- 01 Manifest -->
+  <section class="sec" id="manifest" aria-labelledby="manifest-title">
+    <div class="wrap">
+      <div class="sec__head">
+        <p class="label mono">01 / 06 &nbsp; Manifest</p>
+        <h2 class="h2" id="manifest-title" data-ghost="Manifest">Five rides on the board</h2>
+        <p class="sec__intro">Each ride carries one dispenser ring with sixteen ports. A port holds a 6U, two ports hold a 12U, and microsats take a ring position of their own.</p>
+      </div>
+      <div class="panel table-wrap" data-reveal>
+        <table class="manifest">
+          <thead><tr><th scope="col">Ride</th><th scope="col">Orbit</th><th scope="col">Altitude</th><th scope="col">Tilt</th><th scope="col">Window</th><th scope="col">Ports open</th><th scope="col">Status</th></tr></thead>
+          <tbody data-manifest></tbody>
+        </table>
+        <i class="cross cross--tl" aria-hidden="true"></i><i class="cross cross--br" aria-hidden="true"></i>
+      </div>
+      <p class="note mono">Sample manifest. <a href="manifest.html">Full manifest and ride details</a></p>
+    </div>
+  </section>
+
+  <!-- 02 Pick your orbit: the three.js globe -->
+  <section class="sec sec--orbit" id="orbit" aria-labelledby="orbit-title">
+    <div class="wrap">
+      <div class="sec__head">
+        <p class="label mono">02 / 06 &nbsp; Pick your orbit</p>
+        <h2 class="h2" id="orbit-title" data-ghost="Orbit">Choose a height, see it fly</h2>
+      </div>
+      <div class="picker panel">
+        <figure class="globe" data-globe style="--scene-ratio: 1 / 1">
+          <img class="scene__fallback" src="assets/img/globe-still.webp" width="1200" height="1200" alt="A dotted Earth with a gold orbit ring around it">
+          <figcaption class="globe__cap mono"><span>One screen second is 150 seconds in orbit</span><span data-cap-orbit>SSO, 550 km</span></figcaption>
+        </figure>
+        <div class="picker__ctrl">
+          <fieldset class="seg" aria-label="Orbit family">
+            <legend class="label mono">Orbit family</legend>
+            <label><input type="radio" name="fam" value="sso" checked><span>Sun-synchronous</span></label>
+            <label><input type="radio" name="fam" value="mid"><span>Mid inclination</span></label>
+            <label><input type="radio" name="fam" value="low"><span>Low inclination</span></label>
+          </fieldset>
+          <p class="picker__note" data-fam-note>Same local time over every place it passes. Most imaging satellites live here.</p>
+          <div class="slider">
+            <label class="label mono" for="alt">Altitude</label>
+            <output class="slider__val" for="alt" data-alt-out>550 km</output>
+            <input id="alt" type="range" min="400" max="1200" step="25" value="550" data-alt>
+            <div class="slider__ticks mono" aria-hidden="true"><span>400</span><span>600</span><span>800</span><span>1,000</span><span>1,200 km</span></div>
+          </div>
+          <div class="slider">
+            <label class="label mono" for="mass">Payload mass</label>
+            <output class="slider__val" for="mass" data-mass-out>10 kg</output>
+            <input id="mass" type="range" min="1" max="150" step="1" value="10" data-mass>
+          </div>
+          <dl class="read mono">
+            <div><dt>Period</dt><dd data-r="period">95.5 min</dd></div>
+            <div><dt>Speed</dt><dd data-r="speed">7.59 km/s</dd></div>
+            <div><dt>Laps a day</dt><dd data-r="laps">15.1</dd></div>
+            <div><dt>Tilt</dt><dd data-r="tilt">97.6 deg</dd></div>
+          </dl>
+          <div class="quote">
+            <p class="label mono">Your ride, sample price</p>
+            <p class="quote__sum"><span data-r="price">64,000</span> <small>EUR</small></p>
+            <p class="quote__how mono" data-r="how">10 kg at 6,400 EUR per kg</p>
+            <a class="btn btn--gold" href="#reserve" data-carry>Reserve this orbit</a>
+          </div>
+        </div>
+        <i class="cross cross--tl" aria-hidden="true"></i><i class="cross cross--tr" aria-hidden="true"></i><i class="cross cross--bl" aria-hidden="true"></i><i class="cross cross--br" aria-hidden="true"></i>
+      </div>
+      <p class="note mono">Period, speed, laps and the sun-synchronous tilt are worked out from the altitude (two-body orbit, round Earth). Prices are sample.</p>
+    </div>
+  </section>
+
+  <!-- 03 Ground track over the night side -->
+  <section class="track" aria-labelledby="track-title">
+    <div class="track__map">
+      <img src="assets/img/night-map.webp" width="1280" height="640" alt="The Earth at night as a flat map, city lights in gold" loading="lazy">
+      <svg class="track__svg" viewBox="0 0 360 180" preserveAspectRatio="none" aria-hidden="true"><g data-track></g></svg>
+    </div>
+    <div class="wrap track__text">
+      <p class="label mono">Ground track, three laps</p>
+      <h2 class="h3" id="track-title">Where your satellite <span class="nowrap">passes over</span></h2>
+      <p>The line is the path under the orbit you picked above, three laps, with the Earth turning underneath. Change the orbit and it redraws.</p>
+    </div>
+  </section>
+
+  <!-- 04 Crate to orbit timeline -->
+  <section class="sec" id="timeline" aria-labelledby="timeline-title">
+    <div class="wrap">
+      <div class="sec__head sec__head--split">
+        <div>
+          <p class="label mono">03 / 06 &nbsp; Crate to orbit</p>
+          <h2 class="h2" id="timeline-title" data-ghost="Launch">Ninety days, counted down</h2>
+        </div>
+        <p class="sec__intro">From the day your satellite leaves your lab to the minute it leaves the ring. You get a named engineer for the whole count.</p>
+      </div>
+      <div class="tl__rail" aria-hidden="true"><i data-tl-fill></i></div>
+      <ol class="tl" data-tl>
+        <li class="tl__item"><span class="tl__t mono">L-90 days</span><h3>Paperwork and fit</h3><p>Interface sheet signed, frequency filing checked, your model dropped into our ring layout.</p></li>
+        <li class="tl__item"><span class="tl__t mono">L-30 days</span><h3>Ship and shake</h3><p>The flight unit arrives in its crate. We fit-check it in the port and run vibration acceptance.</p></li>
+        <li class="tl__item"><span class="tl__t mono">L-7 days</span><h3>On the ring</h3><p>Ports closed, batteries topped, the ring bolted to the rocket's top stage and sealed under the fairing.</p></li>
+        <li class="tl__item tl__item--go"><span class="tl__t mono">L-0</span><h3>Launch</h3><p>Lift-off inside the window. You watch from our control room or the stream, your call.</p></li>
+        <li class="tl__item"><span class="tl__t mono">L+90 min</span><h3>Let go</h3><p>Your port opens over the agreed point. We hand over the first two-line elements and your first pass time.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 05 Dispenser drawing -->
+  <section class="sec sec--disp" id="dispenser" aria-labelledby="disp-title">
+    <div class="wrap disp">
+      <figure class="disp__fig panel" aria-label="Line drawing of the dispenser ring seen from above, with sixteen ports">
+        <svg class="disp__svg" viewBox="0 0 600 600" data-disp aria-hidden="true">
+          <g class="d-line">
+            <circle cx="300" cy="300" r="230"/>
+            <circle cx="300" cy="300" r="196"/>
+            <circle cx="300" cy="300" r="120"/>
+            <circle cx="300" cy="300" r="62" class="d-thin"/>
+            <path class="d-thin" d="M300 40 V560 M40 300 H560"/>
+          </g>
+          <g class="d-ports" data-ports></g>
+          <g class="d-call">
+            <path d="M477 182 L540 64 H586"/><circle cx="477" cy="182" r="5"/>
+            <path d="M215 385 L132 478 H20"/><circle cx="215" cy="385" r="5"/>
+            <path d="M300 530 L300 586"/><circle cx="300" cy="530" r="5"/>
+          </g>
+          <g class="d-text mono">
+            <text x="586" y="56" text-anchor="end">PORT 03, 6U, DOOR SHUT</text>
+            <text x="20" y="498">INTERFACE RING</text>
+            <text x="312" y="584">CLAMP BAND</text>
+          </g>
+        </svg>
+        <i class="cross cross--tl" aria-hidden="true"></i><i class="cross cross--br" aria-hidden="true"></i>
+      </figure>
+      <div class="disp__text">
+        <p class="label mono">04 / 06 &nbsp; The dispenser</p>
+        <h2 class="h2" id="disp-title" data-ghost="Ring">Sixteen doors on one ring</h2>
+        <p>Every port is a spring-loaded box with its own door. On the way up they stay shut; in orbit each door opens on its own timer, minutes apart, so no two satellites leave side by side.</p>
+        <dl class="spec mono">
+          <div><dt>Ports</dt><dd>16 (sample)</dd></div>
+          <div><dt>Port size</dt><dd>6U, pair for 12U</dd></div>
+          <div><dt>Microsat positions</dt><dd>2, up to 150 kg each</dd></div>
+          <div><dt>Release spacing</dt><dd>At least 60 s apart</dd></div>
+          <div><dt>Release speed</dt><dd>About 1 m/s from the ring</dd></div>
+          <div><dt>Telemetry</dt><dd>Door open and clear, per port</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Pricing -->
+  <section class="sec" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="sec__head">
+        <p class="label mono">05 / 06 &nbsp; Pricing</p>
+        <h2 class="h2" id="pricing-title" data-ghost="Price">Priced by the kilogram</h2>
+        <p class="sec__intro">One price per kilogram for each orbit family, with a minimum per booking. Integration, fit check and the ride are in it. Sample prices, EUR, before VAT.</p>
+      </div>
+      <div class="panel table-wrap" data-reveal>
+        <table class="price">
+          <thead><tr><th scope="col"><span class="sr-only">Item</span></th><th scope="col">Sun-synchronous</th><th scope="col" class="is-pick">Mid inclination<span class="mono pick">Most booked</span></th><th scope="col">Low inclination</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Per kilogram</th><td data-rate="sso">6,400</td><td class="is-pick" data-rate="mid">5,900</td><td data-rate="low">7,200</td></tr>
+            <tr><th scope="row">Minimum booking</th><td>25,600</td><td class="is-pick">23,600</td><td>28,800</td></tr>
+            <tr><th scope="row">Altitudes on offer</th><td>500 to 650 km</td><td class="is-pick">450 to 600 km</td><td>550 to 800 km</td></tr>
+            <tr><th scope="row">Fit check and vibration</th><td>Included</td><td class="is-pick">Included</td><td>Included</td></tr>
+            <tr><th scope="row">Mission engineer</th><td>Named, from L-90</td><td class="is-pick">Named, from L-90</td><td>Named, from L-90</td></tr>
+            <tr><th scope="row">Change of ride</th><td>Free up to L-60</td><td class="is-pick">Free up to L-60</td><td>Free up to L-60</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 Reserve -->
+  <section class="sec sec--reserve" id="reserve" aria-labelledby="reserve-title">
+    <div class="wrap reserve">
+      <div class="reserve__text">
+        <p class="label mono">06 / 06 &nbsp; Reserve a port</p>
+        <h2 class="h2" id="reserve-title">Hold a port while you decide</h2>
+        <p>A hold costs nothing for fourteen days. Your mission engineer replies within two working days with a fit sheet and the next free window.</p>
+        <ul class="ticks">
+          <li>No payment to hold</li>
+          <li>Move to a later ride for free up to L-60</li>
+          <li>One contact from paperwork to first pass</li>
+        </ul>
+      </div>
+      <form class="form panel" data-form novalidate>
+        <div class="form__row">
+          <label for="f-mass">Payload mass, kg</label>
+          <input id="f-mass" name="mass" type="number" inputmode="decimal" min="1" max="150" step="0.1" required>
+          <p class="err" data-err="mass">Enter a mass from 1 to 150 kg.</p>
+        </div>
+        <div class="form__row">
+          <label for="f-size">Size class</label>
+          <select id="f-size" name="size" required data-sizes><option value="">Choose a size</option></select>
+          <p class="err" data-err="size">Pick a size class.</p>
+        </div>
+        <div class="form__row">
+          <label for="f-ride">Ride</label>
+          <select id="f-ride" name="ride" required data-rides><option value="">Choose a ride</option></select>
+          <p class="err" data-err="ride">Pick a ride with open ports.</p>
+        </div>
+        <div class="form__row">
+          <label for="f-mail">Work email</label>
+          <input id="f-mail" name="email" type="email" autocomplete="email" required placeholder="you@lab.example">
+          <p class="err" data-err="email">Enter an email we can reply to.</p>
+        </div>
+        <button class="btn btn--gold btn--wide" type="submit">Hold my port</button>
+        <p class="form__done mono" data-done hidden role="status"></p>
+        <p class="note mono">Sample form: nothing is sent.</p>
+        <i class="cross cross--tl" aria-hidden="true"></i><i class="cross cross--br" aria-hidden="true"></i>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <p class="foot__mark">Perigee</p>
+      <p class="foot__small">Perigee Rideshare is a sample company. Every ride, date, price and spec on this site is sample content for the Perigee template. Orbit numbers are computed and real.</p>
+    </div>
+    <nav class="foot__nav" aria-label="Footer">
+      <a href="manifest.html">Full manifest</a>
+      <a href="#orbit">Pick an orbit</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#reserve">Reserve a port</a>
+    </nav>
+    <p class="foot__small mono">rides@perigee.example<br>Mission desk, weekdays 08:00 to 18:00 UTC</p>
+  </div>
+  <div class="wrap foot__base mono"><span>&copy; 2026 Perigee Rideshare (sample)</span><span>Built with the Perigee template by Cardzo</span></div>
+</footer>
+</body>
+</html>

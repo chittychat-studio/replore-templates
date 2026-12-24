@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>glintpal: leave an away message</title>
+<meta name="description" content="glintpal is a sample friends-only social app: a buddy list, away messages, nudges and group rooms that close themselves. Built with the glintpal template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EDF0F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0E22" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("gp-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var d=document.documentElement;d.setAttribute("data-theme",t);d.classList.add("js");setTimeout(function(){if(!d.classList.contains("ready"))d.classList.remove("js")},2500)})();</script>
+<link rel="preload" href="engine/fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="engine/fonts/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/three/scene.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Header: wordmark, five links, the day/night switch and the one glossy action. -->
+<header class="gp-head">
+  <div class="gp-shell gp-head__in">
+    <a class="gp-logo" href="index.html" aria-label="glintpal, home"><svg class="gp-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg>glintpal</a>
+    <nav aria-label="Main">
+      <ul role="list" class="gp-nav" id="gp-nav">
+        <li><a href="#buddies">Buddy list</a></li>
+        <li><a href="#compose">Away messages</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#plans">Plans</a></li>
+        <li><a href="safety.html">Safety</a></li>
+      </ul>
+    </nav>
+    <div class="gp-head__end">
+      <button class="gp-theme" type="button" data-theme-toggle aria-label="Switch to night mode">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g class="gp-theme__sun" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g><path class="gp-theme__moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="gp-gloss gp-gloss--small" href="#beta">Join the beta</a>
+      <button class="gp-burger" type="button" aria-expanded="false" aria-controls="gp-nav" data-menu><span class="sr-only">Menu</span><span aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: headline left; the chrome speech bubble (three.js) right, with a friend's away message typing beside it. -->
+  <section class="gp-hero" aria-labelledby="hero-title">
+    <p class="gp-rail gp-rail--l" aria-hidden="true">friends only &middot; no feed &middot; no counts &middot; friends only &middot; no feed &middot; no counts</p>
+    <div class="gp-shell gp-hero__grid">
+      <div class="gp-hero__copy">
+        <p class="gp-kicker"><span class="gp-dot gp-dot--on"></span> beta, friends only, 16+</p>
+        <h1 class="gp-hero__title" id="hero-title" data-hero-title><span>Leave an</span> <span class="gp-hero__away">away</span> <span>message.</span></h1>
+        <p class="gp-hero__lead">A buddy list for the people you actually text. See who is on, say where you are, nudge when it matters. No feed and nothing to count.</p>
+        <div class="gp-hero__cta">
+          <a class="gp-gloss" href="#beta">Get on the beta list</a>
+          <a class="gp-chrome" href="#buddies">How it works</a>
+        </div>
+        <p class="gp-hero__note">Sample app. Beta for iOS and Android.</p>
+      </div>
+      <div class="gp-hero__art">
+        <figure class="scene gp-scene" data-scene-bubble style="--scene-ratio: 1 / 1">
+          <img class="scene__fallback" src="assets/bubble-still.webp" alt="" width="640" height="640">
+        </figure>
+        <svg class="gp-sparkle gp-sparkle--a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg>
+        <svg class="gp-sparkle gp-sparkle--b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg>
+        <svg class="gp-sparkle gp-sparkle--c" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg>
+        <div class="gp-awaycard" aria-live="polite">
+          <p class="gp-awaycard__who"><span class="gp-dot gp-dot--away"></span> <b data-hero-who>mo</b> is away <time data-hero-time>18:42</time></p>
+          <p class="gp-awaycard__text"><span data-hero-text>brb, band practice till 9. nudge if it's pizza related</span><i class="gp-caret" aria-hidden="true"></i></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- [01] Buddy list: groups on the left, the chosen friend's profile and a message box on the right. Data in js/content.js. -->
+  <section class="gp-buddies" id="buddies" aria-labelledby="buddies-title">
+    <div class="gp-shell">
+      <div class="gp-sechead">
+        <p class="gp-label">[01] buddy list</p>
+        <h2 id="buddies-title" class="gp-h2">Everyone, at a glance.</h2>
+        <p class="gp-sechead__aside">Online, away or signed off, with what they wrote and when. Pick a friend to see their page, send a nudge or say something.</p>
+      </div>
+      <div class="gp-window" data-window>
+        <div class="gp-window__bar">
+          <span class="gp-window__lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="gp-window__title">glintpal / buddy list</span>
+          <span class="gp-window__me"><span class="gp-dot gp-dot--on"></span> you are on</span>
+        </div>
+        <div class="gp-window__body">
+          <div class="gp-list" data-buddy-list aria-label="Your buddy list"></div>
+          <div class="gp-profile" data-profile aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- [02] Compose: write an away message, pick a mood and how long it shows; the chrome preview updates as you type. -->
+  <section class="gp-compose" id="compose" aria-labelledby="compose-title">
+    <div class="gp-shell gp-compose__grid">
+      <div>
+        <p class="gp-label">[02] away messages</p>
+        <h2 id="compose-title" class="gp-h2">Say where you are.</h2>
+        <p class="gp-compose__intro">Eighty characters, a mood and how long it stays up. Friends see it next to your name, and anyone who messages you gets it as an auto-reply.</p>
+        <form class="gp-form" data-compose novalidate>
+          <label class="gp-field">
+            <span class="gp-field__label">Your away message</span>
+            <textarea name="msg" rows="2" maxlength="80" placeholder="at the cinema, back by 11" data-compose-msg></textarea>
+            <span class="gp-field__count" data-compose-count aria-live="polite">0 / 80</span>
+          </label>
+          <fieldset class="gp-moods">
+            <legend class="gp-field__label">Mood</legend>
+            <div class="gp-moods__row" data-moods></div>
+          </fieldset>
+          <fieldset class="gp-until">
+            <legend class="gp-field__label">Show it until</legend>
+            <div class="gp-chips" data-until></div>
+          </fieldset>
+          <div class="gp-form__act">
+            <button class="gp-gloss" type="submit">Set away message</button>
+            <button class="gp-textbtn" type="button" data-compose-clear>Clear</button>
+          </div>
+          <p class="gp-form__msg" role="status" data-compose-status></p>
+        </form>
+      </div>
+      <div class="gp-preview" aria-label="Preview">
+        <p class="gp-preview__label">what your friends see</p>
+        <div class="gp-preview__row">
+          <span class="gp-avatar" aria-hidden="true">Y</span>
+          <div>
+            <p class="gp-preview__name">you <span class="gp-preview__state"><span class="gp-dot gp-dot--away"></span> away <time data-preview-time>now</time></span></p>
+            <div class="gp-chromebubble" data-preview-bubble><p data-preview-text>at the cinema, back by 11</p></div>
+            <p class="gp-preview__meta"><span class="gp-orb" data-preview-orb aria-hidden="true"></span> <span data-preview-mood>Sunny</span> <span aria-hidden="true">/</span> until <span data-preview-until>Tonight</span></p>
+          </div>
+        </div>
+        <div class="gp-preview__reply">
+          <p class="gp-preview__label">and the auto-reply</p>
+          <p class="gp-reply"><b>Auto-reply from you:</b> <span data-preview-auto>at the cinema, back by 11</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- [03] What it leaves out: a poster grid. Struck-through words on the left, what it keeps on the right. -->
+  <section class="gp-poster" aria-labelledby="poster-title">
+    <div class="gp-shell">
+      <div class="gp-posterbox">
+        <p class="gp-rail gp-rail--in" aria-hidden="true">no feed &middot; no counts &middot; no strangers &middot; no feed &middot; no counts &middot; no strangers</p>
+        <div class="gp-posterbox__out">
+          <p class="gp-label gp-label--inv">[03] left out on purpose</p>
+          <h2 id="poster-title" class="gp-sr-h2">What glintpal leaves out</h2>
+          <ul role="list" class="gp-struck" data-struck>
+            <li><s>Like counts</s></li>
+            <li><s>The endless feed</s></li>
+            <li><s>Strangers</s></li>
+            <li><s>Ads</s></li>
+            <li><s>Read receipts</s></li>
+          </ul>
+        </div>
+        <div class="gp-posterbox__in">
+          <p class="gp-label gp-label--inv">what it keeps</p>
+          <ol role="list" class="gp-keeps">
+            <li><span>01</span><b>The buddy list</b> Up to 150 people, sorted into groups you name.</li>
+            <li><span>02</span><b>Away messages</b> Where you are, in your words, until you say otherwise.</li>
+            <li><span>03</span><b>Nudges</b> One tap that shakes their window. Use sparingly.</li>
+            <li><span>04</span><b>Rooms</b> Group chats that close when the last person leaves.</li>
+          </ol>
+          <svg class="gp-sticker" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><path d="M60 22C62 44 76 58 98 60C76 62 62 76 60 98C58 76 44 62 22 60C44 58 58 44 60 22Z"/></svg>
+        </div>
+        <dl class="gp-cells">
+          <div><dt>Friends</dt><dd>150 at most</dd></div>
+          <div><dt>Rooms</dt><dd>Close when empty</dd></div>
+          <div><dt>History</dt><dd>30 days, a year on Plus</dd></div>
+          <div><dt>Profiles</dt><dd>Friends only</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- [04] Rooms: a looping video window (Pixabay demo footage, see IMAGES.md) beside the copy. -->
+  <section class="gp-rooms" id="rooms" aria-labelledby="rooms-title">
+    <div class="gp-shell gp-rooms__grid">
+      <figure class="gp-video">
+        <div class="gp-video__bar"><span class="gp-window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span>room: friday at sol's</span><span class="gp-video__live"><span class="gp-dot gp-dot--on"></span> open</span></div>
+        <video data-video muted playsinline loop preload="none" poster="assets/rooms-poster.webp" width="960" height="540" aria-label="A mirror ball turning under coloured lights"><source src="assets/rooms.mp4" type="video/mp4"></video>
+        <button class="gp-video__toggle" type="button" data-video-toggle aria-pressed="false">Pause</button>
+        <figcaption>Demo footage. Sample room.</figcaption>
+      </figure>
+      <div class="gp-rooms__copy">
+        <p class="gp-label">[04] group rooms</p>
+        <h2 id="rooms-title" class="gp-h2">Rooms that close themselves.</h2>
+        <p>Open a room for tonight and invite up to six friends, twelve on Plus. Talk while it is open. When the last person leaves, the room and everything in it is gone.</p>
+        <ol role="list" class="gp-steps">
+          <li><span class="gp-orb" style="--c:#FFE15A" aria-hidden="true"></span><div><b>Open it</b> Name the room and pick who is in.</div></li>
+          <li><span class="gp-orb" style="--c:#3DEBC4" aria-hidden="true"></span><div><b>Talk</b> Messages, stickers, the odd voice note.</div></li>
+          <li><span class="gp-orb" style="--c:#FF3B5C" aria-hidden="true"></span><div><b>Leave</b> Last one out turns off the lights.</div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- [05] Plans: Free and Plus, with a monthly or yearly switch that does the sums. Prices in js/content.js. -->
+  <section class="gp-plans" id="plans" aria-labelledby="plans-title">
+    <div class="gp-shell">
+      <div class="gp-sechead">
+        <p class="gp-label">[05] plans</p>
+        <h2 id="plans-title" class="gp-h2">Free for the list. Plus for the extras.</h2>
+        <div class="gp-switch" role="radiogroup" aria-label="Billing" data-billing>
+          <button type="button" role="radio" aria-checked="true" data-bill="monthly">Monthly</button>
+          <button type="button" role="radio" aria-checked="false" data-bill="yearly">Yearly</button>
+        </div>
+      </div>
+      <div class="gp-planrow" data-plans></div>
+      <p class="gp-plans__note">Sample prices in US dollars. Nobody is charged in the beta.</p>
+    </div>
+  </section>
+
+  <!-- [06] Questions: an accordion from js/content.js. -->
+  <section class="gp-faq" aria-labelledby="faq-title">
+    <div class="gp-shell gp-faq__grid">
+      <div>
+        <p class="gp-label">[06] questions</p>
+        <h2 id="faq-title" class="gp-h2">Asked a lot.</h2>
+        <p class="gp-faq__aside">More on blocking, reporting and what we keep on the <a href="safety.html">safety page</a>.</p>
+      </div>
+      <div class="gp-acc" data-faq></div>
+    </div>
+  </section>
+
+  <!-- [07] Beta sign-up: an email field with checking, error and done states. -->
+  <section class="gp-beta" id="beta" aria-labelledby="beta-title">
+    <div class="gp-shell gp-beta__in">
+      <div>
+        <p class="gp-label gp-label--dark">[07] the beta</p>
+        <h2 id="beta-title" class="gp-beta__title">Bring your group.</h2>
+        <p>The beta opens in waves, friend groups first. Leave an email and you get one invite code to share.</p>
+      </div>
+      <form class="gp-signup" data-signup novalidate>
+        <label class="sr-only" for="beta-email">Email address</label>
+        <input id="beta-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <button class="gp-chrome" type="submit">Save my spot</button>
+        <p class="gp-signup__msg" role="status" data-signup-msg>One email when your wave opens. Nothing else.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="gp-foot">
+  <div class="gp-shell">
+    <p class="gp-foot__word" aria-hidden="true">glintpal</p>
+    <dl class="gp-cells gp-cells--foot">
+      <div><dt>Beta</dt><dd>iOS and Android</dd></div>
+      <div><dt>Age</dt><dd>16 and over</dd></div>
+      <div><dt>Write to us</dt><dd><a href="mailto:hello@glintpal.example">hello@glintpal.example</a></dd></div>
+      <div><dt>Read</dt><dd><a href="safety.html">Safety and privacy</a></dd></div>
+    </dl>
+    <p class="gp-foot__base">glintpal is a sample brand. Names, messages, songs and prices are sample content.</p>
+  </div>
+</footer>
+</body>
+</html>

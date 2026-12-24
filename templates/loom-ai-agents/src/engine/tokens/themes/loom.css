@@ -1,0 +1,82 @@
+/*
+  Theme: loom (written for the Loom template)
+  Undyed linen and a madder-red thread, with an indigo field: the colours of a weaving shed, not
+  of a chip. Light is linen by day; dark is the shed after hours, with the cloth turned to the lamp.
+  Light and dark palettes as CSS custom properties. Flat colours only.
+  Contrast is checked by tokens/check_contrast.py (run: python src/engine/tokens/check_contrast.py).
+
+  Roles: see themes/ink.css for the full list.
+  Original work for Cardzo. MIT licence.
+*/
+
+/* light */
+[data-palette="loom"] {
+  color-scheme: light;
+  --bg: #F2EEE5;
+  --surface: #E8E2D5;
+  --surface-2: #DDD5C4;
+  --ink: #1B1914;
+  --muted: #5B5549;
+  --accent: #B5361C;
+  --accent-ink: #FFF8F2;
+  --accent-text: #A3301A;
+  --field: #1E2A42;
+  --field-ink: #F2EEE5;
+  --border: #8C8476;
+  --focus: #1E2A42;
+}
+
+/* dark, set explicitly */
+[data-palette="loom"][data-theme="dark"],
+[data-theme="dark"] [data-palette="loom"] {
+  color-scheme: dark;
+  --bg: #13120F;
+  --surface: #1D1B17;
+  --surface-2: #2A2721;
+  --ink: #EFEADF;
+  --muted: #ABA393;
+  --accent: #EC6A47;
+  --accent-ink: #13120F;
+  --accent-text: #F08263;
+  --field: #E6DFCF;
+  --field-ink: #13120F;
+  --border: #77705F;
+  --focus: #EFEADF;
+}
+
+/* dark, from the OS, unless light is set explicitly */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="loom"],
+    :root:not([data-theme="light"]) [data-palette="loom"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #13120F;
+    --surface: #1D1B17;
+    --surface-2: #2A2721;
+    --ink: #EFEADF;
+    --muted: #ABA393;
+    --accent: #EC6A47;
+    --accent-ink: #13120F;
+    --accent-text: #F08263;
+    --field: #E6DFCF;
+    --field-ink: #13120F;
+    --border: #77705F;
+    --focus: #EFEADF;
+  }
+}
+
+/* light, set explicitly inside a dark page */
+[data-palette="loom"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #F2EEE5;
+  --surface: #E8E2D5;
+  --surface-2: #DDD5C4;
+  --ink: #1B1914;
+  --muted: #5B5549;
+  --accent: #B5361C;
+  --accent-ink: #FFF8F2;
+  --accent-text: #A3301A;
+  --field: #1E2A42;
+  --field-ink: #F2EEE5;
+  --border: #8C8476;
+  --focus: #1E2A42;
+}

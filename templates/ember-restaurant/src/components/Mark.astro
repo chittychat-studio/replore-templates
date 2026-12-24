@@ -1,0 +1,12 @@
+---
+/* Alder's mark: the oven mouth, one arch over a fire bed. Flat, in the current text colour and the accent. */
+interface Props {
+  class?: string;
+  size?: number;
+}
+const { class: className, size = 28 } = Astro.props;
+---
+<svg class={className} viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" focusable="false">
+  <path d="M4 29V15a12 12 0 0 1 24 0v14h-5V15a7 7 0 0 0-14 0v14z" fill="currentColor" />
+  <path d="M11 29c0-4 2.2-5.6 3.3-8.6.9 2 1.2 3 2.3 3.6.4-1.6 1-2.7 2-3.8 1.1 2.6 2.4 4.4 2.4 8.8z" fill="var(--accent-text)" />
+</svg>

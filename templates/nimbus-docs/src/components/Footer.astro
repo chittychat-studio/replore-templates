@@ -1,0 +1,95 @@
+---
+/* Footer: mark, three link columns, the licence line and, while content is sample, a notice. */
+import { site } from "../content";
+import Mark from "./Mark.astro";
+import { withBase } from "../lib/docs";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="shell footer__grid">
+    <div class="footer__brand">
+      <a class="footer__home" href={withBase("/")} aria-label={`${site.name} ${site.tag}, home`}>
+        <Mark class="footer__mark" />
+        <span>{site.name}</span>
+      </a>
+      <p class="footer__about">{site.description}</p>
+    </div>
+    {site.footer.columns.map((col) => (
+      <nav class="footer__col" aria-label={col.title}>
+        <h2 class="footer__title">{col.title}</h2>
+        <ul role="list">
+          {col.links.map((l) => (
+            <li><a href={withBase(l.href)} rel={l.href.startsWith("http") ? "noopener" : undefined}>{l.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    ))}
+  </div>
+  <div class="shell footer__base">
+    <p>{site.footer.legal} &copy; {year} {site.name}.</p>
+    {site.sample && (
+      <p class="footer__sample">Sample documentation for a fictional product. Replace it in <code>src/content.ts</code>.</p>
+    )}
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: var(--space-2xl) var(--space-l);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .footer__grid {
+    display: grid;
+    gap: var(--space-l) var(--space-m);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer__brand { grid-column: 1 / -1; }
+  .footer__home {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .footer__home :global(.footer__mark) { width: 2.25rem; height: auto; }
+  .footer__about { margin-top: var(--space-2xs); color: var(--muted); max-width: 36ch; font-size: var(--text-small); }
+  .footer__title {
+    font-family: var(--font-text);
+    font-size: var(--text-small);
+    font-weight: 650;
+    letter-spacing: 0;
+    color: var(--muted);
+    margin-bottom: var(--space-2xs);
+  }
+  .footer__col ul { margin: 0; padding: 0; list-style: none; }
+  .footer__col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    text-decoration: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .footer__col a:hover { text-decoration: underline; }
+  }
+  .footer__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2xs) var(--space-l);
+    margin-top: var(--space-2xl);
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+  .footer__base p { max-width: none; }
+  .footer__sample code { font-size: 0.95em; }
+
+  @media (min-width: 48em) {
+    .footer__grid { grid-template-columns: 2fr repeat(3, minmax(0, 1fr)); }
+    .footer__brand { grid-column: auto; }
+  }
+</style>

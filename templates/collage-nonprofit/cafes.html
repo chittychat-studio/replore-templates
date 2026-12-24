@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cafe calendar: Mend Club repair cafes, evening mending and bike clinics (sample)</title>
+<meta name="description" content="Every upcoming Mend Club session: the Saturday repair cafe, evening mending at the library and the summer bike clinic, with calendar files and what we cannot take. Sample nonprofit site.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F1ECE2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13171D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},4500)}</script>
+<link rel="preload" href="assets/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/edges.css">
+<link rel="stylesheet" href="css/mend.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/render.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="wordmark" href="index.html" aria-label="Mend Club, home"><span class="wordmark__name">Mend<br>Club</span><span class="wordmark__sub">Repair cafe<br>Est. 2019 (sample)</span></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html#next"><span>01</span> Next cafe</a>
+      <a href="index.html#fix"><span>02</span> What we fix</a>
+      <a href="index.html#how"><span>03</span> How it goes</a>
+      <a href="index.html#give"><span>04</span> Give</a>
+      <a href="index.html#volunteer"><span>05</span> Volunteer</a>
+      <a href="cafes.html" aria-current="page"><span>06</span> Calendar</a>
+    </nav>
+    <a class="btn btn--denim topbar__cta" href="index.html#give">Give £10</a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <svg class="topbar__stitch" viewBox="0 0 1440 6" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3H1440"/></svg>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="cal-hero" aria-labelledby="cal-title">
+    <div class="wrap">
+      <p class="label-tape"><span>Cafe calendar</span> <span>Next six months</span></p>
+      <h1 class="display" id="cal-title" data-cal-title style="margin-top:1.4rem">Every <span class="hl">mending</span> date, on one sheet</h1>
+      <div class="cal-hero__row">
+        <p class="lead">Three kinds of session. The Saturday cafe takes almost anything you can carry; evening mending is for textiles only; the bike clinic runs in the yard from April to September.</p>
+        <div>
+          <div class="filters" role="group" aria-label="Show sessions">
+            <button class="chip" type="button" data-cal-filter="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-cal-filter="cafe" aria-pressed="false">Repair cafe</button>
+            <button class="chip" type="button" data-cal-filter="evening" aria-pressed="false">Evening mending</button>
+            <button class="chip" type="button" data-cal-filter="bikes" aria-pressed="false">Bike clinic</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0" aria-label="Upcoming sessions">
+    <div class="wrap">
+      <p class="cal-count" data-cal-count aria-live="polite"></p>
+      <ol class="cal" role="list" data-cal></ol>
+      <div class="cal-empty" data-cal-empty hidden>
+        <h2>No bike clinics until April</h2>
+        <p>The yard is too dark and wet in winter. Bring your bike to any Saturday repair cafe instead: the bike table runs all year.</p>
+        <button class="btn btn--ink" type="button" data-cal-filter="cafe" aria-pressed="false">Show repair cafes</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="cannot" aria-labelledby="cannot-title">
+    <div class="wrap cannot">
+      <header>
+        <p class="sec-num">Before you carry it here</p>
+        <h2 id="cannot-title" style="font-size:clamp(2.2rem,1.3rem + 3vw,3.8rem);line-height:1">What we <span class="hl">cannot</span> take</h2>
+        <p style="margin-top:1rem">These are the only hard nos, and each one is about keeping volunteers and neighbours safe. We will always tell you who can help instead.</p>
+      </header>
+      <ul role="list">
+        <li><b>Microwaves</b><span>They hold a dangerous charge even when unplugged.</span></li>
+        <li><b>Gas appliances</b><span>Heaters, hobs and boilers need a registered engineer.</span></li>
+        <li><b>Anything wired into the wall</b><span>Ovens, showers and fixed lights stay with an electrician.</span></li>
+        <li><b>Swollen batteries</b><span>Phones or laptops with a bulging battery can catch fire when opened.</span></li>
+        <li><b>Big white goods</b><span>Fridges and washing machines will not fit through the hall door.</span></li>
+        <li><b>Sharpening blades</b><span>Knives and mower blades need a grinder we do not have.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="access-title">
+    <div class="wrap access">
+      <figure class="access__map" data-access-map>
+        <svg viewBox="0 0 720 420" role="img" aria-labelledby="map-title">
+          <title id="map-title">Drawn map of St Brigid's Hall on Kiln Lane, with the step-free side lane entrance, the bike racks, the yard and Kiln Lane Library across the road</title>
+          <rect x="0" y="0" width="720" height="420" fill="#F7F2E8"/>
+          <path d="M0 250 H720" stroke="#1C1B19" stroke-width="54" opacity=".1"/>
+          <path d="M0 250 H720" stroke="#1C1B19" stroke-width="2" stroke-dasharray="16 12"/>
+          <text x="24" y="242" font-family="Courier Prime, monospace" font-size="15" font-weight="700" fill="#1C1B19">KILN LANE</text>
+          <rect x="190" y="60" width="250" height="150" fill="#BFD8C2" stroke="#1C1B19" stroke-width="3"/>
+          <text x="315" y="128" text-anchor="middle" font-family="Gloock, serif" font-size="26" fill="#1C1B19">St Brigid's Hall</text>
+          <text x="315" y="154" text-anchor="middle" font-family="Courier Prime, monospace" font-size="14" fill="#1C1B19">No. 14, cafe in the main room</text>
+          <rect x="440" y="60" width="44" height="150" fill="none" stroke="#1C1B19" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="462" y="110" text-anchor="middle" font-family="Courier Prime, monospace" font-size="12" fill="#1C1B19" transform="rotate(90 462 110)">SIDE LANE</text>
+          <path d="M462 222 V190 H446" fill="none" stroke="#E8662A" stroke-width="4" stroke-linecap="round"/>
+          <path d="M452 184 L444 190 L452 196" fill="none" stroke="#E8662A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="500" y="186" font-family="Courier Prime, monospace" font-size="13" font-weight="700" fill="#B5461A">STEP-FREE DOOR</text>
+          <rect x="500" y="60" width="150" height="100" fill="#E3CFA3" stroke="#1C1B19" stroke-width="2"/>
+          <text x="575" y="106" text-anchor="middle" font-family="Courier Prime, monospace" font-size="13" fill="#1C1B19">THE YARD</text>
+          <text x="575" y="124" text-anchor="middle" font-family="Courier Prime, monospace" font-size="11" fill="#1C1B19">bike clinic, Apr to Sep</text>
+          <g stroke="#1C1B19" stroke-width="2" fill="none"><path d="M200 224 v-10 a8 8 0 0 1 16 0 v10"/><path d="M226 224 v-10 a8 8 0 0 1 16 0 v10"/><path d="M252 224 v-10 a8 8 0 0 1 16 0 v10"/></g>
+          <text x="280" y="226" font-family="Courier Prime, monospace" font-size="12" fill="#1C1B19">BIKE RACKS</text>
+          <rect x="120" y="300" width="230" height="90" fill="#FFFFFF" stroke="#1C1B19" stroke-width="3"/>
+          <text x="235" y="342" text-anchor="middle" font-family="Gloock, serif" font-size="22" fill="#1C1B19">Kiln Lane Library</text>
+          <text x="235" y="366" text-anchor="middle" font-family="Courier Prime, monospace" font-size="12" fill="#1C1B19">evening mending, first floor</text>
+          <circle cx="600" cy="330" r="34" fill="none" stroke="#2E4A6B" stroke-width="3"/>
+          <path d="M600 304 V356 M574 330 H626" stroke="#2E4A6B" stroke-width="2"/>
+          <text x="600" y="300" text-anchor="middle" font-family="Courier Prime, monospace" font-size="13" font-weight="700" fill="#2E4A6B">N</text>
+          <text x="600" y="392" text-anchor="middle" font-family="Courier Prime, monospace" font-size="11" fill="#2E4A6B">not to scale</text>
+        </svg>
+      </figure>
+      <div>
+        <p class="sec-num">Getting there</p>
+        <h2 style="font-size:clamp(2rem,1.3rem + 2.4vw,3.2rem);line-height:1.02">The hall, the yard and the library</h2>
+        <dl style="margin-top:1.6rem">
+          <div><dt>Step-free</dt><dd>Use the side lane door. The main room, toilets and the tea hatch are all on the ground floor.</dd></div>
+          <div><dt>Bikes and buggies</dt><dd>Three racks by the hall door; buggies can come inside.</dd></div>
+          <div><dt>Quiet corner</dt><dd>Ask at the front table for the small room if the hall gets too loud.</dd></div>
+          <div><dt>Children</dt><dd>Welcome with an adult. The toy table is popular.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" aria-labelledby="foot-name">
+  <div class="wrap">
+    <div class="foot__top">
+      <p class="foot__name monument" id="foot-name"><span data-foot-word="a">Mend</span> <span data-foot-word="b">Club</span></p>
+      <div class="foot__card">
+        <p class="k">The hall</p>
+        <p>St Brigid's Hall, 14 Kiln Lane. Third Saturday of every month, 10:00 to 14:00.</p>
+        <p class="mono small">Step-free entrance on the side lane. Bike racks by the hall door.</p>
+      </div>
+    </div>
+    <p class="foot__tag mono">A volunteer-run repair cafe. Sample organisation: every name, place, date and price on this site is sample content.</p>
+    <nav class="foot__nav" aria-label="Footer">
+      <a href="index.html#next">Next cafe</a>
+      <a href="cafes.html">Cafe calendar</a>
+      <a href="index.html#give">Give to the tool fund</a>
+      <a href="index.html#volunteer">Volunteer</a>
+      <a href="#cannot">What we cannot take</a>
+    </nav>
+    <p class="foot__legal mono small">© <span data-year>2026</span> Mend Club (sample). Reduce, repair, remember.</p>
+  </div>
+</footer>
+</body>
+</html>

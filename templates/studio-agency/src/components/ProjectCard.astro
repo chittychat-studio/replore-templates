@@ -1,0 +1,59 @@
+---
+/*
+  ProjectCard: one project in the work index. The picture link carries into the case study.
+*/
+import type { Project } from "../data/types";
+import { src, url } from "../data/paths";
+
+interface Props {
+  project: Project;
+  /** Heading level for the title: h2 on the work page, h3 inside a section. */
+  level?: 2 | 3;
+  eager?: boolean;
+}
+const { project: p, level = 2, eager = false } = Astro.props;
+const Heading = level === 2 ? "h2" : "h3";
+---
+<a class="card" href={url(`/work/${p.slug}`)} data-handoff>
+  <div class="media media--4x3 zoom" data-handoff-media>
+    <img
+      src={src(p.cover)}
+      alt={p.cover.alt}
+      width={p.cover.width}
+      height={p.cover.height}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+  </div>
+  <div class="card__meta">
+    <Heading class="card__title">{p.title}</Heading>
+    <p class="card__summary">{p.summary}</p>
+    <p class="card__facts">{p.disciplines.join(", ")}, {p.year}</p>
+  </div>
+</a>
+
+<style>
+  .card { display: block; color: inherit; text-decoration: none; }
+  .card:focus-visible { outline-offset: 6px; }
+  .card__meta { display: grid; gap: var(--space-3xs); padding-top: var(--space-s); }
+  .card__title {
+    font-family: var(--font-text);
+    font-stretch: normal;
+    text-transform: none;
+    font-size: var(--text-lead);
+    font-weight: 700;
+    line-height: var(--leading-snug);
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: transparent;
+    transition: text-decoration-color var(--dur-hover) var(--ease-out);
+  }
+  .card__summary { max-width: 48ch; }
+  .card__facts { color: var(--muted); font-size: var(--text-small); }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover .card__title { text-decoration-color: currentColor; }
+  }
+</style>

@@ -1,0 +1,83 @@
+/* app.css: the rooms page and the 404. Original work for Cardzo. MIT licence. */
+.app { padding-block: 3rem 0; }
+.app__head { display: grid; grid-template-columns: 1fr minmax(16rem, 26rem); gap: 1rem 3rem; align-items: end; margin-bottom: 2rem; }
+.app__head .eyebrow { grid-column: 1 / -1; }
+.app__title { font-family: var(--font-display); font-stretch: 125%; font-weight: 650; text-transform: uppercase; font-size: clamp(2.2rem, 1rem + 3.4vw, 4rem); line-height: .96; }
+.app__time { display: grid; gap: .5rem; }
+.app__time label { font-size: .6875rem; letter-spacing: .14em; color: var(--muted); }
+.app__time b { color: var(--ink); font-weight: 500; font-size: 1rem; margin-left: .5rem; }
+.app__time input { accent-color: var(--cyan); width: 100%; }
+.app__lbl { font-size: .6875rem; letter-spacing: .14em; color: var(--muted); max-width: none; }
+.app__grid { display: grid; grid-template-columns: 18rem 1fr; }
+.app__rooms { border-right: 1px solid var(--line); padding: 1.2rem 0; }
+.app__rooms .app__lbl { padding: 0 1.2rem .6rem; }
+.app__rooms ul { list-style: none; margin: 0; padding: 0; }
+.app__rooms button { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; text-align: left; padding: .8rem 1.2rem; background: none; border: 0; border-left: 2px solid transparent; color: var(--ink); font: inherit; cursor: pointer; }
+.app__rooms button:hover { background: var(--on-bg); }
+.app__rooms button[aria-current="true"] { border-left-color: var(--cyan); background: var(--on-bg); }
+.app__rooms b { font-weight: 600; }
+.app__rooms small { grid-column: 1; font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .08em; color: var(--muted); }
+.app__rooms i { grid-row: span 2; align-self: center; width: .7rem; height: .7rem; border: 1px solid var(--ink); }
+.app__rooms i.is-lit { background: var(--amber); border-color: var(--amber); }
+.panel { padding: clamp(1.4rem, 3vw, 2.4rem); display: grid; gap: 1.8rem; align-content: start; }
+.panel__top { display: flex; justify-content: space-between; gap: 1.5rem; align-items: start; }
+.panel__name { font-family: var(--font-display); font-stretch: 125%; font-weight: 600; text-transform: uppercase; font-size: clamp(1.6rem, 1rem + 1.6vw, 2.4rem); margin-top: .3rem; }
+.panel__why { color: var(--muted); margin-top: .5rem; max-width: 50ch; }
+.panel__temp { font-size: .9375rem; color: var(--muted); max-width: none; white-space: nowrap; }
+.panel__temp b { font-family: var(--font-display); font-stretch: 125%; font-size: 3.4rem; color: var(--ink); font-weight: 600; }
+.ctrls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.ctrl { background: var(--bg); padding: 1rem 1.1rem 1.2rem; display: grid; gap: .8rem; align-content: start; }
+.ctrl > span { font-size: .6875rem; letter-spacing: .14em; color: var(--muted); display: flex; justify-content: space-between; }
+.ctrl > span b { color: var(--ink); font-weight: 500; }
+.ctrl input[type="range"] { width: 100%; accent-color: var(--cyan); }
+.step { display: grid; grid-template-columns: 2.6rem 1fr 2.6rem; border: 1px solid var(--ink); }
+.step button { background: none; border: 0; color: var(--ink); font: 500 1.1rem/1 var(--font-mono); cursor: pointer; min-height: 2.6rem; }
+.step button:hover { background: var(--on-bg); }
+.step button:active { transform: scale(.94); }
+.step output { display: grid; place-items: center; border-inline: 1px solid var(--line); font-size: 1.05rem; }
+.panel__hold { font-size: .6875rem; letter-spacing: .14em; color: var(--cyan-ink); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; max-width: none; }
+.panel__hold button { font: 500 .6875rem/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; background: none; border: 1px solid currentColor; color: inherit; padding: .5rem .7rem; cursor: pointer; }
+.tl { display: grid; gap: .6rem; }
+.tl__bar { position: relative; height: 2.6rem; border: 1px solid var(--line); display: flex; overflow: hidden; background: var(--bg); }
+.tl__bar span { height: 100%; background: var(--amber); }
+.tl__now { position: absolute; top: -1px; bottom: -1px; width: 2px; background: var(--cyan); left: 0; z-index: 2; }
+.tl__ticks { display: flex; justify-content: space-between; font-size: .6875rem; color: var(--muted); max-width: none; }
+
+.dayplan { margin-top: clamp(4rem, 8vw, 6rem); }
+.dayplan__h { font-family: var(--font-display); font-stretch: 125%; font-weight: 600; text-transform: uppercase; font-size: clamp(1.6rem, 1rem + 1.6vw, 2.4rem); }
+.dayplan__wrap { position: relative; margin-top: 1.6rem; }
+.dayplan__rail { position: absolute; left: 5.4rem; top: .4rem; bottom: .4rem; width: 1px; background: var(--line); }
+.dayplan__rail i { position: absolute; inset: 0; background: var(--cyan); transform-origin: 50% 0; }
+.motion-ok .dayplan__rail i { transform: scaleY(0); }
+.dayplan__list { list-style: none; margin: 0; padding: 0; display: grid; }
+.dayplan__list li { display: grid; grid-template-columns: 3.6rem 1.6rem 1fr auto; gap: 1rem; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.dayplan__list time { font-family: var(--font-mono); font-size: .875rem; }
+.dayplan__list .dot { width: .7rem; height: .7rem; border: 1px solid var(--ink); background: var(--bg); position: relative; z-index: 1; justify-self: center; align-self: center; }
+.dayplan__list .dot.is-lit { background: var(--amber); border-color: var(--amber); }
+.dayplan__list b { font-weight: 600; }
+.dayplan__list span.d { display: block; color: var(--muted); font-size: .9375rem; }
+.dayplan__list .lv { font-family: var(--font-mono); font-size: .8125rem; color: var(--muted); }
+
+/* 404 */
+.lost { min-height: calc(100svh - 14rem); display: grid; place-items: center; padding-block: 3rem; }
+.lost__box { width: min(100%, 46rem); padding: clamp(2rem, 5vw, 3.5rem); text-align: center; }
+.lost__box svg { width: 14rem; height: auto; display: block; margin: 0 auto 1.4rem; }
+.lost__box svg path, .lost__box svg rect { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.lost__box svg .door { stroke: var(--cyan); stroke-dasharray: 4 4; }
+.lost__box h1 { font-family: var(--font-display); font-stretch: 125%; font-weight: 650; text-transform: uppercase; font-size: clamp(2rem, 1rem + 3vw, 3.4rem); line-height: 1; margin-top: .8rem; }
+.lost__box p { color: var(--muted); margin: 1rem auto 0; max-width: 40ch; }
+
+@media (max-width: 1080px) {
+  .app__head { grid-template-columns: 1fr; }
+  .app__grid { grid-template-columns: 1fr; }
+  .app__rooms { border-right: 0; border-bottom: 1px solid var(--line); }
+  .app__rooms ul { display: grid; grid-template-columns: 1fr 1fr; }
+  .ctrls { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .app__rooms ul { grid-template-columns: 1fr; }
+  .panel__top { flex-direction: column; }
+  .dayplan__list li { grid-template-columns: 3.2rem 1.2rem 1fr; }
+  .dayplan__list .lv { grid-column: 3; }
+  .dayplan__rail { left: 4.8rem; }
+}

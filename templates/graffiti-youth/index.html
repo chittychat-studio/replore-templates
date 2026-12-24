@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Wall: a free after-school youth club, 11 to 18</title>
+<meta name="description" content="Open Wall is a free after-school youth club for 11 to 18 year olds with a legal paint wall, a music studio, a basketball court and a kitchen. Sample youth club site made with the Fresh Coat template by Cardzo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EDEBE6">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="assets/fonts/league-gothic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="js/content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="logo" href="index.html"><span class="logo__sq" aria-hidden="true"></span>Open Wall</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#tonight">Tonight</a><a href="#rooms">Rooms</a><a href="#rota">Wall rota</a><a href="#week">This week</a><a href="#parents">Parents</a><a href="#join">Join</a>
+    </nav>
+    <div class="bar__end">
+      <button class="toggle" type="button" data-theme-toggle aria-label="Lights on after six (dark theme)" aria-pressed="false"><span class="toggle__bulb" aria-hidden="true"></span><span class="toggle__txt">After 6</span></button>
+      <span class="tape-tag">Free, 11 to 18</span>
+      <a class="btn btn--green bar__cta" href="#join">Drop in</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- Hero (signature): a roller sweeps a fresh yellow coat across the wall, the headline is sprayed on letter by letter (anime.js), stickers slap on; the poster drifts as you scroll (Motion) -->
+<section class="hero" aria-labelledby="hero-title" data-hero>
+  <div class="wrap hero__grid">
+    <div class="hero__main">
+      <p class="hero__chips"><span class="chip chip--tar"><span class="dot" aria-hidden="true"></span>Youth project, Arch 4</span><span class="chip chip--yellow">Paint wall / Studio / Court / Kitchen</span></p>
+      <div class="coat" data-coat>
+        <div class="coat__band" data-band aria-hidden="true"></div>
+        <svg class="coat__roller" data-roller viewBox="0 0 120 220" aria-hidden="true"><rect x="8" y="10" width="104" height="44" rx="10" fill="#FFD23F" stroke="#161616" stroke-width="6"/><path d="M60 54 V90 H100 V130 H60 V214" fill="none" stroke="#161616" stroke-width="8" stroke-linejoin="round"/><rect x="48" y="150" width="24" height="66" rx="8" fill="#161616"/></svg>
+        <h1 id="hero-title" class="hero__title" data-spray><span class="ln">After school,</span> <span class="ln">the <span class="hl">wall</span> is</span> <span class="ln">yours</span></h1>
+        <p class="sticker sticker--coral" data-slap>Free. Mon to Fri, 15:30 to 20:00</p>
+      </div>
+      <div class="hero__foot">
+        <p class="hero__intro">No fees, no membership, no kit to buy. Fresh primed brick, a recording booth, half a basketball court and a hot meal every night, with youth workers on every session.</p>
+        <p class="note" aria-hidden="true"><svg viewBox="0 0 40 60"><path d="M20 56 V8 M8 20 L20 6 L32 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>just turn up at 15:30</p>
+      </div>
+      <p class="hero__cta"><a class="btn btn--tar" href="#tonight">What's on tonight</a><a class="btn btn--line" href="#parents">For parents and carers</a></p>
+    </div>
+    <figure class="poster poster--hero" data-poster>
+      <span class="tape" aria-hidden="true"></span>
+      <img src="assets/img/poster-roller.webp" width="760" height="1013" alt="A paint roller loaded with dark paint, printed in coral halftone." fetchpriority="high">
+      <figcaption class="poster__cap"><span>Wall status: primed</span><b data-free-panels>4 panels free</b></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Tonight: from the visitor's clock; a painted court line draws under the heading as you scroll (Motion scroll) -->
+<section class="tar" id="tonight" aria-labelledby="tonight-title" data-tonight>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">01 / Live running order</p>
+      <h2 id="tonight-title" class="h2" data-tonight-title>Open tonight</h2>
+      <p class="sec-head__side"><span class="chip chip--white" data-tonight-day></span><span class="chip chip--green" data-tonight-state></span></p>
+      <span class="court-line" data-court-line aria-hidden="true"></span>
+    </div>
+    <ol class="runs" role="list" data-runs></ol>
+    <p class="tar__more"><a href="whats-on.html">The whole week, by room and age</a></p>
+  </div>
+</section>
+
+<!-- Rooms: four paste-ups pinned at different angles; each settles flat at its own rate as you scroll (Motion scroll) -->
+<section class="rooms" id="rooms" aria-labelledby="rooms-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">02 / Under the arches</p>
+      <h2 id="rooms-title" class="h2">Four <span class="hl hl--coral">rooms</span></h2>
+      <p class="sec-head__side sec-head__txt">Four rooms under the railway, each with its own crew of youth workers. Everything is free and supplied.</p>
+    </div>
+    <div class="pasteups" data-rooms></div>
+  </div>
+</section>
+
+<!-- Wall rota: twelve panels; painted ones are rollered in on arrival (Motion), free ones can be claimed -->
+<section class="tar" id="rota" aria-labelledby="rota-title" data-rota>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">03 / This month on the wall</p>
+      <h2 id="rota-title" class="h2">The wall <span class="hl hl--yellow">rota</span></h2>
+      <p class="sec-head__side scribble">Panels get buffed white on the first Monday of the month</p>
+    </div>
+    <div class="rota">
+      <ol class="panels" role="list" aria-label="Twelve wall panels" data-panels></ol>
+      <form class="claim" novalidate data-claim aria-labelledby="claim-title">
+        <h3 id="claim-title" class="claim__title">Claim a panel</h3>
+        <p class="claim__pick" data-claim-pick>Pick a free panel on the wall.</p>
+        <label class="fld"><span>When you'll paint it</span><select name="date" data-claim-date></select></label>
+        <label class="fld"><span>Your name or crew</span><input name="crew" autocomplete="nickname" required></label>
+        <label class="fld"><span>What will you paint? A line is enough</span><textarea name="idea" rows="3" required></textarea></label>
+        <fieldset class="fld"><legend>Ages</legend><div class="seg" data-claim-age><label><input type="radio" name="age" value="11-14" checked><span>11 to 14</span></label><label><input type="radio" name="age" value="15-18"><span>15 to 18</span></label></div></fieldset>
+        <p class="claim__err" role="alert" data-claim-err hidden></p>
+        <button class="btn btn--coral btn--block" type="submit" data-claim-go>Book this panel</button>
+        <p class="claim__msg" role="status" data-claim-msg></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- This week: five paper slips pinned to the wall; the age switch refilters (Motion) -->
+<section class="week" id="week" aria-labelledby="week-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">04 / Weekly</p>
+      <h2 id="week-title" class="h2">This <span class="hl hl--green">week</span></h2>
+      <div class="sec-head__side seg seg--big" role="group" aria-label="Age group" data-ages>
+        <button type="button" aria-pressed="true" data-age="all">Everyone</button><button type="button" aria-pressed="false" data-age="11-14">11 to 14</button><button type="button" aria-pressed="false" data-age="15-18">15 to 18</button>
+      </div>
+    </div>
+    <ol class="slips" role="list" data-slips></ol>
+  </div>
+</section>
+
+<!-- Parents and carers: four facts and the duty desk -->
+<section class="tar" id="parents" aria-labelledby="parents-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">05 / Safeguarding</p>
+      <h2 id="parents-title" class="h2">For parents <span class="hl hl--coral">and carers</span></h2>
+      <p class="sec-head__side sec-head__txt">Open Wall is run by trained youth workers with the local council's youth service (sample). Here is what that means at the door.</p>
+    </div>
+    <ol class="facts" role="list" data-facts></ol>
+    <div class="desk">
+      <p class="desk__lbl">Duty desk, during sessions</p>
+      <p class="desk__num"><a data-phone-link data-phone href="#"></a></p>
+      <p class="desk__sub" data-desk-sub></p>
+    </div>
+  </div>
+</section>
+
+<!-- Join: young person or parent; error, sending and done states -->
+<section class="join" id="join" aria-labelledby="join-title">
+  <div class="wrap join__in">
+    <div class="sec-head sec-head--center">
+      <p class="kicker">06 / Drop-in pass</p>
+      <h2 id="join-title" class="h2">Join <span class="hl hl--coral">the wall</span></h2>
+      <p class="sec-head__txt">Sign up once and your pass is ready at the door. Or just turn up: a youth worker will sign you in.</p>
+    </div>
+    <form class="jform" novalidate data-join>
+      <div class="who" role="group" aria-label="Who is filling this in" data-who>
+        <button type="button" aria-pressed="true" data-who-btn="young">I'm 11 to 18</button><button type="button" aria-pressed="false" data-who-btn="parent">I'm a parent or carer</button>
+      </div>
+      <div class="jgrid">
+        <label class="fld"><span data-lbl-name>Your first name</span><input name="name" autocomplete="given-name" required></label>
+        <label class="fld"><span>Age</span><select name="age" required data-join-age></select></label>
+        <label class="fld" data-only="parent" hidden><span>Your name and phone</span><input name="parent" autocomplete="tel"></label>
+        <label class="fld"><span data-lbl-contact>An adult we can call</span><input name="contact" type="tel" autocomplete="tel" required></label>
+        <fieldset class="fld fld--wide"><legend>Rooms you're into</legend><div class="ticks" data-join-rooms></div></fieldset>
+        <label class="fld fld--wide"><span>Anything we should know? Food, health, access</span><textarea name="notes" rows="2"></textarea></label>
+      </div>
+      <p class="jform__err" role="alert" data-join-err hidden></p>
+      <button class="btn btn--green btn--block" type="submit" data-join-go>Get my pass</button>
+      <p class="small jform__small">Sample form: nothing is sent. Details are only used to keep young people safe.</p>
+      <div class="pass" data-join-done hidden tabindex="-1">
+        <p class="pass__top">Open Wall pass</p>
+        <p class="pass__no" data-pass-no></p>
+        <p data-pass-text></p>
+        <button class="linkbtn" type="button" data-join-again>Start again</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__mark" aria-hidden="true">Open Wall</p>
+    <div class="foot__grid">
+      <div><p class="foot__lbl">Hours</p><p>Monday to Friday, <span data-hours></span>. Closed bank holidays.</p></div>
+      <div><p class="foot__lbl">Find us</p><p data-address></p></div>
+      <div><p class="foot__lbl">Duty desk</p><p><a data-phone-link data-phone href="#"></a><br><a data-email-link data-email href="#"></a></p></div>
+      <nav class="foot__nav" aria-label="Footer"><a href="whats-on.html">What's on</a><a href="#rota">Wall rota</a><a href="#parents">Parents</a><a href="#join">Join</a></nav>
+    </div>
+    <p class="small foot__note" data-footnote></p>
+  </div>
+</footer>
+</body>
+</html>

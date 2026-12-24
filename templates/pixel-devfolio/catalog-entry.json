@@ -1,0 +1,22 @@
+{
+  "slug": "pixel-devfolio",
+  "title": "Remy Calder",
+  "category": "Developer portfolio",
+  "style": "Pixel Art",
+  "family": "Nostalgic",
+  "tags": [
+    "portfolio",
+    "developer",
+    "pixel",
+    "8-bit",
+    "dark",
+    "one theme"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), Motion 14.6.0, anime.js 4.5.0, canvas pixel art",
+  "pages": [
+    "Home",
+    "Case study",
+    "404"
+  ],
+  "signature": "A level-select overworld of projects: pick a flag or press an arrow key and the little developer walks the path to it tile by tile while the project panel updates"
+}

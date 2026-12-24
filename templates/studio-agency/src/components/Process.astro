@@ -1,0 +1,81 @@
+---
+/*
+  Process: a held stage (engine pinned-story). The picture stays in place while the four
+  stages of a project scroll past, and changes as each one reaches the middle of the screen.
+  Without script, or with reduced motion, every picture shows with its step, in order.
+*/
+import { process } from "../data/content";
+import { src } from "../data/paths";
+---
+<section class="process section" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="process-title" data-split="lines">{process.heading}</h2>
+      <p>{process.intro}</p>
+    </div>
+
+    <div class="pinned process__story" data-pinned>
+      <div class="pinned__stage process__stage">
+        {process.steps.map((step, i) => (
+          <figure class="media media--4x3 process__frame" data-frame={i}>
+            <img src={src(step.image)} alt={step.image.alt} width={step.image.width} height={step.image.height} loading="lazy" decoding="async" />
+          </figure>
+        ))}
+      </div>
+
+      <ol class="pinned__steps process__steps" role="list">
+        {process.steps.map((step) => (
+          <li class="process__step" data-step>
+            <h3 class="process__name">{step.name}</h3>
+            <p class="process__when">{step.when}</p>
+            <p class="process__text">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process__story {
+    --pinned-top: calc(var(--header-h) + 6svh);
+    --pinned-height: calc(88svh - var(--header-h));
+  }
+  .process__stage { align-items: center; }
+  .process__frame { align-self: center; }
+
+  .process__steps > .process__step { min-height: 58svh; gap: var(--space-xs); }
+  .process__name {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-stretch: var(--display-stretch);
+    text-transform: uppercase;
+    font-size: var(--text-heading);
+    line-height: var(--leading-tight);
+  }
+  .process__when {
+    font-size: var(--text-lead);
+    font-weight: var(--strong-weight);
+    color: var(--accent-text);
+  }
+  .process__text { max-width: 40ch; }
+
+  /* Phones: the picture holds under the header in the top part of the screen. */
+  @media (max-width: 47.99em) {
+    .process__story {
+      --pinned-top: var(--header-h);
+      --pinned-height: 38svh;
+    }
+    .process__stage { padding-block: var(--space-2xs); }
+    .process__frame { height: 100%; aspect-ratio: auto; }
+    .process__steps > .process__step { min-height: 52svh; }
+  }
+
+  /* Without the script: no held stage, each picture sits above its step. */
+  .process__story:not(.is-pinned-ready) .process__frame { height: auto; aspect-ratio: 4 / 3; }
+</style>
+
+<script>
+  import { pinnedStory } from "../engine/motion/pinned-story.js";
+  pinnedStory(".process__story");
+</script>

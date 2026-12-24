@@ -1,0 +1,80 @@
+---
+/*
+  Services: the page's one colour field. The heading holds on the left while the four
+  disciplines scroll past on the right; each lists what you actually receive.
+*/
+import { services } from "../data/content";
+---
+<section class="services" aria-labelledby="services-title">
+  <div class="wrap services__grid">
+    <div class="services__head">
+      <h2 id="services-title" data-split="lines">{services.heading}</h2>
+      <p class="services__intro">{services.intro}</p>
+    </div>
+
+    <ul class="services__list" role="list" data-reveal-group>
+      {services.items.map((item) => (
+        <li class="service" data-reveal>
+          <h3 class="service__name">{item.name}</h3>
+          <p class="service__text">{item.text}</p>
+          <ul class="service__deliverables" role="list" aria-label={`${item.name}: what you get`}>
+            {item.deliverables.map((d) => <li>{d}</li>)}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .services {
+    background: var(--field);
+    color: var(--field-ink);
+    padding-block: var(--space-3xl);
+  }
+  .services ::selection { background: var(--field-ink); color: var(--field); }
+  .services :focus-visible { outline-color: var(--field-ink); }
+
+  .services__grid {
+    display: grid;
+    gap: var(--space-2xl) var(--grid-gap);
+  }
+  .services__intro { margin-top: var(--space-m); max-width: 36ch; font-size: var(--text-lead); line-height: 1.35; }
+
+  .services__list { display: grid; gap: var(--space-2xl); }
+  .service { display: grid; gap: var(--space-xs); }
+  .service__name {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-stretch: var(--display-stretch);
+    text-transform: uppercase;
+    font-size: var(--text-heading);
+    line-height: var(--leading-tight);
+    letter-spacing: 0;
+  }
+  .service__text { max-width: 46ch; }
+  .service__deliverables {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin-top: var(--space-2xs);
+  }
+  .service__deliverables li {
+    padding: 0.35em 0.8em;
+    /* A tone step off the field toward the page ink: darker in light mode, lighter in dark,
+       so the chip label gains contrast in both. */
+    background: color-mix(in srgb, var(--ink) 16%, var(--field));
+    font-size: var(--text-small);
+    font-weight: var(--strong-weight);
+  }
+
+  @media (min-width: 56em) {
+    .services__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+    .services__head {
+      grid-column: 1 / span 5;
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-l));
+    }
+    .services__list { grid-column: 7 / span 6; }
+  }
+</style>

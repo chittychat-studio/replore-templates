@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-palette="salthours" data-type="salthours">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liner notes: Salt Hours by Mira Vale</title>
+<meta name="description" content="The liner notes for Salt Hours: where each of the ten songs was written and recorded, a few lines of each lyric, and the credits. Sample site built with the Salt Hours template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3EDE4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12173A" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/notes.js"></script>
+</head>
+<body data-page="notes">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+  <!-- EDIT: page head -->
+  <header class="container page-head">
+    <p class="mono kicker">Salt Hours, liner notes</p>
+    <h1>Ten songs and the places they were written</h1>
+    <p class="mono page-head__meta">Mira Vale. Ten tracks, 44 minutes. Recorded over one winter.</p>
+  </header>
+
+  <figure class="page-photo">
+    <img src="assets/img/hexagons.webp" width="1280" height="537" alt="Salt dried into ridged six-sided plates, running out to dark mountains at sunrise" fetchpriority="high">
+    <figcaption class="mono">The flat in the first hour of light. Track three is named after these shapes.</figcaption>
+  </figure>
+
+  <!-- EDIT: essay -->
+  <section class="section" aria-labelledby="essay-title">
+    <div class="container">
+      <h2 id="essay-title" class="sr-only">How the record was made</h2>
+      <div class="essay">
+        <p>We drove out with a van, four instruments and a tent, and stayed until the water came back to the lake. Most days nothing happened. The wind stopped around four, the light went pink around six, and then for about twenty minutes everything was the colour of the inside of a shell.</p>
+        <p>That twenty minutes is the record. Every song was started in it, and most were finished in the dark afterwards, in the van, with the doors open so we could hear the salt cracking as it cooled.</p>
+        <p>We did not set out to make a quiet album. It is quiet because there was nothing out there to be louder than. When you listen, turn it up a little more than you think you need to; the ground is in the mix.</p>
+        <p>The notes below say where each song came from. The lyrics printed here are a few lines of each; the full words are on the inner sleeve of the record.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: track by track (from content.js tracks: place, note, lines) -->
+  <section class="section tbt-wrap" aria-labelledby="tbt-title" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <p class="mono kicker">Track by track</p>
+        <h2 id="tbt-title">Where each song comes from</h2>
+      </div>
+      <div class="tbt">
+        <nav class="tbt__nav" aria-label="Tracks"><ol id="tbt-nav"></ol></nav>
+        <div class="tbt__songs" id="tbt-songs"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: credits (from content.js credits) -->
+  <section class="section" aria-labelledby="credits-title" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <p class="mono kicker">Credits</p>
+        <h2 id="credits-title">Who made it</h2>
+      </div>
+      <dl class="credits" id="credits"></dl>
+      <p class="mono muted" style="margin-top:var(--space-l)">Names, places and the studio are sample content.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A print on Dotty</title>
+<meta name="description" content="One print from today's Dotty wall: the print, its three ink plates and the comments. Sample app site made with the Plates template by Cardzo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFF8EC">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="js/content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="print">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="logo" href="index.html">Dotty</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#how">How it prints</a><a href="index.html#try">Try a print</a><a href="index.html#wall">Today's wall</a><a href="index.html#leaves">What it leaves out</a><a href="index.html#plans">Plans</a>
+    </nav>
+    <div class="bar__end">
+      <button class="toggle" type="button" data-theme-toggle aria-label="Dark room (dark theme)" aria-pressed="false"><span class="toggle__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="toggle__txt">Dark room</span></button>
+      <a class="btn btn--sun" href="index.html#get">Get Dotty</a>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div data-print-page><noscript><p class="wrap" style="padding-block:4rem">Prints are made in the browser and need JavaScript. See <a href="index.html#wall">today's wall</a>.</p></noscript></div>
+</main>
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p class="logo logo--foot" aria-hidden="true">Dotty</p>
+    <nav class="foot__nav mono" aria-label="Footer"><a href="index.html#how">How it prints</a><a href="index.html#try">Try a print</a><a href="index.html#wall">Today's wall</a><a href="print.html?p=p1">A print</a><a href="index.html#plans">Plans</a></nav>
+    <p class="mono"><a data-email-link data-email href="index.html#"></a></p>
+    <p class="small foot__note" data-footnote></p>
+  </div>
+</footer>
+</body>
+</html>

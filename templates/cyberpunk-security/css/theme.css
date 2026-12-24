@@ -1,0 +1,47 @@
+/*
+  theme.css: the "Nightjar" palette and type. Loaded after engine/tokens/base.css, in place of an engine theme and
+  type file. One theme by design: a night operations console. Void black, graphite panels, hairlines, one signal
+  amber for everything live and a threat red kept for open findings only.
+
+  Type: Tomorrow (squared techno sans, 400/500/700) for display and text, Martian Mono (variable) for data.
+  Both SIL Open Font License 1.1 (NOTICE.md). Original work for Cardzo. MIT licence.
+*/
+@font-face { font-family: "Tomorrow"; src: url("../assets/fonts/tomorrow-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Tomorrow"; src: url("../assets/fonts/tomorrow-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Tomorrow"; src: url("../assets/fonts/tomorrow-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Martian Mono"; src: url("../assets/fonts/martian-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-stretch: 75% 112.5%; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --amber: #FFB020;
+  --amber-dim: rgba(255, 176, 32, 0.32);
+  --red: #FF3B3B;
+  --red-dim: rgba(255, 59, 59, 0.18);
+
+  --bg: #050607;
+  --surface: #0D1012;
+  --surface-2: #141A1D;
+  --line: #1F2629;
+  --line-2: #2C363A;
+  --ink: #E9EEF0;
+  --muted: #94A0A4;
+  --accent: #FFB020;
+  --accent-ink: #050607;
+  --accent-text: #FFB020;
+  --field: #0D1012;
+  --field-ink: #E9EEF0;
+  --border: #3A464B;
+  --focus: #FFB020;
+
+  --font-display: "Tomorrow", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Tomorrow", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --display-weight: 700;
+  --display-tracking: -0.01em;
+  --heading-weight: 700;
+  --heading-tracking: -0.005em;
+  --strong-weight: 500;
+  --leading-body: 1.6;
+  --radius-control: 0;
+  --notch: 14px;
+}

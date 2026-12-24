@@ -1,0 +1,104 @@
+/*
+  theme.css: the Morrow palette and type, in the engine's role names.
+  Palette "morrow": warm bone ground, ink, stone grey, hairline rules and one accent, dawn amber,
+  kept for the sun, the submit button and one link state. Dark: a night ground with a softer amber.
+  Type pairing "morrow": Instrument Serif (display, one weight, with its italic) and Hanken Grotesk
+  (text, 400 and 600). Both SIL OFL 1.1, self-hosted from engine/fonts/.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../engine/fonts/instrument-serif-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../engine/fonts/instrument-serif-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../engine/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-type="morrow"] {
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-text: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-leading: 0.98;
+  --heading-weight: 400;
+  --heading-tracking: -0.02em;
+  --text-weight: 400;
+  --strong-weight: 600;
+}
+
+[data-palette="morrow"] {
+  color-scheme: light;
+  --bg: #F6F4EF;
+  --surface: #EEEBE4;
+  --surface-2: #E4E0D7;
+  --ink: #171614;
+  --muted: #6A665E;
+  --accent: #C2410C;
+  --accent-ink: #FFFFFF;
+  --accent-text: #A93A0B;
+  --dawn-1: #8F1D12;
+  --dawn-2: #C2410C;
+  --dawn-3: #E9893A;
+  --field: #171614;
+  --field-ink: #F6F4EF;
+  --border: #8C877D;
+  --rule: #E0DCD2;
+  --focus: #A93A0B;
+}
+
+[data-palette="morrow"][data-theme="dark"],
+[data-theme="dark"] [data-palette="morrow"] {
+  color-scheme: dark;
+  --bg: #12110F;
+  --surface: #1B1A17;
+  --surface-2: #25231F;
+  --ink: #EEEAE2;
+  --muted: #A6A197;
+  --accent: #EE8A4C;
+  --accent-ink: #12110F;
+  --accent-text: #F29A62;
+  --dawn-1: #7A2216;
+  --dawn-2: #C9541C;
+  --dawn-3: #EE8A4C;
+  --field: #EEEAE2;
+  --field-ink: #12110F;
+  --border: #6E6A62;
+  --rule: #2A2824;
+  --focus: #F29A62;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="morrow"] {
+    color-scheme: dark;
+    --bg: #12110F;
+    --surface: #1B1A17;
+    --surface-2: #25231F;
+    --ink: #EEEAE2;
+    --muted: #A6A197;
+    --accent: #EE8A4C;
+    --accent-ink: #12110F;
+    --accent-text: #F29A62;
+    --dawn-1: #7A2216;
+    --dawn-2: #C9541C;
+    --dawn-3: #EE8A4C;
+    --field: #EEEAE2;
+    --field-ink: #12110F;
+    --border: #6E6A62;
+    --rule: #2A2824;
+    --focus: #F29A62;
+  }
+}

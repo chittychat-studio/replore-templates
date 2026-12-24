@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../content";
+
+const n = site.notFound;
+---
+<Base title="Page not found" description={n.body}>
+  <section class="not-found" data-palette="ember" data-theme="dark" aria-labelledby="nf-title">
+    <div class="container not-found__inner">
+      <p class="not-found__code monument" aria-hidden="true">404</p>
+      <div class="not-found__text">
+        <h1 class="page-title" id="nf-title">{n.title}</h1>
+        <p class="page-lead">{n.body}</p>
+        <ul role="list" class="not-found__links">
+          <li><a class="button" href="/reservations/">{site.bookLabel}</a></li>
+          <li><a class="text-link" href="/menu/">See the menu</a></li>
+          <li><a class="text-link" href="/">Back to the start</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

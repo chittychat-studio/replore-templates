@@ -1,0 +1,81 @@
+---
+/*
+  Portrait: a speaker's picture at 4:5. With `photo` set in speakers.ts it shows that image.
+  Without it, an art-directed placeholder: the initials set huge in the poster face and cropped
+  by the frame, on one of three flat tones, with an arc of seats (one lit) behind them. Plainly
+  a placeholder, never a fake person.
+
+  `name` gives the frame a view-transition-name so the portrait carries from the speakers grid
+  to the speaker's page (cross-document view transitions, where supported).
+*/
+import type { Speaker } from "../data/types";
+import { initials } from "../lib/content";
+
+interface Props {
+  speaker: Speaker;
+  /** Give the portrait a view-transition-name. Use on one portrait per speaker per page. */
+  transition?: boolean;
+  eager?: boolean;
+  class?: string;
+}
+const { speaker, transition = false, eager = false, class: cls } = Astro.props;
+const tone = speaker.tone ?? 0;
+const letters = initials(speaker.name);
+const seats = Array.from({ length: 22 }, (_, i) => {
+  const a = Math.PI * 1.06 + (i / 21) * Math.PI * 0.88;
+  return { x: 200 + Math.cos(a) * 168, y: 205 + Math.sin(a) * 120, lit: i === 15 };
+});
+const style = transition ? `view-transition-name: portrait-${speaker.slug}` : undefined;
+---
+<div class:list={["portrait", `portrait--tone-${tone}`, cls]} style={style}>
+  {speaker.photo ? (
+    <img
+      src={speaker.photo}
+      alt=""
+      width="800"
+      height="1000"
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+  ) : (
+    <svg viewBox="0 0 400 500" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="500" class="portrait__ground" />
+      {seats.map((s) => (
+        <circle cx={s.x.toFixed(1)} cy={s.y.toFixed(1)} r={s.lit ? 7.5 : 4.6} class={s.lit ? "portrait__lit" : "portrait__seat"} />
+      ))}
+      <text x="-8" y="512" class="portrait__letters" textLength={letters.length > 1 ? 410 : undefined} lengthAdjust="spacingAndGlyphs">{letters}</text>
+    </svg>
+  )}
+</div>
+
+<style>
+  .portrait {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--radius-media);
+    background: var(--surface-2);
+  }
+  .portrait > img,
+  .portrait > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .portrait--tone-0 { --pg: var(--surface-2); --pf: var(--ink); --pl: var(--accent); }
+  .portrait--tone-1 { --pg: var(--ink); --pf: var(--bg); --pl: var(--accent); }
+  .portrait--tone-2 { --pg: var(--accent); --pf: var(--accent-ink); --pl: var(--accent-ink); }
+  .portrait__ground { fill: var(--pg); }
+  .portrait__seat { fill: var(--pf); opacity: 0.32; }
+  .portrait__lit { fill: var(--pl); }
+  .portrait__letters {
+    fill: var(--pf);
+    font-family: var(--font-display);
+    font-weight: 850;
+    font-stretch: 68%;
+    font-size: 400px;
+    letter-spacing: -0.02em;
+  }
+</style>

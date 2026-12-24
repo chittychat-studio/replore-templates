@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found, Dotty</title>
+<meta name="description" content="This page does not exist. Back to Dotty.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFF8EC">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="js/content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="lost">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="logo" href="index.html">Dotty</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#how">How it prints</a><a href="index.html#try">Try a print</a><a href="index.html#wall">Today's wall</a><a href="index.html#leaves">What it leaves out</a><a href="index.html#plans">Plans</a>
+    </nav>
+    <div class="bar__end">
+      <button class="toggle" type="button" data-theme-toggle aria-label="Dark room (dark theme)" aria-pressed="false"><span class="toggle__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="toggle__txt">Dark room</span></button>
+      <a class="btn btn--sun" href="index.html#get">Get Dotty</a>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="wrap lost" aria-labelledby="lost-title">
+    <p class="lost__no" aria-hidden="true" data-lost><span>404</span><span>404</span><span>404</span></p>
+    <div class="lost__body">
+      <p class="tag tag--pink">Out of register</p>
+      <h1 id="lost-title">This page slipped off the press.</h1>
+      <p>The plates never lined up, so nothing was printed here. Today's prints are on the wall.</p>
+      <a class="btn btn--sun" href="index.html">Back to Dotty</a>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p class="logo logo--foot" aria-hidden="true">Dotty</p>
+    <nav class="foot__nav mono" aria-label="Footer"><a href="index.html#how">How it prints</a><a href="index.html#try">Try a print</a><a href="index.html#wall">Today's wall</a><a href="print.html?p=p1">A print</a><a href="index.html#plans">Plans</a></nav>
+    <p class="mono"><a data-email-link data-email href="index.html#"></a></p>
+    <p class="small foot__note" data-footnote></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+/*
+  Type pairing: oblique (template-local). Source Serif 4 at its largest optical size for display (upright and
+  italic), Albert Sans for text, Martian Mono for plate numbers, captions and labels.
+  All SIL Open Font License 1.1 (fonts/LICENSE-*.txt).
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+@font-face { font-family: "Source Serif 4"; src: url("../fonts/source-serif-4-latin-opsz-normal.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("../fonts/source-serif-4-latin-opsz-italic.woff2") format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Albert Sans"; src: url("../fonts/albert-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Martian Mono"; src: url("../fonts/martian-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+[data-type="oblique"] {
+  --font-display: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --font-text: "Albert Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-leading: 0.98;
+  --heading-weight: 400;
+  --heading-tracking: -0.02em;
+  --text-weight: 400;
+  --strong-weight: 600;
+  --text-display: clamp(3.1rem, 1.3rem + 5.6vw, 7.4rem);
+  --text-heading: clamp(2.4rem, 1.5rem + 3.2vw, 4.6rem);
+}

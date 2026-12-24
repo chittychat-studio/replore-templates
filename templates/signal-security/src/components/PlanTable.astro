@@ -1,0 +1,78 @@
+---
+/*
+  PlanTable: the three plans side by side, used on the home page (short) and the pricing page
+  (full). The recommended plan takes the colour field; the others sit on the tone step.
+  Each column: name, who it is for, price per device, what is included, one action.
+*/
+import { pricing, site } from "../content";
+
+interface Props {
+  /** Home page: the first three inclusions only, and a link to the full page. */
+  short?: boolean;
+}
+const { short = false } = Astro.props;
+---
+<ul class="plans" role="list">
+  {pricing.plans.map((p) => (
+    <li class:list={["plan", { "plan--pick": p.recommended }]} data-reveal>
+      <div class="plan__top">
+        <h3 class="plan__name">{p.name}</h3>
+        {p.recommended && <p class="plan__pick">Most chosen</p>}
+      </div>
+      <p class="plan__for">{p.for}</p>
+      <p class="plan__price">
+        <span class="plan__amount">{pricing.currency}{p.price}</span>
+        <span class="plan__unit">per device a month, billed yearly</span>
+      </p>
+      <ul class="plan__list dot-list" role="list">
+        {(short ? p.includes.slice(0, 3) : p.includes).map((x) => (
+          <li>{x}</li>
+        ))}
+      </ul>
+      <a class:list={["button", "plan__cta", { "button--ink": !p.recommended }]} href={`${site.primaryCta.href}?plan=${p.id}`}>
+        Talk to us about {p.name}
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .plans {
+    display: grid;
+    gap: var(--space-3xs);
+    margin: 0;
+  }
+  .plan {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    padding: var(--space-l) var(--space-m);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .plan--pick { background: var(--field); color: var(--field-ink); }
+  .plan__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-s); }
+  .plan__name { font-size: var(--text-heading); letter-spacing: -0.04em; line-height: 1; }
+  .plan__pick { font-size: var(--text-small); font-weight: var(--strong-weight); }
+  .plan__for { max-width: 30ch; }
+  .plan__price { display: grid; gap: 0.2em; margin-top: var(--space-2xs); }
+  .plan__amount {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--text-heading);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .plan__unit { font-size: var(--text-small); opacity: 0.85; }
+  .plan__list { display: grid; gap: 0.55em; margin: var(--space-2xs) 0 var(--space-s); flex: 1; }
+  .plan--pick .plan__list li::before { background: var(--field-ink); }
+  .plan__cta { align-self: flex-start; white-space: normal; text-align: left; }
+  /* On the field, the action inverts so it stays the strongest thing in the column. */
+  .plan--pick .plan__cta { background: var(--field-ink); color: var(--field); }
+  @media (hover: hover) and (pointer: fine) {
+    .plan--pick .plan__cta:hover { background: color-mix(in srgb, var(--field-ink) 86%, var(--field)); }
+  }
+  @media (min-width: 60em) {
+    .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

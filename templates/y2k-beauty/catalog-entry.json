@@ -1,0 +1,24 @@
+{
+  "slug": "y2k-beauty",
+  "title": "Gloss Lab",
+  "category": "Beauty brand shop",
+  "style": "Y2K",
+  "family": "Nostalgic",
+  "tags": [
+    "shop",
+    "ecommerce",
+    "beauty",
+    "cosmetics",
+    "y2k",
+    "chrome",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), Motion 14.6.0, anime.js 4.5.0",
+  "pages": [
+    "Home",
+    "Shop",
+    "404"
+  ],
+  "signature": "A liquid chrome blob that keeps merging and splitting behind three floating gloss tubes, and a shade finder where the tube drains and refills in the colour you pick"
+}

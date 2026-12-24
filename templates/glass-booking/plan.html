@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your traverse: stages and booking request | Saddleback (sample site)</title>
+<meta name="description" content="Stage by stage: distances, climbs and walking times between the five huts, and your booking request with the nights and bunks you picked. Sample site built with the Saddleback template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E7EDF0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1419" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("sb-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok")}</script>
+<link rel="preload" href="assets/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/plan.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script type="module" src="js/plan.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="backdrop" aria-hidden="true"><i class="backdrop__img backdrop__img--day"></i><i class="backdrop__img backdrop__img--night"></i></div>
+
+<header class="top" data-top>
+  <div class="wrap top__row pane">
+    <a class="logo" href="index.html" aria-label="Saddleback, home">
+      <svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 18 9 7l4 5 6-9 12 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="19" cy="3" r="1.9" fill="var(--apricot)"/></svg>
+      <span>Saddleback</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html#traverse">The traverse</a>
+      <a href="index.html#nights">Night by night</a>
+      <a href="index.html#bunks">Bunks</a>
+      <a href="index.html#included">Included</a>
+      <a href="index.html#tariffs">Tariffs</a>
+      <a href="plan.html" aria-current="page">Your request</a>
+    </nav>
+    <div class="top__end">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn--sun btn--small" href="index.html#search">Change the trip</a>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="wrap plan">
+  <div class="plan__head">
+    <p class="eyebrow">Your traverse</p>
+    <h1 class="plan__title" data-pl-title>Five nights from Col Refuge</h1>
+    <p class="lede" data-pl-lede></p>
+  </div>
+
+  <div class="plan__grid">
+    <!-- Stages: a route line draws down the list as you scroll -->
+    <section class="stages" aria-labelledby="st-title">
+      <h2 class="plan__h" id="st-title">Stage by stage</h2>
+      <div class="stages__wrap">
+        <div class="stages__rail" aria-hidden="true"><i data-rail></i></div>
+        <ol class="stages__list" data-stages></ol>
+      </div>
+      <p class="fine">Walking times for a steady pace without long stops. Sample data.</p>
+    </section>
+
+    <!-- Request: summary and form -->
+    <aside class="req" aria-labelledby="req-title">
+      <div class="req__card pane">
+        <h2 class="plan__h" id="req-title">Booking request</h2>
+        <ul class="req__nights" data-req-nights></ul>
+        <p class="req__total"><span data-req-walkers>2 walkers, half board</span><b class="mono" data-req-total>EUR 0</b></p>
+
+        <form class="form" novalidate data-form>
+          <div class="form__row">
+            <label for="f-name">Lead walker's name</label>
+            <input id="f-name" name="name" autocomplete="name" required>
+            <p class="form__err" id="e-name" hidden>Add the name the huts should book under.</p>
+          </div>
+          <div class="form__row">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+            <p class="form__err" id="e-email" hidden>Add an email the huts can confirm to, like name@example.com.</p>
+          </div>
+          <div class="form__row">
+            <label for="f-diet">Dinners and notes <span>optional</span></label>
+            <textarea id="f-diet" name="notes" rows="3" placeholder="One vegetarian, arriving late on night 2"></textarea>
+          </div>
+          <label class="check"><input type="checkbox" name="terms" required data-terms><span>I have read the cancellation terms: free up to 14 days before the first night.</span></label>
+          <p class="form__err" id="e-terms" hidden>Tick the box to accept the cancellation terms.</p>
+          <button class="btn btn--sun form__go" type="submit" data-send>Send request to the huts</button>
+          <p class="form__status" role="status" aria-live="polite" data-status></p>
+        </form>
+        <div class="done" data-done hidden tabindex="-1">
+          <p class="eyebrow">Request sent (sample)</p>
+          <p class="done__ref mono" data-ref></p>
+          <p class="done__t">The huts confirm within two days by email. Nothing is charged until every night is confirmed.</p>
+          <a class="btn btn--glass" href="index.html">Back to the traverse</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot wrap">
+  <div class="foot__row pane">
+    <div>
+      <p class="logo logo--foot">Saddleback</p>
+      <p class="foot__note">Saddleback is a sample brand. Every hut, altitude, price and bunk on this site is sample content for the Saddleback template. This form sends nothing.</p>
+    </div>
+    <nav aria-label="Footer"><a href="index.html#traverse">The traverse</a><a href="index.html#tariffs">Tariffs</a><a href="index.html#questions">Questions</a><a href="plan.html">Stages and request</a></nav>
+  </div>
+  <p class="foot__base">&copy; 2026 Saddleback (sample). Built with the Saddleback template by Cardzo.</p>
+</footer>
+</body>
+</html>

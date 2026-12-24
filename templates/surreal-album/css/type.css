@@ -1,0 +1,24 @@
+/*
+  Type pairing: salthours (template-local). Instrument Serif (upright and italic), a slender high-contrast
+  display serif, set very large; Hanken Grotesk for text; IBM Plex Mono for captions, times and labels.
+  All SIL Open Font License 1.1 (fonts/LICENSE-*.txt).
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+@font-face { font-family: "Instrument Serif"; src: url("../fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("../fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("../fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+[data-type="salthours"] {
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-text: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-leading: 0.9;
+  --heading-weight: 400;
+  --heading-tracking: -0.015em;
+  --text-weight: 400;
+  --strong-weight: 600;
+  --text-display: clamp(4rem, 1rem + 11vw, 11rem);
+  --text-heading: clamp(2.4rem, 1.4rem + 3.4vw, 4.6rem);
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "maximal-agency",
+  "title": "Racket",
+  "category": "Creative agency",
+  "style": "Maximalism",
+  "family": "Bold and expressive",
+  "tags": [
+    "agency",
+    "studio",
+    "portfolio",
+    "maximal",
+    "colour",
+    "interactive",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Case study",
+    "404"
+  ],
+  "signature": "A hero sticker sheet: headline words drop in, eight stickers slap down on top, and every sticker can be dragged, flung, shuffled or tidied home (anime.js draggables, keyboard too)"
+}

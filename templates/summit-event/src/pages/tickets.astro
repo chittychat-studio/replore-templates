@@ -1,0 +1,192 @@
+---
+/*
+  Tickets: every tier, what each includes side by side, the group rate, the policies, and the
+  checkout placeholder (replace tickets.checkoutUrl in event.ts with your provider's link).
+*/
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TicketTiers from "../components/TicketTiers.astro";
+import Icon from "../components/Icon.astro";
+import { event, tickets } from "../data/event";
+import { formatPrice } from "../lib/content";
+import type { TicketTier } from "../data/types";
+
+const tiers: TicketTier[] = tickets.tiers;
+// The comparison: every line any tier includes, in first-seen order.
+const rows = Array.from(new Set(tiers.flatMap((t) => t.includes.filter((i) => !i.startsWith("Everything in")))));
+const has = (t: TicketTier, row: string) =>
+  t.includes.includes(row) ||
+  t.includes.some((i) => i.startsWith("Everything in") && tiers.find((x) => i.endsWith(x.name))?.includes.includes(row));
+const groupPrice = (p: number) => formatPrice(Math.round(p * (1 - tickets.group.discount / 100)), tickets.currency);
+const standard = tiers.find((t) => t.highlight) ?? tiers[0];
+---
+<BaseLayout title="Tickets" current="tickets" description="Quorum 2027 tickets: both days, lunch, drinks and recordings, with workshop, group and student rates.">
+  <div class="wrap page-head">
+    <h1>Tickets</h1>
+    <p class="lead">One ticket covers both days, every talk, food and the Thursday drinks. Add a workshop if you want a half day hands-on.</p>
+  </div>
+
+  <section class="wrap section--tight tickets-tiers" aria-labelledby="tiers-title">
+    <h2 id="tiers-title" class="sr-only">Ticket types</h2>
+    <TicketTiers />
+  </section>
+
+  <section class="section" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="compare-title">Side by side</h2>
+        <p>{tickets.vatNote}</p>
+      </div>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Included</span></th>
+              {tiers.map((t) => (
+                <th scope="col">
+                  <span class="compare__tier">{t.name}</span>
+                  <span class="compare__price tnum">{formatPrice(t.price, tickets.currency)}</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr>
+                <th scope="row">{row}</th>
+                {tiers.map((t) => (
+                  <td>
+                    {has(t, row) ? (
+                      <Fragment><Icon name="check" class="compare__yes" /><span class="sr-only">Included</span></Fragment>
+                    ) : (
+                      <span class="compare__no">Not included</span>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section group-rate" aria-labelledby="group-title">
+    <div class="wrap group-rate__grid">
+      <div>
+        <h2 id="group-title">Coming as a team</h2>
+        <p class="group-rate__text">{tickets.group.text}</p>
+      </div>
+      {standard && (
+        <dl class="group-rate__example">
+          <div><dt>{standard.name}, one ticket</dt><dd class="tnum">{formatPrice(standard.price, tickets.currency)}</dd></div>
+          <div><dt>{standard.name}, in a group of {tickets.group.minimum}+</dt><dd class="tnum">{groupPrice(standard.price)} each</dd></div>
+          <div><dt>{tickets.group.minimum} tickets, you save</dt><dd class="tnum">{formatPrice(Math.round(standard.price * tickets.group.minimum * tickets.group.discount / 100), tickets.currency)}</dd></div>
+        </dl>
+      )}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="policies-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="policies-title">The fine print</h2>
+        <a class="text-link" href={`mailto:${event.contact.email}`}>Ask us anything</a>
+      </div>
+      <dl class="policies">
+        {tickets.policies.map((p) => (
+          <div>
+            <dt>{p.title}</dt>
+            <dd>{p.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--continue checkout" id="checkout" aria-labelledby="checkout-title">
+    <div class="wrap">
+      <div class="checkout__panel ticket">
+        <div>
+          <h2 id="checkout-title">Checkout</h2>
+          <p>
+            Payment runs on your ticketing provider. In this template every ticket button points here; set
+            <code>tickets.checkoutUrl</code> in <code>src/data/event.ts</code> to your provider's checkout link and they go straight there.
+          </p>
+        </div>
+        <a class="button button--large" href={`mailto:${event.contact.email}?subject=${encodeURIComponent("Tickets for " + event.fullName)}`}>
+          <Icon name="mail" /> Email to book
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tickets-tiers { padding-top: 0; }
+
+  .table-wrap { overflow-x: auto; }
+  .table-wrap:focus-visible { outline-offset: 4px; }
+  .compare { width: 100%; min-width: 44rem; border-collapse: separate; border-spacing: 0 3px; }
+  .compare th, .compare td { padding: var(--space-s) var(--space-m); text-align: left; vertical-align: middle; }
+  .compare thead th { vertical-align: bottom; padding-bottom: var(--space-m); }
+  .compare__tier { display: block; font-weight: 650; }
+  .compare__price {
+    display: block;
+    font-family: var(--font-display);
+    font-stretch: 68%;
+    font-weight: 850;
+    font-size: var(--text-lead);
+  }
+  .compare tbody tr { background: var(--surface); }
+  .compare tbody th { font-weight: 550; }
+  .compare td { text-align: center; }
+  .compare thead th:not(:first-child) { text-align: center; }
+  .compare :global(.compare__yes) { color: var(--accent-text); width: 1.5rem; height: 1.5rem; margin-inline: auto; stroke-width: 2.25; }
+  .compare__no { color: var(--muted); font-size: var(--text-small); }
+
+  .group-rate { background: var(--surface); }
+  .group-rate__grid { display: grid; gap: var(--space-xl); align-items: center; }
+  @media (min-width: 56em) { .group-rate__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); } }
+  .group-rate__text { margin-top: var(--space-m); font-size: var(--text-lead); line-height: 1.4; max-width: 38ch; }
+  .group-rate__example { display: grid; gap: 3px; margin: 0; }
+  .group-rate__example div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-m);
+    padding: var(--space-s) var(--space-m);
+    background: var(--bg);
+  }
+  .group-rate__example div:last-child { background: var(--accent); color: var(--accent-ink); }
+  .group-rate__example dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-stretch: 68%;
+    font-weight: 850;
+    font-size: var(--text-lead);
+    white-space: nowrap;
+  }
+
+  .policies {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-l) var(--space-xl);
+    margin: 0;
+  }
+  .policies dt { font-weight: 700; font-size: var(--text-lead); margin-bottom: var(--space-2xs); }
+  .policies dd { margin: 0; color: var(--muted); }
+
+  .checkout__panel {
+    --notch-at: 50%;
+    display: grid;
+    gap: var(--space-l);
+    align-items: center;
+    padding: var(--space-xl) var(--space-l);
+    background: var(--surface);
+  }
+  .checkout__panel p { margin-top: var(--space-s); color: var(--muted); }
+  .checkout__panel code { font-size: 0.92em; color: var(--ink); }
+  @media (min-width: 56em) {
+    .checkout__panel { grid-template-columns: minmax(0, 1fr) auto; padding: var(--space-xl); }
+  }
+</style>

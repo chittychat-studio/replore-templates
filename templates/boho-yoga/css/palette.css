@@ -1,0 +1,65 @@
+/*
+  Palette: fern (template-local). Bone, sand and clay grounds; terracotta, olive and clay for the
+  cut-paper shapes; ink for type. Light and dark with the engine's roles.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="fern"] {
+  color-scheme: light;
+  --bg: #F6F0E6;
+  --surface: #EFE4D2;
+  --surface-2: #E9DCC6;
+  --ink: #1B1714;
+  --muted: #5F5246;
+  --accent: #B5552F;
+  --accent-ink: #FBF6EE;
+  --accent-text: #9A4426;
+  --field: #8A6E50;
+  --field-ink: #FBF6EE;
+  --border: #8C7A66;
+  --focus: #9A4426;
+  --sand: #E9DCC6;
+  --clay: #8A6E50;
+  --terracotta: #C2603D;
+  --olive: #6B6B3A;
+}
+[data-palette="fern"][data-theme="dark"],
+[data-theme="dark"] [data-palette="fern"] {
+  color-scheme: dark;
+  --bg: #1F1A15;
+  --surface: #29221B;
+  --surface-2: #332A21;
+  --ink: #F2E9DA;
+  --muted: #C4B5A0;
+  --accent: #D9774F;
+  --accent-ink: #1F1A15;
+  --accent-text: #E79270;
+  --field: #4A3A2B;
+  --field-ink: #F2E9DA;
+  --border: #7E6C58;
+  --focus: #E79270;
+  --sand: #3A3026;
+  --clay: #A48562;
+  --terracotta: #D06C47;
+  --olive: #8C8C4E;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="fern"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1F1A15;
+    --surface: #29221B;
+    --surface-2: #332A21;
+    --ink: #F2E9DA;
+    --muted: #C4B5A0;
+    --accent: #D9774F;
+    --accent-ink: #1F1A15;
+    --accent-text: #E79270;
+    --field: #4A3A2B;
+    --field-ink: #F2E9DA;
+    --border: #7E6C58;
+    --focus: #E79270;
+    --sand: #3A3026;
+    --clay: #A48562;
+    --terracotta: #D06C47;
+    --olive: #8C8C4E;
+  }
+}

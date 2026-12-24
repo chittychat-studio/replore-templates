@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-palette="index" data-type="index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pallet docs: background jobs that live in your Postgres</title>
+<meta name="description" content="Documentation for Pallet, a background job queue that stores jobs in your own Postgres database. Sample docs site made with the Index template by Cardzo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="engine/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar" data-bar>
+  <div class="wrap bar__in">
+    <a class="mark" href="index.html" aria-label="Pallet docs, home">
+      <svg class="mark__glyph" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" fill="currentColor"/><rect x="2" y="8.5" width="16" height="3" fill="currentColor"/><rect x="2" y="14" width="3" height="3" fill="currentColor"/><rect x="8.5" y="14" width="3" height="3" fill="currentColor"/><rect x="15" y="14" width="3" height="3" fill="currentColor"/></svg>
+      <span class="mark__name">Pallet</span>
+    </a>
+    <label class="version"><span class="sr-only">Version</span>
+      <select data-version aria-label="Docs version"><option>v2.4</option><option>v2.3</option><option>v1.x</option></select>
+    </label>
+    <nav class="nav" aria-label="Main">
+      <a class="link-slide" href="doc.html?p=quick-start">Docs</a>
+      <a class="link-slide" href="index.html#recipes">Guides</a>
+      <a class="link-slide" href="doc.html?p=api-enqueue">API</a>
+      <a class="link-slide" href="index.html#releases">Changelog</a>
+    </nav>
+    <button class="search-btn" type="button" data-search-open aria-haspopup="dialog">
+      <span class="search-btn__label">Search the docs</span>
+      <span class="keys" aria-hidden="true"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+    </button>
+    <button class="toggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero__text">
+    <p class="label">Pallet 2.4 documentation</p>
+    <h1 class="hero__title" id="hero-title" data-split="lines">Background jobs that live in your Postgres.</h1>
+    <p class="hero__lead">Pallet keeps your queue in the database you already back up. Jobs commit with your data, retry on their own, and never need a second server.</p>
+    <div class="install" data-copy-wrap>
+      <code class="install__cmd"><span class="install__prompt" aria-hidden="true">$</span> <span data-copy-src>npm install @pallet/core</span></code>
+      <button class="copy" type="button" data-copy><span data-copy-label>Copy</span></button>
+    </div>
+    <p class="hero__links">
+      <a class="link-slide strong" href="doc.html?p=quick-start">Quick start</a>
+      <a class="link-slide" href="doc.html?p=api-enqueue">API reference</a>
+    </p>
+  </div>
+
+  <figure class="life" aria-labelledby="life-cap">
+    <p class="life__head"><span>A job's life</span><span>Sample worker</span></p>
+    <svg class="life__svg" viewBox="0 56 600 330" role="img" aria-labelledby="life-title life-desc" data-life>
+      <title id="life-title">A job's life in Pallet</title>
+      <desc id="life-desc">A job is enqueued, waits as Queued, runs, and ends as Done. If the handler throws it loops back to Queued with a delay. After the last retry it ends as Failed.</desc>
+      <g class="life__paths" fill="none">
+        <path data-path="in" d="M24 210 H118"/>
+        <path data-path="q-r" d="M206 210 H306"/>
+        <path data-path="r-d" d="M394 210 H486"/>
+        <path data-path="retry" d="M350 186 C350 86 162 86 162 186"/>
+        <path data-path="fail" d="M350 234 V318"/>
+      </g>
+      <g class="life__ticks" aria-hidden="true">
+        <path d="M24 204 V216"/>
+      </g>
+      <g class="life__nodes">
+        <g class="node" data-node="queued"><rect x="118" y="186" width="88" height="48"/><text x="162" y="215">Queued</text></g>
+        <g class="node" data-node="running"><rect x="306" y="186" width="88" height="48"/><text x="350" y="215">Running</text></g>
+        <g class="node" data-node="done"><rect x="486" y="186" width="88" height="48"/><text x="530" y="215">Done</text></g>
+        <g class="node node--end" data-node="failed"><rect x="306" y="318" width="88" height="48"/><text x="350" y="347">Failed</text></g>
+      </g>
+      <g class="life__notes" aria-hidden="true">
+        <text x="20" y="180" class="note">enqueue()</text>
+        <text x="256" y="78" class="note" text-anchor="middle">throw: retry with backoff</text>
+        <text x="362" y="282" class="note">Pallet.fail()</text>
+        <text x="440" y="252" class="note" text-anchor="middle">return</text>
+      </g>
+      <circle class="life__dot" r="6" cx="0" cy="0" data-dot transform="translate(24 210)"/>
+    </svg>
+    <figcaption class="life__cap" id="life-cap">
+      <ol class="log" data-log aria-live="off" aria-label="Sample worker log">
+        <li><span>send-receipt</span><span>job 4181</span><span>done in 38 ms</span></li>
+      </ol>
+      <button class="text-btn" type="button" data-life-toggle aria-pressed="false">Pause</button>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="start" id="start" aria-labelledby="start-title">
+  <div class="wrap start__in">
+    <div class="start__head">
+      <p class="label">01 / Start here</p>
+      <h2 id="start-title">Four steps, about ten minutes.</h2>
+    </div>
+    <ol class="steps" role="tablist" aria-label="Start here steps" aria-orientation="vertical" data-steps>
+      <!-- built from content.js steps; this copy shows if scripts are off -->
+      <li><button class="step" role="tab" aria-selected="true" id="step-0" aria-controls="step-panel" tabindex="0"><span class="step__n">01</span><span class="step__t">Install</span><span class="step__x">One package and the Postgres you already run. Pallet creates two tables in its own schema.</span></button></li>
+    </ol>
+    <div class="codebox start__code" role="tabpanel" id="step-panel" aria-labelledby="step-0" data-step-panel tabindex="0">
+      <div class="codebox__bar"><span class="codebox__file" data-step-file>terminal</span><button class="copy" type="button" data-copy-code><span data-copy-label>Copy</span></button></div>
+      <pre class="code"><code data-step-code>npm install @pallet/core
+npx pallet migrate --url $DATABASE_URL</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="toc-home wrap" id="docs" aria-labelledby="docs-title">
+  <div class="toc-home__head">
+    <p class="label">02 / The docs</p>
+    <h2 id="docs-title">Everything, on one page.</h2>
+    <p class="muted">Twenty pages in four parts. Read the guides in order, or jump to the reference when you know what you need.</p>
+  </div>
+  <div class="toc-home__cols" data-doc-index>
+    <!-- built from content.js sections -->
+  </div>
+</section>
+
+<section class="recipes wrap" id="recipes" aria-labelledby="recipes-title">
+  <div class="recipes__head">
+    <p class="label">03 / Recipes</p>
+    <h2 id="recipes-title">Real problems, solved in a page.</h2>
+  </div>
+  <article class="feature" data-feature>
+    <figure class="feature__photo" data-reveal="mask">
+      <img src="assets/img/stacks.webp" width="1280" height="425" alt="Stacks of wooden pallets of different heights against a grey sky, in black and white." loading="lazy" decoding="async">
+      <figcaption class="cap">Featured recipe. Sample photo.</figcaption>
+    </figure>
+    <h3 class="feature__title"><a href="doc.html?p=transactions" data-feature-link>Send the email only if the order saved</a></h3>
+    <p class="feature__text" data-feature-text>The classic bug: the order rolls back, the receipt goes out anyway. Enqueue inside the same transaction and both happen, or neither does.</p>
+    <div class="codebox">
+      <div class="codebox__bar"><span class="codebox__file" data-feature-file>checkout.js</span><button class="copy" type="button" data-copy-code><span data-copy-label>Copy</span></button></div>
+      <pre class="code"><code data-feature-code></code></pre>
+    </div>
+  </article>
+  <ol class="more" role="list" data-more></ol>
+</section>
+
+<section class="releases wrap" id="releases" aria-labelledby="releases-title">
+  <div class="releases__head">
+    <p class="label">04 / Releases</p>
+    <h2 id="releases-title">What changed lately.</h2>
+    <a class="link-slide" href="doc.html?p=upgrading">Upgrading between versions</a>
+  </div>
+  <ol class="rel" role="list" data-releases></ol>
+</section>
+
+<section class="help" aria-labelledby="help-title">
+  <div class="wrap help__in">
+    <h2 class="help__title" id="help-title">Can't find it?</h2>
+    <button class="help__search" type="button" data-search-open aria-haspopup="dialog">
+      <span>Search the docs</span><span class="keys" aria-hidden="true"><kbd>/</kbd></span>
+    </button>
+    <ul class="help__links" role="list">
+      <li><a class="link-slide" data-site-link="discussions" href="https://example.com/pallet/discussions">Ask in Discussions</a><span class="muted">Usually answered within a day.</span></li>
+      <li><a class="link-slide" data-site-link="issues" href="https://example.com/pallet/issues">Report a bug</a><span class="muted">With your Pallet and Postgres versions.</span></li>
+      <li><a class="link-slide" data-site-link="repo" href="https://example.com/pallet">Read the source</a><span class="muted">MIT licence. Sample link.</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p class="foot__note" data-sample>Pallet is an invented library. Every page here is sample content for the Index template by Cardzo.</p>
+    <p class="foot__links"><a href="doc.html?p=quick-start">Quick start</a><a href="#main">Back to top</a></p>
+  </div>
+</footer>
+
+<div class="search" data-search hidden>
+  <div class="search__scrim" data-search-close></div>
+  <div class="search__box" role="dialog" aria-modal="true" aria-label="Search the docs">
+    <div class="search__field">
+      <label class="sr-only" for="search-q">Search the docs</label>
+      <input id="search-q" class="search__input" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" data-search-input aria-controls="search-results" aria-describedby="search-hint">
+      <button class="text-btn" type="button" data-search-close>Close</button>
+    </div>
+    <ul class="search__results" id="search-results" role="listbox" aria-label="Results" data-search-results></ul>
+    <p class="search__hint" id="search-hint"><span class="keys"><kbd>Up</kbd><kbd>Down</kbd></span> to move, <span class="keys"><kbd>Enter</kbd></span> to open, <span class="keys"><kbd>Esc</kbd></span> to close</p>
+  </div>
+</div>
+
+</body>
+</html>

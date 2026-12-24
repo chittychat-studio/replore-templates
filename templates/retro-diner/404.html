@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresh out: The Lucky Spoon</title>
+<meta name="description" content="This page is not on the menu.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7EEDD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14202C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("dn-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var d=document.documentElement;d.setAttribute("data-theme",t);d.classList.add("js");setTimeout(function(){if(!d.classList.contains("ready"))d.classList.remove("js")},2500)})();</script>
+<link rel="preload" href="engine/fonts/leckerli-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="engine/fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="404">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Header: script name, four links, the theme switch and one action. -->
+<header class="dn-head" id="top">
+  <div class="dn-shell dn-head__in">
+    <a class="dn-logo" href="index.html" aria-label="The Lucky Spoon, home"><small>the</small> Lucky Spoon</a>
+    <nav aria-label="Main">
+      <ul role="list" class="dn-nav" id="dn-nav">
+        <li><a href="index.html#menu">Menu</a></li>
+        <li><a href="index.html#pies">Pie case</a></li>
+        <li><a href="index.html#hours">Hours</a></li>
+        <li><a href="menu.html">Full menu</a></li>
+      </ul>
+    </nav>
+    <div class="dn-head__end">
+      <button class="dn-theme" type="button" data-theme-toggle aria-label="Switch to the night menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g class="dn-theme__sun" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g><path class="dn-theme__moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="dn-btn dn-btn--small" href="index.html#menu">Order ahead</a>
+      <button class="dn-menu" type="button" aria-expanded="false" aria-controls="dn-nav" data-menu><span class="sr-only">Menu</span><span aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <div class="dn-checker" aria-hidden="true"></div>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- 404: an empty pie plate, a few crumbs and a fork. -->
+  <section class="dn-404" aria-labelledby="nf-title">
+    <div>
+      <svg viewBox="0 0 380 200" aria-hidden="true">
+        <ellipse cx="190" cy="150" rx="170" ry="34" class="dn-plate"/>
+        <ellipse cx="190" cy="146" rx="120" ry="22" fill="none" stroke="var(--line)" stroke-width="3"/>
+        <circle cx="150" cy="140" r="5" fill="#E2B26A"/><circle cx="168" cy="152" r="3.5" fill="#E2B26A"/><circle cx="214" cy="138" r="4" fill="#C2302A"/><circle cx="232" cy="150" r="3" fill="#E2B26A"/>
+        <path d="M300 60l-60 70" stroke="var(--chrome-dark)" stroke-width="10" stroke-linecap="round"/><path d="M296 52l18 -22M304 58l20 -20M310 66l22 -18" stroke="var(--chrome-dark)" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <p class="dn-ticket">No. 404</p>
+      <h1 id="nf-title">Fresh out of that page.</h1>
+      <p>Someone got the last slice, or the link was wrong. The menu and the pie case are still full.</p>
+      <div class="dn-hero__cta">
+        <a class="dn-btn" href="index.html">Back to the counter</a>
+        <a class="dn-btn dn-btn--line" href="menu.html">Read the full menu</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="dn-foot">
+  <div class="dn-checker" aria-hidden="true"></div>
+  <div class="dn-shell dn-foot__grid">
+    <div><a class="dn-logo" href="index.html"><small>the</small> Lucky Spoon</a><p>A roadside diner. Coffee is always on.</p></div>
+    <div><h3>Visit</h3><p>1241 Old Route 9<br>Harlow Junction</p></div>
+    <div><h3>Hours</h3><p>Mon to Fri 6:00 to 2:00<br>Sat 7:00 to 2:00, Sun 7:00 to 22:00</p></div>
+    <div><h3>More</h3><ul role="list"><li><a href="menu.html">Full menu</a></li><li><a href="index.html#pies">Pie case</a></li><li><a href="404.html">Gift cards</a></li></ul></div>
+  </div>
+  <p class="dn-shell dn-foot__base">The Lucky Spoon is a sample brand. Names, prices and the address are sample content.</p>
+</footer>
+</body>
+</html>

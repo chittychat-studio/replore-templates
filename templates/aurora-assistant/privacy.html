@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy: how Morrow handles your data</title>
+<meta name="description" content="Where Morrow keeps your memory, when it uses the web, what is stored and how to delete it. Sample policy.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#071317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();</script>
+<link rel="preload" href="fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="privacy">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead" id="masthead">
+  <div class="masthead__inner shell">
+    <a class="wordmark" href="index.html" aria-label="Morrow, home">
+      <svg class="wordmark__mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 3v14M10 3v18M15 3v11M20 3v15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      Morrow
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul role="list" class="nav__list" id="nav-list">
+        <li><a class="nav__link" href="index.html#day">How it works</a></li>
+        <li><a class="nav__link" href="privacy.html" aria-current="page">Privacy</a></li>
+        <li><a class="nav__link" href="index.html#pricing">Pricing</a></li>
+      </ul>
+    </nav>
+    <div class="masthead__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dark theme">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g class="theme-toggle__sun" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g><path class="theme-toggle__moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="button button--small" href="index.html#ask-tomorrow">Try Morrow</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-list" data-menu><span class="sr-only">Menu</span><span class="menu-button__bars" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <header class="page-head">
+    <div class="curtains" aria-hidden="true" data-curtains>
+      <span class="curtain" style="--x:4%;--w:13%;--c:var(--c-sea);--h:62%"><i></i></span>
+      <span class="curtain" style="--x:14%;--w:9%;--c:var(--c-mint);--h:78%"><i></i></span>
+      <span class="curtain" style="--x:22%;--w:15%;--c:var(--c-glacier);--h:56%"><i></i></span>
+      <span class="curtain" style="--x:35%;--w:10%;--c:var(--c-mint);--h:84%"><i></i></span>
+      <span class="curtain" style="--x:44%;--w:14%;--c:var(--c-honey);--h:48%"><i></i></span>
+      <span class="curtain" style="--x:56%;--w:11%;--c:var(--c-sea);--h:72%"><i></i></span>
+      <span class="curtain" style="--x:66%;--w:16%;--c:var(--c-glacier);--h:64%"><i></i></span>
+      <span class="curtain" style="--x:79%;--w:10%;--c:var(--c-mint);--h:80%"><i></i></span>
+      <span class="curtain" style="--x:87%;--w:13%;--c:var(--c-honey);--h:52%"><i></i></span>
+      <span class="stars"></span>
+    </div>
+    <div class="shell">
+      <h1 data-rise>How Morrow handles what you tell it</h1>
+      <p data-rise>The short version: it lives on your device, it never trains anything, and you can wipe it in one tap. The long version is below, in plain words.</p>
+      <p class="small muted">Sample policy for a fictional product. Last updated 2 November 2026.</p>
+    </div>
+  </header>
+  <div class="shell doc">
+    <nav class="toc" aria-label="On this page">
+      <ol role="list">
+        <li><a href="#where">Where your memory lives</a></li>
+        <li><a href="#web">When Morrow uses the web</a></li>
+        <li><a href="#training">Training</a></li>
+        <li><a href="#stored">What is stored, and for how long</a></li>
+        <li><a href="#delete">Deleting everything</a></li>
+        <li><a href="#teams">For teams</a></li>
+      </ol>
+    </nav>
+    <div class="doc__body">
+      <section id="where" aria-labelledby="h-where">
+        <h2 id="h-where" data-reveal>Where your memory lives</h2>
+        <p>Everything Morrow remembers about you, from the note about Lena's wifi to the promise you made Jonas, is kept in an encrypted store on your phone. Your laptop and tablet hold their own copy and sync with each other directly, end to end.</p>
+        <p>Our servers see a sync envelope they cannot open. If we were asked for your notes, we would have nothing readable to hand over.</p>
+        <figure class="doc__photo" data-reveal>
+          <img src="assets/privacy-snow.webp" alt="Green northern lights over a snow field at night" width="1600" height="800" loading="lazy">
+          <figcaption>Sample photograph. Replace it with your own.</figcaption>
+        </figure>
+      </section>
+      <section id="web" aria-labelledby="h-web">
+        <h2 id="h-web" data-reveal>When Morrow uses the web</h2>
+        <p>Some answers need the outside world: a shop's opening hours, tomorrow's rain, a train time. Morrow sends only the question it needs answered, never your notes or mail, and marks the answer with where it came from.</p>
+        <p>You can switch web lookups off entirely. Morrow will then say "I can't check that offline" instead of guessing.</p>
+      </section>
+      <section id="training" aria-labelledby="h-training">
+        <h2 id="h-training" data-reveal>Training</h2>
+        <p>Your conversations, notes, mail and calendar are never used to train a model, ours or anyone else's. Not in aggregate, not anonymised, not with a setting buried three screens deep.</p>
+      </section>
+      <section id="stored" aria-labelledby="h-stored">
+        <h2 id="h-stored" data-reveal>What is stored, and for how long</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="What is stored">
+        <table class="store">
+          <thead><tr><th scope="col">What</th><th scope="col">Where</th><th scope="col">How long</th></tr></thead>
+          <tbody>
+            <tr><td>Memory (notes, promises, preferences)</td><td>Your devices, encrypted</td><td>Until you delete it (Free: 30 days)</td></tr>
+            <tr><td>Conversations with Morrow</td><td>Your devices, encrypted</td><td>90 days, or never kept if you choose</td></tr>
+            <tr><td>Sync envelopes</td><td>Our servers, unreadable to us</td><td>Until every device has synced, then removed</td></tr>
+            <tr><td>Account email and plan</td><td>Our servers</td><td>While your account is open</td></tr>
+            <tr><td>Crash reports</td><td>Our servers, without content</td><td>30 days, and only if you opt in</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+      <section id="delete" aria-labelledby="h-delete">
+        <h2 id="h-delete" data-reveal>Deleting everything</h2>
+        <p>Turning memory off clears it on every device within a minute. There is no recovery window and no "are you really sure" email a week later.</p>
+        <div class="wipe" data-wipe>
+          <div class="wipe__row">
+            <p><strong>Memory</strong><br><span class="small muted">What Morrow knows about you, on every device.</span></p>
+            <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Turn memory off"></button>
+          </div>
+          <p class="wipe__status" data-wipe-status role="status">Memory is on.</p>
+          <div class="wipe__row" data-wipe-confirm hidden>
+            <button type="button" class="button button--small" data-wipe-yes>Forget everything</button>
+            <button type="button" class="button button--small button--quiet" data-wipe-no>Keep my memory</button>
+          </div>
+        </div>
+      </section>
+      <section id="teams" aria-labelledby="h-teams">
+        <h2 id="h-teams" data-reveal>For teams</h2>
+        <p>On the Team plan, each person's memory stays theirs. Shared notes are a separate space that people add to on purpose, and admins see who has access, never what anyone asked.</p>
+        <p>Want the security pack for your review? Write to <a href="mailto:teams@morrow.example">teams@morrow.example</a> and a person will answer within a working day.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="shell footer__inner">
+    <div class="footer__top">
+      <p class="footer__line">A quieter way to run the week.</p>
+      <div class="footer__col"><h2 data-reveal class="footer__h">Product</h2><ul role="list"><li><a href="index.html#day">How it works</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="index.html#ask-tomorrow">Try it</a></li></ul></div>
+      <div class="footer__col"><h2 data-reveal class="footer__h">Trust</h2><ul role="list"><li><a href="privacy.html">Privacy</a></li><li><a href="privacy.html#delete">Delete your data</a></li><li><a href="privacy.html#teams">For teams</a></li></ul></div>
+      <div class="footer__col"><h2 data-reveal class="footer__h">Contact</h2><ul role="list"><li><a href="mailto:hello@morrow.example">hello@morrow.example</a></li></ul></div>
+    </div>
+    <p class="footer__word" aria-hidden="true">Morrow</p>
+    <div class="footer__base small"><p>&copy; 2026 Morrow</p><p>Sample content: Morrow, its people, prices and conversations are fictional.</p></div>
+  </div>
+</footer>
+</body>
+</html>

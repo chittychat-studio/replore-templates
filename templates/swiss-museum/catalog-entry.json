@@ -1,0 +1,24 @@
+{
+  "slug": "swiss-museum",
+  "title": "Raster",
+  "category": "Museum",
+  "style": "Swiss Design",
+  "family": "Clean and structured",
+  "tags": [
+    "museum",
+    "exhibition",
+    "gallery",
+    "tickets",
+    "swiss",
+    "grid",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Room guide",
+    "404"
+  ],
+  "signature": "A pinned floor plan: as you scroll, the visitor route draws itself through five rooms, each room fills signal green while you are in it and greys once passed, and the room list and minutes counter follow; above it the year 1957 rises digit by digit and parts at four speeds as you leave"
+}

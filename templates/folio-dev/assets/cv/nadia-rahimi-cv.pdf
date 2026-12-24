@@ -1,0 +1,90 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 3721 >>
+stream
+0.047 0.141 0.200 rg 0 742 595 100 re f
+0.965 0.761 0.11 rg 48 770 36 36 re f
+0.043 0.09 0.129 rg BT /F2 13 Tf 54 783 Td (NR) Tj ET
+0.93 0.945 0.95 rg BT /F2 24 Tf 98 790 Td (Nadia Rahimi) Tj ET
+0.75 0.8 0.83 rg BT /F1 11 Tf 98 772 Td (Product engineer, Rotterdam. nadia@example.com) Tj ET
+0.75 0.8 0.83 rg BT /F1 9 Tf 400 812 Td (Sample CV: fictional person) Tj ET
+0.00 g BT /F2 11 Tf 48 712 Td (Offline-first and realtime software for field teams, transit and logistics.) Tj ET
+0.25 g BT /F1 10 Tf 48 696 Td (Nine years shipping production software. Maintainer of Tidepool, an open-source sync engine \(11.8k stars\).) Tj ET
+0.00 g BT /F2 13 Tf 48 662 Td (Experience) Tj ET
+0.35 g BT /F1 9 Tf 48 638 Td (2024 to now) Tj ET
+0.00 g BT /F2 11 Tf 150 638 Td (Independent product engineer) Tj ET
+0.35 g BT /F1 10 Tf 150 624 Td (Self-employed, Rotterdam) Tj ET
+0.15 g BT /F1 10 Tf 150 610 Td (- Audits and sync layers for teams whose apps fail in the field.) Tj ET
+0.15 g BT /F1 10 Tf 150 596 Td (- Groen & Co checkout: largest paint from 4.8 s to 1.6 s on a mid-range phone.) Tj ET
+0.35 g BT /F1 9 Tf 48 572 Td (2021 to 2024) Tj ET
+0.00 g BT /F2 11 Tf 150 572 Td (Staff engineer, realtime platform) Tj ET
+0.35 g BT /F1 10 Tf 150 558 Td (Maasline Transit, Rotterdam) Tj ET
+0.15 g BT /F1 10 Tf 150 544 Td (- Led five engineers replacing polling with a push pipeline for departures.) Tj ET
+0.15 g BT /F1 10 Tf 150 530 Td (- 600 ms at the 95th percentile from update to 1,900 stop displays, down from 4.1 s.) Tj ET
+0.35 g BT /F1 9 Tf 48 506 Td (2019 to 2021) Tj ET
+0.00 g BT /F2 11 Tf 150 506 Td (Senior frontend engineer) Tj ET
+0.35 g BT /F1 10 Tf 150 492 Td (Kade Labs, Amsterdam) Tj ET
+0.15 g BT /F1 10 Tf 150 478 Td (- Built Fieldbook, an offline survey app used three weeks without signal.) Tj ET
+0.15 g BT /F1 10 Tf 150 464 Td (- Started the accessibility review every launch now passes.) Tj ET
+0.35 g BT /F1 9 Tf 48 440 Td (2017 to 2019) Tj ET
+0.00 g BT /F2 11 Tf 150 440 Td (Software engineer) Tj ET
+0.35 g BT /F1 10 Tf 150 426 Td (Polder Health, Utrecht) Tj ET
+0.15 g BT /F1 10 Tf 150 412 Td (- Offline visit log for home-care nurses.) Tj ET
+0.00 g BT /F2 13 Tf 48 378 Td (Open source) Tj ET
+0.00 g BT /F2 10 Tf 48 362 Td (Tidepool) Tj ET
+0.15 g BT /F1 10 Tf 150 362 Td (Sync engine for offline-first apps. Creator and maintainer. MIT.) Tj ET
+0.00 g BT /F2 10 Tf 48 346 Td (Inkwell) Tj ET
+0.15 g BT /F1 10 Tf 150 346 Td (Collaborative rich text on Tidepool. 2.1k stars. MIT.) Tj ET
+0.00 g BT /F2 10 Tf 48 330 Td (Swatch) Tj ET
+0.15 g BT /F1 10 Tf 150 330 Td (Design tokens to CSS, Swift and Kotlin with a contrast check. MIT.) Tj ET
+0.00 g BT /F2 10 Tf 48 314 Td (Lowband) Tj ET
+0.15 g BT /F1 10 Tf 150 314 Td (Replays recorded bad networks in the browser. MIT.) Tj ET
+0.00 g BT /F2 13 Tf 48 280 Td (Stack) Tj ET
+0.00 g BT /F2 10 Tf 48 264 Td (Languages) Tj ET
+0.15 g BT /F1 10 Tf 150 264 Td (TypeScript, Rust, SQL, Kotlin) Tj ET
+0.00 g BT /F2 10 Tf 48 248 Td (Product) Tj ET
+0.15 g BT /F1 10 Tf 150 248 Td (React and React Native, web components, service workers, MapLibre) Tj ET
+0.00 g BT /F2 10 Tf 48 232 Td (Sync and data) Tj ET
+0.15 g BT /F1 10 Tf 150 232 Td (CRDTs, SQLite and PGlite, Postgres, server-sent events, WebSockets) Tj ET
+0.00 g BT /F2 10 Tf 48 216 Td (Running it) Tj ET
+0.15 g BT /F1 10 Tf 150 216 Td (Cloudflare Workers, Fly.io, OpenTelemetry, Grafana, GitHub Actions) Tj ET
+0.00 g BT /F2 13 Tf 48 182 Td (Education) Tj ET
+0.35 g BT /F1 9 Tf 48 166 Td (2013 to 2017) Tj ET
+0.15 g BT /F1 10 Tf 150 166 Td (BSc Cartography and geo-information, sample university) Tj ET
+0.45 g BT /F1 8 Tf 48 40 Td (Replace this file with your own CV: assets/cv/ in the template. Generated sample, no real person.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Title (Nadia Rahimi, CV, sample) /Author (Sample content) /Producer (folio-dev template) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000354 00000 n 
+0000000456 00000 n 
+0000004229 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+4340
+%%EOF

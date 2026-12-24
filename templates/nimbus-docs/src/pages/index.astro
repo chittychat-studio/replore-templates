@@ -1,0 +1,548 @@
+---
+/*
+  Home: the docs front door. The hero answers "where do I start" in large type, with search as
+  the first tool and the quick start as the one primary action, and the proof (version, page
+  and method counts) right under it. Beside it the signature scene: scattered points gather
+  into the Nimbus mark, the way the docs gather scattered knowledge into one place.
+  Then the product itself: a working replica of a docs page, searched and read on a loop.
+  Then the way in (the quick start leads, three other routes follow), the stacks, a real code
+  sample, what people read most, what changed, and where to ask.
+*/
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import MarkFallback from "../components/MarkFallback.astro";
+import CodeTabs from "../components/CodeTabs.astro";
+import CopyButton from "../components/CopyButton.astro";
+import DocsPreview from "../components/DocsPreview.astro";
+import { docs, home, homeExample, releases, site } from "../content";
+import { formatDate, plain, withBase } from "../lib/docs";
+
+const latest = releases.slice(0, 3);
+const [lead, ...routes] = home.start.items;
+// The lead route shows the quick start's own steps, so the card is the first page in miniature.
+const leadSteps = (() => {
+  const page = docs.find((d) => d.slug === home.preview.page);
+  const steps = page?.blocks.find((b) => b.type === "steps");
+  return steps && steps.type === "steps" ? steps.items.map((s) => s.title).slice(0, 4) : [];
+})();
+---
+<Base current="/" description={site.description} bodyClass="is-home">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="shell hero__grid">
+      <div class="hero__words">
+        <h1 id="hero-title" class="hero__title">{home.headline}</h1>
+        <p class="hero__lead">{home.lead}</p>
+
+        <a class="hero-search" href={withBase("/search/")} data-search-open>
+          <Icon name="search" />
+          <span class="hero-search__label">{home.searchLabel}</span>
+          <kbd class="js-only" data-search-keys>Ctrl K</kbd>
+        </a>
+
+        <div class="hero__actions">
+          <a class="button button--large" href={withBase(home.primary.href)}>{home.primary.label}</a>
+          <div class="install" data-code>
+            <pre><code>{site.install}</code></pre>
+            <CopyButton />
+          </div>
+        </div>
+
+        <dl class="hero__proof">
+          {home.proof.map((p) => (
+            <div>
+              <dt>{p.value}</dt>
+              <dd>{p.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <figure class="scene hero__scene" style="--scene-ratio: 5 / 4" data-hero-scene>
+        <MarkFallback width={500} height={400} />
+      </figure>
+    </div>
+  </section>
+
+  <section class="peek" aria-labelledby="peek-title">
+    <div class="shell">
+      <div class="peek__head">
+        <h2 id="peek-title" class="block__title">{home.preview.title}</h2>
+        <div class="peek__intro">
+          <p class="block__intro">{home.preview.text}</p>
+          <a class="text-link" href={withBase(home.preview.link.href)}>{home.preview.link.label}</a>
+        </div>
+      </div>
+      <DocsPreview slug={home.preview.page} q={home.preview.query} />
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="start-title">
+    <div class="shell">
+      <div class="block__head" data-reveal>
+        <h2 id="start-title" class="block__title">{home.start.title}</h2>
+        <p class="block__intro">{home.start.intro}</p>
+      </div>
+      <div class="start">
+        {lead && (
+          <a class="start__lead" href={withBase(lead.href)} data-reveal>
+            <span class="start__top"><span class="start__n">{lead.n}</span><span class="start__meta">{lead.meta}</span></span>
+            <span class="start__title">{lead.title}</span>
+            <span class="start__text">{lead.text}</span>
+            {leadSteps.length > 0 && (
+              <ol class="start__steps" role="list">
+                {leadSteps.map((s, i) => <li><span aria-hidden="true">{i + 1}</span>{s}</li>)}
+              </ol>
+            )}
+            <span class="start__go">{home.primary.label}</span>
+          </a>
+        )}
+        <ol class="routes" role="list" data-reveal-group>
+          {routes.map((it) => (
+            <li data-reveal>
+              <a class="route" href={withBase(it.href)}>
+                <span class="route__n">{it.n}</span>
+                <span class="route__body">
+                  <span class="route__title">{it.title}</span>
+                  <span class="route__text">{it.text}</span>
+                </span>
+                <span class="route__meta">{it.meta}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="stack-title">
+    <div class="shell stack-grid">
+      <div class="block__head" data-reveal>
+        <h2 id="stack-title" class="block__title">{home.frameworks.title}</h2>
+        <p class="block__intro">{home.frameworks.intro}</p>
+      </div>
+      <ul class="stacks" role="list" data-reveal-group>
+        {home.frameworks.items.map((f) => (
+          <li data-reveal>
+            <a class="stack-tile" href={withBase(f.href)}>
+              <span class="stack-tile__mono" aria-hidden="true">{f.short}</span>
+              <span class="stack-tile__name">{f.name}</span>
+              <span class="stack-tile__note">{f.note}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="example-title">
+    <div class="shell example">
+      <div class="example__words" data-reveal>
+        <h2 id="example-title" class="block__title">{home.example.title}</h2>
+        <p class="block__intro">{home.example.text}</p>
+        <a class="text-link" href={withBase(home.example.link.href)}>{home.example.link.label}</a>
+      </div>
+      <div class="example__code" data-reveal>
+        <CodeTabs items={homeExample} group="flavour" uid="home-example" />
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-label="Most read and latest changes">
+    <div class="shell split">
+      <div data-reveal>
+        <h2 class="block__title block__title--s">{home.popular.title}</h2>
+        <ol class="popular" role="list">
+          {home.popular.items.map((p, i) => (
+            <li>
+              <a href={withBase(p.href)}>
+                <span class="popular__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <span class="popular__body">
+                  <span class="popular__title">{p.title}</span>
+                  <span class="popular__meta">{p.section}, {p.minutes} min read</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div data-reveal>
+        <div class="split__head">
+          <h2 class="block__title block__title--s">What's new</h2>
+          <a class="text-link" href={withBase("/changelog/")}>Full changelog</a>
+        </div>
+        <ul class="news" role="list">
+          {latest.map((r) => (
+            <li>
+              <a href={withBase(`/changelog/#v${r.version.replace(/\./g, "-")}`)}>
+                <span class="news__top"><span class="news__version">{r.version}</span><time datetime={r.date}>{formatDate(r.date)}</time></span>
+                <span class="news__title">{r.title}</span>
+                <span class="news__text">{plain(r.summary)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="help" aria-labelledby="help-title">
+    <div class="shell help__inner" data-reveal>
+      <div>
+        <h2 id="help-title" class="block__title">{home.help.title}</h2>
+        <p class="help__text">{home.help.text}</p>
+      </div>
+      <ul class="help__links" role="list">
+        {home.help.links.map((l, i) => (
+          <li><a class={i === 0 ? "button button--large" : "help__link"} href={withBase(l.href)} rel="noopener">{l.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <script>
+    import { mountScene } from "../engine/three/runner.js";
+    import { MARK, markPaths } from "../lib/mark";
+    import "../scripts/docs";
+    import "../scripts/preview";
+
+    const figure = document.querySelector<HTMLElement>("[data-hero-scene]");
+    if (figure) {
+      mountScene(figure, {
+        scene: "particle-field-morph",
+        options: {
+          path: markPaths,
+          viewBox: MARK.viewBox,
+          accentShare: 0.1,
+          duration: 2.4,
+          size: 0.015,
+        },
+      });
+    }
+  </script>
+</Base>
+
+<style>
+  /* Hero ---------------------------------------------------------------------------------- */
+  .hero { padding-block: var(--space-xl) var(--space-xl); }
+  .hero__grid { display: grid; gap: var(--space-l); align-items: center; }
+  .hero__title {
+    font-size: clamp(2.75rem, 1.2rem + 5.2vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+  .hero__lead {
+    margin-top: var(--space-m);
+    font-size: var(--text-lead);
+    line-height: 1.42;
+    color: var(--muted);
+    max-width: 40ch;
+  }
+
+  .hero-search {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 34rem;
+    min-height: 3.5rem;
+    margin-top: var(--space-l);
+    padding: 0 0.875rem 0 1.125rem;
+    border-radius: var(--radius-l);
+    background: var(--surface);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 1.0625rem;
+    transition: background-color var(--dur-hover) ease, transform var(--dur-press) var(--ease-out);
+  }
+  .hero-search:active { transform: scale(0.99); }
+  .hero-search :global(.icon) { width: 1.35rem; height: 1.35rem; color: var(--ink); }
+  .hero-search__label { flex: 1; }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-search:hover { background: var(--surface-2); }
+  }
+
+  .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-s); margin-top: var(--space-s); }
+  .install {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3.25rem;
+    padding-left: 1rem;
+    border-radius: var(--radius-control);
+    background: var(--code-bg);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .install pre { margin: 0; font-size: 0.875rem; color: var(--ink); white-space: pre; }
+  .install pre::before { content: "$ "; color: var(--muted); }
+  .install :global(.code__copy) { border-radius: var(--radius-control); }
+
+  /* Proof right under the actions: figures in the display face, what they count in small type. */
+  .hero__proof {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-l);
+    margin: var(--space-l) 0 0;
+    padding-top: var(--space-s);
+    box-shadow: inset 0 1px 0 var(--line);
+    max-width: 38rem;
+  }
+  .hero__proof > div { display: grid; gap: 0.1rem; min-width: 7rem; flex: 1 1 0; }
+  .hero__proof dt {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    font-variant-numeric: lining-nums;
+  }
+  .hero__proof dd { margin: 0; font-size: var(--text-small); color: var(--muted); line-height: 1.35; max-width: 18ch; }
+
+  .hero__scene { --scene-ground: var(--bg); width: 100%; }
+
+  @media (min-width: 64em) {
+    .hero__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl); }
+  }
+  @media (max-width: 63.99em) {
+    .hero__scene { max-width: 32rem; margin-inline: auto; }
+  }
+  @media (max-width: 30em) {
+    .install { width: 100%; justify-content: space-between; }
+    .hero__actions .button { width: 100%; }
+  }
+
+  /* The docs-shell preview band: the one colour field near the top, so the page turns from
+     the front door into the product. -------------------------------------------------------- */
+  .peek {
+    padding-block: var(--space-2xl);
+    background: var(--field);
+    color: var(--field-ink);
+  }
+  .peek__head { display: grid; gap: var(--space-s); margin-bottom: var(--space-l); }
+  .peek__intro { display: grid; gap: var(--space-s); justify-items: start; }
+  .peek .block__intro { color: var(--field-ink); }
+  .peek .text-link { color: var(--field-ink); }
+  @media (min-width: 64em) {
+    .peek__head { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: end; gap: var(--space-xl); }
+  }
+
+  /* Shared section frame ------------------------------------------------------------------ */
+  .block { padding-block: var(--space-2xl); }
+  .block__head { display: grid; gap: var(--space-2xs); margin-bottom: var(--space-l); }
+  .block__title {
+    font-size: clamp(1.875rem, 1.3rem + 2vw, 3rem);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .block__title--s { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+  .block__intro { color: var(--muted); font-size: 1.125rem; max-width: 46ch; }
+
+  /* Start here: the quick start leads at twice the weight; three routes follow as a list. ---- */
+  .start { display: grid; gap: var(--space-m); }
+  .start__lead {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding: var(--space-l);
+    border-radius: var(--radius-l);
+    background: var(--accent);
+    color: var(--accent-ink);
+    text-decoration: none;
+    transition: transform var(--dur-press) var(--ease-out);
+  }
+  .start__lead:active { transform: scale(0.99); }
+  .start__top { display: flex; align-items: baseline; justify-content: space-between; font-weight: 650; font-size: var(--text-small); }
+  .start__n { font-family: var(--font-mono); }
+  .start__title { font-family: var(--font-display); font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1; }
+  .start__text { font-size: 1.0625rem; line-height: 1.5; max-width: 38ch; }
+  .start__steps { display: grid; gap: 0.35rem; margin: var(--space-s) 0 0; padding: var(--space-s) 0 0; box-shadow: inset 0 1px 0 color-mix(in srgb, currentColor 25%, transparent); }
+  .start__steps li { display: flex; align-items: baseline; gap: 0.75rem; font-weight: 600; }
+  .start__steps li span { font-family: var(--font-mono); font-size: 0.8125rem; opacity: 0.8; min-width: 1ch; }
+  .start__go {
+    position: relative;
+    justify-self: start;
+    margin-top: var(--space-s);
+    font-weight: 700;
+  }
+  .start__go::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.2em;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0.25);
+    transform-origin: left center;
+    transition: transform var(--dur-ui) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .start__lead:hover .start__go::after { transform: scaleX(1); }
+  }
+
+  .routes { display: grid; margin: 0; padding: 0; align-content: start; }
+  .routes li + li { box-shadow: inset 0 1px 0 var(--line); }
+  .route {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+    padding: var(--space-m) 0.75rem;
+    margin-inline: -0.75rem;
+    border-radius: var(--radius-m);
+    text-decoration: none;
+    transition: background-color var(--dur-hover) ease;
+  }
+  .route__n {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--accent-text);
+    transition: transform var(--dur-hover) var(--ease-out);
+  }
+  .route__body { display: grid; gap: 0.25rem; }
+  .route__title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+  .route__text { color: var(--muted); font-size: 0.9375rem; line-height: 1.5; max-width: 46ch; }
+  .route__meta { font-size: var(--text-small); color: var(--muted); font-weight: 600; white-space: nowrap; }
+  @media (hover: hover) and (pointer: fine) {
+    .route:hover { background: var(--surface); }
+    .route:hover .route__n { transform: translateX(calc(4px * var(--motion-travel))); }
+  }
+  @media (min-width: 64em) {
+    .start { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl); align-items: start; }
+  }
+  @media (max-width: 30em) {
+    .route { grid-template-columns: 2.25rem minmax(0, 1fr); }
+    .route__meta { grid-column: 2; }
+  }
+
+  /* Stacks -------------------------------------------------------------------------------- */
+  .stack-grid { display: grid; gap: var(--space-l); }
+  .stacks { display: grid; gap: 0; margin: 0; padding: 0; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .stack-tile {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    gap: 0.1rem 1rem;
+    align-items: center;
+    padding: 1rem 0.75rem;
+    border-radius: var(--radius-l);
+    text-decoration: none;
+    transition: background-color var(--dur-hover) ease;
+  }
+  .stack-tile__mono {
+    grid-row: 1 / span 2;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.125rem;
+    letter-spacing: -0.015em;
+    color: var(--accent-text);
+  }
+  .stack-tile__name { font-weight: 650; }
+  .stack-tile__note { color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
+  @media (hover: hover) and (pointer: fine) {
+    .stack-tile:hover { background: var(--surface); }
+    .stack-tile:hover .stack-tile__mono { background: var(--bg); }
+  }
+  @media (min-width: 64em) {
+    .stack-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; }
+    .stack-grid .block__head { position: sticky; top: calc(var(--header-h) + var(--space-l)); }
+  }
+
+  /* Example ------------------------------------------------------------------------------- */
+  .example { display: grid; gap: var(--space-l); align-items: center; }
+  .example__words { display: grid; gap: var(--space-s); justify-items: start; }
+  .example__code :global(.code pre.astro-code) { font-size: 0.9375rem; min-height: 20rem; }
+  @media (min-width: 64em) {
+    .example { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); }
+  }
+
+  /* Popular and news ---------------------------------------------------------------------- */
+  .split { display: grid; gap: var(--space-2xl) var(--space-xl); }
+  .split__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; }
+  @media (min-width: 64em) {
+    .split { grid-template-columns: 1fr 1fr; }
+  }
+  .popular, .news { margin: var(--space-m) 0 0; padding: 0; }
+  .popular a {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0.75rem;
+    margin-inline: -0.75rem;
+    border-radius: var(--radius-m);
+    text-decoration: none;
+    transition: background-color var(--dur-hover) ease;
+  }
+  .popular__n {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent-text);
+    font-variant-numeric: lining-nums;
+    transition: transform var(--dur-hover) var(--ease-out);
+  }
+  .popular__body { display: grid; gap: 0.1rem; }
+  .popular__title { font-weight: 650; font-size: 1.0625rem; }
+  .popular__meta { color: var(--muted); font-size: var(--text-small); }
+  @media (hover: hover) and (pointer: fine) {
+    .popular a:hover { background: var(--surface); }
+    .popular a:hover .popular__n { transform: translateX(calc(3px * var(--motion-travel))); }
+  }
+
+  .news { display: grid; gap: var(--space-xs); }
+  .news a {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1.125rem 1.25rem;
+    border-radius: var(--radius-l);
+    background: var(--surface);
+    text-decoration: none;
+    transition: background-color var(--dur-hover) ease;
+  }
+  .news__top { display: flex; align-items: center; gap: 0.75rem; font-size: var(--text-small); color: var(--muted); }
+  .news__version {
+    padding: 0.05rem 0.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .news__title { font-weight: 650; font-size: 1.0625rem; }
+  .news__text { color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+  @media (hover: hover) and (pointer: fine) {
+    .news a:hover { background: var(--surface-2); }
+  }
+
+  /* Help band ----------------------------------------------------------------------------- */
+  .help { margin-top: var(--space-2xl); padding-block: var(--space-2xl); background: var(--field); color: var(--field-ink); }
+  .help__inner { display: grid; gap: var(--space-l); align-items: center; }
+  .help__text { margin-top: var(--space-xs); font-size: 1.125rem; max-width: 46ch; }
+  .help__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-m); margin: 0; padding: 0; }
+  .help__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--field-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: 0.2em;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .help__link:hover { text-decoration-color: currentColor; }
+  }
+  @media (min-width: 64em) {
+    .help__inner { grid-template-columns: 1fr auto; }
+  }
+</style>

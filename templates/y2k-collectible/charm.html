@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One charm: Starcharm</title>
+<meta name="description" content="One Starcharm up close: the chrome charm, its enamel pin, its size and weight, and which of its 250 numbers are already spoken for (sample). Sample site built with the Starcharm template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8EBEE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0C0E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();</script>
+<link rel="preload" href="fonts/dela-gothic-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/charm.js"></script>
+</head>
+<body data-page="charm">
+<a class="skip-link" href="#main">Skip to content</a>
+<p class="rail rail--l" aria-hidden="true">SERIES ONE  TWELVE CHARMS  250 OF EACH  SERIES ONE  TWELVE CHARMS  250 OF EACH</p>
+<p class="rail rail--r" aria-hidden="true">STARCHARM  DROP LIST OPEN  PINS BY POST  STARCHARM  DROP LIST OPEN  PINS BY POST</p>
+
+<header class="masthead" id="masthead">
+  <div class="masthead__inner shell">
+    <a class="wordmark" href="index.html"><span class="wordmark__star" data-sparkle></span>Starcharm</a>
+    <nav class="nav" aria-label="Main">
+      <ul role="list">
+        <li><a href="index.html#twelve">The twelve</a></li>
+        <li><a href="index.html#capsule">Capsule</a></li>
+        <li><a href="index.html#get">What you get</a></li>
+        <li><a href="index.html#prices">Prices</a></li>
+        <li><a href="charm.html">One charm</a></li>
+      </ul>
+    </nav>
+    <div class="masthead__tools">
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="Switch between pearl and ink">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-sun" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM12 1v3M12 20v3M1 12h3M20 12h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="i-moon" d="M12 3c-1 4 0 9 6 11-1 4-5 7-9 6.5A9 9 0 0 1 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+      <a class="gloss gloss--lime gloss--small masthead__cta" href="#join">Join the drop list</a>
+      <button class="iconbtn menu-btn" type="button" data-menu aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="chero" aria-labelledby="ch-title">
+    <div class="shell chero__grid">
+      <div class="chero__stage" data-rise>
+        <div class="poster__globe" data-globe aria-hidden="true"></div>
+        <div data-big-charm></div>
+        <span class="spark spark--a" data-sparkle></span><span class="spark spark--c" data-sparkle></span>
+        <p class="sticker sticker--lime poster__stk1" data-ch-no>No. 01</p>
+      </div>
+      <div>
+        <p class="tag" data-rise>Series One</p>
+        <h1 id="ch-title" data-ch-name data-rise>Star</h1>
+        <p data-ch-line data-rise></p>
+        <div class="chips" role="group" aria-label="Choose a charm" data-chips data-rise></div>
+        <dl class="spec" data-rise style="margin-top:1.4rem">
+          <div><dt>pin size</dt><dd>32 mm, hard enamel</dd></div>
+          <div><dt>plating</dt><dd>mirror nickel</dd></div>
+          <div><dt>edition</dt><dd>250 numbered</dd></div>
+          <div><dt>price</dt><dd data-ch-price>&#163;18</dd></div>
+        </dl>
+        <div class="numpick" data-rise>
+          <p class="mono">250 numbers, sample: dark ones are spoken for on the drop list, orange is the one you looked up</p>
+          <div class="numgrid" data-numgrid aria-hidden="true"></div>
+          <label class="qty" style="grid-template-columns:auto 1fr"><span class="mono">look up a number</span><input type="number" min="1" max="250" value="14" data-num style="font:inherit;border:2px solid var(--ink);border-radius:999px;padding:.4rem .8rem;background:var(--card);color:var(--ink);width:7rem"></label>
+          <p class="mono" data-num-msg aria-live="polite"></p>
+        </div>
+        <p style="margin-top:1.4rem"><a class="gloss gloss--lime" href="index.html#join">Join the drop list</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer__inner">
+    <p class="footer__mark">STARCHARM</p>
+    <ul class="footer__links mono" role="list">
+      <li><a href="index.html#twelve">the twelve</a></li><li><a href="charm.html">one charm</a></li><li><a href="index.html#prices">prices</a></li><li><a href="mailto:drop@starcharm.example">drop@starcharm.example</a></li>
+    </ul>
+    <p class="footer__small">Starcharm is an invented sample collectible series; every charm, number, date and price is sample content. Charms and globe drawn in code; chrome photographs from Pixabay.</p>
+  </div>
+</footer>
+<p class="toast" data-toast role="status" aria-live="polite"></p>
+</body>
+</html>

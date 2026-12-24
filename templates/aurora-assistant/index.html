@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morrow: tomorrow, already thought through</title>
+<meta name="description" content="Morrow is a personal assistant that reads your calendar, mail and notes and plans tomorrow with you. Sample site built with the Morrow template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#071317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();</script>
+<link rel="preload" href="fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead" id="masthead">
+  <div class="masthead__inner shell">
+    <a class="wordmark" href="index.html" aria-label="Morrow, home">
+      <svg class="wordmark__mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 3v14M10 3v18M15 3v11M20 3v15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      Morrow
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul role="list" class="nav__list" id="nav-list">
+        <li><a class="nav__link" href="#day">How it works</a></li>
+        <li><a class="nav__link" href="privacy.html">Privacy</a></li>
+        <li><a class="nav__link" href="#pricing">Pricing</a></li>
+      </ul>
+    </nav>
+    <div class="masthead__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dark theme">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g class="theme-toggle__sun" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g><path class="theme-toggle__moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="button button--small" href="#ask-tomorrow">Try Morrow</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-list" data-menu><span class="sr-only">Menu</span><span class="menu-button__bars" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: aurora curtains hang from the top; headline bottom left, a live exchange on the right. -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="curtains" aria-hidden="true" data-curtains>
+      <span class="curtain" style="--x:4%;--w:13%;--c:var(--c-sea);--h:62%"><i></i></span>
+      <span class="curtain" style="--x:14%;--w:9%;--c:var(--c-mint);--h:78%"><i></i></span>
+      <span class="curtain" style="--x:22%;--w:15%;--c:var(--c-glacier);--h:56%"><i></i></span>
+      <span class="curtain" style="--x:35%;--w:10%;--c:var(--c-mint);--h:84%"><i></i></span>
+      <span class="curtain" style="--x:44%;--w:14%;--c:var(--c-honey);--h:48%"><i></i></span>
+      <span class="curtain" style="--x:56%;--w:11%;--c:var(--c-sea);--h:72%"><i></i></span>
+      <span class="curtain" style="--x:66%;--w:16%;--c:var(--c-glacier);--h:64%"><i></i></span>
+      <span class="curtain" style="--x:79%;--w:10%;--c:var(--c-mint);--h:80%"><i></i></span>
+      <span class="curtain" style="--x:87%;--w:13%;--c:var(--c-honey);--h:52%"><i></i></span>
+      <span class="stars"></span>
+    </div>
+    <div class="hero__grid shell">
+      <div class="hero__copy">
+        <h1 class="hero__title" id="hero-title" data-rise>Tomorrow, already thought through.</h1>
+        <p class="hero__lead" data-rise>Morrow reads your calendar, mail and notes, then plans the next day with you in plain sentences. It asks before it moves anything.</p>
+        <div class="hero__actions" data-rise>
+          <a class="button" href="#ask-tomorrow">Try Morrow free</a>
+          <a class="button button--quiet" href="#day">See a day with it</a>
+        </div>
+        <p class="hero__note small">Free for 30 messages a day. iPhone, Android and the web.</p>
+      </div>
+
+      <figure class="chat chat--hero" data-chat aria-label="A sample exchange with Morrow">
+        <figcaption class="chat__head">
+          <span class="chat__who"><span class="chat__dot" aria-hidden="true"></span>Morrow</span>
+          <time class="mono" datetime="2026-11-12T21:40">Wed 21:40</time>
+        </figcaption>
+        <div class="chat__body" aria-live="polite">
+          <p class="msg msg--you" data-ask>What does my Thursday look like?</p>
+          <div class="msg msg--morrow" data-answer>
+            <p data-stream>Three things matter tomorrow. The rest can move.</p>
+            <ol class="slots" role="list">
+              <li class="slot" data-stream><time class="mono">09:30</time><span class="slot__what"><b>Design review with Priya</b> <span>Last week's notes are in the invite.</span></span><span class="tag tag--mint">Notes attached</span></li>
+              <li class="slot" data-stream><time class="mono">13:00</time><span class="slot__what"><b>Lunch, kept clear</b> <span>You asked for one empty hour, so I held it.</span></span><span class="tag tag--sky">Held</span></li>
+              <li class="slot" data-stream><time class="mono">17:45</time><span class="slot__what"><b>Collect the bike</b> <span>The shop closes at 18:00, so leave by 17:20.</span></span><span class="tag tag--honey">Leave 17:20</span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="chat__chips" role="group" aria-label="Ask a follow-up">
+          <button type="button" class="chip" data-follow="move">Move the review</button>
+          <button type="button" class="chip" data-follow="note">Draft a note to Priya</button>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- A day with Morrow: a sticky clock and sky beside four moments. -->
+  <section class="day" id="day" aria-labelledby="day-title" data-day>
+    <div class="shell day__grid">
+      <div class="day__rail">
+        <div class="day__sticky">
+          <h2 class="day__title" id="day-title">A day with Morrow</h2>
+          <p class="day__clock" aria-hidden="true"><span data-clock>07:40</span></p>
+          <p class="day__label" data-clock-label>Morning brief</p>
+          <div class="day__sky" aria-hidden="true">
+            <img src="assets/sky-dawn.webp" alt="" width="900" height="1100" class="is-on" data-sky="0">
+            <img src="assets/sky-noon.webp" alt="" width="900" height="1100" loading="lazy" data-sky="1">
+            <img src="assets/sky-dusk.webp" alt="" width="900" height="1100" loading="lazy" data-sky="2">
+            <img src="assets/sky-night.webp" alt="" width="900" height="1100" loading="lazy" data-sky="3">
+          </div>
+          <ol class="day__list" role="list" aria-hidden="true">
+            <li class="is-on" data-day-item="0"><span class="mono">07:40</span> Morning brief</li>
+            <li data-day-item="1"><span class="mono">11:15</span> Meeting notes</li>
+            <li data-day-item="2"><span class="mono">16:30</span> A drafted reply</li>
+            <li data-day-item="3"><span class="mono">22:00</span> Tomorrow, planned</li>
+          </ol>
+          <div class="day__progress" aria-hidden="true"><span data-day-progress></span></div>
+        </div>
+      </div>
+
+      <ol class="day__steps" role="list">
+        <li class="step" data-step="0" data-time="07:40" data-label="Morning brief">
+          <p class="step__time"><span class="pill mono">07:40</span></p>
+          <h3 class="step__title">The brief, before the first coffee</h3>
+          <p class="step__text">One short message instead of four apps. What changed overnight, what needs you, what can wait.</p>
+          <div data-reveal class="card">
+            <p class="card__head mono">Morning brief, Thursday</p>
+            <p>Rain until about ten, so the 09:30 review works better on video. I've added a link.</p>
+            <ul class="ticks" role="list">
+              <li>Two emails need you today: the venue deposit and Jonas's question about the draft.</li>
+              <li>Eleven others can wait. I've put them under Later.</li>
+              <li>You wanted to call your sister this week. Thursday evening is open.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="step" data-step="1" data-time="11:15" data-label="Meeting notes">
+          <p class="step__time"><span class="pill mono">11:15</span></p>
+          <h3 class="step__title">Notes that turn into next steps</h3>
+          <p class="step__text">Paste or dictate your rough notes. Morrow sorts them into decisions, owners and dates, and asks about anything unclear.</p>
+          <div data-reveal class="card">
+            <p class="card__head mono">Design review, 45 minutes</p>
+            <dl class="notes">
+              <div><dt>Decided</dt><dd>Ship the new sign-up on the 28th. Keep the old one for a week.</dd></div>
+              <div><dt>Owner</dt><dd>Priya writes the release note. You review it Monday.</dd></div>
+              <div><dt>Unclear</dt><dd>"Ask legal" had no name next to it. Who should I remind?</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="step" data-step="2" data-time="16:30" data-label="A drafted reply">
+          <p class="step__time"><span class="pill mono">16:30</span></p>
+          <h3 class="step__title">Replies in your voice, sent by you</h3>
+          <p class="step__text">Morrow drafts from what you have written before. Nothing leaves until you press send.</p>
+          <div data-reveal class="card card--draft">
+            <p class="card__head mono">Draft to Jonas</p>
+            <p>Hi Jonas, thanks for the notes. Yes to cutting the second chapter; it repeats the first. Could you send the new version by Tuesday? Then I'll read it on the train.</p>
+            <div data-reveal class="card__actions">
+              <button type="button" class="button button--small" data-send>Send</button>
+              <button type="button" class="button button--small button--quiet">Edit</button>
+              <span class="card__status small" data-send-status role="status"></span>
+            </div>
+          </div>
+        </li>
+        <li class="step" data-step="3" data-time="22:00" data-label="Tomorrow, planned">
+          <p class="step__time"><span class="pill mono">22:00</span></p>
+          <h3 class="step__title">Tomorrow, set out before you sleep</h3>
+          <p class="step__text">At the hour you choose, Morrow lays out Friday and asks one question at most. Then it stays quiet.</p>
+          <div data-reveal class="card">
+            <p class="card__head mono">Friday, planned</p>
+            <ol class="plan" role="list">
+              <li><time class="mono">07:10</time><span>Alarm. Rain stops early, so the walk is back on.</span></li>
+              <li><time class="mono">10:00</time><span>Two hours for the chapter. I've muted mail until 12.</span></li>
+              <li><time class="mono">15:30</time><span>Venue call. The deposit is paid; the receipt is in Files.</span></li>
+            </ol>
+            <p class="card__ask">One question: keep Friday evening free, or book the table for four?</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Ask it like a person: four tabs, one exchange each. -->
+  <section class="ask" id="ask" aria-labelledby="ask-title">
+    <div class="shell ask__grid">
+      <div class="ask__intro">
+        <h2 data-reveal id="ask-title">Ask it like you'd ask a friend who keeps good notes.</h2>
+        <div class="tabs" role="tablist" aria-label="Kinds of request" data-tabs>
+          <button role="tab" id="tab-plan" aria-controls="panel-plan" aria-selected="true" class="tab"><span class="tab__name">Plan</span><span class="tab__hint">Find time, move things, protect an hour</span></button>
+          <button role="tab" id="tab-write" aria-controls="panel-write" aria-selected="false" tabindex="-1" class="tab"><span class="tab__name">Write</span><span class="tab__hint">Replies, notes and messages in your voice</span></button>
+          <button role="tab" id="tab-find" aria-controls="panel-find" aria-selected="false" tabindex="-1" class="tab"><span class="tab__name">Find</span><span class="tab__hint">The thing someone sent, the note you made</span></button>
+          <button role="tab" id="tab-remember" aria-controls="panel-remember" aria-selected="false" tabindex="-1" class="tab"><span class="tab__name">Remember</span><span class="tab__hint">Promises, birthdays, the name of that cafe</span></button>
+        </div>
+      </div>
+      <div class="ask__stage">
+        <div class="chat" role="tabpanel" id="panel-plan" aria-labelledby="tab-plan">
+          <p class="msg msg--you">Find me two hours to write next week. Mornings only.</p>
+          <div class="msg msg--morrow"><p>Tuesday and Thursday, 08:30 to 10:30, are clear in both calendars. Wednesday has the dentist at 09:00, so I skipped it.</p><p>Shall I block them as "Writing, do not book"?</p></div>
+          <p class="msg msg--you">Yes, and decline anything that lands on top.</p>
+          <div class="msg msg--morrow"><p>Done. I'll decline politely and suggest the afternoon instead.</p></div>
+        </div>
+        <div class="chat" role="tabpanel" id="panel-write" aria-labelledby="tab-write" hidden>
+          <p class="msg msg--you">Tell the landlord the boiler is fixed, and thank the plumber's office.</p>
+          <div class="msg msg--morrow"><p>Two drafts are ready in Mail. The one to your landlord mentions the invoice date, 3 November, since he asked for it last time.</p><p>Read them before I send?</p></div>
+          <p class="msg msg--you">Shorter, please.</p>
+          <div class="msg msg--morrow"><p>"Hi Martin, the boiler was fixed on Monday. Invoice attached. Thanks." Better?</p></div>
+        </div>
+        <div class="chat" role="tabpanel" id="panel-find" aria-labelledby="tab-find" hidden>
+          <p class="msg msg--you">What was the wifi password at Lena's studio?</p>
+          <div class="msg msg--morrow"><p>You noted it on 14 September after the photo day: "lightbox-north". It was on the whiteboard by the door.</p></div>
+          <p class="msg msg--you">And the address?</p>
+          <div class="msg msg--morrow"><p>Unit 4, Harbour Yard. It's in the calendar invite from that day too.</p></div>
+        </div>
+        <div class="chat" role="tabpanel" id="panel-remember" aria-labelledby="tab-remember" hidden>
+          <p class="msg msg--you">Remind me what I promised people this week.</p>
+          <div class="msg msg--morrow"><p>Three promises, from your messages:</p><ol class="plan" role="list"><li><time class="mono">Mon</time><span>Send Ana the slides "by Friday".</span></li><li><time class="mono">Tue</time><span>Call the garage back about the quote.</span></li><li><time class="mono">Wed</time><span>Bring the tent for Saturday.</span></li></ol><p>The slides are the only one still open.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Private by default: the one full-bleed moment, a night aurora loop. -->
+  <section class="private" aria-labelledby="private-title">
+    <div class="private__media" aria-hidden="true">
+      <video muted playsinline loop preload="none" poster="assets/aurora-snow-poster.webp" data-lazy-video>
+        <source src="assets/aurora-snow.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="shell private__inner">
+      <h2 data-reveal id="private-title" class="private__title">What you tell Morrow stays yours.</h2>
+      <ul class="facts" role="list" data-reveal>
+        <li><h3>On your device first</h3><p>Your memory lives on your phone. Morrow only reaches the web when a task needs it, and tells you when it does.</p></li>
+        <li><h3>Never used for training</h3><p>Your notes, mail and messages don't teach any model, ours or anyone else's.</p></li>
+        <li><h3>Delete means delete</h3><p>One switch clears everything Morrow knows about you, on every device, within a minute.</p></li>
+      </ul>
+      <a class="link-slide private__link" href="privacy.html">How Morrow handles your data</a>
+      <p class="private__credit small">Northern lights over snow fields. Sample footage.</p>
+    </div>
+  </section>
+
+  <!-- What it reads: a ledger, one row per source. -->
+  <section class="reads" aria-labelledby="reads-title">
+    <div class="shell">
+      <div class="reads__head">
+        <h2 data-reveal id="reads-title">What it reads, and what it does with it</h2>
+        <p class="lead">You choose each source. Every one can be switched off on its own, and Morrow says which one an answer came from.</p>
+      </div>
+      <ul class="ledger" role="list">
+        <li class="ledger__row" data-reveal><p class="ledger__num mono">01</p><p class="ledger__name">Mail</p><p class="ledger__perm mono">Read and draft</p><p class="ledger__what">Sorts what needs you today from what can wait. Drafts replies in your voice; you press send.</p></li>
+        <li class="ledger__row" data-reveal><p class="ledger__num mono">02</p><p class="ledger__name">Calendar</p><p class="ledger__perm mono">Read and suggest</p><p class="ledger__what">Finds the clear hour across calendars and moves things only when you say yes.</p></li>
+        <li class="ledger__row" data-reveal><p class="ledger__num mono">03</p><p class="ledger__name">Notes</p><p class="ledger__perm mono">Read only</p><p class="ledger__what">Remembers what you wrote and brings it back before the meeting it belongs to.</p></li>
+        <li class="ledger__row" data-reveal><p class="ledger__num mono">04</p><p class="ledger__name">Files</p><p class="ledger__perm mono">Read only</p><p class="ledger__what">Reads the attachment so you don't need four tabs open to answer one question.</p></li>
+        <li class="ledger__row" data-reveal><p class="ledger__num mono">05</p><p class="ledger__name">Reminders</p><p class="ledger__perm mono">Read and add</p><p class="ledger__what">Turns "I should" in a message into a time on a day, and asks before it adds one.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Pricing as a comparison table. -->
+  <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="shell">
+      <div class="pricing__head">
+        <h2 data-reveal id="pricing-title">Start free. Pay when it earns it.</h2>
+        <p class="small muted">Sample prices in US dollars, per month, billed monthly.</p>
+      </div>
+      <div data-reveal class="table-wrap" tabindex="0" role="region" aria-label="Plans compared">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Feature</span></th>
+              <th scope="col"><span class="plan-name">Free</span><span class="plan-price">$0</span><a class="button button--quiet button--small" href="#ask-tomorrow">Start free</a></th>
+              <th scope="col" class="is-pick"><span class="plan-name">Plus</span><span class="plan-price">$8</span><span class="plan-tag">Most people pick this</span><a class="button button--small" href="#ask-tomorrow">Try Plus for 14 days</a></th>
+              <th scope="col"><span class="plan-name">Team</span><span class="plan-price">$14</span><span class="plan-per">per person</span><a class="button button--quiet button--small" href="privacy.html#teams">Talk to us</a></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Messages a day</th><td>30</td><td class="is-pick">No limit</td><td>No limit</td></tr>
+            <tr><th scope="row">Morning brief and evening plan</th><td>Yes</td><td class="is-pick">Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Connected accounts</th><td>1 mail, 1 calendar</td><td class="is-pick">Up to 6</td><td>Up to 6 each</td></tr>
+            <tr><th scope="row">Memory kept on device</th><td>30 days</td><td class="is-pick">Until you delete it</td><td>Until you delete it</td></tr>
+            <tr><th scope="row">Drafts in your voice</th><td class="no">No</td><td class="is-pick">Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Shared notes and handovers</th><td class="no">No</td><td class="is-pick no">No</td><td>Yes</td></tr>
+            <tr><th scope="row">Admin controls and audit log</th><td class="no">No</td><td class="is-pick no">No</td><td>Yes</td></tr>
+            <tr><th scope="row">Help</th><td>Guides</td><td class="is-pick">Email, 1 working day</td><td>A named contact</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing: a working sample question field. -->
+  <section class="closing" id="ask-tomorrow" aria-labelledby="closing-title">
+    <div class="shell closing__inner">
+      <h2 data-reveal class="closing__title" id="closing-title">Ask about tomorrow.</h2>
+      <form class="asker" data-asker autocomplete="off">
+        <label class="sr-only" for="q">Your question</label>
+        <input class="asker__input" id="q" name="q" type="text" placeholder="When am I free on Friday?" maxlength="140" required>
+        <button class="button" type="submit">Ask</button>
+      </form>
+      <div class="asker__chips" role="group" aria-label="Try a question">
+        <button type="button" class="chip" data-suggest>When am I free on Friday?</button>
+        <button type="button" class="chip" data-suggest>What did I promise Jonas?</button>
+        <button type="button" class="chip" data-suggest>Plan a slow Sunday</button>
+      </div>
+      <div class="asker__reply" data-asker-reply role="status" aria-live="polite" hidden></div>
+      <p class="small muted closing__note">This is a sample site: answers here are written in advance. The app answers from your own calendar and notes.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer__inner">
+    <div class="footer__top">
+      <p class="footer__line">A quieter way to run the week.</p>
+      <div class="footer__col"><h2 data-reveal class="footer__h">Product</h2><ul role="list"><li><a href="#day">How it works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#ask-tomorrow">Try it</a></li></ul></div>
+      <div class="footer__col"><h2 data-reveal class="footer__h">Trust</h2><ul role="list"><li><a href="privacy.html">Privacy</a></li><li><a href="privacy.html#delete">Delete your data</a></li><li><a href="privacy.html#teams">For teams</a></li></ul></div>
+      <div class="footer__col"><h2 data-reveal class="footer__h">Contact</h2><ul role="list"><li><a href="mailto:hello@morrow.example">hello@morrow.example</a></li></ul></div>
+    </div>
+    <p class="footer__word" aria-hidden="true">Morrow</p>
+    <div class="footer__base small"><p>&copy; 2026 Morrow</p><p>Sample content: Morrow, its people, prices and conversations are fictional.</p></div>
+  </div>
+</footer>
+</body>
+</html>

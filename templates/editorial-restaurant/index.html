@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-palette="sorrel" data-type="folio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorrel: six courses, written this morning</title>
+<meta name="description" content="Sorrel is a 32-seat restaurant that writes a new six-course menu every morning. Sample site made with the Folio template by Cardzo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4EFE4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13150F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="engine/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar">
+  <nav class="bar__in wrap" aria-label="Main">
+    <div class="bar__side">
+      <a class="link-slide" href="menu.html">Menu</a>
+      <a class="link-slide" href="#journal">Journal</a>
+    </div>
+    <a class="word" href="index.html" aria-label="Sorrel, home">Sorrel</a>
+    <div class="bar__side bar__side--end">
+      <a class="link-slide" href="#visit">Visit</a>
+      <button class="toggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+      </button>
+      <a class="pill" href="#book">Book a table</a>
+    </div>
+  </nav>
+  <p class="dateline wrap"><span data-issue>Issue 214</span><span>Thursday’s menu</span><span>Tanner’s Row, Old Town</span></p>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" aria-labelledby="hero-title">
+  <video class="hero__film" data-film autoplay muted loop playsinline preload="metadata" poster="assets/img/steam-poster.webp" aria-hidden="true">
+    <source src="assets/video/steam.mp4" type="video/mp4">
+  </video>
+  <div class="hero__copy">
+    <p class="kicker">Thursday, issue 214</p>
+    <h1 class="hero__title" id="hero-title" data-split="lines">Six courses, written this morning.</h1>
+    <p class="hero__links"><a class="link-slide" href="#menu">Read tonight’s menu</a><a class="link-slide" href="#book">Book a table</a></p>
+  </div>
+  <div class="hero__strip">
+    <span>First sitting 18:00</span>
+    <span class="hero__cap">The stock pot at four in the afternoon. Sample film. <button class="film-toggle" type="button" data-film-toggle aria-pressed="false">Pause film</button></span>
+    <span>Second sitting 20:30</span>
+  </div>
+</section>
+
+<section class="stand wrap" aria-label="How we cook">
+  <p class="stand__text" data-stand>We cook what the baker <img class="chip" src="assets/img/chip-bread.webp" width="240" height="240" alt="rye loaf" decoding="async">, the forager <img class="chip" src="assets/img/chip-mushroom.webp" width="240" height="240" alt="mushroom" decoding="async"> and the orchard <img class="chip" src="assets/img/chip-plum.webp" width="240" height="240" alt="plums" decoding="async"> send before nine, write it down by ten, and serve it to thirty-two people at seven.</p>
+  <p class="stand__by">From the kitchen, every morning. <a class="link-slide" href="menu.html">The whole menu, with wines</a></p>
+</section>
+
+<section class="courses" id="menu" aria-labelledby="courses-title" data-courses>
+  <div class="courses__stage wrap">
+    <div class="courses__list">
+      <p class="kicker" id="courses-title">Tonight’s menu, in six courses</p>
+      <ol class="clist" role="list" data-clist>
+        <!-- built from content.js courses; readable copy if scripts are off -->
+        <li><button type="button" class="citem" aria-current="true"><span class="citem__n">I</span><span class="citem__name">Bread and cultured butter</span></button></li>
+      </ol>
+      <p class="courses__price" data-price>Six courses, EUR 72. Wine pairing, EUR 48.</p>
+    </div>
+    <figure class="frame" aria-live="polite">
+      <div class="frame__img" data-frame>
+        <img src="assets/img/course-bread.webp" width="680" height="850" alt="Two dark loaves stacked on a shelf, one cut open, in low light." data-frame-img>
+      </div>
+      <figcaption class="frame__cap">
+        <span class="frame__count" data-count>Course 1 of 6</span>
+        <span class="frame__from" data-from>Hollin mill, stoneground rye</span>
+        <span class="frame__note" data-note>A sour rye baked at four, butter we culture for three days, a pinch of smoked salt.</span>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="courses__steps" aria-hidden="true" data-steps></div>
+</section>
+
+<section class="journal wrap" id="journal" aria-labelledby="journal-title">
+  <header class="sect-head">
+    <h2 id="journal-title">The journal</h2>
+    <p class="muted">Notes from the kitchen, the market and the room. Published when there is something to say.</p>
+  </header>
+  <div class="journal__grid" data-journal></div>
+</section>
+
+<section class="book" id="book" aria-labelledby="book-title">
+  <div class="wrap book__in">
+    <div class="book__intro">
+      <p class="kicker">Reservations</p>
+      <h2 id="book-title">Book a table</h2>
+      <p>Thirty-two seats, two sittings, one menu. Tell us about allergies when you book and the kitchen will write around them.</p>
+      <p class="muted small" data-deposit></p>
+    </div>
+    <form class="card" data-book novalidate aria-describedby="book-status">
+      <p class="card__head"><span>Sorrel</span><span>Reservation card</span><span>No. <span data-card-no>0412</span></span></p>
+      <div class="card__fields">
+        <label class="line"><span class="line__k">Date</span><input class="line__v" type="date" name="date" required data-date></label>
+        <fieldset class="line line--times"><legend class="line__k">Sitting</legend><div class="times" data-times></div></fieldset>
+        <div class="line line--guests"><span class="line__k" id="guests-k">Guests</span>
+          <div class="stepper" role="group" aria-labelledby="guests-k">
+            <button type="button" data-step="-1" aria-label="One fewer guest">-</button>
+            <output data-guests aria-live="polite">2</output>
+            <button type="button" data-step="1" aria-label="One more guest">+</button>
+          </div>
+        </div>
+        <label class="line"><span class="line__k">Name</span><input class="line__v" type="text" name="name" autocomplete="name" required></label>
+        <label class="line"><span class="line__k">Email</span><input class="line__v" type="email" name="email" autocomplete="email" required></label>
+        <label class="line line--wide"><span class="line__k">Allergies or a note</span><input class="line__v" type="text" name="note" maxlength="140"></label>
+      </div>
+      <p class="card__status" id="book-status" data-book-status role="status"></p>
+      <div class="card__foot"><button class="pill pill--solid" type="submit">Hold this table</button><span class="muted small">Sample form. Nothing is booked.</span></div>
+    </form>
+  </div>
+</section>
+
+<section class="visit wrap" id="visit" aria-labelledby="visit-title">
+  <h2 id="visit-title" class="visit__title">Visit</h2>
+  <div class="visit__addr">
+    <p class="kicker">Address</p>
+    <p class="visit__big" data-address>17 Tanner’s Row, Old Town</p>
+    <p class="muted">Six minutes on foot from the central station. The door is green and has no sign.</p>
+  </div>
+  <div class="visit__hours">
+    <p class="kicker">Hours</p>
+    <table class="hours" data-hours></table>
+  </div>
+  <div class="visit__contact">
+    <p class="kicker">Write or call</p>
+    <p><a class="link-slide" href="mailto:table@sorrel.example">table@sorrel.example</a></p>
+    <p>+00 1234 5678</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot__word" aria-hidden="true">Sorrel</p>
+  <div class="wrap foot__in">
+    <p class="small" data-sample>Sorrel is an invented restaurant. Dishes, suppliers, prices and hours are sample content for the Folio template by Cardzo. Photos and film are Pixabay demo content.</p>
+    <p class="foot__links small"><a href="menu.html">Menu</a><a href="#book">Book</a><a href="#main">Top</a></p>
+  </div>
+</footer>
+</body>
+</html>

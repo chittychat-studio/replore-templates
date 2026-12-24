@@ -1,0 +1,86 @@
+/*
+  Palette: clay (template-local). Day: warm cream, dark soil ink, terracotta for actions, deep olive, sun yellow
+  for the light finder only. Evening: the shop after closing, soil brown with lamp-warm cream text.
+  Contrast: ink on cream 13.9:1; muted on cream 6.0:1; cream on terracotta 4.7:1.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="clay"] {
+  color-scheme: light;
+  --bg: #F3EADB;
+  --surface: #FBF6EE;
+  --surface-2: #EADDC8;
+  --ink: #2B2420;
+  --muted: #5E5248;
+  --accent: #A9502F;
+  --accent-deep: #8C4126;
+  --accent-ink: #FFF8EF;
+  --accent-text: #9A4728;
+  --field: #2B2420;
+  --field-ink: #F3EADB;
+  --border: #2B2420;
+  --focus: #9A4728;
+  --rule: rgba(43, 36, 32, 0.15);
+  --olive: #4A5A32;
+  --sun: #E0A84A;
+  --sun-soft: #F2D9A4;
+  --wall: #EFE3CF;
+  --floor: #D9C4A3;
+  --rattan-a: #C9A877;
+  --rattan-b: #A88458;
+  --foot: #2B2420;
+  --foot-ink: #F3EADB;
+}
+[data-palette="clay"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1E1A16;
+  --surface: #28221D;
+  --surface-2: #332B24;
+  --ink: #F1E7D8;
+  --muted: #C2B4A3;
+  --accent: #D27A55;
+  --accent-deep: #B4613F;
+  --accent-ink: #1E1A16;
+  --accent-text: #E48E69;
+  --field: #F1E7D8;
+  --field-ink: #1E1A16;
+  --border: #F1E7D8;
+  --focus: #E48E69;
+  --rule: rgba(241, 231, 216, 0.14);
+  --olive: #8C9C68;
+  --sun: #D9A14A;
+  --sun-soft: #5A4A2C;
+  --wall: #2A241E;
+  --floor: #3A3027;
+  --rattan-a: #6E5638;
+  --rattan-b: #4E3C27;
+  --foot: #14110E;
+  --foot-ink: #F1E7D8;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="clay"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1E1A16;
+    --surface: #28221D;
+    --surface-2: #332B24;
+    --ink: #F1E7D8;
+    --muted: #C2B4A3;
+    --accent: #D27A55;
+    --accent-deep: #B4613F;
+    --accent-ink: #1E1A16;
+    --accent-text: #E48E69;
+    --field: #F1E7D8;
+    --field-ink: #1E1A16;
+    --border: #F1E7D8;
+    --focus: #E48E69;
+    --rule: rgba(241, 231, 216, 0.14);
+    --olive: #8C9C68;
+    --sun: #D9A14A;
+    --sun-soft: #5A4A2C;
+    --wall: #2A241E;
+    --floor: #3A3027;
+    --rattan-a: #6E5638;
+    --rattan-b: #4E3C27;
+    --foot: #14110E;
+    --foot-ink: #F1E7D8;
+  }
+}

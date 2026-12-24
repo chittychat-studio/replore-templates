@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>Network waterfall of the checkout before and after the rebuild</title>
+<rect width="1600" height="1000" fill="#EEF1F2"/>
+<text x="100" y="110" font-size="30" font-weight="700" fill="#0D1B26" text-anchor="start">Checkout, mid-range Android phone, 4G</text>
+<text x="100" y="190" font-size="26" font-weight="700" fill="#0D1B26" text-anchor="start">Before: largest paint 4.8 s, 1.9 MB of script</text>
+<text x="1500" y="190" font-size="26" font-weight="800" fill="#0D1B26" text-anchor="end">4.8 s</text>
+<rect x="100" y="218" width="180" height="18" rx="3" fill="#4A5A66"/>
+<rect x="250" y="248" width="420" height="18" rx="3" fill="#C0563A"/>
+<rect x="270" y="278" width="380" height="18" rx="3" fill="#C0563A"/>
+<rect x="300" y="308" width="520" height="18" rx="3" fill="#C0563A"/>
+<rect x="660" y="338" width="300" height="18" rx="3" fill="#B07A1E"/>
+<rect x="700" y="368" width="520" height="18" rx="3" fill="#C0563A"/>
+<rect x="920" y="398" width="260" height="18" rx="3" fill="#B07A1E"/>
+<rect x="1000" y="428" width="380" height="18" rx="3" fill="#C0563A"/>
+<rect x="1200" y="458" width="240" height="18" rx="3" fill="#B07A1E"/>
+<rect x="1250" y="488" width="250" height="18" rx="3" fill="#4A5A66"/>
+<text x="100" y="600" font-size="26" font-weight="700" fill="#0D1B26" text-anchor="start">After: largest paint 1.6 s, 310 KB of script</text>
+<text x="1500" y="600" font-size="26" font-weight="800" fill="#0D1B26" text-anchor="end">1.6 s</text>
+<rect x="100" y="628" width="160" height="18" rx="3" fill="#4A5A66"/>
+<rect x="240" y="658" width="90" height="18" rx="3" fill="#2C6633"/>
+<rect x="250" y="688" width="120" height="18" rx="3" fill="#0F5C8C"/>
+<rect x="360" y="718" width="180" height="18" rx="3" fill="#2C6633"/>
+<rect x="400" y="748" width="110" height="18" rx="3" fill="#0F5C8C"/>
+<rect x="1300" y="200" width="4" height="320" rx="0" fill="#0D1B26"/>
+<rect x="480" y="612" width="4" height="170" rx="0" fill="#0D1B26"/>
+<rect x="100" y="900" width="22" height="22" rx="3" fill="#4A5A66"/>
+<text x="134" y="919" font-size="22" font-weight="400" fill="#0D1B26" text-anchor="start">HTML</text>
+<rect x="340" y="900" width="22" height="22" rx="3" fill="#C0563A"/>
+<text x="374" y="919" font-size="22" font-weight="400" fill="#0D1B26" text-anchor="start">Script</text>
+<rect x="580" y="900" width="22" height="22" rx="3" fill="#B07A1E"/>
+<text x="614" y="919" font-size="22" font-weight="400" fill="#0D1B26" text-anchor="start">Third party</text>
+<rect x="820" y="900" width="22" height="22" rx="3" fill="#0F5C8C"/>
+<text x="854" y="919" font-size="22" font-weight="400" fill="#0D1B26" text-anchor="start">Fonts</text>
+<rect x="1060" y="900" width="22" height="22" rx="3" fill="#2C6633"/>
+<text x="1094" y="919" font-size="22" font-weight="400" fill="#0D1B26" text-anchor="start">Islands</text>
+</svg>

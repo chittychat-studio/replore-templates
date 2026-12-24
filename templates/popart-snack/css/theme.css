@@ -1,0 +1,88 @@
+/*
+  theme.css: the Popshot palette and type, in the engine's role names plus the three print primaries.
+  Palette "print": newsprint white, process black, and flat red, yellow and blue as if from a four-colour
+  press. Dark: the comic printed on black stock, primaries unchanged.
+  Type pairing "pop": Bricolage Grotesque at its boldest and largest optical size for shouting, Archivo
+  for text. OFL 1.1, self-hosted from engine/fonts/.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face { font-family: "Bricolage Grotesque"; src: url("../engine/fonts/bricolage-grotesque-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("../engine/fonts/archivo-latin-standard-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
+
+[data-type="pop"] {
+  --font-display: "Bricolage Grotesque", "Arial Black", Arial, sans-serif;
+  --font-text: "Archivo", Arial, sans-serif;
+  --display-weight: 800;
+  --display-tracking: -0.03em;
+  --display-leading: 0.88;
+  --heading-weight: 800;
+  --heading-tracking: -0.02em;
+  --text-weight: 500;
+  --strong-weight: 800;
+}
+
+[data-palette="print"] {
+  color-scheme: light;
+  --bg: #FFFBF0;
+  --surface: #FFF1C9;
+  --surface-2: #FFE58A;
+  --ink: #111111;
+  --muted: #3E3A33;
+  --accent: #E8262B;
+  --accent-ink: #FFFFFF;
+  --accent-text: #C4161B;
+  --field: #111111;
+  --field-ink: #FFFBF0;
+  --border: #111111;
+  --focus: #1F5BD8;
+  --red: #E8262B;
+  --yellow: #FFD400;
+  --blue: #1F5BD8;
+  --line: #111111;
+  --paper: #FFFFFF;
+}
+
+[data-palette="print"][data-theme="dark"],
+[data-theme="dark"] [data-palette="print"] {
+  color-scheme: dark;
+  --bg: #111111;
+  --surface: #1E1C18;
+  --surface-2: #2C2920;
+  --ink: #FFFBF0;
+  --muted: #D8D2C2;
+  --accent: #E8262B;
+  --accent-ink: #FFFFFF;
+  --accent-text: #FF6B6F;
+  --field: #FFD400;
+  --field-ink: #111111;
+  --border: #FFFBF0;
+  --focus: #FFD400;
+  --red: #E8262B;
+  --yellow: #FFD400;
+  --blue: #2F6BEA;
+  --line: #111111;
+  --paper: #FFFBF0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="print"] {
+    color-scheme: dark;
+    --bg: #111111;
+    --surface: #1E1C18;
+    --surface-2: #2C2920;
+    --ink: #FFFBF0;
+    --muted: #D8D2C2;
+    --accent: #E8262B;
+    --accent-ink: #FFFFFF;
+    --accent-text: #FF6B6F;
+    --field: #FFD400;
+    --field-ink: #111111;
+    --border: #FFFBF0;
+    --focus: #FFD400;
+    --red: #E8262B;
+    --yellow: #FFD400;
+    --blue: #2F6BEA;
+    --line: #111111;
+    --paper: #FFFBF0;
+  }
+}

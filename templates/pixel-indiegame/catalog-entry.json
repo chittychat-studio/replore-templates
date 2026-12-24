@@ -1,0 +1,23 @@
+{
+  "slug": "pixel-indiegame",
+  "title": "Lantern Hollow",
+  "category": "Indie game site",
+  "style": "Pixel Art",
+  "family": "Nostalgic",
+  "tags": [
+    "game",
+    "indie",
+    "pixel art",
+    "8-bit",
+    "devlog",
+    "wishlist",
+    "dark"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), Motion 14.6.0, anime.js 4.5.0, canvas pixel art",
+  "pages": [
+    "Home",
+    "Devlog",
+    "404"
+  ],
+  "signature": "Lighting the way home: in a layered parallax forest, Pip walks the path, each lantern lights as she reaches it, then the cottage window, and the night resets"
+}

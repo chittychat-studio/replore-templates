@@ -1,0 +1,72 @@
+/* theme.css: Perigee fonts and colour roles. Dark (deep space) by default, light (clean room) on request.
+   Original work for Cardzo. MIT licence. */
+@font-face { font-family: "Archivo"; src: url("../assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("../assets/fonts/instrument-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("../assets/fonts/dm-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("../assets/fonts/dm-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  --font-display: "Archivo", "Arial Black", sans-serif;
+  --font-text: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --display-weight: 700;
+  --display-stretch: 125%;
+  --display-tracking: -0.01em;
+  --heading-weight: 700;
+  --heading-tracking: -0.005em;
+  --radius-control: 0;
+
+  /* deep space (default) */
+  --bg: #05070B;
+  --surface: #0D1118;
+  --surface-2: #141A24;
+  --ink: #E9ECF1;
+  --muted: #8A94A6;
+  --line: #222A36;
+  --line-strong: #364152;
+  --accent: #E8B44C;
+  --accent-ink: #0A0B0D;
+  --accent-text: #F0C46A;
+  --glow: 0 0 18px rgba(232, 180, 76, .45);
+  --field: #E9ECF1;
+  --field-ink: #05070B;
+  --border: #364152;
+  --focus: #F0C46A;
+  --ok: #6FD39B;
+  --warn: #E8B44C;
+  --stop: #FF7A6B;
+  --hero-inset: 0px;
+  color-scheme: dark;
+}
+
+/* clean room (light) */
+:root[data-theme="light"] {
+  --bg: #ECEEF1;
+  --surface: #F7F8FA;
+  --surface-2: #DEE2E8;
+  --ink: #0B0E14;
+  --muted: #4F5868;
+  --line: #C9CFD8;
+  --line-strong: #9AA3B1;
+  --accent: #E8B44C;
+  --accent-ink: #0A0B0D;
+  --accent-text: #845A00;
+  --glow: none;
+  --field: #0B0E14;
+  --field-ink: #ECEEF1;
+  --border: #9AA3B1;
+  --focus: #845A00;
+  --ok: #1D7A4A;
+  --warn: #845A00;
+  --stop: #B3261E;
+  --hero-inset: var(--gutter);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #ECEEF1; --surface: #F7F8FA; --surface-2: #DEE2E8; --ink: #0B0E14; --muted: #4F5868;
+    --line: #C9CFD8; --line-strong: #9AA3B1; --accent-text: #845A00; --glow: none; --field: #0B0E14; --field-ink: #ECEEF1;
+    --border: #9AA3B1; --focus: #845A00; --ok: #1D7A4A; --warn: #845A00; --stop: #B3261E; --hero-inset: var(--gutter);
+    color-scheme: light;
+  }
+}

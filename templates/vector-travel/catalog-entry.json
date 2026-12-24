@@ -1,0 +1,23 @@
+{
+  "slug": "vector-travel",
+  "title": "Waymark",
+  "category": "Travel app",
+  "style": "Vector Art",
+  "family": "Crafted and organic",
+  "tags": [
+    "travel",
+    "trip planner",
+    "app landing",
+    "illustration",
+    "itinerary",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Sample trip",
+    "404"
+  ],
+  "signature": "A boarding pass sits on a full-screen drawn panorama; its Coast, Lakes and Islands tabs draw a dotted route between two towns and send a train over the viaduct, a bus up to the lake or a ferry to the island; the scene turns to night in dark mode"
+}

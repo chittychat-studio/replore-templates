@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Render the house still</title><!-- tools/render-still.html: open over http at 900 x 700 with reduced motion and save the figure (transparent) as assets/house-still.png. Original work for the Cardzo template gallery. MIT licence. --><style>html,body{margin:0;background:transparent}figure{margin:0;width:900px;height:700px;position:relative}canvas{width:100%;height:100%;display:block}</style></head>
+<body><figure id="f"><canvas></canvas></figure>
+<script type="module">
+import { mountHouse } from "../js/house.js";
+const h = mountHouse(f, { cam: [7.8, 7.0, 14.2], look: [0, 1.25, 0] }); h.setName("Elm Street"); h.setMates(["#F4A98A","#B9D3F0","#F6D776","#A8DBC5"]); h.setRooms(3); h.setStage(5);
+</script></body></html>

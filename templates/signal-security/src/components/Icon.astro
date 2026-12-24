@@ -1,0 +1,29 @@
+---
+/*
+  Icon: glyphs for essential controls only (menu, close, the theme switch, the disclosure and
+  select affordances), drawn inline on a 24 grid in one stroke weight (styles in global.css
+  .icon). No icon library, and never decoration next to text. Pass `label` when one stands alone.
+*/
+interface Props {
+  name: "moon" | "sun" | "menu" | "close" | "plus" | "chevron-down";
+  class?: string;
+  label?: string;
+}
+const { name, class: cls, label } = Astro.props;
+const paths: Record<Props["name"], string> = {
+  moon: "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z",
+  sun: "M12 4V2.5M12 21.5V20M4 12H2.5M21.5 12H20M6.3 6.3 5.2 5.2M18.8 18.8l-1.1-1.1M6.3 17.7l-1.1 1.1M18.8 5.2l-1.1 1.1M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
+  menu: "M4 7h16M4 12h16M4 17h16",
+  close: "M6 6l12 12M18 6 6 18",
+  plus: "M12 5v14M5 12h14",
+  "chevron-down": "m6 9 6 6 6-6",
+};
+---
+<svg
+  class:list={["icon", cls]}
+  viewBox="0 0 24 24"
+  aria-hidden={label ? undefined : "true"}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  focusable="false"
+><path d={paths[name]} /></svg>

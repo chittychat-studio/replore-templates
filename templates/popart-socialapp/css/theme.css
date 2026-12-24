@@ -1,0 +1,67 @@
+/*
+  theme.css: the Dotty palette and type. Loaded after engine/tokens/base.css.
+  Palette: warm paper, ink black and three flat inks (sunflower, hot pink, cobalt). Dark is the dark room: an
+  ink-black ground with paper type; prints, cards and inks keep their paper and colours.
+  Type: Anton (condensed heavy caps for headlines), Golos Text (body) and DM Mono (labels, handles, times).
+  All SIL Open Font License 1.1, self-hosted in assets/fonts.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face { font-family: "Anton"; src: url("../assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Golos Text"; src: url("../assets/fonts/golos-text-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("../assets/fonts/dm-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("../assets/fonts/dm-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --paper: #FFF8EC;
+  --ink: #111111;
+  --sun: #FFD21F;
+  --pink: #FF5DA2;
+  --cobalt: #2546F0;
+  --bg: #FFF8EC;
+  --surface: #FFFFFF;
+  --surface-2: #F3EADB;
+  --text: #111111;
+  --muted: #4B4740;
+  --line: #111111;
+  --shadow: #111111;
+  --accent: #2546F0;
+  --accent-ink: #FFFFFF;
+  --accent-text: #1E3BD1;
+  --focus: #2546F0;
+  --dots: rgba(17, 17, 17, 0.08);
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-text: "Golos Text", ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, Consolas, monospace;
+  --display-weight: 400;
+  --heading-weight: 400;
+  --strong-weight: 700;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121212;
+  --surface: #1D1D1D;
+  --surface-2: #262626;
+  --text: #FFF8EC;
+  --muted: #C9C2B6;
+  --line: #FFF8EC;
+  --shadow: #000000;
+  --accent-text: #8EA2FF;
+  --focus: #FFD21F;
+  --dots: rgba(255, 248, 236, 0.07);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121212;
+    --surface: #1D1D1D;
+    --surface-2: #262626;
+    --text: #FFF8EC;
+    --muted: #C9C2B6;
+    --line: #FFF8EC;
+    --shadow: #000000;
+    --accent-text: #8EA2FF;
+    --focus: #FFD21F;
+    --dots: rgba(255, 248, 236, 0.07);
+  }
+}

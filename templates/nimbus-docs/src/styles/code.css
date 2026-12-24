@@ -1,0 +1,153 @@
+/*
+  code.css: code blocks. Astro's <Code> highlights at build time with Shiki's "css-variables"
+  theme, so token colours come from the variables below and follow light and dark like the
+  rest of the page. Every token colour passes AA on the block's ground in both themes.
+*/
+
+:root {
+  --code-bg: #E7F0F5;
+  --code-bar: #DCE8EF;
+  --astro-code-foreground: #0C1F2B;
+  --astro-code-background: var(--code-bg);
+  --astro-code-token-comment: #56707E;
+  --astro-code-token-keyword: #1F6689;
+  --astro-code-token-string: #2F6B3A;
+  --astro-code-token-string-expression: #2F6B3A;
+  --astro-code-token-constant: #8A4B00;
+  --astro-code-token-function: #6A3E9C;
+  --astro-code-token-parameter: #0C1F2B;
+  --astro-code-token-punctuation: #475D69;
+  --astro-code-token-link: #1F6689;
+  /* names used by older Astro versions */
+  --astro-code-color-text: var(--astro-code-foreground);
+  --astro-code-color-background: var(--astro-code-background);
+}
+
+[data-theme="dark"] {
+  --code-bg: #0D1C25;
+  --code-bar: #12242F;
+  --astro-code-foreground: #E3F0F6;
+  --astro-code-token-comment: #8AA3B0;
+  --astro-code-token-keyword: #8DD1EE;
+  --astro-code-token-string: #A4DBA9;
+  --astro-code-token-string-expression: #A4DBA9;
+  --astro-code-token-constant: #F1C27D;
+  --astro-code-token-function: #C9B3F2;
+  --astro-code-token-parameter: #E3F0F6;
+  --astro-code-token-punctuation: #9BB4C1;
+  --astro-code-token-link: #8DD1EE;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --code-bg: #0D1C25;
+    --code-bar: #12242F;
+    --astro-code-foreground: #E3F0F6;
+    --astro-code-token-comment: #8AA3B0;
+    --astro-code-token-keyword: #8DD1EE;
+    --astro-code-token-string: #A4DBA9;
+    --astro-code-token-string-expression: #A4DBA9;
+    --astro-code-token-constant: #F1C27D;
+    --astro-code-token-function: #C9B3F2;
+    --astro-code-token-parameter: #E3F0F6;
+    --astro-code-token-punctuation: #9BB4C1;
+    --astro-code-token-link: #8DD1EE;
+  }
+}
+
+.code {
+  position: relative;
+  border-radius: var(--radius-l);
+  background: var(--code-bg);
+  overflow: hidden;
+}
+.code__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-left: 1.125rem;
+  background: var(--code-bar);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.code__bar-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.code pre.astro-code {
+  margin: 0;
+  padding: 1rem 1.125rem 1.125rem;
+  background: transparent !important;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  tab-size: 2;
+  overflow-x: auto;
+}
+.code pre.astro-code:focus-visible { outline-offset: -3px; }
+.code pre code { font-family: inherit; }
+.code--bare pre.astro-code { padding-right: 3.5rem; }
+
+.code__copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  border: 0;
+  border-radius: 0 0 0 var(--radius-m);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: color var(--dur-hover) ease, background-color var(--dur-hover) ease;
+}
+.code--bare .code__copy {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  border-radius: var(--radius-m);
+}
+.code__copy-icons { display: inline-grid; }
+.code__copy-icons .icon { grid-area: 1 / 1; width: 1.05rem; height: 1.05rem; transition: opacity 140ms ease, transform 200ms var(--ease-out); }
+.code__copy .icon-done { opacity: 0; transform: scale(0.8); }
+.code__copy[data-copied] { color: var(--tone-tip); }
+.code__copy[data-copied] .icon-copy { opacity: 0; transform: scale(0.8); }
+.code__copy[data-copied] .icon-done { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .code__copy:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+}
+
+/* Tabs on a code block. */
+.code-tabs__list { display: flex; align-self: stretch; align-items: flex-end; gap: 0.125rem; padding: 0.375rem 0 0 0.375rem; }
+.code-tabs__tab {
+  position: relative;
+  min-height: 2.375rem;
+  min-width: 2.75rem;
+  padding-inline: 0.875rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+/* The chosen tab takes the code's own ground, like a folder tab joined to its page. */
+.code-tabs__tab[aria-selected="true"] { color: var(--ink); background: var(--code-bg); border-radius: var(--radius-m) var(--radius-m) 0 0; }
+.code-tabs__tab:focus-visible { outline-offset: -4px; }
+@media (hover: hover) and (pointer: fine) {
+  .code-tabs__tab:hover { color: var(--ink); }
+}
+.code-tabs__label { display: none; }
+html:not(.js) .code-tabs__list { display: none; }
+html:not(.js) .code-tabs__label {
+  display: block;
+  padding: 0.75rem 1.125rem 0;
+  font-family: var(--font-text);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+html.js .code-tabs__panel:not([data-active]) { display: none; }

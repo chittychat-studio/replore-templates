@@ -1,0 +1,113 @@
+---
+/*
+  TicketTiers: every tier as a ticket, notched where the stub would tear. One tier (highlight)
+  takes the signal colour. Status drives the button: on sale and few left link to checkout;
+  sold out and coming soon show a disabled button with the reason in words.
+*/
+import { tickets } from "../data/event";
+import { formatPrice } from "../lib/content";
+import type { TicketTier } from "../data/types";
+
+interface Props {
+  headingLevel?: "h2" | "h3";
+}
+const { headingLevel = "h3" } = Astro.props;
+const H = headingLevel;
+const tiers: TicketTier[] = tickets.tiers;
+const statusText = (t: TicketTier) =>
+  t.status === "sold-out" ? "Sold out" : t.status === "coming-soon" ? "On sale soon" : t.status === "few-left" ? (t.statusNote ?? "Few left") : "On sale";
+---
+<ul class="tiers" role="list" data-reveal-group>
+  {tiers.map((t) => {
+    const buyable = t.status === "on-sale" || t.status === "few-left";
+    return (
+      <li
+        class:list={["ticket", "tier", { "tier--highlight": t.highlight, "tier--off": !buyable }]}
+        data-reveal
+      >
+        <div class="tier__head">
+          <div class="tier__top">
+            <H class="tier__name">{t.name}</H>
+            <span class:list={["chip", { "chip--ink": t.status === "few-left", "chip--quiet": t.status === "on-sale" }]}>
+              {statusText(t)}
+            </span>
+          </div>
+          <p class="tier__price">
+            <span class="tier__amount tnum">{formatPrice(t.price, tickets.currency)}</span>
+            <span class="tier__note">{t.note}</span>
+          </p>
+        </div>
+        <div class="tier__body">
+          <ul class="seat-list tier__includes" role="list">
+            {t.includes.map((i) => <li>{i}</li>)}
+          </ul>
+          {buyable ? (
+            <a class:list={["button", "tier__cta", { "button--ink": t.highlight }]} href={tickets.checkoutUrl} data-tier={t.id}>
+              {t.cta}
+            </a>
+          ) : (
+            <span class="button tier__cta" aria-disabled="true">{statusText(t)}</span>
+          )}
+        </div>
+      </li>
+    );
+  })}
+</ul>
+<p class="tiers__vat">{tickets.vatNote}</p>
+
+<style>
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+    gap: var(--space-s);
+    margin: 0;
+  }
+  .tier {
+    --notch-at: 10.5rem;
+    display: grid;
+    grid-template-rows: var(--notch-at) 1fr;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .tier--highlight { background: var(--accent); color: var(--accent-ink); }
+  .tier--highlight .tier__note { color: var(--accent-ink); }
+  .tier--off { background: var(--surface); }
+  .tier--off .tier__amount { text-decoration: line-through; text-decoration-thickness: 0.06em; color: var(--muted); }
+
+  .tier__head {
+    display: grid;
+    align-content: space-between;
+    padding: var(--space-m) var(--space-m) var(--space-s);
+  }
+  .tier__top { display: flex; justify-content: space-between; align-items: start; gap: var(--space-2xs); }
+  .tier__name {
+    font-size: var(--text-lead);
+    font-family: var(--font-text);
+    font-stretch: 100%;
+    text-transform: none;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .tier--highlight .chip--quiet { color: var(--accent-ink); }
+  .tier__price { display: grid; gap: 0.2rem; }
+  .tier__amount {
+    font-family: var(--font-display);
+    font-stretch: 68%;
+    font-weight: 850;
+    font-size: var(--text-heading);
+    line-height: 0.9;
+  }
+  .tier__note { color: var(--muted); font-size: var(--text-small); }
+
+  .tier__body {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: var(--space-l);
+    padding: var(--space-m);
+  }
+  .tier__includes { font-size: var(--text-small); align-content: start; }
+  .tier__cta { width: 100%; }
+
+  .tiers__vat { margin-top: var(--space-s); color: var(--muted); font-size: var(--text-small); }
+</style>

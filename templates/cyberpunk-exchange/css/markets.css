@@ -1,0 +1,33 @@
+/* markets.css: the all-markets page and the 404. Original work for Cardzo. MIT licence. */
+.mkp { padding-block: 3rem 0; }
+.mkp__head { margin-bottom: 2rem; }
+.mkp__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.2rem, 1rem + 4vw, 4.4rem); line-height: 1.05; margin-top: 1.2rem; }
+.mkp__lede { color: var(--muted); font-size: 1.0625rem; margin-top: .9rem; max-width: 46ch; }
+.mkp__bar { display: flex; align-items: center; gap: 1rem 1.5rem; flex-wrap: wrap; padding: 1rem 1.4rem; border-bottom: 1px solid var(--line); }
+.mkp__search { flex: 1 1 22rem; display: flex; align-items: center; gap: .6rem; border: 1px solid var(--line-2); background: var(--panel); padding: 0 .8rem; }
+.mkp__search > span { color: var(--up); }
+.mkp__search input { flex: 1; background: transparent; border: 0; color: var(--ink); font: 1rem/1 var(--font-mono); padding: .8rem 0; min-width: 0; }
+.mkp__search input:focus-visible { outline: none; }
+.mkp__search:focus-within { border-color: var(--up); }
+.mkp__count { font-size: .75rem; letter-spacing: .14em; color: var(--muted); max-width: none; margin-left: auto; }
+.mkp__count b { color: var(--ink); font-weight: 500; }
+.mk--all th button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.mk--all th button::after { content: ""; display: inline-block; margin-left: .4rem; width: 0; height: 0; border: 4px solid transparent; vertical-align: middle; }
+.mk--all th[aria-sort="ascending"] button { color: var(--up); }
+.mk--all th[aria-sort="ascending"] button::after { border-bottom-color: var(--up); transform: translateY(-3px); }
+.mk--all th[aria-sort="descending"] button { color: var(--up); }
+.mk--all th[aria-sort="descending"] button::after { border-top-color: var(--up); transform: translateY(2px); }
+.mk .tagnew { font-family: var(--font-mono); font-size: .625rem; letter-spacing: .14em; color: var(--up); border: 1px solid rgba(61, 255, 162, .4); padding: 0 .3rem; margin-left: .5rem; vertical-align: middle; }
+.mkp__empty { padding: 3rem 1.4rem; text-align: center; display: grid; justify-items: center; gap: .8rem; color: var(--muted); }
+.mkp__empty .mono { color: var(--ink); letter-spacing: .12em; }
+.mkp__progress { position: fixed; left: 0; right: 0; top: 0; height: 2px; background: var(--up); transform-origin: 0 50%; transform: scaleX(0); z-index: 40; box-shadow: var(--up-glow); }
+
+/* 404 */
+.lost { min-height: calc(100svh - 14rem); display: grid; place-items: center; padding-block: 3rem; }
+.lost__box { width: min(100%, 44rem); text-align: center; padding: clamp(2rem, 5vw, 3.5rem); }
+.lost__code { font-family: var(--font-display); font-size: clamp(4rem, 2rem + 10vw, 9rem); line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--down); text-shadow: var(--down-glow); }
+.lost__box h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.3rem, 1rem + 1.5vw, 2rem); margin-top: 1rem; }
+.lost__box p { color: var(--muted); margin: 1rem auto 0; max-width: 40ch; }
+.lost__box .actions { justify-content: center; }
+.lost__log { margin-top: 1.6rem; text-align: left; font-size: .8125rem; color: var(--dim); border-top: 1px solid var(--line); padding-top: 1rem; max-width: none; }
+.lost__log b { color: var(--down); font-weight: 500; }

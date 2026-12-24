@@ -1,0 +1,101 @@
+/*
+  theme.css: the Wren palette and type, in the engine's role names.
+  Palette "wren": warm paper white, ink, stone grey, hairline rules and one darkroom red used only for tiny
+  marks (the availability dot, the grease-pencil picks, the selected size). Dark is the darkroom: a near-black
+  ground with the red as a safelight. The photographs do all the colour work.
+  Type pairing "wren": Inter Tight (display and text, light 300 for headlines) and JetBrains Mono (captions,
+  frame numbers, labels). Both SIL OFL 1.1, self-hosted from engine/fonts/.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face {
+  font-family: "Inter Tight";
+  src: url("../engine/fonts/inter-tight-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../engine/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-type="wren"] {
+  --font-display: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-text: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --display-weight: 300;
+  --display-tracking: -0.035em;
+  --display-leading: 1.02;
+  --heading-weight: 300;
+  --heading-tracking: -0.025em;
+  --text-weight: 400;
+  --strong-weight: 500;
+}
+
+[data-palette="wren"] {
+  color-scheme: light;
+  --bg: #F4F3EF;
+  --surface: #ECEAE4;
+  --surface-2: #E3E1DA;
+  --paper: #FBFAF7;
+  --ink: #141414;
+  --muted: #6B6B66;
+  --accent: #C1272D;
+  --accent-ink: #FFFFFF;
+  --accent-text: #A91F25;
+  --field: #141414;
+  --field-ink: #F4F3EF;
+  --border: #8E8C85;
+  --rule: #D9D7D0;
+  --focus: #141414;
+  --film: #121212;
+  --film-ink: #CFCBC2;
+  --film-rule: #2A2A28;
+}
+
+[data-palette="wren"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0F0E0D;
+  --surface: #181715;
+  --surface-2: #211F1C;
+  --paper: #1C1A18;
+  --ink: #E9E6DF;
+  --muted: #9A968E;
+  --accent: #E0484D;
+  --accent-ink: #0F0E0D;
+  --accent-text: #EE6A6E;
+  --field: #E9E6DF;
+  --field-ink: #0F0E0D;
+  --border: #5E5B55;
+  --rule: #2B2926;
+  --focus: #E9E6DF;
+  --film: #050505;
+  --film-ink: #B9B4AA;
+  --film-rule: #222120;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-palette="wren"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0F0E0D;
+    --surface: #181715;
+    --surface-2: #211F1C;
+    --paper: #1C1A18;
+    --ink: #E9E6DF;
+    --muted: #9A968E;
+    --accent: #E0484D;
+    --accent-ink: #0F0E0D;
+    --accent-text: #EE6A6E;
+    --field: #E9E6DF;
+    --field-ink: #0F0E0D;
+    --border: #5E5B55;
+    --rule: #2B2926;
+    --focus: #E9E6DF;
+    --film: #050505;
+    --film-ink: #B9B4AA;
+    --film-rule: #222120;
+  }
+}

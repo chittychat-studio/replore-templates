@@ -1,0 +1,73 @@
+/*
+  theme.css: the "Arc" palette and type. Loaded after engine/tokens/base.css.
+  Light is the design studio: white walls, graphite ink, satin silver, one signal orange.
+  Dark is the night garage: graphite walls, the same orange. The car's paint is its own colour in both.
+  Type: Michroma (wide extended display), Hanken Grotesk (text), Martian Mono (specs and labels).
+  All SIL Open Font License 1.1, see NOTICE.md. Original work for Cardzo. MIT licence.
+*/
+@font-face { font-family: "Michroma"; src: url("../assets/fonts/michroma-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("../assets/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Martian Mono"; src: url("../assets/fonts/martian-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-stretch: 75% 112.5%; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --orange: #FF5B1F;
+  --orange-text: #C2410C;
+  --graphite: #0E1013;
+  --graphite-2: #16191D;
+
+  --bg: #ECEEF0;
+  --surface: #F6F7F8;
+  --surface-2: #DDE0E4;
+  --ink: #0E1013;
+  --muted: #4F555D;
+  --accent: #FF5B1F;
+  --accent-ink: #0E1013;
+  --accent-text: #C2410C;
+  --field: #0E1013;
+  --field-ink: #F6F7F8;
+  --border: rgba(14, 16, 19, 0.16);
+  --border-strong: rgba(14, 16, 19, 0.4);
+  --focus: #C2410C;
+  --wordmark: #DADDE1;
+
+  --font-display: "Michroma", "Eurostile", "Arial", sans-serif;
+  --font-text: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --display-weight: 400;
+  --heading-weight: 400;
+  --strong-weight: 600;
+  --radius-control: 0;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0E1013;
+  --surface: #16191D;
+  --surface-2: #1F2328;
+  --ink: #ECEEF0;
+  --muted: #A3A9B1;
+  --accent-text: #FF8A5C;
+  --field: #ECEEF0;
+  --field-ink: #0E1013;
+  --border: rgba(236, 238, 240, 0.14);
+  --border-strong: rgba(236, 238, 240, 0.4);
+  --focus: #FF8A5C;
+  --wordmark: #1A1D22;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0E1013;
+    --surface: #16191D;
+    --surface-2: #1F2328;
+    --ink: #ECEEF0;
+    --muted: #A3A9B1;
+    --accent-text: #FF8A5C;
+    --field: #ECEEF0;
+    --field-ink: #0E1013;
+    --border: rgba(236, 238, 240, 0.14);
+    --border-strong: rgba(236, 238, 240, 0.4);
+    --focus: #FF8A5C;
+    --wordmark: #1A1D22;
+  }
+}

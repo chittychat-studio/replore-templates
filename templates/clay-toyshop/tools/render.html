@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Render the toy images</title>
+<meta name="robots" content="noindex">
+<style>body{margin:0;background:#eee;font:14px system-ui}canvas{display:block;width:450px;height:450px}</style>
+</head>
+<body>
+<!-- Maintenance page, not linked from the site. Serve the template over http, open tools/render.html and call
+     window.renderAll() in the console: it returns { "toys/<name>.webp": dataURL, ... } for assets/. -->
+<canvas id="c" width="900" height="900"></canvas>
+<script type="module" src="render.js"></script>
+</body>
+</html>

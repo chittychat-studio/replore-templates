@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-palette="formhaus" data-type="formhaus">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formhaus Biel: 1957. Posters from one year</title>
+<meta name="description" content="Formhaus is a museum of posters, type and graphic design in a former watch factory in Biel. Now showing: 1957. Posters from one year. Sample museum site made with the Raster template by Cardzo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F1EC">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="engine/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="mark" href="index.html"><span data-name>Formhaus</span> <span data-place>Biel</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="exhibition.html">Exhibition</a><a href="#plan">Floor plan</a><a href="#on">What's on</a><a href="#collection">Collection</a><a href="#visit">Visit</a>
+    </nav>
+    <button class="toggle lbl" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false"><span class="toggle__sq" aria-hidden="true"></span>Dark</button>
+    <a class="bar__tickets lbl" href="#visit">Tickets <span data-from></span></a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- Hero: the numerals rise one by one (anime.js), then part as you scroll away (Motion scroll) -->
+<section class="hero wrap" aria-labelledby="hero-title" data-hero>
+  <aside class="facts" aria-label="Today at the museum">
+    <div class="status" data-status>
+      <p class="lbl" data-status-label>Today</p>
+      <p class="status__time" data-status-time></p>
+      <p class="lbl" data-status-note></p>
+    </div>
+    <dl class="facts__list">
+      <div><dt class="lbl">01 / Address</dt><dd data-address></dd></div>
+      <div><dt class="lbl">02 / Admission</dt><dd data-admission></dd></div>
+      <div><dt class="lbl">03 / Building</dt><dd data-building></dd></div>
+    </dl>
+  </aside>
+  <div class="hero__main">
+    <p class="year" aria-hidden="true" data-year></p>
+    <h1 id="hero-title" class="hero__title"><span class="sr-only" data-year-text></span> <span data-title></span></h1>
+    <p class="chip lbl" data-dates></p>
+    <p class="hero__intro" data-intro></p>
+    <p class="hero__cta"><a class="btn" href="#visit">Book a timed entry</a><a class="lbl link" href="exhibition.html">Room guide</a></p>
+  </div>
+  <figure class="hero__fig">
+    <div class="hero__img" data-hero-img><img src="assets/img/hero-gallery.webp" width="1040" height="1300" alt="Rows of empty picture frames on a white wall, seen at a steep angle." fetchpriority="high"></div>
+    <figcaption class="cap lbl"><span>Hall 3, frames waiting for the hang</span><span>Fig. 1</span></figcaption>
+  </figure>
+</section>
+
+<!-- Floor plan: pinned; the route draws room by room and the active room fills green (Motion scroll + anime.js drawable) -->
+<section class="plan" id="plan" aria-labelledby="plan-title" data-plan>
+  <div class="plan__stick">
+    <div class="wrap plan__head">
+      <p class="lbl sec">02 / Floor plan</p>
+      <h2 id="plan-title" class="h2">Floor 2, five rooms, one year.</h2>
+      <p class="lbl plan__now" aria-live="polite">Room <span data-plan-room>01</span> of 05, <span data-plan-min>8</span> min in</p>
+    </div>
+    <div class="wrap plan__grid">
+      <figure class="plan__fig">
+        <svg class="plan__svg" viewBox="0 0 640 420" role="img" aria-labelledby="plan-svg-t" data-plan-svg>
+          <title id="plan-svg-t">Plan of floor 2: entrance and stair at the bottom left, rooms 01 to 05 in a loop around a central light well, exit back to the stair.</title>
+          <g class="plan__fills" data-fills>
+            <rect data-room="0" x="20" y="250" width="180" height="150"/>
+            <rect data-room="1" x="20" y="20" width="180" height="210"/>
+            <rect data-room="2" x="220" y="20" width="220" height="130"/>
+            <rect data-room="3" x="460" y="20" width="160" height="210"/>
+            <rect data-room="4" x="460" y="250" width="160" height="150"/>
+          </g>
+          <g class="plan__walls">
+            <rect x="10" y="10" width="620" height="400"/>
+            <path d="M210 10 V120 M210 160 V300 M210 340 V400 M10 240 H90 M130 240 H210 M450 10 V100 M450 140 V300 M450 340 V400 M450 240 H520 M560 240 H630 M210 160 H450 M220 260 H440"/>
+            <rect class="plan__well" x="250" y="185" width="160" height="50"/>
+            <path class="plan__stair" d="M240 290 H420 M240 310 H420 M240 330 H420 M240 350 H420 M240 370 H420 M240 390 H420"/>
+          </g>
+          <path class="plan__route" data-route d="M330 330 H110 V135 H330 V120 H540 V320 H380"/>
+          <g class="plan__nos">
+            <text x="34" y="276">01</text><text x="34" y="46">02</text><text x="234" y="46">03</text><text x="474" y="46">04</text><text x="474" y="276">05</text>
+            <text x="252" y="282">Stair, lift</text><text x="258" y="214">Light well</text>
+          </g>
+        </svg>
+        <figcaption class="cap lbl"><span>Floor 2, hall 3. Scale 1:400</span><span>Fig. 2</span></figcaption>
+      </figure>
+      <ol class="rooms" role="list" data-rooms></ol>
+    </div>
+  </div>
+</section>
+
+<!-- What's on: a typographic table; tabs filter it; each rule draws in as the table enters (Motion inView) -->
+<section class="on wrap" id="on" aria-labelledby="on-title">
+  <div class="on__head">
+    <p class="lbl sec">03 / What's on</p>
+    <h2 id="on-title" class="h2">Exhibitions</h2>
+    <div class="tabs" role="tablist" aria-label="Filter exhibitions" data-tabs>
+      <button role="tab" class="tab lbl" aria-selected="true" data-filter="all">All</button>
+      <button role="tab" class="tab lbl" aria-selected="false" data-filter="now">Now</button>
+      <button role="tab" class="tab lbl" aria-selected="false" data-filter="next">Next</button>
+      <button role="tab" class="tab lbl" aria-selected="false" data-filter="past">Past</button>
+    </div>
+  </div>
+  <div class="table" role="table" aria-label="Exhibitions">
+    <div class="table__hd lbl" role="row"><span role="columnheader">Dates</span><span role="columnheader">Title</span><span role="columnheader">Where</span><span role="columnheader">Status</span></div>
+    <div role="rowgroup" data-on></div>
+  </div>
+  <div class="peek" aria-hidden="true" data-peek><img alt="" data-peek-img></div>
+</section>
+
+<!-- Collection: an asymmetric grid; the columns drift at three speeds (Motion scroll); each object opens its record -->
+<section class="coll" id="collection" aria-labelledby="coll-title" data-coll>
+  <div class="wrap coll__head">
+    <p class="lbl sec">04 / From the collection</p>
+    <h2 id="coll-title" class="h2">Objects that made the posters.</h2>
+    <p class="coll__intro">Everything here was used in this building. Open an object for its record.</p>
+  </div>
+  <div class="wrap coll__grid" data-objects></div>
+  <dialog class="record" data-record aria-labelledby="record-title">
+    <div class="record__in">
+      <figure class="record__fig"><img alt="" data-record-img></figure>
+      <div class="record__body">
+        <p class="lbl" data-record-acc></p>
+        <h3 id="record-title" class="record__title" data-record-title></h3>
+        <p data-record-text></p>
+        <dl class="record__dl" data-record-dl></dl>
+        <button class="btn btn--line" type="button" data-record-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<!-- Visit: hours with today marked, admission, timed tickets with states -->
+<section class="visit wrap" id="visit" aria-labelledby="visit-title">
+  <div class="visit__head">
+    <p class="lbl sec">05 / Visit</p>
+    <h2 id="visit-title" class="h2">Plan your visit</h2>
+  </div>
+  <div class="visit__grid">
+    <div class="visit__info">
+      <h3 class="lbl">Opening hours</h3>
+      <table class="hours" data-hours><caption class="sr-only">Opening hours, today marked</caption><tbody></tbody></table>
+      <h3 class="lbl">Admission</h3>
+      <table class="hours" data-prices><caption class="sr-only">Admission prices</caption><tbody></tbody></table>
+      <p class="small muted">Sample prices in Swiss francs. Free entry for Friends.</p>
+      <h3 class="lbl">Tours</h3>
+      <ul class="tours" role="list" data-tours></ul>
+    </div>
+    <form class="tix" novalidate data-tix aria-labelledby="tix-title">
+      <div class="tix__hd"><h3 id="tix-title" class="tix__title">Timed entry</h3><p class="lbl muted">Step <span data-tix-step>1</span> of 2</p></div>
+      <fieldset class="tix__set"><legend class="lbl">01 / Day</legend><div class="days" data-days></div></fieldset>
+      <fieldset class="tix__set"><legend class="lbl">02 / Arrival time</legend><div class="slots" data-slots></div></fieldset>
+      <fieldset class="tix__set"><legend class="lbl">03 / Tickets</legend><div class="qty" data-qty></div></fieldset>
+      <p class="tix__err lbl" role="alert" data-tix-err hidden></p>
+      <div class="tix__total"><p class="lbl">Total</p><p class="tix__sum" data-tix-sum aria-live="polite">CHF 0.00</p></div>
+      <button class="btn btn--block" type="submit" data-tix-go>Hold these tickets</button>
+      <div class="tix__done" data-tix-done hidden tabindex="-1">
+        <p class="lbl">Held for 20 minutes. Sample: nothing was booked.</p>
+        <p class="tix__ref" data-tix-ref></p>
+        <p data-tix-summary></p>
+        <button class="lbl linkbtn" type="button" data-tix-again>Change the booking</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Friends: green band; the rule fills with scroll (Motion scroll) -->
+<section class="friends" id="friends" aria-labelledby="friends-title" data-friends>
+  <div class="wrap friends__grid">
+    <div class="friends__head">
+      <p class="lbl sec">06 / Membership</p>
+      <h2 id="friends-title" class="h2">Friends of Formhaus</h2>
+      <p>Members keep the press running and the posters out of the dark. Join for a year, come as often as you like.</p>
+    </div>
+    <div class="tiers" data-tiers></div>
+  </div>
+  <div class="friends__bar" aria-hidden="true"><span data-friends-bar></span></div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <p class="foot__mark"><span data-name>Formhaus</span> <span data-place>Biel</span></p>
+    <div><p class="lbl muted">Address</p><p data-address></p></div>
+    <div><p class="lbl muted">Today</p><p data-today-line></p><p><a data-email-link data-email href="#"></a></p></div>
+    <form class="news" novalidate data-news>
+      <label class="lbl muted" for="news-mail">Monthly letter</label>
+      <div class="news__row"><input id="news-mail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn" type="submit">Sign up</button></div>
+      <p class="lbl news__msg" role="status" data-news-msg></p>
+    </form>
+    <nav class="foot__nav lbl" aria-label="Footer"><a href="exhibition.html">Room guide</a><a href="#plan">Floor plan</a><a href="#on">Exhibitions</a><a href="#collection">Collection</a><a href="#visit">Visit</a><a href="#friends">Membership</a></nav>
+    <p class="small muted foot__note" data-footnote></p>
+  </div>
+</footer>
+</body>
+</html>

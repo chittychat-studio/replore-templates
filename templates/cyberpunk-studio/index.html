@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glasshound Studio: Static Harbor (sample game studio)</title>
+<meta name="description" content="Glasshound Studio is a small game studio in Rotterdam making Static Harbor, a rain-soaked stealth action game. Sample studio site built with the Glasshound template.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="assets/fonts/oxanium-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/three/scene.css">
+<link rel="stylesheet" href="css/glasshound.css">
+<script defer src="js/site.js"></script>
+<script defer src="js/player.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="shell masthead__row">
+    <a class="brand" href="index.html">Glasshound</a>
+    <nav class="nav mono" id="site-nav" aria-label="Main">
+      <a href="#game">01 Game</a>
+      <a href="#trailer">02 Trailer</a>
+      <a href="devlog.html">03 Devlog</a>
+      <a href="#studio">04 Studio</a>
+      <a href="#press">05 Press</a>
+    </nav>
+    <div class="masthead__end">
+      <a class="btn btn--solid notch" href="#drop">Wishlist</a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <!-- Hero: HUD frame, the giant word and the mask in front of it -->
+  <section class="shell hero" aria-labelledby="hero-title">
+    <div class="hud" data-hud>
+      <span class="hud__corner hud__corner--tl" aria-hidden="true"></span><span class="hud__corner hud__corner--br" aria-hidden="true"></span>
+      <div class="hud__top mono"><span><span class="y">Now in production</span> // Rotterdam</span><span>Static Harbor // sample studio site</span></div>
+      <span class="hud__date mono" aria-hidden="true">Build 2027 // in development</span>
+      <span class="hud__hatch" aria-hidden="true"></span>
+      <p class="word" aria-hidden="true">Static</p>
+      <figure class="mask" data-mask>
+        <img class="scene__fallback" src="assets/img/mask-still.webp" alt="A faceted chrome mask with a dark visor and a thin yellow light across the eyes" width="576" height="576">
+      </figure>
+      <div class="hud__intro">
+        <h1 id="hero-title">Static Harbor, a stealth action game set in a harbour city that floods every night.</h1>
+        <p class="mono">Made by Glasshound Studio, 14 people in Rotterdam.</p>
+      </div>
+      <div class="hud__panel notch">
+        <div class="row"><div class="barcode" aria-hidden="true"><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:4px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:4px"></i><i style="width:4px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i></div><span class="vol">2027</span></div>
+        <p class="mono" style="color:var(--muted); margin-top:0.5rem">Static Harbor // release window (sample)</p>
+        <a class="btn btn--solid" href="#drop">Wishlist now</a>
+      </div>
+      <span class="scan" aria-hidden="true"></span><span class="sweep" aria-hidden="true" data-sweep></span>
+    </div>
+  </section>
+
+  <!-- 01 The game -->
+  <section class="shell section" id="game" aria-labelledby="game-title">
+    <div class="head"><div><p class="mono y">01 // The game</p><h2 id="game-title">A drowned harbour city, every night at high tide</h2></div><span class="mono">Third person // stealth // action</span></div>
+    <figure class="band notch" data-arrive>
+      <img src="assets/img/street-rain.webp" alt="A wet street at night, city lights smeared across the puddles" width="1600" height="747" loading="lazy">
+      <span class="band__tag mono"><span class="y">Feed</span> // dock district, after rain</span>
+      <ul class="callouts" role="list">
+        <li><div class="row mono"><span class="y">Callout 01</span><span>Sound</span></div><h3>Rain-driven stealth</h3><p>Heavy rain hides your footsteps and blinds the patrol drones. Clear skies make every move loud.</p></li>
+        <li><div class="row mono"><span class="y">Callout 02</span><span>Tide</span></div><h3>A city that floods at night</h3><p>The water rises in real time. Streets close, rooftops open and the routes change every hour.</p></li>
+        <li><div class="row mono"><span class="y">Callout 03</span><span>Engine</span></div><h3>No loading screens</h3><p>From the flooded keel tunnels to the crane cabins, the whole harbour streams in one piece.</p></li>
+      </ul>
+    </figure>
+  </section>
+
+  <!-- 02 Trailer -->
+  <section class="shell section" id="trailer" aria-labelledby="trailer-title">
+    <div class="head"><div><p class="mono y">02 // Trailer</p><h2 id="trailer-title">Announcement teaser</h2></div><span class="mono">Mood loop, sample footage</span></div>
+    <div class="player notch" data-player>
+      <video muted playsinline loop preload="none" poster="assets/video/rain-poster.webp" width="960" height="540" aria-label="Rain falling on a night street, lights reflected in the puddles (silent mood loop)">
+        <source src="assets/video/rain-loop.mp4" type="video/mp4">
+      </video>
+      <button class="player__play" type="button" data-play aria-label="Play the mood loop">
+        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      </button>
+      <p class="player__note mono" data-play-note>Silent loop // the full teaser goes here</p>
+      <div class="player__bar mono"><span><span class="y">Runtime</span> 0:12 loop</span><span>Rating pending</span><span>Replace with your trailer file</span></div>
+    </div>
+  </section>
+
+  <!-- 03 Devlog -->
+  <section class="shell section" id="devlog" aria-labelledby="devlog-title">
+    <div class="head"><div><p class="mono y">03 // Devlog</p><h2 id="devlog-title">Notes from the docklands</h2></div><a class="mono" href="devlog.html" style="color:var(--muted)">All posts</a></div>
+    <ul class="posts" role="list">
+      <li class="post notch" data-arrive style="--i:0"><div class="row mono"><span>Post 12</span><span>14 Nov</span></div><h3><a href="devlog.html">How rain changes what the guards can hear</a></h3><p>Our sound team on mapping rainfall to hearing range, and why we cut the rain meter from the HUD.</p><div class="foot mono"><span class="y">6 min read</span><span>Audio</span></div></li>
+      <li class="post notch" data-arrive style="--i:1"><div class="row mono"><span>Post 11</span><span>28 Oct</span></div><h3><a href="devlog.html">Flooding a city without breaking the frame rate</a></h3><p>The water system that raises the tide street by street, and the three versions we threw away.</p><div class="foot mono"><span class="y">9 min read</span><span>Engine</span></div></li>
+      <li class="post notch" data-arrive style="--i:2"><div class="row mono"><span>Post 10</span><span>12 Oct</span></div><h3><a href="devlog.html">Fourteen people, one harbour</a></h3><p>How a small team splits a big map: kits of parts, shared rules and a weekly playtest.</p><div class="foot mono"><span class="y">4 min read</span><span>Studio</span></div></li>
+    </ul>
+  </section>
+
+  <!-- 04 Studio -->
+  <section class="shell section" id="studio" aria-labelledby="studio-title">
+    <div class="head"><div><p class="mono y">04 // Studio</p><h2 id="studio-title">Fourteen people on the waterfront</h2></div><span class="mono">We are hiring</span></div>
+    <div class="studio notch" data-arrive>
+      <p>Glasshound Studio started in a shipping office on the Maas. We make games where weather and water decide how you play, and we keep the team small on purpose.</p>
+      <table class="roles">
+        <caption class="sr-only">Open roles</caption>
+        <thead><tr><th scope="col">Role</th><th scope="col">Level</th><th scope="col">Where</th><th scope="col">Type</th><th scope="col"><span class="sr-only">Apply</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Technical artist, shaders and weather</th><td>Senior</td><td>Rotterdam</td><td><span class="pill">Full time</span></td><td><a href="mailto:jobs@glasshound.example?subject=Technical%20artist">Apply</a></td></tr>
+          <tr><th scope="row">Gameplay programmer, combat</th><td>Mid</td><td>Hybrid, Rotterdam</td><td><span class="pill">Full time</span></td><td><a href="mailto:jobs@glasshound.example?subject=Gameplay%20programmer">Apply</a></td></tr>
+          <tr><th scope="row">Level designer, harbour districts</th><td>Senior</td><td>Rotterdam</td><td><span class="pill">Full time</span></td><td><a href="mailto:jobs@glasshound.example?subject=Level%20designer">Apply</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 05 Press -->
+  <section class="shell section" id="press" aria-labelledby="press-title">
+    <div class="head"><div><p class="mono y">05 // Press kit</p><h2 id="press-title">Fact sheet and assets</h2></div><span class="mono">For press and creators</span></div>
+    <div class="kit notch" data-arrive>
+      <dl class="facts">
+        <div><dt class="mono">Developer</dt><dd>Glasshound Studio, Rotterdam</dd></div>
+        <div><dt class="mono">Team</dt><dd>14 people</dd></div>
+        <div><dt class="mono">Platforms</dt><dd>PC, current consoles</dd></div>
+        <div><dt class="mono">Release window</dt><dd>2027 (sample)</dd></div>
+        <div><dt class="mono">Genre</dt><dd>Stealth action</dd></div>
+        <div><dt class="mono">Price</dt><dd>To be announced</dd></div>
+      </dl>
+      <div class="kit__foot mono"><span>Key art, screenshots, logo files and this fact sheet</span><a class="btn" href="mailto:press@glasshound.example?subject=Press%20kit">Request the press kit</a></div>
+    </div>
+  </section>
+
+  <!-- 06 Newsletter -->
+  <section class="shell section" id="drop" aria-labelledby="drop-title">
+    <div class="head"><div><p class="mono y">06 // Newsletter</p><h2 id="drop-title">Get the drop</h2></div><span class="mono">About once a month</span></div>
+    <div class="drop notch">
+      <form data-sample-form novalidate>
+        <label class="sr-only" for="drop-email">Email</label>
+        <input id="drop-email" type="email" name="email" autocomplete="email" required placeholder="you@example.com">
+        <button class="btn btn--solid" type="submit">Sign up</button>
+      </form>
+      <p class="mono">Devlog posts, playtest invites and the release date when we have one. Unsubscribe in one click.</p>
+      <p class="done mono" data-form-done tabindex="-1" hidden role="status">Signal received. (Sample form: nothing was sent. See the README to connect it.)</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__cols">
+      <div><h2 class="y">Glasshound Studio</h2><p>An independent game studio of fourteen people on the Rotterdam waterfront (sample studio).</p></div>
+      <div><h2 class="y">Links</h2><ul class="mono"><li><a href="#game">Static Harbor</a></li><li><a href="devlog.html">Devlog</a></li><li><a href="#press">Press kit</a></li><li><a href="#studio">Jobs</a></li></ul></div>
+      <div><h2 class="y">Contact</h2><ul class="mono"><li><a href="mailto:press@glasshound.example">press@glasshound.example</a></li><li><a href="mailto:jobs@glasshound.example">jobs@glasshound.example</a></li><li>Pier 7, Rotterdam (sample)</li></ul></div>
+    </div>
+    <p class="footer__word" aria-hidden="true">Glasshound</p>
+    <div class="footer__base mono"><span>&copy; <span data-year>2026</span> Glasshound Studio. Sample content.</span><span>Built with the Glasshound template by Cardzo</span></div>
+  </div>
+</footer>
+</body>
+</html>

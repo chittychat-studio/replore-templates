@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-palette="clay" data-type="clay">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The shop: Fern and Clay</title>
+<meta name="description" content="All the plants at Fern and Clay, filtered by light, pet safety and price, with a basket. Sample site built with the Fern and Clay template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3EADB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1A16" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/shop.js"></script>
+</head>
+<body data-page="shop">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1" class="shop">
+  <!-- EDIT: the plants come from content.js plants; prices are sample prices -->
+  <div class="container">
+    <div class="shop__head" data-rise="kids">
+      <p class="label">All plants, sample stock</p>
+      <h1 class="shop__title">The shop</h1>
+    </div>
+    <div class="shop__grid">
+      <form class="filters" data-filters aria-label="Filter plants" onsubmit="return false">
+        <fieldset><legend class="label">Light</legend><div data-light-checks></div></fieldset>
+        <fieldset><legend class="label">Home</legend><label class="check"><input type="checkbox" name="pet"> Safe with cats and dogs</label></fieldset>
+        <fieldset><legend class="label">Up to <output data-max-out>&#163;60</output></legend><input type="range" name="max" min="8" max="60" value="60" step="1" aria-label="Highest price"></fieldset>
+        <fieldset><legend class="label">Sort</legend><select name="sort" aria-label="Sort plants"><option value="name">Name</option><option value="low">Price, low first</option><option value="high">Price, high first</option></select></fieldset>
+        <button class="btn btn--ghost" type="button" data-clear>Clear filters</button>
+      </form>
+      <div>
+        <p class="results__count small" data-count aria-live="polite"></p>
+        <ol class="results" data-results></ol>
+        <div class="empty" data-empty hidden><h2>Nothing on the shelf for that</h2><p class="muted">Try another light level or a higher price. Pet-safe plants that like low light are rare; the Boston fern is one.</p></div>
+      </div>
+      <aside class="basket" id="basket" aria-labelledby="basket-title">
+        <h2 id="basket-title">Your basket</h2>
+        <ul class="basket__list" data-basket-list></ul>
+        <p class="basket__empty" data-basket-empty>Empty for now. Add a plant or a pot.</p>
+        <p class="basket__total"><span>Total</span><span data-basket-total>&#163;0</span></p>
+        <button class="btn" type="button" data-checkout data-press disabled>Check out</button>
+        <p class="small muted" data-checkout-note>Local delivery on Thursdays. Sample shop: no payment is taken.</p>
+      </aside>
+    </div>
+  </div>
+</main>
+<footer class="site-foot" id="footer"></footer>
+</body>
+</html>

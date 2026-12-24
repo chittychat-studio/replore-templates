@@ -1,0 +1,45 @@
+/*
+  scene.css: the frame a three.js scene lives in (see runner.js).
+  The figure keeps its size from --scene-ratio before anything loads, the fallback image fills
+  it, and the canvas fades in over the image once its first meaningful frame is drawn. No layout shift.
+  Original work for the Cardzo template engine. MIT licence.
+*/
+
+.scene {
+  position: relative;
+  aspect-ratio: var(--scene-ratio, 16 / 10);
+  margin: 0;
+  overflow: clip;
+  background: var(--scene-ground, transparent);
+  border-radius: var(--radius-media, 0);
+  contain: layout paint;
+}
+
+.scene > .scene__fallback,
+.scene > .scene__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scene > .scene__fallback { object-fit: cover; z-index: 0; }
+
+/* The still shows at once. The canvas fades in over it (400ms, ease-out) as soon as its first
+   meaningful frame is drawn; the still is hidden only once the canvas is fully opaque, so the
+   ground never shows through between the two. */
+.scene > .scene__canvas {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity var(--dur-scene-fade, 400ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  touch-action: pan-y;
+}
+.scene[data-scene-state="live"] > .scene__canvas { opacity: 1; }
+.scene[data-scene-state="live"] > .scene__fallback {
+  visibility: hidden;
+  transition: visibility 0s linear var(--dur-scene-fade, 400ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene > .scene__canvas { transition-duration: 200ms; }
+  .scene[data-scene-state="live"] > .scene__fallback { transition-delay: 200ms; }
+}

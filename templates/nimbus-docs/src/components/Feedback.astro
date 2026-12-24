@@ -1,0 +1,80 @@
+---
+/*
+  Feedback: "Was this page helpful?" Yes or No, then an optional note. States: ask, note,
+  sending, sent, failed (the note is kept). Posts JSON to feedback.endpoint in src/content.ts;
+  with no endpoint it runs in demo mode and sends nothing. Preview the failed state with
+  ?simulate=feedback-error. Behaviour: src/scripts/docs.ts.
+*/
+import { feedback } from "../content";
+
+interface Props { page: string }
+const { page } = Astro.props;
+---
+<form class="feedback js-only" data-feedback data-state="ask" data-page={page} data-endpoint={feedback.endpoint} data-thanks={feedback.thanks} data-failed={feedback.failed} novalidate>
+  <fieldset class="feedback__ask">
+    <legend class="feedback__q">{feedback.question}</legend>
+    <div class="feedback__choices">
+      <button class="feedback__choice" type="button" data-helpful="yes" aria-pressed="false">{feedback.yes}</button>
+      <button class="feedback__choice" type="button" data-helpful="no" aria-pressed="false">{feedback.no}</button>
+    </div>
+  </fieldset>
+
+  <div class="feedback__note">
+    <label for={`fb-${page || "index"}`}>{feedback.commentLabel}</label>
+    <textarea id={`fb-${page || "index"}`} class="input" name="comment" rows="3" maxlength="1000" data-feedback-comment></textarea>
+    <button class="button" type="submit" data-feedback-submit>
+      <span class="feedback__send">{feedback.submit}</span>
+      <span class="feedback__sending">{feedback.sending}</span>
+    </button>
+  </div>
+
+  <p class="feedback__done" role="status" data-feedback-status></p>
+</form>
+
+<style>
+  .feedback {
+    padding: var(--space-m);
+    border-radius: var(--radius-l);
+    background: var(--surface);
+  }
+  .feedback__ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin: 0; padding: 0; border: 0; }
+  .feedback__q { float: left; padding: 0; font-weight: 650; }
+  .feedback__choices { display: flex; gap: 0.5rem; }
+  .feedback__choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    color: var(--ink);
+    font-weight: 600;
+    transition: background-color var(--dur-hover) ease, transform var(--dur-press) var(--ease-out);
+  }
+  .feedback__choice:active { transform: scale(0.97); }
+  .feedback__choice[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  @media (hover: hover) and (pointer: fine) {
+    .feedback__choice[aria-pressed="false"]:hover { background: var(--surface-2); }
+  }
+
+  .feedback__note { display: none; margin-top: var(--space-s); }
+  .feedback__note label { display: block; margin-bottom: 0.4rem; font-size: var(--text-small); font-weight: 600; }
+  .feedback__note textarea { min-height: 5.5rem; resize: vertical; }
+  .feedback__note .button { margin-top: 0.75rem; }
+  .feedback__sending { display: none; }
+
+  [data-state="note"] .feedback__note,
+  [data-state="sending"] .feedback__note,
+  [data-state="failed"] .feedback__note { display: block; animation: pop 200ms var(--ease-out); }
+  [data-state="sending"] .feedback__send { display: none; }
+  [data-state="sending"] .feedback__sending { display: inline; }
+  [data-state="sending"] .button { opacity: 0.7; pointer-events: none; }
+
+  .feedback__done { margin-top: 0; font-size: var(--text-small); }
+  [data-state="sent"] .feedback__ask,
+  [data-state="sent"] .feedback__note { display: none; }
+  [data-state="sent"] .feedback__done { font-weight: 600; font-size: 1rem; }
+  [data-state="failed"] .feedback__done { margin-top: 0.75rem; color: var(--tone-danger); font-weight: 600; }
+</style>

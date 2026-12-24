@@ -1,0 +1,21 @@
+/*
+  Type: marker (template-local). Permanent Marker for the poster titles (Apache License 2.0),
+  Caveat for pencil notes (SIL OFL 1.1), Archivo for body text, labels and buttons (SIL OFL 1.1).
+  Handwriting is never used for paragraphs, buttons or form labels.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+@font-face { font-family: "Permanent Marker"; src: url("../fonts/permanent-marker-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url("../fonts/caveat-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("../fonts/archivo-latin-standard-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+[data-type="marker"] {
+  --font-marker: "Permanent Marker", "Comic Sans MS", cursive;
+  --font-hand: "Caveat", "Segoe Print", cursive;
+  --font-display: "Permanent Marker", cursive;
+  --font-text: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display-weight: 400;
+  --display-tracking: 0;
+  --heading-weight: 400;
+  --heading-tracking: 0;
+  --text-weight: 420;
+  --strong-weight: 700;
+}

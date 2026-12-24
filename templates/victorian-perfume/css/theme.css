@@ -1,0 +1,70 @@
+/*
+  theme.css: Pellow & Thorne's inks and type on top of the engine tokens.
+  Lamplight (dark, the default): oxblood night, antique gold line work, ivory type, like a label printed in gold on
+  dark card. Daylight (light): the same label on ivory paper, oxblood ink and darker gold.
+*/
+@font-face { font-family: "Rozha One"; src: url("../fonts/rozha-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url("../fonts/spectral-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url("../fonts/spectral-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url("../fonts/spectral-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Spectral SC"; src: url("../fonts/spectral-sc-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Pinyon Script"; src: url("../fonts/pinyon-script-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+:root {
+  --font-display: "Rozha One", "Bodoni 72", Didot, Georgia, serif;
+  --font-text: "Spectral", Georgia, serif;
+  --font-sc: "Spectral SC", "Spectral", Georgia, serif;
+  --font-script: "Pinyon Script", "Snell Roundhand", cursive;
+  --display-weight: 400;
+  --heading-weight: 400;
+  --display-tracking: 0.01em;
+  --heading-tracking: 0.02em;
+  --display-leading: 0.9;
+  --text-weight: 400;
+  --strong-weight: 600;
+  --text-body: clamp(1.0625rem, 1.02rem + 0.18vw, 1.1875rem);
+  --text-display: clamp(3rem, 1rem + 5.6vw, 5.8rem);
+  --text-heading: clamp(2.1rem, 1.3rem + 2.6vw, 3.6rem);
+
+  /* Liquids for the vials, the same in both themes. */
+  --ink-amber: #B98A3E;
+  --ink-rose: #8C2335;
+  --ink-smoke: #5B4636;
+  --ink-fig: #6F7A45;
+  --ink-vetiver: #4D5B3F;
+  --ink-orris: #A99BB0;
+
+  /* Daylight: ivory paper. */
+  --bg: #F3EBDD;
+  --card: #F8F2E7;
+  --surface: #EADFCC;
+  --ink: #2B1B1E;
+  --muted: #5F4B47;
+  --line: #9A7537;
+  --gold-ink: #7E5E27;
+  --accent: #6E1A2B;
+  --accent-ink: #F3EBDD;
+  --accent-text: #6E1A2B;
+  --focus: #6E1A2B;
+  --paper: #F8F2E7;
+  --paper-ink: #2B1B1E;
+  --paper-line: #9A7537;
+  --night: #1E0E13;
+}
+
+[data-theme="dark"] {
+  --bg: #1E0E13;
+  --card: #26131A;
+  --surface: #2D161E;
+  --ink: #F3EBDD;
+  --muted: #CDBDA9;
+  --line: #C9A35E;
+  --gold-ink: #D9B676;
+  --accent: #C9A35E;
+  --accent-ink: #1E0E13;
+  --accent-text: #E6C589;
+  --focus: #E6C589;
+  --paper: #F3EBDD;
+  --paper-ink: #2B1B1E;
+  --paper-line: #9A7537;
+}

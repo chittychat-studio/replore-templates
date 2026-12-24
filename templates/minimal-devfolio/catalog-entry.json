@@ -1,0 +1,24 @@
+{
+  "slug": "minimal-devfolio",
+  "title": "Margin",
+  "category": "Developer portfolio",
+  "style": "Minimalism",
+  "family": "Clean and structured",
+  "tags": [
+    "portfolio",
+    "developer",
+    "minimal",
+    "case study",
+    "writing",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Case study",
+    "Notes",
+    "404"
+  ],
+  "signature": "A typographic work index where a black and white preview trails the pointer on a spring and wipes to each project's photo as you move between rows"
+}

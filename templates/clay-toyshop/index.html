@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-palette="tumble" data-type="tumble">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumble: chunky toys that take a tumble</title>
+<meta name="description" content="Tumble makes chunky, simple toys for ages 0 to 6 in a small workshop. Sample shop built with the Tumble template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF1E4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151F1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/baloo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/toys/hero-stack.webp" as="image">
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+
+  <!-- EDIT: hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero__card">
+        <img class="deco deco--ring" src="assets/toys/deco-ring.webp" width="600" height="600" alt="">
+        <img class="deco deco--tri" src="assets/toys/deco-tri.webp" width="600" height="600" alt="">
+        <figure class="stage" id="stage" aria-label="A clay ring stacker: five fat rings on a peg, tomato, sunflower, pistachio, sky and pink">
+          <img class="stage__still" src="assets/toys/hero-stack.webp" width="1000" height="1100" alt="">
+          <canvas class="stage__canvas" aria-hidden="true"></canvas>
+        </figure>
+        <div class="hero__copy">
+          <h1 class="display hero__title">Toys that take a tumble.</h1>
+          <p class="lead hero__lead">Chunky, simple and made to be dropped, chewed and handed down.</p>
+          <div class="hero__actions">
+            <a class="button" href="shop.html" data-press>Shop the toys</a>
+            <button class="pill pill--ghost" type="button" id="restack" data-press>Stack it again</button>
+          </div>
+          <p class="hero__note small">Free returns for 60 days. Sample shop.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: shop by age (blocks come from content.js "ages") -->
+  <section class="section ages" id="ages">
+    <div class="container">
+      <div class="head">
+        <h2>Shop by age</h2>
+        <p class="lead">Each step up is a little more to figure out. Every toy is tested for the age on its tag.</p>
+      </div>
+      <ol class="stairs" id="stairs" role="list"></ol>
+    </div>
+  </section>
+
+  <!-- EDIT: bestsellers (products with best: true in content.js) -->
+  <section class="section best" id="best">
+    <div class="container">
+      <div class="head head--row">
+        <h2>The ones that get handed down</h2>
+        <a class="link-slide" href="shop.html">See all ten toys</a>
+      </div>
+      <div class="bento" id="bento"></div>
+    </div>
+  </section>
+
+  <!-- EDIT: gift finder -->
+  <section class="section finder" id="finder">
+    <div class="container finder__grid">
+      <div class="finder__ask">
+        <h2>Find a gift in two taps</h2>
+        <p class="lead">Pick an age and a budget. We will show you the toy we would choose.</p>
+        <fieldset class="choice">
+          <legend>How old are they?</legend>
+          <div class="choice__row" id="pick-age"></div>
+        </fieldset>
+        <fieldset class="choice">
+          <legend>What would you like to spend?</legend>
+          <div class="choice__row" id="pick-budget"></div>
+        </fieldset>
+      </div>
+      <div class="finder__result" id="finder-result" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- EDIT: workshop -->
+  <section class="section workshop" id="workshop">
+    <div class="container workshop__grid">
+      <figure class="workshop__photo">
+        <img src="assets/photos/workbench.webp" width="1280" height="857" loading="lazy" alt="A workbench with a hand plane, fresh wood shavings and a squared block of pale wood">
+        <figcaption class="small">The bench where every toy is shaped and sanded. Photo: Pixabay, sample.</figcaption>
+      </figure>
+      <div class="workshop__copy">
+        <h2>Made slowly, on one bench</h2>
+        <p class="lead">Two people, one workshop, a short list of toys we keep making better.</p>
+        <ul class="promises" role="list">
+          <li><strong>Dropped before it ships</strong>Every toy takes a few falls on the workshop floor before it is packed.</li>
+          <li><strong>Paint you could lick</strong>Water-based colours and a beeswax finish, safe for teething.</li>
+          <li><strong>Spare parts, forever</strong>Lost a ring or a wheel? We send a new one, free, as long as we make the toy.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: closing card -->
+  <section class="closer">
+    <div class="container">
+      <div class="closer__card">
+        <img class="deco deco--closer" src="assets/toys/deco-tri.webp" width="600" height="600" alt="" loading="lazy">
+        <div>
+          <h2>New toys, four times a year</h2>
+          <p>One short letter each season. No sales countdowns.</p>
+        </div>
+        <form class="signup" id="signup" novalidate>
+          <label class="sr-only" for="email">Email address</label>
+          <input class="signup__in" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="signup-msg">
+          <button class="button" type="submit" data-press>Join the letter</button>
+          <p class="signup__msg small" id="signup-msg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

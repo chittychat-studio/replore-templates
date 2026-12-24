@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corvid Robotics: Reach 7, a picking arm for the night shift (sample site)</title>
+<meta name="description" content="Reach 7 is a six-axis picking cell that works through the night in small warehouses. See what it sees, how a night runs and what it costs. Sample site built with the Reach template.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0C0E0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF0EB" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},5000)}</script>
+<link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/robotics.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/render.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="logo" href="index.html" aria-label="Corvid Robotics, home">
+      <svg class="logo__mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 22 L12 6 L16 13 L21 9 L25 22 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="21" cy="9" r="2.2" fill="var(--accent)"/></svg>
+      <span class="logo__name">Corvid</span><span class="logo__sub">Robotics</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#sees"><span>01</span>Perception</a>
+      <a href="#cell"><span>02</span>The cell</a>
+      <a href="#night"><span>03</span>A night</a>
+      <a href="#install"><span>04</span>Install</a>
+      <a href="#price"><span>05</span>Pricing</a>
+      <a href="specs.html"><span>06</span>Specs</a>
+    </nav>
+    <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="btn btn--small" href="#visit">Book a visit</a>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: headline on the left, the wrist camera with its heads-up display on the right, readouts below -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="mono-label"><span class="dot" aria-hidden="true"></span>Reach 7 / picking cell</p>
+        <h1 class="hero__title" id="hero-title">Hands for the night shift</h1>
+        <p class="hero__lede">A six-axis arm that picks orders while the warehouse sleeps. It learns your shelves in one night, works next to people, and hands the morning crew full totes.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#visit">Book a site visit</a>
+          <a class="btn btn--line" href="#sees">See what it sees</a>
+        </div>
+      </div>
+
+      <figure class="monitor hero__monitor" data-monitor aria-label="Wrist camera: a chrome robot arm turning its gripper in the dark, with joint readouts drawn over it">
+        <video class="monitor__video" src="assets/video/arm.mp4" poster="assets/img/arm-poster.webp" muted playsinline loop preload="auto" width="960" height="540" data-video></video>
+        <svg class="hud" viewBox="0 0 960 600" preserveAspectRatio="none" aria-hidden="true" data-hud>
+          <g class="hud__frame" data-hud-frame>
+            <path d="M14 54 V14 H54"/><path d="M906 14 H946 V54"/><path d="M946 546 V586 H906"/><path d="M54 586 H14 V546"/>
+          </g>
+          <line class="hud__scan" x1="0" x2="960" y1="0" y2="0" data-hud-scan/>
+          <g class="hud__target" data-hud-target>
+            <path d="M440 60 V36 H464"/><path d="M676 36 H700 V60"/><path d="M700 300 V324 H676"/><path d="M464 324 H440 V300"/>
+            <path class="hud__cross" d="M570 168 V192 M558 180 H582"/>
+          </g>
+        </svg>
+        <div class="hud-text">
+          <p class="hud-text__tl">CAM 02 / WRIST</p>
+          <p class="hud-text__tr"><span class="rec" aria-hidden="true"></span><span data-hud-status>Calibrating</span></p>
+          <p class="hud-text__tag" data-hud-tag>Target: tote 14, item 3 of 6</p>
+          <ol class="joints" role="list" data-joints></ol>
+          <p class="hud-text__br">Pick <span data-picks>0412</span> / 0540 (sample)</p>
+        </div>
+      </figure>
+
+      <dl class="readouts" data-readouts></dl>
+    </div>
+  </section>
+
+  <!-- 01 Perception: a three.js point cloud of a shelf bay as Reach sees it -->
+  <section class="sees" id="sees" aria-labelledby="sees-title">
+    <div class="wrap sees__grid">
+      <div class="sees__text">
+        <p class="mono-label">01 / Perception</p>
+        <h2 id="sees-title">It sees the shelf, not the picture</h2>
+        <p>Two depth cameras turn a bay into a few hundred thousand points. Reach finds the box you asked for, plans a path around its neighbours and checks the grip before it lifts.</p>
+        <ul class="legend" role="list">
+          <li><span class="sw sw--shelf" aria-hidden="true"></span>Shelving</li>
+          <li><span class="sw sw--box" aria-hidden="true"></span>Stock</li>
+          <li><span class="sw sw--target" aria-hidden="true"></span>Next pick</li>
+        </ul>
+        <div class="seg" role="group" aria-label="Point cloud view">
+          <button type="button" data-view="front" aria-pressed="true">Shelf view</button>
+          <button type="button" data-view="top" aria-pressed="false">Top view</button>
+          <button type="button" data-view="next">Pick next</button>
+        </div>
+        <p class="sees__status mono" aria-live="polite" data-cloud-status>Next pick: bay 2, shelf 3, box 4</p>
+      </div>
+      <figure class="monitor cloud" data-cloud aria-label="A point cloud of a three-shelf warehouse bay with boxes; the next box to pick is highlighted">
+        <img class="cloud__fallback" src="assets/img/cloud-fallback.webp" width="1200" height="800" alt="" data-cloud-fallback>
+        <canvas class="cloud__canvas" data-cloud-canvas aria-hidden="true"></canvas>
+        <figcaption class="cloud__cap mono">Depth view, rendered live in your browser. Drag to turn.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 The cell: the arm with numbered callouts -->
+  <section class="cell" id="cell" aria-labelledby="cell-title">
+    <div class="wrap">
+      <div class="sect-head">
+        <p class="mono-label">02 / The cell</p>
+        <h2 id="cell-title">Four parts that do the work</h2>
+      </div>
+      <div class="cell__grid">
+        <figure class="cell__photo">
+          <img src="assets/img/cell.webp" width="1200" height="900" alt="Close up of an industrial robot arm's wrist and two-finger gripper, with air lines" loading="lazy">
+          <div class="hotspots" data-hotspots></div>
+        </figure>
+        <ol class="parts" role="list" data-parts></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 One night, hour by hour -->
+  <section class="night" id="night" aria-labelledby="night-title">
+    <div class="night__bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sect-head sect-head--split">
+        <div>
+          <p class="mono-label">03 / One night</p>
+          <h2 id="night-title">22:00 to 06:00, hour by hour</h2>
+        </div>
+        <p class="sect-head__note">Picks per hour from a pilot site with one aisle and two trolleys. Sample numbers: your shelves will differ.</p>
+      </div>
+      <div class="chart" data-chart role="img" aria-label="Bar chart of picks per hour, sample: highest around midnight at 560, a dip at 02:00 for restocking, finishing at 06:00"></div>
+      <ol class="chart-notes" role="list" data-chart-notes></ol>
+    </div>
+  </section>
+
+  <!-- 04 From crate to first pick -->
+  <section class="install" id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="sect-head">
+        <p class="mono-label">04 / Install</p>
+        <h2 id="install-title">From crate to first pick in nine days</h2>
+      </div>
+      <div class="track" data-track></div>
+    </div>
+  </section>
+
+  <!-- 05 Lease or buy -->
+  <section class="price" id="price" aria-labelledby="price-title">
+    <div class="wrap">
+      <div class="sect-head">
+        <p class="mono-label">05 / Pricing</p>
+        <h2 id="price-title">Lease it or buy it</h2>
+      </div>
+      <div class="plans" data-plans></div>
+      <p class="fine">Prices in EUR before tax, sample. Installation and the site survey are included in both.</p>
+    </div>
+  </section>
+
+  <!-- 06 Questions -->
+  <section class="faq" aria-labelledby="faq-title">
+    <div class="wrap faq__grid">
+      <div>
+        <p class="mono-label">06 / Questions</p>
+        <h2 id="faq-title">What people ask on the first visit</h2>
+      </div>
+      <div class="qs" data-qs></div>
+    </div>
+  </section>
+
+  <!-- 07 Book a site visit -->
+  <section class="visit" id="visit" aria-labelledby="visit-title">
+    <div class="wrap visit__grid">
+      <div class="visit__text">
+        <p class="mono-label">07 / Site visit</p>
+        <h2 id="visit-title">Walk your aisles with us</h2>
+        <p>An engineer comes for two hours, measures the aisles and tells you straight whether Reach fits. No charge, no slides.</p>
+        <address class="card">
+          <span class="mono">Corvid Robotics (sample)</span>
+          Unit 4, Harbour Works<br>Rotterdam, the Netherlands<br>
+          <a href="mailto:visits@corvid.example">visits@corvid.example</a>
+        </address>
+      </div>
+      <form class="form" data-sample-form novalidate>
+        <div class="form__row">
+          <div><label for="v-name">Name</label><input class="input" id="v-name" name="name" autocomplete="name" required></div>
+          <div><label for="v-email">Work email</label><input class="input" id="v-email" name="email" type="email" autocomplete="email" required placeholder="you@company.example"></div>
+        </div>
+        <div class="form__row">
+          <div><label for="v-site">Warehouse town</label><input class="input" id="v-site" name="site" autocomplete="address-level2"></div>
+          <div><label for="v-size">Aisles</label>
+            <select class="input" id="v-size" name="aisles"><option>1 to 3</option><option selected>4 to 10</option><option>More than 10</option></select>
+          </div>
+        </div>
+        <p class="form-err" data-err hidden>Add your name and a work email so an engineer can reply.</p>
+        <button class="btn" type="submit">Request a visit</button>
+        <p class="form-done" data-form-done tabindex="-1" hidden>Request logged. An engineer will email you within two working days. (Sample form: nothing was sent.)</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__word" aria-hidden="true">Reach 7</p>
+    <div class="foot__row">
+      <p class="small">Corvid Robotics and Reach 7 are a sample company and product. Every figure on this site is sample content for the Reach template.</p>
+      <nav class="foot__nav" aria-label="Footer"><a href="specs.html">Specs</a><a href="#price">Pricing</a><a href="#visit">Site visit</a></nav>
+      <p class="small mono">&copy; <span data-year>2026</span> Corvid Robotics (sample)</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "slug": "handwritten-poster",
+  "title": "Low Hum",
+  "category": "Event poster / music night",
+  "style": "Handwritten",
+  "family": "Crafted and organic",
+  "tags": [
+    "event",
+    "music",
+    "poster",
+    "tickets",
+    "hand-drawn",
+    "one theme"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Tickets",
+    "404"
+  ],
+  "signature": "Every marker and pencil mark draws itself by hand as it reaches the screen: the title underline, the circle around the ticket button, the arrows, the crossings-out and the map"
+}

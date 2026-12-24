@@ -1,0 +1,26 @@
+{
+  "slug": "signal-security",
+  "title": "Ward",
+  "category": "Cybersecurity",
+  "style": "Minimalism",
+  "family": "Clean and structured",
+  "tags": [
+    "security",
+    "saas",
+    "pricing",
+    "light and dark",
+    "three.js"
+  ],
+  "stack": "Astro 5, TypeScript, plain CSS, Motion, anime.js, three.js",
+  "pages": [
+    "Home",
+    "Platform",
+    "Pricing",
+    "Advisories",
+    "Advisory",
+    "Incident help",
+    "Contact",
+    "404"
+  ],
+  "signature": "A network drawn as a dot field where probe rings break on the accent rim of a shield-shaped protected zone, and inside it nothing moves"
+}

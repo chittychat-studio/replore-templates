@@ -1,0 +1,27 @@
+{
+  "name": "relay-devtool",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tern: a developer API product site template with docs, pricing, changelog and status (Astro 5, TypeScript, three.js). Cardzo template gallery.",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "contrast": "python src/engine/tokens/check_contrast.py"
+  },
+  "dependencies": {
+    "animejs": "4.5.0",
+    "astro": "5.18.2",
+    "motion": "14.6.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=18.20.8"
+  }
+}

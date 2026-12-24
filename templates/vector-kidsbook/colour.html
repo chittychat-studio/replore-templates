@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-palette="lantern" data-type="lantern">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colouring page: Pip and the Night Kite</title>
+<meta name="description" content="Colour in Pip, the kite and Bramble Hill on screen, then print the page. A free activity sheet for Pip and the Night Kite.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFF7E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1E35" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/colour.js"></script>
+</head>
+<body data-page="colour">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+  <!-- EDIT: page intro -->
+  <section class="cp-hero" aria-labelledby="cp-title">
+    <div class="container">
+      <div class="sec-head">
+        <p class="tag tag--sun">Activity sheet No. 1</p>
+        <h1 id="cp-title" class="heading">Colour in Bramble Hill</h1>
+        <p class="lead muted">Pick a crayon, then tap a shape. Colour it on screen or print it blank for crayons on the kitchen table.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: the sheet. Shapes and crayons are set in js/colour.js -->
+  <div class="container cp">
+    <div class="card cp__sheet">
+      <svg viewBox="0 0 800 600" role="group" aria-label="Colouring page: Pip flies the kite on Bramble Hill beside a small house" data-sheet>
+        <rect data-part="sky" x="1.5" y="1.5" width="797" height="597" fill="#FFFFFF" stroke="var(--line)" stroke-width="3"/>
+        <circle data-part="sun" cx="716" cy="96" r="48" fill="#FFFFFF" stroke="var(--line)" stroke-width="3"/>
+        <path data-part="cloud" d="M120 150c-30 0-40-34-14-44 0-30 40-40 56-18 14-22 56-14 56 16 26 2 30 46-4 46z" fill="#FFFFFF" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+        <path data-part="hill-far" d="M0 400c120-70 260-90 400-60s300 20 400-30v290H0z" fill="#FFFFFF" stroke="var(--line)" stroke-width="3"/>
+        <rect data-part="wall" x="560" y="300" width="130" height="90" fill="#FFFFFF" stroke="var(--line)" stroke-width="3"/>
+        <path data-part="roof" d="M546 304l79-62 79 62z" fill="#FFFFFF" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+        <rect data-part="door" x="612" y="336" width="28" height="54" rx="3" fill="#FFFFFF" stroke="var(--line)" stroke-width="3"/>
+        <path data-part="hill-near" d="M0 480c160-60 380-70 560-30 100 22 180 26 240 16v140H0z" fill="#FFFFFF" stroke="var(--line)" stroke-width="3"/>
+        <path d="M90 520l12-26 12 26M700 500l10-22 10 22M380 560l10-20 10 20" fill="none" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+        <g data-pip transform="translate(150 262) scale(1.1)"></g>
+        <path d="M322 376C420 300 490 220 545 142" fill="none" stroke="var(--line)" stroke-width="2.5"/>
+        <g data-kite transform="translate(548 126) rotate(16) scale(.8)"></g>
+        <text x="40" y="584" class="svg-small">Name</text><path d="M96 584h200" stroke="var(--line)" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <aside class="card cp__tools" aria-label="Crayons and tools">
+      <h2>Crayons</h2>
+      <div class="cp__crayons crayons" role="radiogroup" aria-label="Crayon colour" data-crayons></div>
+      <p class="cp__picked" aria-live="polite" data-picked></p>
+      <p class="cp__count" data-count aria-live="polite"></p>
+      <p class="cp__done" data-cp-done hidden>Every shape has a colour. Time to print it.</p>
+      <div class="cp__btns">
+        <button type="button" class="button button--quiet" data-undo disabled>Undo</button>
+        <button type="button" class="button button--quiet" data-clear>Start again</button>
+        <button type="button" class="button button--quiet" data-book>Colours from the book</button>
+        <button type="button" class="button" data-print>Print the page</button>
+      </div>
+      <p class="small muted">Your colours stay in this browser only. Print uses the page as it looks now.</p>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot" id="footer"></footer>
+</body>
+</html>

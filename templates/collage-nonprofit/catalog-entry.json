@@ -1,0 +1,25 @@
+{
+  "slug": "collage-nonprofit",
+  "title": "Mend",
+  "category": "Nonprofit",
+  "style": "Collage Art",
+  "family": "Bold and expressive",
+  "tags": [
+    "nonprofit",
+    "community",
+    "repair cafe",
+    "donations",
+    "volunteers",
+    "events",
+    "collage",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Cafe calendar",
+    "404"
+  ],
+  "signature": "The mend: a pocket torn along a jagged seam slides back together, three strips of tape press on, an orange zigzag stitch sews the tear from top to bottom and the next event's ticket drops on its string and swings to rest; then a stitch line sews itself across the four steps as you scroll while a needle rides the curve"
+}

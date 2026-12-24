@@ -1,0 +1,297 @@
+---
+/*
+  Header: the docs bar. Mark and name, the version menu, four links, the search field that opens
+  the search dialog (Ctrl K or / from anywhere), the light and dark switch and the source link.
+  On phones the links fold into a panel (site.ts); without script they wrap under the bar.
+  The search trigger is a link to /search/, so it still works with script off.
+*/
+import { site } from "../content";
+import Icon from "./Icon.astro";
+import Mark from "./Mark.astro";
+import { withBase } from "../lib/docs";
+
+interface Props { current?: string }
+const { current } = Astro.props;
+const isCurrent = (href: string) => {
+  if (!current) return false;
+  if (href === "/docs/") return current === "/docs/";
+  return current === href;
+};
+const [currentVersion, ...otherVersions] = site.versions;
+---
+<header class="site-header">
+  <div class="shell bar">
+    <a class="brand" href={withBase("/")} aria-label={`${site.name} ${site.tag}, home`}>
+      <Mark class="brand__mark" />
+      <span class="brand__name">{site.name}</span>
+      <span class="brand__tag">{site.tag}</span>
+    </a>
+
+    {currentVersion && (
+      <details class="version" data-version>
+        <summary aria-label={`Version: ${currentVersion.label}. Change version`}>
+          <span>{currentVersion.label.split(" ")[0]}</span>
+          <Icon name="chevron" />
+        </summary>
+        <ul class="version__menu" role="list">
+          <li><a href={withBase(currentVersion.href)} aria-current="true">{currentVersion.label}</a></li>
+          {otherVersions.map((v) => <li><a href={withBase(v.href)}>{v.label}</a></li>)}
+        </ul>
+      </details>
+    )}
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul role="list">
+        {site.nav.map((l) => (
+          <li><a href={withBase(l.href)} aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a></li>
+        ))}
+        <li class="nav__source">
+          <a href={site.sourceLink.href} rel="noopener">{site.sourceLink.label}<span class="sr-only"> (external site)</span></a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <a class="search-trigger" href={withBase("/search/")} data-search-open>
+        <Icon name="search" />
+        <span class="search-trigger__label">Search</span>
+        <kbd class="search-trigger__keys js-only" data-search-keys>Ctrl K</kbd>
+      </a>
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <span class="sr-only">Dark theme</span>
+        <Icon name="moon" class="theme-toggle__moon" />
+        <Icon name="sun" class="theme-toggle__sun" />
+      </button>
+      <button
+        class="icon-button menu-toggle js-only"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        data-menu-toggle
+      >
+        <span class="sr-only">Menu</span>
+        <Icon name="menu" class="menu-toggle__open" />
+        <Icon name="close" class="menu-toggle__close" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    min-height: var(--header-h);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    text-decoration: none;
+  }
+  .brand :global(.brand__mark) { width: 2rem; height: auto; }
+  .brand__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.375rem;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .brand__tag {
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  /* Version menu: a native disclosure, so it works without script. */
+  .version { position: relative; }
+  .version summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-m);
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--muted);
+    list-style: none;
+    cursor: pointer;
+    transition: background-color var(--dur-hover) ease, color var(--dur-hover) ease;
+  }
+  .version summary::-webkit-details-marker { display: none; }
+  .version summary :global(.icon) { width: 1rem; height: 1rem; transition: transform var(--dur-ui) var(--ease-out); }
+  .version[open] summary :global(.icon) { transform: rotate(180deg); }
+  @media (hover: hover) and (pointer: fine) {
+    .version summary:hover { background: var(--surface); color: var(--ink); }
+  }
+  .version__menu {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: 0;
+    min-width: 11rem;
+    margin: 0;
+    padding: 0.375rem;
+    background: var(--bg);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-overlay), 0 0 0 1px var(--line);
+    transform-origin: top left;
+  }
+  .version[open] .version__menu { animation: pop 160ms var(--ease-out); }
+  .version__menu a {
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding-inline: 0.625rem;
+    border-radius: var(--radius-s);
+    text-decoration: none;
+    font-size: var(--text-small);
+  }
+  .version__menu a[aria-current] { font-weight: 650; color: var(--accent-text); }
+  @media (hover: hover) and (pointer: fine) {
+    .version__menu a:hover { background: var(--surface); }
+  }
+
+  .nav { margin-left: var(--space-xs); }
+  .nav ul { display: flex; gap: 0.125rem; margin: 0; }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-m);
+    text-decoration: none;
+    font-weight: 550;
+    color: var(--muted);
+    transition: background-color var(--dur-hover) ease, color var(--dur-hover) ease;
+  }
+  .nav a[aria-current="page"] { color: var(--ink); background: var(--surface); }
+  @media (hover: hover) and (pointer: fine) {
+    .nav a:hover { color: var(--ink); background: var(--surface); }
+  }
+
+  .actions { display: flex; align-items: center; gap: 0.25rem; margin-left: auto; }
+
+  .search-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 15rem;
+    min-height: 2.5rem;
+    padding: 0 0.5rem 0 0.75rem;
+    margin-right: var(--space-2xs);
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: var(--text-small);
+    transition: background-color var(--dur-hover) ease;
+  }
+  .search-trigger :global(.icon) { width: 1.1rem; height: 1.1rem; flex: none; }
+  .search-trigger__label { flex: 1; }
+  @media (hover: hover) and (pointer: fine) {
+    .search-trigger:hover { background: var(--surface-2); }
+  }
+
+  .icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: var(--radius-m);
+    background: transparent;
+    color: var(--ink);
+    transition: background-color var(--dur-hover) ease, transform var(--dur-press) var(--ease-out);
+  }
+  .icon-button:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) {
+    .icon-button:hover { background: var(--surface); }
+  }
+  .icon-button > :global(.icon) { grid-area: 1 / 1; width: 1.3rem; height: 1.3rem; }
+
+  .theme-toggle :global(.icon) { transition: opacity var(--dur-ui) ease, transform var(--dur-ui) var(--ease-out); }
+  .theme-toggle :global(.theme-toggle__sun) { opacity: 0; transform: rotate(calc(-40deg * var(--motion-travel))) scale(0.8); }
+  .theme-toggle[aria-pressed="true"] :global(.theme-toggle__moon) { opacity: 0; transform: rotate(calc(40deg * var(--motion-travel))) scale(0.8); }
+  .theme-toggle[aria-pressed="true"] :global(.theme-toggle__sun) { opacity: 1; transform: none; }
+
+  .menu-toggle :global(.menu-toggle__close) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] :global(.menu-toggle__open) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] :global(.menu-toggle__close) { opacity: 1; }
+
+  @media (max-width: 79.99em) {
+    .search-trigger { min-width: 11rem; }
+  }
+
+  /* Phones and small tablets: links move into a panel under the bar; search becomes an icon. */
+  @media (max-width: 63.99em) {
+    .menu-toggle { display: inline-grid; }
+    .search-trigger {
+      min-width: 0;
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0;
+      margin: 0;
+      justify-content: center;
+      background: transparent;
+      color: var(--ink);
+    }
+    .search-trigger :global(.icon) { width: 1.3rem; height: 1.3rem; }
+    .search-trigger__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .search-trigger__keys { display: none; }
+
+    :global(.js) .nav {
+      position: absolute;
+      inset: 100% 0 auto 0;
+      margin: 0;
+      background: var(--bg);
+      box-shadow: var(--shadow-float);
+      padding: var(--space-xs) var(--gutter) var(--space-l);
+      opacity: 0;
+      transform: translateY(calc(-8px * var(--motion-travel)));
+      visibility: hidden;
+      transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out), visibility 0s linear 160ms;
+    }
+    :global(.js) .nav[data-open] {
+      opacity: 1;
+      transform: none;
+      visibility: visible;
+      transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s;
+    }
+    :global(.js) .nav ul { flex-direction: column; gap: 0; }
+    :global(.js) .nav a {
+      width: 100%;
+      min-height: 3.25rem;
+      padding-inline: 0;
+      border-radius: 0;
+      font-size: var(--text-lead);
+      font-weight: 650;
+      color: var(--ink);
+    }
+    :global(.js) .nav a[aria-current="page"] { background: none; color: var(--accent-text); }
+    :global(html:not(.js)) .bar { flex-wrap: wrap; }
+    :global(html:not(.js)) .nav { order: 3; width: 100%; margin: 0; padding-bottom: var(--space-xs); }
+    :global(html:not(.js)) .nav ul { flex-wrap: wrap; }
+  }
+  @media (min-width: 64em) {
+    .menu-toggle { display: none; }
+  }
+  @media (max-width: 24em) {
+    .brand__tag { display: none; }
+  }
+</style>

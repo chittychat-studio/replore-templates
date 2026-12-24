@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-palette="tangent" data-type="tangent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tangent: a podcast that never stays on topic</title>
+<meta name="description" content="Tangent is a weekly comedy podcast: two friends start on one topic and end up somewhere else entirely. Sample podcast site made with the Sidetrack template by Cardzo.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#1C1512">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="engine/fonts/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="logo" href="index.html" aria-label="Tangent, home"><span>tan</span><span>gent</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#route">This week</a><a href="#episodes">Episodes</a><a href="#hosts">Hosts</a><a href="#live">Live</a><a href="#write">Write in</a>
+    </nav>
+    <div class="bar__end">
+      <button class="toggle" type="button" data-theme-toggle aria-label="Light theme" aria-pressed="false">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2L16 16M4 16l1.8-1.8M14.2 5.8L16 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <a class="pill pill--lime" href="#subscribe">Subscribe</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div class="hero__words">
+      <h1 id="hero-title" class="hw" aria-label="Off on a tangent">
+        <span class="hw__w hw__w--1" aria-hidden="true">Off on a</span>
+        <span class="hw__w hw__w--2" aria-hidden="true">tan</span><span class="hw__w hw__w--3" aria-hidden="true">gent</span>
+      </h1>
+      <p class="aside" data-pop>a podcast that never stays on topic</p>
+      <p class="hero__lead">Every Tuesday, Dee and Ollie pick one topic. Fifty minutes later they are somewhere else entirely, and they draw you the route.</p>
+      <p class="hero__cta">
+        <a class="pill pill--pink pill--big" href="#route" data-play-latest>Play episode 88</a>
+        <a class="pill pill--ghost" href="#episodes">All the episodes</a>
+      </p>
+    </div>
+    <div class="hero__art">
+      <div class="mic" data-wobble aria-hidden="true">
+        <svg viewBox="0 0 200 200" class="mic__edge" data-scallop></svg>
+        <img src="assets/img/mic.webp" width="763" height="848" alt="" decoding="async">
+      </div>
+      <div class="stk stk--burst" data-pop aria-hidden="true"><svg viewBox="0 0 200 200" data-burst></svg><span>New<br>every<br>Tuesday</span></div>
+      <div class="stk stk--round" data-pop aria-hidden="true"><span>Two mics,<br>no plan</span></div>
+      <div class="stk stk--sample" data-pop aria-hidden="true">Sample show</div>
+      <a class="now" href="#route" data-play-latest data-pop>
+        <span class="now__play" aria-hidden="true"><svg viewBox="0 0 40 40" width="26" height="26"><path d="M14 10l16 10-16 10z" fill="currentColor"/></svg></span>
+        <span class="now__txt"><span class="now__k">Now playing / Ep 88 / 52:40</span><span class="now__t">From eels to eels</span>
+        <span class="now__route" aria-hidden="true"><i style="--c:var(--lime)">eels</i><i style="--c:var(--sky)">the moon</i><i style="--c:var(--tangerine)">a sock</i><i style="--c:var(--lime)">tax law</i><i style="--c:var(--pink)">karaoke</i><i style="--c:var(--cream)">eels</i></span></span>
+      </a>
+      <div class="stk stk--tag" data-pop aria-hidden="true">88 episodes so far</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee__track" data-marquee></div></div>
+
+<section class="route" id="route" aria-labelledby="route-title">
+  <div class="wrap">
+    <header class="sh">
+      <h2 id="route-title"><span class="sh__n" data-ep-n>Ep 88</span> <span data-ep-title>From eels to eels</span></h2>
+      <p class="sh__note">Press play and follow the conversation. The line is the route we took; each sticker is where we changed the subject. Sample episode, no audio file attached.</p>
+    </header>
+    <div class="map" data-map>
+      <div class="map__card">
+        <svg class="map__svg" viewBox="0 0 1200 600" data-map-svg role="img" aria-label="The route of the episode: a winding line through six topic stickers."></svg>
+        <div class="map__bubble" data-bubble aria-live="polite"><span class="map__who" data-who>Dee</span><span data-line></span></div>
+      </div>
+      <div class="player">
+        <button class="play" type="button" data-play aria-label="Play the route"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path data-icon d="M14 10l16 10-16 10z" fill="currentColor"/></svg></button>
+        <div class="player__time"><span data-now>00:00</span> / <span data-len>52:40</span></div>
+        <input class="player__scrub" type="range" min="0" max="3160" step="1" value="0" data-scrub aria-label="Position in the episode">
+        <p class="player__speed">Plays at sixty times speed: one second is one minute.</p>
+      </div>
+      <ol class="chapters" role="list" data-chapters></ol>
+    </div>
+  </div>
+</section>
+
+<section class="eps" id="episodes" aria-labelledby="eps-title">
+  <div class="wrap">
+    <header class="sh">
+      <h2 id="eps-title">The <em>back</em> catalogue</h2>
+      <div class="chips" role="group" aria-label="Filter episodes" data-chips></div>
+    </header>
+    <ul class="wall" role="list" data-wall></ul>
+    <p class="wall__empty" data-empty hidden>No episodes with that tag yet. Write in and give us one.</p>
+  </div>
+</section>
+
+<section class="hosts" id="hosts" aria-labelledby="hosts-title">
+  <div class="wrap hosts__grid">
+    <div class="hosts__h"><h2 id="hosts-title">Your <em>hosts,</em> as their mugs</h2><p class="hosts__stk" aria-hidden="true"><svg viewBox="0 0 200 200" data-scallop-lime></svg><span>Recorded<br>in a coat<br>cupboard</span></p></div>
+    <div class="hosts__list" data-hosts></div>
+  </div>
+</section>
+
+<section class="live" id="live" aria-labelledby="live-title">
+  <div class="live__photo"><img src="assets/img/crowd.webp" width="1280" height="960" alt="A crowd from behind facing a lit stage, in lime on near-black." loading="lazy" decoding="async"></div>
+  <div class="wrap live__in">
+    <h2 id="live-title">Live, <em>in a room</em></h2>
+    <p class="live__lead">Same show, a real audience, and you pick the first topic from a hat. Sample dates and venues.</p>
+    <ul class="stubs" role="list" data-live></ul>
+  </div>
+</section>
+
+<section class="write" id="write" aria-labelledby="write-title">
+  <div class="wrap">
+    <div class="write__panel">
+      <h2 id="write-title">Where should we go <em>off</em> next?</h2>
+      <p>Give us a starting topic. If we use it, we read your name out and draw your route.</p>
+      <form class="wf" data-write novalidate>
+        <div class="wf__f"><label for="w-name">Your name, or a nickname</label><input id="w-name" name="name" autocomplete="nickname" required></div>
+        <div class="wf__f"><label for="w-topic">Start us on</label><input id="w-topic" name="topic" placeholder="Eels, a specific bus, soup" required></div>
+        <div class="wf__f wf__f--wide"><label for="w-email">Email, if you want to hear back</label><input id="w-email" name="email" type="email" autocomplete="email"></div>
+        <div class="wf__end"><button class="pill pill--pink pill--big" type="submit" data-write-btn>Send it in</button><p class="wf__msg" data-write-msg aria-live="polite">We read every one on Sunday nights.</p></div>
+      </form>
+    </div>
+    <div class="sub" id="subscribe">
+      <p class="sub__h">Subscribe</p>
+      <p>Tangent works in any podcast app. Copy the feed and paste it into yours.</p>
+      <p class="sub__row"><code data-feed>https://tangent.example/feed.xml</code><button class="pill pill--lime" type="button" data-copy>Copy feed</button></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot__word" aria-hidden="true">tangent</p>
+  <div class="wrap foot__row">
+    <p data-footnote></p>
+    <nav aria-label="Footer"><a href="episode.html?ep=88">Episode 88</a><a href="#episodes">Episodes</a><a href="#write">Write in</a><a data-email href="mailto:post@tangent.example">Email</a></nav>
+  </div>
+</footer>
+</body>
+</html>

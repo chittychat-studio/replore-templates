@@ -1,0 +1,89 @@
+/*
+  theme.css: the Late Lot palette and type, in the engine's role names.
+  Palette "latelot": warm paper, five flat clashing solids (tangerine, magenta, cyan, butter) and plum ink for type,
+  outlines and hard offset shadows. Dark is the deck at night: a plum ground, paper type, the same solids, and the
+  outlines turn paper so every sticker still reads. Flat fills only.
+  Type pairing "latelot": Unbounded (heavy wide display caps), Shrikhand (one script word per heading) and Outfit
+  (body and labels). All SIL OFL 1.1, self-hosted from engine/fonts/.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face { font-family: "Unbounded"; src: url("../engine/fonts/unbounded-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Shrikhand"; src: url("../engine/fonts/shrikhand-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Outfit"; src: url("../engine/fonts/outfit-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+[data-type="latelot"] {
+  --font-display: "Unbounded", "Arial Black", Arial, sans-serif;
+  --font-script: "Shrikhand", "Georgia", serif;
+  --font-text: "Outfit", ui-rounded, "Segoe UI", Arial, sans-serif;
+  --display-weight: 900;
+  --display-tracking: -0.03em;
+  --display-leading: 0.88;
+  --heading-weight: 900;
+  --heading-tracking: -0.03em;
+  --text-weight: 400;
+  --strong-weight: 700;
+}
+
+[data-palette="latelot"] {
+  color-scheme: light;
+  --bg: #FFF4E2;
+  --surface: #FFE9C7;
+  --surface-2: #FBDDB0;
+  --ink: #2A0F2E;
+  --muted: #6B4A63;
+  --line: #2A0F2E;
+  --paper: #FFF9EE;
+  --tangerine: #FF6A13;
+  --magenta: #E5177E;
+  --cyan: #12C4E6;
+  --butter: #FFE24A;
+  --plum: #2A0F2E;
+  --on-solid: #2A0F2E;
+  --on-dark: #FFF4E2;
+  --shc: #2A0F2E;
+  --accent: #E5177E;
+  --accent-ink: #FFFFFF;
+  --accent-text: #B5105F;
+  --field: #2A0F2E;
+  --field-ink: #FFF4E2;
+  --border: #2A0F2E;
+  --focus: #2A0F2E;
+}
+
+[data-palette="latelot"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1E0A22;
+  --surface: #2B1230;
+  --surface-2: #3A1A40;
+  --ink: #FFF4E2;
+  --muted: #D7BFD0;
+  --line: #FFF4E2;
+  --paper: #2B1230;
+  --plum: #120515;
+    --shc: #FFF4E2;
+  --accent-text: #FF5CA8;
+  --field: #FFF4E2;
+  --field-ink: #1E0A22;
+  --border: #FFF4E2;
+  --focus: #FFE24A;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-palette="latelot"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1E0A22;
+    --surface: #2B1230;
+    --surface-2: #3A1A40;
+    --ink: #FFF4E2;
+    --muted: #D7BFD0;
+    --line: #FFF4E2;
+    --paper: #2B1230;
+    --plum: #120515;
+    --shc: #FFF4E2;
+    --accent-text: #FF5CA8;
+    --field: #FFF4E2;
+    --field-ink: #1E0A22;
+    --border: #FFF4E2;
+    --focus: #FFE24A;
+  }
+}

@@ -1,0 +1,169 @@
+---
+/*
+  Speaker page: one per speaker with a session, generated from speakers.ts. Portrait (carried
+  over from the grid by a view transition), name, role, bio, links, and every session they are
+  in, each with its calendar download.
+*/
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import Portrait from "../../components/Portrait.astro";
+import type { DayNumber, Speaker } from "../../data/types";
+import { dayLabel, formatLabel, roomName, sessionStart, sessionsFor, speakingSpeakers } from "../../lib/content";
+
+export const getStaticPaths = (() => {
+  const all = speakingSpeakers();
+  return all.map((speaker, i) => ({
+    params: { slug: speaker.slug },
+    props: { speaker, prev: all[i - 1], next: all[i + 1] },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  speaker: Speaker;
+  prev?: Speaker;
+  next?: Speaker;
+}
+const { speaker: p, prev, next } = Astro.props;
+const talks = sessionsFor(p.slug);
+const kindLabel = { website: "Website", mastodon: "Mastodon", bluesky: "Bluesky", github: "GitHub", linkedin: "LinkedIn" } as const;
+---
+<BaseLayout title={p.name} current="speakers" description={`${p.name}, ${p.role} at ${p.company}. ${p.bio[0] ?? ""}`.slice(0, 300)}>
+  <article class="wrap speaker">
+    <a class="back text-link" href="/speakers/">All speakers</a>
+
+    <div class="speaker__grid">
+      <div class="speaker__portrait">
+        <Portrait speaker={p} transition eager />
+      </div>
+
+      <div class="speaker__text">
+        <header class="speaker__head">
+          <h1>{p.name}</h1>
+          <p class="speaker__role">{p.role}, {p.company}</p>
+          <p class="speaker__meta">
+            <span>{p.city}</span>
+            {p.pronouns && <span>{p.pronouns}</span>}
+          </p>
+        </header>
+
+        <div class="speaker__bio">
+          {p.bio.map((para) => <p>{para}</p>)}
+        </div>
+
+        {p.links.length > 0 && (
+          <ul class="speaker__links" role="list">
+            {p.links.map((l) => (
+              <li>
+                <a href={l.href} rel="noopener me">
+                  <span><span class="speaker__link-kind">{kindLabel[l.kind]}</span> {l.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <section class="speaker__sessions" aria-labelledby="sessions-title">
+          <h2 id="sessions-title">{talks.length === 1 ? "At Quorum" : `At Quorum, ${talks.length} sessions`}</h2>
+          <ul class="sessions" role="list">
+            {talks.map((s) => (
+              <li class="sessions__item">
+                <div class="sessions__when">
+                  <span class="chip">{formatLabel(s.format)}</span>
+                  <span class="tnum"><time datetime={sessionStart(s)}>{dayLabel(s.day as DayNumber, { short: true })}, {s.start}</time>, {roomName(s.room)}</span>
+                </div>
+                <h3><a href={`/talks/${s.slug}/`}>{s.title}</a></h3>
+                <a class="sessions__ics" href={`/talks/${s.slug}.ics`} download={`${s.slug}.ics`}>
+                  <Icon name="calendar" /> Add to calendar<span class="sr-only">: {s.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <nav class="pager" aria-label="Other speakers">
+      {prev ? (
+        <a class="pager__link" href={`/speakers/${prev.slug}/`} rel="prev"><span class="pager__dir">Previous</span> <span class="pager__name">{prev.name}</span></a>
+      ) : <span />}
+      {next && <a class="pager__link pager__link--next" href={`/speakers/${next.slug}/`} rel="next"><span class="pager__dir">Next</span> <span class="pager__name">{next.name}</span></a>}
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .speaker { padding-block: var(--space-l) var(--space-3xl); }
+  .back { color: var(--ink); }
+  .speaker__grid { display: grid; gap: var(--space-xl); margin-top: var(--space-l); }
+  .speaker__portrait { max-width: 28rem; }
+  @media (min-width: 56em) {
+    .speaker__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: start; }
+    .speaker__portrait { position: sticky; top: calc(var(--header-h) + var(--space-l)); max-width: none; }
+  }
+  .speaker__text { display: grid; gap: var(--space-xl); align-content: start; }
+  .speaker__head { display: grid; gap: var(--space-xs); }
+  .speaker__head h1 { font-size: var(--text-display); line-height: var(--display-leading); font-weight: var(--display-weight); }
+  .speaker__role { font-size: var(--text-lead); font-weight: 600; }
+  .speaker__meta { display: flex; flex-wrap: wrap; gap: 0.25em 1.25em; color: var(--muted); }
+  .speaker__bio { max-width: 60ch; }
+  .speaker__bio p:first-child { font-size: var(--text-lead); line-height: 1.4; }
+
+  .speaker__links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+  .speaker__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 2.75rem;
+    padding-inline: 1em;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    text-decoration: none;
+    font-size: var(--text-small);
+    overflow-wrap: anywhere;
+    transition: background-color var(--dur-hover) var(--ease-out);
+  }
+  .speaker__link-kind { font-weight: 650; }
+
+  .speaker__sessions { display: grid; gap: var(--space-m); }
+  .speaker__sessions h2 {
+    font-family: var(--font-text);
+    font-stretch: 100%;
+    text-transform: none;
+    font-size: var(--text-lead);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .sessions { display: grid; gap: var(--space-2xs); }
+  .sessions__item {
+    display: grid;
+    gap: var(--space-2xs);
+    justify-items: start;
+    padding: var(--space-m);
+    background: var(--surface);
+  }
+  .sessions__when { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-s); color: var(--muted); font-size: var(--text-small); }
+  .sessions__item h3 { font-size: var(--text-lead); line-height: 1.2; }
+  .sessions__item h3 a { text-decoration: none; }
+  .sessions__ics { display: inline-flex; align-items: center; gap: 0.4em; min-height: 2.75rem; font-size: var(--text-small); font-weight: 600; color: var(--accent-text); }
+
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xs); margin-top: var(--space-2xl); }
+  .pager__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: var(--space-m);
+    background: var(--surface);
+    text-decoration: none;
+    font-weight: 650;
+    transition: background-color var(--dur-hover) var(--ease-out);
+  }
+  .pager__link--next { justify-content: flex-end; grid-column: 2; }
+  .pager__dir { font-size: var(--text-small); font-weight: 400; color: var(--muted); }
+  .pager__name { transition: transform var(--dur-hover) var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    .speaker__links a:hover, .pager__link:hover { background: var(--surface-2); }
+    .pager__link:hover .pager__name { transform: translate3d(calc(2px * var(--motion-travel)), 0, 0); }
+    .sessions__item h3 a:hover { text-decoration: underline; }
+  }
+</style>

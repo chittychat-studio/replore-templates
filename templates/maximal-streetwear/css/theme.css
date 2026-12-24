@@ -1,0 +1,109 @@
+/*
+  theme.css: the Loudmouth palette and type, in the engine's role names.
+  Palette "loudmouth": five solids that clash on purpose (chalk, ink, chrome yellow, tomato, lilac) plus a
+  little emerald for stickers. Every block is a flat solid with a 3px ink outline and a hard ink shadow.
+  Dark: the after-hours version, ink and deep violet grounds with the same solids.
+  Type "loudmouth": Funnel Display extra bold for the shouting, Young Serif for prices and sticker words,
+  Funnel Sans for reading. All OFL 1.1, self-hosted from engine/fonts/.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face {
+  font-family: "Funnel Display";
+  src: url("../engine/fonts/funnel-display-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Funnel Sans";
+  src: url("../engine/fonts/funnel-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Young Serif";
+  src: url("../engine/fonts/young-serif-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-type="loudmouth"] {
+  --font-display: "Funnel Display", "Arial Black", Arial, sans-serif;
+  --font-text: "Funnel Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Young Serif", Georgia, serif;
+  --display-weight: 800;
+  --display-tracking: -0.045em;
+  --display-leading: 0.82;
+  --heading-weight: 800;
+  --heading-tracking: -0.035em;
+  --text-weight: 400;
+  --strong-weight: 700;
+}
+
+[data-palette="loudmouth"] {
+  color-scheme: light;
+  --chalk: #F4EFE6;
+  --ink-solid: #15121A;
+  --yellow: #FFD21F;
+  --tomato: #FF5233;
+  --lilac: #B9A4FF;
+  --emerald: #0FA36B;
+  --bg: #F4EFE6;
+  --surface: #EAE3D6;
+  --surface-2: #DDD4C4;
+  --ink: #15121A;
+  --muted: #514B57;
+  --accent: #FF5233;
+  --accent-ink: #15121A;
+  --accent-text: #C2321A;
+  --hero: #B9A4FF;
+  --line: #15121A;
+  --shadow-hard: 6px 6px 0 #15121A;
+  --field: #15121A;
+  --field-ink: #F4EFE6;
+  --border: #15121A;
+  --focus: #15121A;
+}
+
+[data-palette="loudmouth"][data-theme="dark"],
+[data-theme="dark"] [data-palette="loudmouth"] {
+  color-scheme: dark;
+  --bg: #15121A;
+  --surface: #221D29;
+  --surface-2: #2E2737;
+  --ink: #F4EFE6;
+  --muted: #B8B0BF;
+  --accent: #FF5233;
+  --accent-ink: #15121A;
+  --accent-text: #FF8A70;
+  --hero: #2B2140;
+  --line: #000000;
+  --shadow-hard: 6px 6px 0 #000000;
+  --field: #F4EFE6;
+  --field-ink: #15121A;
+  --border: #F4EFE6;
+  --focus: #FFD21F;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="loudmouth"] {
+    color-scheme: dark;
+    --bg: #15121A;
+    --surface: #221D29;
+    --surface-2: #2E2737;
+    --ink: #F4EFE6;
+    --muted: #B8B0BF;
+    --accent: #FF5233;
+    --accent-ink: #15121A;
+    --accent-text: #FF8A70;
+    --hero: #2B2140;
+    --line: #000000;
+    --shadow-hard: 6px 6px 0 #000000;
+    --field: #F4EFE6;
+    --field-ink: #15121A;
+    --border: #F4EFE6;
+    --focus: #FFD21F;
+  }
+}

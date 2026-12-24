@@ -1,0 +1,38 @@
+/* theme.css: Null Vector fonts and colours. One dark theme by design (a night broadcast HUD).
+   Original work for Cardzo. MIT licence. */
+@font-face { font-family: "Tektur"; src: url("../assets/fonts/tektur-latin-wdth-normal.woff2") format("woff2"); font-weight: 400 900; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: "Onest"; src: url("../assets/fonts/onest-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("../assets/fonts/geist-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("../assets/fonts/geist-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  --font-display: "Tektur", "Arial Black", sans-serif;
+  --font-text: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --display-weight: 800;
+  --heading-weight: 800;
+  --display-tracking: 0;
+  --heading-tracking: 0;
+
+  --bg: #04070A;
+  --surface: #0B1116;
+  --surface-2: #111A21;
+  --ink: #E8F4F6;
+  --muted: #86A0A8;
+  --line: #1A2630;
+  --line-strong: #2C3D49;
+  --accent: #2DF6FF;
+  --accent-ink: #021014;
+  --accent-text: #2DF6FF;
+  --red: #FF2E4D;
+  --red-text: #FF6A80;
+  --win: #2DF6FF;
+  --loss: #FF6A80;
+  --glow: 0 0 16px rgba(45, 246, 255, .55);
+  --glow-red: 0 0 14px rgba(255, 46, 77, .6);
+  --field: #E8F4F6;
+  --field-ink: #04070A;
+  --border: #2C3D49;
+  --focus: #2DF6FF;
+  color-scheme: dark;
+}

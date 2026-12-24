@@ -1,0 +1,110 @@
+/*
+  theme.css: the "Open Wall" palette and type. Loaded after engine/tokens/base.css, in place of an engine theme
+  and type file.
+
+  Light is the garage in daylight: a freshly whitewashed concrete wall, tarmac-black ink, court green, sun yellow
+  and coral. Dark is the same garage after 18:00 with the strip lights on: tarmac ground, whitewash ink. Paint
+  (roller bands, stickers, posters, paper slips) keeps its own colours in both.
+
+  Type: League Gothic (ultra-condensed caps) for headings, Caveat Brush (a marker hand) for short scribbled notes
+  only, Atkinson Hyperlegible Next for everything people read. All SIL Open Font License 1.1 (NOTICE.md).
+  Original work for Cardzo. MIT licence.
+*/
+@font-face {
+  font-family: "League Gothic";
+  src: url("../assets/fonts/league-gothic-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Caveat Brush";
+  src: url("../assets/fonts/caveat-brush-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  /* paint: the same in both themes */
+  --white: #EDEBE6;
+  --white-2: #E2DFD8;
+  --tar: #161616;
+  --tar-2: #222222;
+  --green: #1F9E61;
+  --green-ink: #0B3D25;
+  --yellow: #FFD23F;
+  --coral: #FF6B4A;
+  --coral-deep: #C4381A;   /* coral for small text on whitewash (AA) */
+  --sky: #8FD0F5;
+
+  /* page roles */
+  --bg: #EDEBE6;
+  --surface: #F6F4F0;
+  --surface-2: #E2DFD8;
+  --ink: #161616;
+  --muted: #47443F;
+  --accent: #161616;
+  --accent-ink: #EDEBE6;
+  --accent-text: #C4381A;
+  --field: #FFFFFF;
+  --field-ink: #161616;
+  --border: #161616;
+  --focus: #C4381A;
+  --rule: rgba(22, 22, 22, 0.2);
+  --wall-dots: rgba(22, 22, 22, 0.07);
+  --grain-opacity: 0.35;
+
+  --font-display: "League Gothic", "Arial Narrow", Impact, sans-serif;
+  --font-text: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: "Caveat Brush", "Comic Sans MS", cursive;
+  --display-weight: 400;
+  --display-tracking: 0.005em;
+  --display-leading: 0.86;
+  --heading-weight: 400;
+  --heading-tracking: 0.01em;
+  --strong-weight: 700;
+  --leading-body: 1.55;
+  --radius-control: 0;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #161616;
+  --surface: #202020;
+  --surface-2: #2A2A2A;
+  --ink: #EDEBE6;
+  --muted: #B9B5AD;
+  --accent: #EDEBE6;
+  --accent-ink: #161616;
+  --accent-text: #FF8A6E;
+  --field: #202020;
+  --field-ink: #EDEBE6;
+  --border: #EDEBE6;
+  --focus: #FFD23F;
+  --rule: rgba(237, 235, 230, 0.2);
+  --wall-dots: rgba(237, 235, 230, 0.05);
+  --grain-opacity: 0.5;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #161616;
+    --surface: #202020;
+    --surface-2: #2A2A2A;
+    --ink: #EDEBE6;
+    --muted: #B9B5AD;
+    --accent: #EDEBE6;
+    --accent-ink: #161616;
+    --accent-text: #FF8A6E;
+    --field: #202020;
+    --field-ink: #EDEBE6;
+    --border: #EDEBE6;
+    --focus: #FFD23F;
+    --rule: rgba(237, 235, 230, 0.2);
+    --wall-dots: rgba(237, 235, 230, 0.05);
+    --grain-opacity: 0.5;
+  }
+}

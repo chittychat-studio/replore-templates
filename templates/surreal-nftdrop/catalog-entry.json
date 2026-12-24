@@ -1,0 +1,24 @@
+{
+  "slug": "surreal-nftdrop",
+  "title": "Elsewhere",
+  "category": "Digital art edition (NFT drop)",
+  "style": "Surreal design",
+  "family": "Crafted and organic",
+  "tags": [
+    "nft",
+    "digital art",
+    "edition",
+    "launch",
+    "countdown",
+    "artist",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Work",
+    "404"
+  ],
+  "signature": "A white window frame stands alone on a hazy dune; its shutters swing open onto a night sky, and scrolling walks you through the window until the night fills the screen and becomes the next section"
+}

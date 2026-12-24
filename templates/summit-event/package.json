@@ -1,0 +1,25 @@
+{
+  "name": "summit-event",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Quorum: a two-day conference site template (Astro 5, TypeScript, three.js). Cardzo template gallery.",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "contrast": "python src/engine/tokens/check_contrast.py"
+  },
+  "dependencies": {
+    "astro": "5.18.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=18.20.8"
+  }
+}

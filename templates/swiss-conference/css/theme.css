@@ -1,0 +1,98 @@
+/*
+  theme.css: the Grid palette and type pairing, in the engine's role names.
+  Palette "grid": off-white paper, black ink, one signal red. Dark: warm black, paper ink, the same red.
+  Type pairing "grid": Archivo at normal width and heavy weights for the poster type, Hanken Grotesk
+  for text, Martian Mono for labels, times and numbers. Both OFL 1.1, self-hosted from engine/fonts/.
+  Original work for Cardzo. MIT licence.
+*/
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../engine/fonts/archivo-latin-standard-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../engine/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Martian Mono";
+  src: url("../engine/fonts/martian-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-type="grid"] {
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --display-weight: 800;
+  --display-tracking: -0.045em;
+  --display-leading: 0.86;
+  --heading-weight: 700;
+  --heading-tracking: -0.03em;
+  --text-weight: 420;
+  --strong-weight: 650;
+}
+
+/* light */
+[data-palette="grid"] {
+  color-scheme: light;
+  --bg: #F3F1EC;
+  --surface: #E8E5DE;
+  --surface-2: #DCD8CF;
+  --ink: #111110;
+  --muted: #55524C;
+  --accent: #D2201A;
+  --accent-ink: #FFFFFF;
+  --accent-text: #B5160F;
+  --field: #111110;
+  --field-ink: #F3F1EC;
+  --border: #85817A;
+  --focus: #111110;
+  --paper: #FFFFFF;
+}
+
+[data-palette="grid"][data-theme="dark"],
+[data-theme="dark"] [data-palette="grid"] {
+  color-scheme: dark;
+  --bg: #121211;
+  --surface: #1C1C1A;
+  --surface-2: #272725;
+  --ink: #F1EEE7;
+  --muted: #A9A59C;
+  --accent: #D2201A;
+  --accent-ink: #FFFFFF;
+  --accent-text: #FF6A5C;
+  --field: #F1EEE7;
+  --field-ink: #121211;
+  --border: #6E6B65;
+  --focus: #F1EEE7;
+  --paper: #1A1A18;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="grid"] {
+    color-scheme: dark;
+    --bg: #121211;
+    --surface: #1C1C1A;
+    --surface-2: #272725;
+    --ink: #F1EEE7;
+    --muted: #A9A59C;
+    --accent: #D2201A;
+    --accent-ink: #FFFFFF;
+    --accent-text: #FF6A5C;
+    --field: #F1EEE7;
+    --field-ink: #121211;
+    --border: #6E6B65;
+    --focus: #F1EEE7;
+    --paper: #1A1A18;
+  }
+}

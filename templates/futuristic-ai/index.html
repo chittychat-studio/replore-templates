@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kepler Nine: ask the whole lab (sample AI product)</title>
+<meta name="description" content="Kepler Nine reads your specs, drawings and test logs and answers with the page it came from. Sample AI product site built with the Kepler template.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#07080A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF1F5" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="assets/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/three/scene.css">
+<link rel="stylesheet" href="css/kepler.css">
+<script defer src="js/site.js"></script>
+<script defer src="js/answers.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="shell masthead__row">
+    <a class="brand" href="index.html">Kepler Nine <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0 9.4 6.6 16 8 9.4 9.4 8 16 6.6 9.4 0 8 6.6 6.6Z"/></svg></a>
+    <nav class="nav mono" id="site-nav" aria-label="Main">
+      <a href="#how">01 / How it works</a>
+      <a href="#console">02 / Console</a>
+      <a href="#reads">03 / Sources</a>
+      <a href="#security">04 / Security</a>
+      <a href="pricing.html">05 / Pricing</a>
+    </nav>
+    <span class="status mono"><span class="live" aria-hidden="true"></span>Sample status: online</span>
+    <button class="icon-btn" type="button" data-theme-toggle aria-pressed="true" aria-label="Switch to light theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="btn btn--primary" href="#access">Request access</a>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <!-- Hero: three columns in a hairline frame -->
+  <section class="shell hero" aria-labelledby="hero-title">
+    <div class="frame">
+      <div class="hero__copy cross">
+        <p class="mono"><span class="acc">Research assistant</span> / for hardware teams</p>
+        <h1 class="display" id="hero-title">Ask the whole lab</h1>
+        <p class="hero__intro">Kepler Nine reads your specs, CAD notes and test logs, then answers in plain words with the page each fact came from.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary" href="#access">Request access</a>
+          <a class="btn" href="#console">See it answer</a>
+        </div>
+      </div>
+      <div class="hero__core">
+        <div class="core-meta mono"><span>Core / reading</span><span class="acc">Sample sources</span></div>
+        <figure class="core-figure" data-core>
+          <img class="scene__fallback" src="assets/img/core-still.webp" alt="A faceted wireframe core inside two thin orbit rings, with points of light falling into it" width="563" height="630">
+        </figure>
+        <div class="core-meta mono"><span>Move your pointer to turn it</span></div>
+      </div>
+      <div class="hero__answer cross" data-answers aria-live="polite">
+        <p class="mono"><span class="acc">Question</span> <span data-answer-index>01</span> / 03</p>
+        <p class="answer__q" data-answer-q>Why did the gimbal bracket run hot in the third vacuum test?</p>
+        <p class="answer__a" data-answer-a>The heat shield seal on the bracket shifted after the actuator vibration step, so plume heat reached the mount. The seal spec allows less travel than the test produced.</p>
+        <div class="chip" data-answer-c1><span class="mono">Source 1</span><b>vacuum-test-03-log.csv, rows 4120 to 4188</b></div>
+        <div class="chip" data-answer-c2><span class="mono">Source 2</span><b>heat-shield-seal-spec.pdf, page 11</b></div>
+        <div class="answer__foot mono">
+          <span>Sample answer</span>
+          <div class="pager">
+            <button type="button" data-answer-prev aria-label="Previous question"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+            <button type="button" data-answer-next aria-label="Next question"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 How it works -->
+  <section class="shell section" id="how" aria-labelledby="how-title">
+    <p class="section__bar mono"><span class="acc">01 / How it works</span><span>Three steps</span></p>
+    <div class="ghost"><span class="ghost__word" aria-hidden="true">Workflow</span><h2 id="how-title">From folders to answers in an afternoon</h2></div>
+    <ol class="steps" role="list">
+      <li data-arrive style="--i:0"><div class="steps__top"><span class="steps__n">01</span><span class="mono">Connect</span></div><h3>Connect your sources</h3><p>Point it at drives, wikis and ticket systems with read-only access. Nothing is moved or copied out.</p><span class="steps__foot mono">Read-only by design</span></li>
+      <li data-arrive style="--i:1"><div class="steps__top"><span class="steps__n">02</span><span class="mono">Ask</span></div><h3>Ask in plain words</h3><p>Type the question you would ask a senior engineer. It searches drawings, logs and specs together.</p><span class="steps__foot mono">No query language</span></li>
+      <li data-arrive style="--i:2"><div class="steps__top"><span class="steps__n">03</span><span class="mono">Check</span></div><h3>Check every citation</h3><p>Each sentence links to the row, page or drawing note it came from, so review takes minutes.</p><span class="steps__foot mono">Sources on every line</span></li>
+    </ol>
+  </section>
+
+  <!-- 02 Console -->
+  <section class="shell section" id="console" aria-labelledby="console-title">
+    <p class="section__bar mono"><span class="acc">02 / Live console</span><span>A sample session</span></p>
+    <div class="ghost"><span class="ghost__word" aria-hidden="true">Console</span><h2 id="console-title">Watch it work a question</h2></div>
+    <div class="console" data-console>
+      <div class="console__bar mono"><span><span class="acc">Engineering workspace</span> / sample session</span><span>Runs in your cloud</span></div>
+      <div class="console__main">
+        <div class="prompt"><span class="mono acc">Question</span>Which fastener change explains the new vibration peak between the pump mount and the interstage ring?</div>
+        <ol class="log" role="list" data-log>
+          <li>Reading the shaker table reports for stage one</li>
+          <li>Comparing the vibration runs before and after the last change notice</li>
+          <li>Matching the peak to the torque values on the assembly drawing</li>
+          <li>Writing the answer with sources</li>
+        </ol>
+        <p class="conclusion" data-conclusion><span class="acc">Answer.</span> The peak appears after change notice 904 lowered the torque on the interstage bolts. Both later shaker runs show it; the run before the change does not.</p>
+        <button class="btn replay" type="button" data-replay>Run it again</button>
+      </div>
+      <div class="console__side" aria-label="Sources used">
+        <p class="mono" style="color:var(--muted)">Sources used</p>
+        <div class="source" data-source><span class="tag mono">Log</span><b>shaker-run-stage1-b.csv</b><span>Peak in the second and third runs</span></div>
+        <div class="source" data-source><span class="tag mono">CAD</span><b>interstage-ring-assembly.step</b><span>Bolt pattern and torque note</span></div>
+        <div class="source" data-source><span class="tag mono">PDF</span><b>change-notice-904.pdf</b><span>Section 4.1, bolt preload</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 What it reads -->
+  <section class="shell section" id="reads" aria-labelledby="reads-title">
+    <p class="section__bar mono"><span class="acc">03 / What it reads</span><span>Sources</span></p>
+    <div class="ghost"><span class="ghost__word" aria-hidden="true">Sources</span><h2 id="reads-title">The files your team already keeps</h2></div>
+    <div class="reads">
+      <div data-arrive style="--i:0"><span class="mono acc">Source 01</span><h3>Specs</h3><p>Interface documents, requirements and verification plans.</p><span class="mono">PDF, DOCX, ReqIF</span></div>
+      <div data-arrive style="--i:1"><span class="mono acc">Source 02</span><h3>Drawings</h3><p>CAD files, drawing notes, tolerance stacks and harness diagrams.</p><span class="mono">STEP, IGES, DWG, DXF</span></div>
+      <div data-arrive style="--i:2"><span class="mono acc">Source 03</span><h3>Test logs</h3><p>Sensor runs, shaker tables, vacuum chamber and strain gauge data.</p><span class="mono">CSV, Parquet, HDF5</span></div>
+      <div data-arrive style="--i:3"><span class="mono acc">Source 04</span><h3>Tickets</h3><p>Discrepancy reports, change requests and review board records.</p><span class="mono">Issue trackers, exports</span></div>
+      <div data-arrive style="--i:4"><span class="mono acc">Source 05</span><h3>Wikis</h3><p>Lab procedures, handling rules and failure write-ups.</p><span class="mono">Wiki pages, Markdown</span></div>
+      <div class="open" data-arrive style="--i:5"><span class="mono">Your format</span><h3>Something else</h3><p>Add a parser for an in-house format and run it in your own cloud.</p><span class="mono">Parser kit included</span></div>
+    </div>
+  </section>
+
+  <!-- 04 Security -->
+  <section class="shell section" id="security" aria-labelledby="security-title">
+    <p class="section__bar mono"><span class="acc">04 / Security</span><span>Your data stays yours</span></p>
+    <div class="ghost"><span class="ghost__word" aria-hidden="true">Security</span><h2 id="security-title">Built for labs that cannot leak</h2></div>
+    <div class="secure">
+      <div class="shield cross" aria-hidden="true">
+        <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="74" stroke-dasharray="3 5"/><path d="M100 22 178 100 100 178 22 100Z"/><rect x="62" y="62" width="76" height="76" transform="rotate(12 100 100)"/><circle class="core-dot" cx="100" cy="100" r="5" stroke="none"/></svg>
+        <span class="mono">Your cloud / your keys</span>
+      </div>
+      <ul class="claims" role="list">
+        <li data-arrive style="--i:0"><span class="mono acc">Deploy</span><h3>Runs in your cloud</h3><p>Install it in your own cloud account or on servers with no internet connection.</p></li>
+        <li data-arrive style="--i:1"><span class="mono acc">Data</span><h3>Nothing used for training</h3><p>Your files and questions never train a shared model, and stay where you put them.</p></li>
+        <li data-arrive style="--i:2"><span class="mono acc">Audit</span><h3>Every answer logged</h3><p>Who asked what, which sources were read and what came back, kept as long as you need.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 Pricing -->
+  <section class="shell section" id="pricing" aria-labelledby="pricing-title">
+    <p class="section__bar mono"><span class="acc">05 / Pricing</span><span>Sample prices</span></p>
+    <div class="ghost"><span class="ghost__word" aria-hidden="true">Plans</span><h2 id="pricing-title">Two ways to start</h2></div>
+    <div class="plans">
+      <div class="plan plan--lead" data-arrive style="--i:0"><span class="plan__tier mono">Plan 01</span><span class="mono acc">For one lab</span><h3>Team</h3><p class="plan__price">$3,200 <small>/ lab / month</small></p><ul><li>Up to 30 engineers</li><li>All source types</li><li>Runs in your cloud</li><li>Email support, next working day</li></ul><a class="btn btn--primary" href="#access">Start a pilot</a></div>
+      <div class="plan" data-arrive style="--i:1"><span class="plan__tier mono">Plan 02</span><span class="mono">For many labs</span><h3>Enterprise</h3><p class="plan__price">Talk to us</p><ul><li>Every lab and site</li><li>Offline install</li><li>Custom parsers for your formats</li><li>A named support engineer</li></ul><a class="btn" href="pricing.html">Compare plans</a></div>
+    </div>
+  </section>
+
+  <!-- Final call -->
+  <section class="final" id="access" aria-labelledby="access-title">
+    <div class="shell">
+      <p class="mono acc">Pilot programme</p>
+      <h2 id="access-title">Ask your first question</h2>
+      <p>Connect one project's archive and see answers with sources in the first week.</p>
+      <a class="btn btn--primary" href="mailto:hello@keplernine.example?subject=Pilot%20request">Request access</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__top">
+      <div><a class="brand" href="index.html">Kepler Nine <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0 9.4 6.6 16 8 9.4 9.4 8 16 6.6 9.4 0 8 6.6 6.6Z"/></svg></a><p class="mono" style="color:var(--muted); margin-top:0.6rem">Answers with the page they came from</p></div>
+      <nav class="mono" aria-label="Footer"><a href="#how">How it works</a><a href="#security">Security</a><a href="pricing.html">Pricing</a><a href="mailto:hello@keplernine.example">Contact</a></nav>
+    </div>
+    <div class="footer__base mono"><span>&copy; <span data-year>2026</span> Kepler Nine. Sample company, sample content.</span><span>Built with the Kepler template by Cardzo</span></div>
+  </div>
+</footer>
+</body>
+</html>

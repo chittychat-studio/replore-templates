@@ -1,0 +1,23 @@
+{
+  "slug": "minimal-docs",
+  "title": "Index",
+  "category": "Docs site",
+  "style": "Minimalism",
+  "family": "Clean and structured",
+  "tags": [
+    "docs",
+    "documentation",
+    "developer tool",
+    "minimal",
+    "search",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Docs home",
+    "Doc page (any slug)",
+    "404"
+  ],
+  "signature": "A hairline diagram of a job's life draws itself, then a blue dot carries sample jobs through it: one finishes, one loops back on the retry arc, one fails, and each lands a line in the worker log"
+}

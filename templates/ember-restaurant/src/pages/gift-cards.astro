@@ -1,0 +1,255 @@
+---
+import Base from "../layouts/Base.astro";
+import Mark from "../components/Mark.astro";
+import { site } from "../content";
+import { money } from "../lib/format";
+
+const g = site.giftCards;
+const c = site.contact;
+const price = (n: number) => money(n, site.locale, site.currency);
+const symbol = price(0).replace(/[\d.,\s]/g, "");
+const first = g.amounts[1] ?? g.amounts[0];
+const config = JSON.stringify({ locale: site.locale, currency: site.currency, name: site.brand.name });
+---
+<Base title={g.title} description={g.lead}>
+  <div class="page-head container">
+    <h1 class="page-title" data-split="lines">{g.title}</h1>
+    <p class="page-lead">{g.lead}</p>
+  </div>
+
+  <div class="container gift-layout">
+    <div class="gift-main">
+      <form
+        class="form"
+        novalidate
+        data-gift-form
+        data-checkout={g.checkoutUrl}
+        data-mailto={c.email}
+        data-config={config}
+        action={g.checkoutUrl || `mailto:${c.email}`}
+        method={g.checkoutUrl ? "get" : "post"}
+        enctype={g.checkoutUrl ? undefined : "text/plain"}
+      >
+        <div class="form-errors" data-form-errors tabindex="-1" hidden role="alert">
+          <h2 class="form-errors__title">Check these before you continue</h2>
+          <ul role="list"></ul>
+        </div>
+
+        <fieldset class="form-field" data-field data-group="amount" data-required data-msg-required="Choose an amount">
+          <legend class="field__label">Amount</legend>
+          <div class="chips">
+            {g.amounts.map((a) => (
+              <label class="chip chip--radio">
+                <input type="radio" name="amount" value={String(a)} id={`g-amt-${a}`} checked={a === first} aria-describedby="g-amount-error" />
+                <span class="tabular">{price(a)}</span>
+              </label>
+            ))}
+            <label class="chip chip--radio">
+              <input type="radio" name="amount" value="experience" id="g-amt-exp" data-price={g.experience.price} data-label={g.experience.label} aria-describedby="g-amount-error" />
+              <span>{g.experience.label}, <span class="tabular">{price(g.experience.price)}</span></span>
+            </label>
+            <label class="chip chip--radio">
+              <input type="radio" name="amount" value="custom" id="g-amt-custom" aria-describedby="g-amount-error" />
+              <span>Another amount</span>
+            </label>
+          </div>
+          <p class="field__error" id="g-amount-error" data-error hidden></p>
+        </fieldset>
+
+        <div class="form-field" data-field data-custom-field hidden>
+          <label class="field__label" for="g-custom">Your amount, {symbol}</label>
+          <p class="field__hint" id="g-custom-hint">From {price(g.min)} to {price(g.max)}, in whole {site.currency === "GBP" ? "pounds" : "units"}.</p>
+          <input class="input input--short" id="g-custom" name="custom" type="number" inputmode="numeric" min={g.min} max={g.max} step="1"
+            data-msg-required="Enter an amount"
+            data-msg-range={`Choose an amount from ${price(g.min)} to ${price(g.max)}`}
+            aria-describedby="g-custom-hint g-custom-error" />
+          <p class="field__error" id="g-custom-error" data-error hidden></p>
+        </div>
+
+        <fieldset class="form-field" data-field data-group="delivery" data-required data-msg-required="Choose how to send it">
+          <legend class="field__label">Delivery</legend>
+          <div class="chips">
+            <label class="chip chip--radio"><input type="radio" name="delivery" value="email" id="g-del-email" checked aria-describedby="g-delivery-error" /><span>Email it to them</span></label>
+            <label class="chip chip--radio"><input type="radio" name="delivery" value="print" id="g-del-print" aria-describedby="g-delivery-error" /><span>Print at home</span></label>
+          </div>
+          <p class="field__error" id="g-delivery-error" data-error hidden></p>
+        </fieldset>
+
+        <div class="form-row form-row--2">
+          <div class="form-field" data-field>
+            <label class="field__label" for="g-to">Their name</label>
+            <input class="input" id="g-to" name="to" type="text" required maxlength="60" data-preview="to"
+              data-msg-required="Enter who the card is for" aria-describedby="g-to-error" />
+            <p class="field__error" id="g-to-error" data-error hidden></p>
+          </div>
+          <div class="form-field" data-field data-recipient-email>
+            <label class="field__label" for="g-to-email">Their email</label>
+            <input class="input" id="g-to-email" name="toEmail" type="email" required maxlength="254"
+              data-msg-required="Enter their email, or choose print at home"
+              data-msg-email="Enter an email address like name@example.com" aria-describedby="g-to-email-error" />
+            <p class="field__error" id="g-to-email-error" data-error hidden></p>
+          </div>
+        </div>
+
+        <div class="form-row form-row--2">
+          <div class="form-field" data-field>
+            <label class="field__label" for="g-from">Your name</label>
+            <input class="input" id="g-from" name="from" type="text" autocomplete="name" required maxlength="60" data-preview="from"
+              data-msg-required="Enter your name for the card" aria-describedby="g-from-error" />
+            <p class="field__error" id="g-from-error" data-error hidden></p>
+          </div>
+          <div class="form-field" data-field>
+            <label class="field__label" for="g-email">Your email</label>
+            <p class="field__hint" id="g-email-hint">For the receipt.</p>
+            <input class="input" id="g-email" name="email" type="email" autocomplete="email" required maxlength="254"
+              data-msg-required="Enter your email for the receipt"
+              data-msg-email="Enter an email address like name@example.com" aria-describedby="g-email-hint g-email-error" />
+            <p class="field__error" id="g-email-error" data-error hidden></p>
+          </div>
+        </div>
+
+        <div class="form-field" data-field>
+          <label class="field__label" for="g-message">Message <span class="field__optional">(optional)</span></label>
+          <textarea class="input textarea" id="g-message" name="message" maxlength={g.messageMax} rows="3" data-preview="message"
+            aria-describedby="g-message-count g-message-error"></textarea>
+          <p class="field__count" id="g-message-count" data-count></p>
+          <p class="field__error" id="g-message-error" data-error hidden></p>
+        </div>
+
+        <div class="honeypot" data-honeypot aria-hidden="true">
+          <label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <p class="form-status" data-form-status role="status"></p>
+        <button class="button button--large" type="submit" data-submit>
+          <span class="button__label">Continue to payment</span>
+          <span class="button__busy" aria-hidden="true">Opening</span>
+        </button>
+      </form>
+
+      <div class="success" data-success hidden>
+        <div data-variant="mailto">
+          <h2 class="success__title" tabindex="-1">{g.mailtoSuccess.title}</h2>
+          <p>{g.mailtoSuccess.body}</p>
+          <p><a class="break-anywhere" href={`mailto:${c.email}`}>{c.email}</a></p>
+        </div>
+        <div data-variant="sent">
+          <h2 class="success__title" tabindex="-1">Taking you to payment</h2>
+          <p>If nothing happens, check your connection and try again.</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="gift-aside" aria-label="Card preview">
+      <div class="gift-card" data-palette="ember" data-theme="dark" aria-hidden="true">
+        <div class="gift-card__top">
+          <Mark size={36} />
+          <span class="gift-card__brand">{site.brand.name}</span>
+        </div>
+        <p class="gift-card__amount tabular" data-preview-amount>{price(first)}</p>
+        <div class="gift-card__names">
+          <p><span class="gift-card__k">For</span> <span data-preview-to>Their name</span></p>
+          <p><span class="gift-card__k">From</span> <span data-preview-from>Your name</span></p>
+        </div>
+        <p class="gift-card__message" data-preview-message hidden></p>
+      </div>
+      <p class="gift-aside__note">Preview of the card they receive.</p>
+      <h2 class="gift-aside__title">The small print</h2>
+      <ul role="list" class="gift-terms">
+        {g.terms.map((t) => <li>{t}</li>)}
+      </ul>
+    </aside>
+  </div>
+</Base>
+
+<script>
+  import { enhanceForm, send, characterCount, showSuccess } from "../scripts/forms";
+  import { money } from "../lib/format";
+
+  const form = document.querySelector<HTMLFormElement>("[data-gift-form]");
+  const success = document.querySelector<HTMLElement>("[data-success]");
+  if (form && success) {
+    const cfg = JSON.parse(form.dataset.config || "{}") as { locale: string; currency: string; name: string };
+    const price = (n: number) => money(n, cfg.locale, cfg.currency);
+    const customField = form.querySelector<HTMLElement>("[data-custom-field]")!;
+    const customInput = form.querySelector<HTMLInputElement>("#g-custom")!;
+    const recipient = form.querySelector<HTMLElement>("[data-recipient-email]")!;
+    const recipientInput = form.querySelector<HTMLInputElement>("#g-to-email")!;
+    const exp = form.querySelector<HTMLInputElement>("#g-amt-exp");
+    const expPrice = Number(exp?.dataset.price || 0);
+    const expLabel = `${exp?.dataset.label || ""}, ${price(expPrice)}`;
+    const out = {
+      amount: document.querySelector<HTMLElement>("[data-preview-amount]"),
+      to: document.querySelector<HTMLElement>("[data-preview-to]"),
+      from: document.querySelector<HTMLElement>("[data-preview-from]"),
+      message: document.querySelector<HTMLElement>("[data-preview-message]"),
+    };
+
+    const chosen = () => form.querySelector<HTMLInputElement>('input[name="amount"]:checked')?.value || "";
+    const value = (): number => {
+      const c = chosen();
+      if (c === "custom") return Number(customInput.value) || 0;
+      if (c === "experience") return expPrice;
+      return Number(c) || 0;
+    };
+
+    const sync = () => {
+      const custom = chosen() === "custom";
+      customField.hidden = !custom;
+      customInput.required = custom;
+      const byEmail = form.querySelector<HTMLInputElement>('input[name="delivery"]:checked')?.value !== "print";
+      recipient.hidden = !byEmail;
+      recipientInput.required = byEmail;
+      const v = value();
+      if (out.amount) out.amount.textContent = v > 0 ? price(v) : "Your amount";
+      const to = (form.elements.namedItem("to") as HTMLInputElement).value.trim();
+      const from = (form.elements.namedItem("from") as HTMLInputElement).value.trim();
+      const message = (form.elements.namedItem("message") as HTMLTextAreaElement).value.trim();
+      if (out.to) out.to.textContent = to || "Their name";
+      if (out.from) out.from.textContent = from || "Your name";
+      if (out.message) { out.message.textContent = message; out.message.hidden = !message; }
+    };
+    form.addEventListener("input", sync);
+    form.addEventListener("change", sync);
+    sync();
+
+    const msg = form.querySelector<HTMLTextAreaElement>("#g-message");
+    const count = form.querySelector<HTMLElement>("[data-count]");
+    if (msg && count) characterCount(msg, count);
+
+    enhanceForm({
+      form,
+      submit: async (v) => {
+        const amount = value();
+        const what = v.amount === "experience" ? `${expLabel}` : price(amount);
+        const checkout = form.dataset.checkout || "";
+        if (checkout) {
+          const url = new URL(checkout, location.href);
+          const params: Record<string, string> = { amount: String(amount), to: v.to, from: v.from, email: v.email, delivery: v.delivery };
+          if (v.toEmail) params.to_email = v.toEmail;
+          if (v.message) params.message = v.message;
+          for (const [k, val] of Object.entries(params)) url.searchParams.set(k, val);
+          window.location.assign(url.toString());
+          return "sent";
+        }
+        return send({
+          endpoint: "",
+          email: form.dataset.mailto || "",
+          subject: `Gift card order: ${what}`,
+          lines: [
+            `Hello, I would like to buy a ${cfg.name} gift card.`,
+            "",
+            `Amount: ${what}`,
+            `For: ${v.to}`,
+            v.delivery === "print" ? "Delivery: print at home" : `Send to: ${v.toEmail}`,
+            `From: ${v.from}`,
+            `My email: ${v.email}`,
+            ...(v.message ? ["", `Message: ${v.message}`] : []),
+          ],
+          payload: {},
+        });
+      },
+      done: (outcome) => showSuccess(form, success, outcome),
+    });
+  }
+</script>

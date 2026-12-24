@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-palette="paper" data-type="marker">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrong room | Low Hum</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module">
+  import { animate, svg } from "./vendor/anime/anime.esm.min.js";
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    animate(svg.createDrawable(".lost .ink"), { draw: ["0 0", "0 1"], duration: 900, delay: 300, ease: "inOut(2)" });
+  }
+</script>
+</head>
+<body data-page="404">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+<main id="main" tabindex="-1">
+  <section class="container lost">
+    <h1>404</h1>
+    <svg class="mark" style="position: relative; width: min(420px, 80%); height: 40px" viewBox="0 0 420 40" preserveAspectRatio="none" aria-hidden="true"><path class="ink ink--red ink--fat" d="M8 26c100-12 260-16 404-6"/></svg>
+    <p class="lead">Wrong room. The band is next door.</p>
+    <p><a class="button" href="index.html">Back to the poster</a></p>
+  </section>
+</main>
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

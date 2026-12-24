@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-palette="okapi" data-type="okapi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample lesson: adding unlike fractions | Okapi Learn</title>
+<meta name="description" content="A sample Okapi lesson: add 3/4 and 2/3 by cutting both bars into twelfths. Sample site built with the Okapi template.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/lesson.js"></script>
+</head>
+<body data-page="lesson">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+  <!-- EDIT: lesson header -->
+  <section class="page-head">
+    <div class="container">
+      <p class="crumbs"><a href="index.html#tracks">Maths</a> / Number / Lesson 4.2</p>
+      <h1 class="display" style="max-width: 16ch">Adding fractions that do not match</h1>
+      <p class="lead">Sample lesson. About 12 minutes. You will need nothing but the bars below.</p>
+    </div>
+  </section>
+
+  <div class="section">
+    <div class="container lessonpage">
+      <nav class="toc card-pop" aria-label="Lesson steps">
+        <p class="toc__h">In this lesson</p>
+        <span class="toc__progress" aria-hidden="true"></span>
+        <ol>
+          <li><a href="#s1">1. The problem</a></li>
+          <li><a href="#s2">2. Try the bars</a></li>
+          <li><a href="#s3">3. Check yourself</a></li>
+          <li><a href="#s4">4. Explain it back</a></li>
+        </ol>
+      </nav>
+
+      <div class="lsteps">
+        <!-- EDIT: step 1 -->
+        <section class="lstep" id="s1" aria-labelledby="s1-h">
+          <p class="lstep__n">Step 1</p>
+          <h2 id="s1-h">Quarters and thirds are different sizes</h2>
+          <p>You cannot add 3 quarters and 2 thirds as they stand, in the same way you cannot add 3 metres and 2 feet without changing one of them. The pieces have to be the same size first.</p>
+          <figure class="panel card-pop" aria-label="Diagram: a bar cut into quarters above a bar cut into thirds; the cuts do not line up">
+            <svg viewBox="0 0 640 170" aria-hidden="true">
+              <g stroke="#1D2B4F" stroke-width="3">
+                <rect x="20" y="20" width="600" height="50" fill="#EDF0F2"/>
+                <rect x="20" y="20" width="450" height="50" fill="#F7B733"/>
+                <path d="M170 20v50M320 20v50M470 20v50"/>
+                <rect x="20" y="100" width="600" height="50" fill="#EDF0F2"/>
+                <rect x="20" y="100" width="400" height="50" fill="#1F9E8E"/>
+                <path d="M220 100v50M420 100v50"/>
+              </g>
+              <g stroke="#E2502B" stroke-width="3" stroke-dasharray="6 6"><path d="M170 74v22M220 74v22M320 74v22M420 74v22M470 74v22"/></g>
+            </svg>
+            <figcaption class="small" style="margin-top:10px">The cut lines do not meet. That is the whole problem.</figcaption>
+          </figure>
+        </section>
+
+        <!-- EDIT: step 2 -->
+        <section class="lstep" id="s2" aria-labelledby="s2-h">
+          <p class="lstep__n">Step 2</p>
+          <h2 id="s2-h">Cut both bars into twelfths</h2>
+          <p>Twelve is the first number both 4 and 3 go into. Cut each quarter into 3 and each third into 4, and every piece is now a twelfth.</p>
+          <div class="lesson card-pop" data-lesson>
+            <div class="lesson__bar"><span class="lesson__dot" aria-hidden="true"></span><p class="lesson__title">Try it</p><p class="lesson__prob">3/4 + 2/3</p></div>
+            <div class="lesson__body">
+              <div class="fr" data-fr>
+                <p class="fr__label"><span>Bar A: 3/4</span><span class="fr__as">= 9/12</span></p>
+                <div class="fr__bar" data-bar="a" data-of="12" data-fill="9" data-coarse="4"></div>
+                <p class="fr__label"><span>Bar B: 2/3</span><span class="fr__as">= 8/12</span></p>
+                <div class="fr__bar fr__bar--teal" data-bar="b" data-of="12" data-fill="8" data-coarse="3"></div>
+                <p class="fr__label fr__label--sum"><span>Together</span><span class="fr__total">17/12, one whole and 5/12</span></p>
+                <div class="fr__bar fr__bar--sum" data-bar="sum" data-of="24" data-fill-a="9" data-fill-b="8"></div>
+              </div>
+              <div class="lesson__controls">
+                <button class="button button--quiet" type="button" data-cut aria-pressed="false">Cut into twelfths</button>
+                <button class="button" type="button" data-merge>Add the pieces</button>
+                <p class="lesson__status small" role="status" data-status>Press a button to try it.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EDIT: step 3 -->
+        <section class="lstep" id="s3" aria-labelledby="s3-h">
+          <p class="lstep__n">Step 3</p>
+          <h2 id="s3-h">Check yourself</h2>
+          <form class="check panel card-pop" data-check>
+            <fieldset>
+              <legend>What is 1/2 + 1/3?</legend>
+              <label class="opt"><input type="radio" name="q1" value="a"> 2/5</label>
+              <label class="opt"><input type="radio" name="q1" value="b"> 5/6</label>
+              <label class="opt"><input type="radio" name="q1" value="c"> 2/6</label>
+            </fieldset>
+            <div><button class="button" type="submit">Check my answer</button></div>
+            <p class="check__out" role="status" aria-live="polite" data-check-out></p>
+          </form>
+        </section>
+
+        <!-- EDIT: step 4 -->
+        <section class="lstep" id="s4" aria-labelledby="s4-h">
+          <p class="lstep__n">Step 4</p>
+          <h2 id="s4-h">Explain it back</h2>
+          <p>In one or two sentences, explain to a friend why 1/2 + 1/3 is not 2/5. Your note stays on this device.</p>
+          <form class="explain check" data-explain>
+            <label for="explain" class="sr-only">Your explanation</label>
+            <textarea id="explain" name="explain" placeholder="Cut both into sixths, then..."></textarea>
+            <div><button class="button button--quiet" type="submit">Save my note</button></div>
+            <p class="check__out" role="status" aria-live="polite" data-explain-out></p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

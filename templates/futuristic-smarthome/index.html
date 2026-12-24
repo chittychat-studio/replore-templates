@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aubade: the house that follows the sun (sample site)</title>
+<meta name="description" content="Aubade runs the lights, heating, blinds and locks of a whole house from one schedule that follows the sun. Scroll through a day in a sample house. Built with the Aubade template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EEF1F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F11" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("au-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok")}</script>
+<link rel="preload" href="assets/fonts/tektur-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="top__row wrap">
+    <a class="logo" href="index.html" aria-label="Aubade, home"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M2 18h24M6 18a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v4M4.5 6.5l2.6 2.6M23.5 6.5l-2.6 2.6" stroke="var(--cyan)" stroke-width="1.6"/></svg>AUBADE</a>
+    <p class="status mono" aria-label="Sample house status"><span>HOUSE <b data-st-time>06:00</b></span><span>OUTSIDE <b data-st-out>9 C</b></span><span class="status__mode" data-st-mode>HOME</span></p>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#day">One day</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#heating">Heating</a>
+      <a href="#plans">Plans</a>
+      <a href="rooms.html">The app</a>
+    </nav>
+    <div class="top__end">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn--ink btn--small" href="#get">Get Aubade</a>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- Hero and One day: the section pins and the scroll runs the clock from 06:00 to 23:00 -->
+  <section class="hero" id="day" aria-labelledby="hero-title">
+    <div class="hero__pin">
+      <div class="wrap grid3">
+        <i class="cross cross--tl" aria-hidden="true"></i><i class="cross cross--tr" aria-hidden="true"></i><i class="cross cross--bl" aria-hidden="true"></i><i class="cross cross--br" aria-hidden="true"></i>
+        <div class="hero__text">
+          <p class="eyebrow mono" data-in>A SAMPLE HOUSE, ONE DAY</p>
+          <h1 class="hero__title" id="hero-title" data-in>The house that follows the sun</h1>
+          <p class="hero__lede" data-in>One calm app for the lights, heating, blinds and locks of the whole house, on a single schedule that moves with sunrise and sunset. Scroll to live through a day.</p>
+          <div class="actions" data-in>
+            <a class="btn btn--ink" href="#get">Get Aubade</a>
+            <a class="btn btn--line" href="rooms.html">See the app</a>
+          </div>
+          <div class="log" role="region" aria-label="What Aubade did today" data-log data-in></div>
+        </div>
+        <div class="hero__stage">
+          <p class="stage__cap mono"><span>SECTION A-A / EXPLODED</span><span class="legend"><i class="k k--lit"></i>LIT ROOM <i class="k k--off"></i>OFF</span></p>
+          <div class="stage" data-stage>
+            <canvas class="stage__canvas" data-canvas aria-hidden="true"></canvas>
+            <svg class="stage__still" data-still viewBox="0 0 600 420" aria-hidden="true"></svg>
+            <p class="stage__clock mono" aria-live="off"><b data-clock>06:00</b><span data-sun>Before sunrise</span></p>
+          </div>
+          <div class="scrub">
+            <label class="mono" for="time">TIME OF DAY</label>
+            <input id="time" type="range" min="360" max="1380" step="5" value="360" data-time aria-valuetext="06:00">
+            <div class="scrub__ticks mono" aria-hidden="true"><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span><span>23:00</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooms -->
+  <section class="sec wrap" id="rooms" aria-labelledby="rooms-title">
+    <div class="head">
+      <p class="eyebrow mono">01 / ROOMS</p>
+      <h2 class="h2" id="rooms-title">Every room on one screen</h2>
+      <p class="lede">Each room shows what it is doing and why. One switch per room for the moment you want to overrule the schedule.</p>
+    </div>
+    <div class="rooms" data-rooms>
+      <article class="room room--wide">
+        <div class="room__photo"><img src="assets/img/living-room.webp" width="1280" height="853" alt="A bright, empty living room with three tall windows" loading="lazy" data-par></div>
+        <div class="room__body" data-room="living"></div>
+      </article>
+      <article class="room room--tall">
+        <div class="room__photo"><img src="assets/img/bedroom-sun.webp" width="1280" height="640" alt="Morning sun falling in stripes across a concrete bedroom" loading="lazy" data-par></div>
+        <div class="room__body" data-room="bedroom"></div>
+      </article>
+      <article class="room"><div class="room__body" data-room="kitchen"></div></article>
+      <article class="room"><div class="room__body" data-room="study"></div></article>
+    </div>
+  </section>
+
+  <!-- Heating that learns -->
+  <section class="sec wrap" id="heating" aria-labelledby="heat-title">
+    <div class="heat">
+      <div class="head">
+        <p class="eyebrow mono">02 / HEATING</p>
+        <h2 class="h2" id="heat-title">Heating that learns your week</h2>
+        <p class="lede">Aubade warms rooms before you need them and lets them cool while nobody is in. The band is your comfort range; the line is the plan.</p>
+        <div class="seg mono" role="radiogroup" aria-label="Day type" data-daytype>
+          <label><input type="radio" name="daytype" value="workday" checked><span>WORKDAY</span></label>
+          <label><input type="radio" name="daytype" value="weekend"><span>WEEKEND</span></label>
+        </div>
+        <dl class="heat__stats mono">
+          <div><dt>HOURS IN COMFORT</dt><dd data-h-comfort>0 h</dd></div>
+          <div><dt>HOURS SET BACK</dt><dd data-h-back>0 h</dd></div>
+        </dl>
+      </div>
+      <figure class="chart frame">
+        <svg viewBox="0 0 760 320" data-chart role="img" aria-label="Planned temperature through the day against the comfort band"></svg>
+        <figcaption class="mono">PLANNED SETPOINT, LIVING ROOM, SAMPLE</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Away mode -->
+  <section class="sec wrap" id="away" aria-labelledby="away-title">
+    <div class="away frame">
+      <div>
+        <p class="eyebrow mono">03 / AWAY MODE</p>
+        <h2 class="h2" id="away-title">The last one out does nothing</h2>
+        <p class="lede">When the last known phone leaves, the house closes itself down. Try it.</p>
+        <label class="switch"><input type="checkbox" data-away><span class="switch__t" aria-hidden="true"></span><span data-away-l>Everyone is home</span></label>
+      </div>
+      <ol class="seq mono" data-seq aria-live="polite"></ol>
+    </div>
+  </section>
+
+  <!-- Works with -->
+  <section class="sec wrap" id="devices" aria-labelledby="dev-title">
+    <div class="head head--split">
+      <div>
+        <p class="eyebrow mono">04 / DEVICES</p>
+        <h2 class="h2" id="dev-title">Works with what you have</h2>
+      </div>
+      <p class="lede" data-standards></p>
+    </div>
+    <ul class="devices" data-devices></ul>
+  </section>
+
+  <!-- Plans -->
+  <section class="sec wrap" id="plans" aria-labelledby="plans-title">
+    <div class="head head--split">
+      <div>
+        <p class="eyebrow mono">05 / PLANS</p>
+        <h2 class="h2" id="plans-title">Free for one house</h2>
+      </div>
+      <div class="seg mono" role="radiogroup" aria-label="Billing" data-billing>
+        <label><input type="radio" name="billing" value="month" checked><span>MONTHLY</span></label>
+        <label><input type="radio" name="billing" value="year"><span>YEARLY</span></label>
+      </div>
+    </div>
+    <div class="plans" data-plans></div>
+    <p class="fine mono">SAMPLE PRICES IN EUR, TAX INCLUDED. CANCEL FROM THE APP.</p>
+  </section>
+
+  <!-- Questions and get -->
+  <section class="sec wrap" id="faq" aria-labelledby="faq-title">
+    <div class="faqgrid">
+      <div>
+        <p class="eyebrow mono">06 / QUESTIONS</p>
+        <h2 class="h2" id="faq-title">Before you plug it in</h2>
+      </div>
+      <div class="faq" data-faq></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="get" aria-labelledby="get-title">
+    <div class="get frame">
+      <i class="cross cross--tl" aria-hidden="true"></i><i class="cross cross--br" aria-hidden="true"></i>
+      <p class="eyebrow mono">07 / GET AUBADE</p>
+      <h2 class="get__title" id="get-title">Tomorrow starts with a slower sunrise</h2>
+      <p class="lede">Install the app, point it at your hub, and the first schedule is ready before tonight's sunset.</p>
+      <div class="actions actions--center">
+        <a class="btn btn--ink" href="#get">Get Aubade for iPhone</a>
+        <a class="btn btn--line" href="#get">Get Aubade for Android</a>
+      </div>
+      <p class="fine mono">SAMPLE BUTTONS: LINK THEM TO YOUR STORE PAGES.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <div class="foot__row">
+    <div>
+      <p class="logo">AUBADE</p>
+      <p class="foot__note">Aubade is a sample brand. The house, readings, schedule and prices on this site are sample content for the Aubade template.</p>
+    </div>
+    <nav class="mono" aria-label="Footer"><a href="#day">ONE DAY</a><a href="#rooms">ROOMS</a><a href="#plans">PLANS</a><a href="rooms.html">THE APP</a></nav>
+  </div>
+  <p class="foot__base mono"><span>&copy; 2026 AUBADE (SAMPLE)</span><span>BUILT WITH THE AUBADE TEMPLATE BY CARDZO</span></p>
+</footer>
+</body>
+</html>

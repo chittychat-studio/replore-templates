@@ -1,0 +1,23 @@
+{
+  "slug": "glass-music",
+  "title": "Driftline",
+  "category": "Music player app landing",
+  "style": "Glassmorphism",
+  "family": "Tech and future",
+  "tags": [
+    "music",
+    "app",
+    "audio",
+    "player",
+    "landing",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Web Audio, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Album",
+    "404"
+  ],
+  "signature": "A working glass player where every record brings its own light: switch the record and the whole page's colour field, glow and accents fade to its cover, press play and a generated loop drives a live spectrum, a real ten-band equaliser and scroll-timed lyrics"
+}

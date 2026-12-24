@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop: decks, wheels and apparel (Kerb Dogs, sample shop)</title>
+<meta name="description" content="Kerb Dogs Skate Co. makes decks, wheels and heavy cotton for rough Marseille concrete. Sample skate shop built with the Kerb template.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},3200)}</script>
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/kerb.css">
+<script defer src="js/site.js"></script>
+<script defer src="js/shop.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="shell masthead__row">
+    <a class="brand" href="index.html">Kerb Dogs Skate Co.</a>
+    <nav class="nav micro" id="site-nav" aria-label="Main">
+      <a href="shop.html?cat=decks">Decks</a>
+      <a href="shop.html?cat=wheels">Wheels</a>
+      <a href="shop.html?cat=apparel">Apparel</a>
+      <a href="index.html#spots">Spots</a>
+      <a href="index.html#edit">The edit</a>
+    </nav>
+    <a class="cart-btn micro" href="shop.html" data-cart aria-label="Cart, 0 items">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="cart-btn__word">Cart</span> (<span data-cart-count>0</span>)
+    </a>
+    <button class="menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="ticker micro" aria-label="Shop notes">
+    <div class="ticker__track">
+      <p>Rough concrete only / Free shipping in France over EUR 80 / Snapped deck in the first week? We swap it / Built in Marseille, 13008 /&nbsp;</p>
+      <p aria-hidden="true">Rough concrete only / Free shipping in France over EUR 80 / Snapped deck in the first week? We swap it / Built in Marseille, 13008 /&nbsp;</p>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="wall shop-head" aria-labelledby="shop-title">
+    <div class="shell">
+      <p class="kicker micro">Shop / drop 09 and the regulars</p>
+      <h1 class="display" id="shop-title">The whole <span class="outline">wall</span></h1>
+      <p>Twelve things we make and skate ourselves (sample products and prices). Free shipping in France over EUR 80.</p>
+      <div class="filters" role="group" aria-label="Filter by category">
+        <button type="button" data-filter="all" aria-pressed="true">Everything</button>
+        <button type="button" data-filter="decks" aria-pressed="false">Decks</button>
+        <button type="button" data-filter="wheels" aria-pressed="false">Wheels</button>
+        <button type="button" data-filter="apparel" aria-pressed="false">Apparel</button>
+      </div>
+      <p class="sr-only" aria-live="polite" data-filter-status></p>
+      <ul class="grid-shop" role="list" data-shop>
+        <li class="product" data-cat="decks" data-arrive style="--r:-1.5deg; --i:0">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="product__art"><svg viewBox="0 0 200 280" aria-hidden="true"><defs><clipPath id="d0"><rect x="60" y="20" width="80" height="240" rx="40"/></clipPath></defs><g transform="rotate(-12 100 140)"><rect x="66" y="28" width="80" height="240" rx="40" fill="#000" opacity=".45"/><g clip-path="url(#d0)"><rect x="60" y="20" width="80" height="240" fill="#C6F432"/><text x="100" y="140" transform="rotate(-90 100 140)" text-anchor="middle" dominant-baseline="middle" font-family="Anton, Impact, sans-serif" font-size="56" fill="#121212">KERB</text><rect x="60" y="226" width="80" height="10" fill="#121212"/></g><rect x="60" y="20" width="80" height="240" rx="40" fill="none" stroke="#121212" stroke-width="3"/><g fill="#121212"><circle cx="88" cy="62" r="3"/><circle cx="112" cy="62" r="3"/><circle cx="88" cy="80" r="3"/><circle cx="112" cy="80" r="3"/><circle cx="88" cy="200" r="3"/><circle cx="112" cy="200" r="3"/><circle cx="88" cy="218" r="3"/><circle cx="112" cy="218" r="3"/></g></g></svg><span class="product__size micro">8.0 inch</span></div>
+          <h3>Slab deck</h3>
+          <p class="product__spec micro">High concave, 7-ply maple</p>
+          <div class="product__buy"><span class="price">EUR 64</span><button class="add" type="button" data-add="slab-deck" aria-label="Add Slab deck to cart">Add +</button></div>
+        </li>
+        <li class="product" data-cat="decks" data-arrive style="--r:1.2deg; --i:1">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="product__art"><svg viewBox="0 0 200 280" aria-hidden="true"><defs><clipPath id="d1"><rect x="60" y="20" width="80" height="240" rx="40"/></clipPath></defs><g transform="rotate(10 100 140)"><rect x="66" y="28" width="80" height="240" rx="40" fill="#000" opacity=".45"/><g clip-path="url(#d1)"><rect x="60" y="20" width="80" height="240" fill="#FF5A1F"/><path d="M60 60 Q100 50 140 64 L140 96 Q132 94 130 120 Q128 96 120 98 Q112 99 110 140 Q107 100 96 100 Q86 100 84 116 Q81 100 72 100 Q66 100 60 104Z" fill="#EFEDE6"/><circle cx="100" cy="190" r="22" fill="none" stroke="#121212" stroke-width="6"/><circle cx="100" cy="190" r="6" fill="#121212"/></g><rect x="60" y="20" width="80" height="240" rx="40" fill="none" stroke="#121212" stroke-width="3"/><g fill="#121212"><circle cx="88" cy="62" r="3"/><circle cx="112" cy="62" r="3"/><circle cx="88" cy="80" r="3"/><circle cx="112" cy="80" r="3"/><circle cx="88" cy="200" r="3"/><circle cx="112" cy="200" r="3"/><circle cx="88" cy="218" r="3"/><circle cx="112" cy="218" r="3"/></g></g></svg><span class="product__size micro">8.25 inch</span></div>
+          <h3>Rough Curb deck</h3>
+          <p class="product__spec micro">Square nose, medium concave</p>
+          <div class="product__buy"><span class="price price--orange">EUR 64</span><button class="add" type="button" data-add="rough-curb-deck" aria-label="Add Rough Curb deck to cart">Add +</button></div>
+        </li>
+        <li class="product" data-cat="decks" data-arrive style="--r:-0.8deg; --i:2">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="product__art"><svg viewBox="0 0 200 280" aria-hidden="true"><defs><clipPath id="d2"><rect x="60" y="20" width="80" height="240" rx="40"/></clipPath></defs><g transform="rotate(-8 100 140)"><rect x="66" y="28" width="80" height="240" rx="40" fill="#000" opacity=".45"/><g clip-path="url(#d2)"><rect x="60" y="20" width="80" height="240" fill="#EFEDE6"/><path d="M60 120 L140 90 L140 120 L60 150Z" fill="#FF5A1F"/><path d="M60 170 L140 140 L140 165 L60 195Z" fill="#121212"/></g><rect x="60" y="20" width="80" height="240" rx="40" fill="none" stroke="#121212" stroke-width="3"/><g fill="#121212"><circle cx="88" cy="62" r="3"/><circle cx="112" cy="62" r="3"/><circle cx="88" cy="80" r="3"/><circle cx="112" cy="80" r="3"/><circle cx="88" cy="200" r="3"/><circle cx="112" cy="200" r="3"/><circle cx="88" cy="218" r="3"/><circle cx="112" cy="218" r="3"/></g></g></svg><span class="product__size micro">8.5 inch</span></div>
+          <h3>Ditch Hunter deck</h3>
+          <p class="product__spec micro">Shovel tail, steep concave</p>
+          <div class="product__buy"><span class="price">EUR 64</span><button class="add" type="button" data-add="ditch-hunter-deck" aria-label="Add Ditch Hunter deck to cart">Add +</button></div>
+        </li>
+        <li class="product" data-cat="wheels" data-arrive style="--r:1.6deg; --i:3">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="product__art"><svg viewBox="0 0 200 250" aria-hidden="true"><circle cx="70" cy="90" r="46" fill="#EFEDE6" stroke="#121212" stroke-width="3"/><circle cx="70" cy="90" r="25.3" fill="#C6F432" stroke="#121212" stroke-width="3"/><circle cx="70" cy="90" r="8.28" fill="#121212"/><circle cx="132" cy="120" r="46" fill="#EFEDE6" stroke="#121212" stroke-width="3"/><circle cx="132" cy="120" r="25.3" fill="#C6F432" stroke="#121212" stroke-width="3"/><circle cx="132" cy="120" r="8.28" fill="#121212"/><circle cx="80" cy="180" r="40" fill="#EFEDE6" stroke="#121212" stroke-width="3"/><circle cx="80" cy="180" r="22.0" fill="#C6F432" stroke="#121212" stroke-width="3"/><circle cx="80" cy="180" r="7.199999999999999" fill="#121212"/><circle cx="140" cy="196" r="36" fill="#EFEDE6" stroke="#121212" stroke-width="3"/><circle cx="140" cy="196" r="19.8" fill="#C6F432" stroke="#121212" stroke-width="3"/><circle cx="140" cy="196" r="6.4799999999999995" fill="#121212"/><path d="M30 236 Q100 220 176 238" stroke="#FF5A1F" stroke-width="6" fill="none" stroke-linecap="round"/></svg><span class="product__size micro">53 mm / 101A</span></div>
+          <h3>Conical wheels</h3>
+          <p class="product__spec micro">Set of four, hard urethane</p>
+          <div class="product__buy"><span class="price price--orange">EUR 38</span><button class="add" type="button" data-add="conical-wheels" aria-label="Add Conical wheels to cart">Add +</button></div>
+        </li>
+        <li class="product" data-cat="apparel" data-arrive style="--r:-1.2deg; --i:4">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="product__art"><svg viewBox="0 0 200 250" aria-hidden="true"><path d="M58 40 L82 28 Q100 44 118 28 L142 40 L176 72 L156 96 L144 86 L144 222 L56 222 L56 86 L44 96 L24 72Z" fill="#121212" stroke="#121212" stroke-width="3" stroke-linejoin="round"/><text x="100" y="120" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="30" fill="#EFEDE6">KERB</text><text x="100" y="146" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="18" fill="#EFEDE6">DOGS</text><path d="M70 162 Q100 152 130 164" stroke="#C6F432" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span class="product__size micro">240 gsm</span></div>
+          <h3>Heavy tee</h3>
+          <p class="product__spec micro">Boxy fit, cotton jersey</p>
+          <div class="product__buy"><span class="price">EUR 32</span><button class="add" type="button" data-add="heavy-tee" aria-label="Add Heavy tee to cart">Add +</button></div>
+        </li>
+        <li class="product" data-cat="apparel" data-arrive style="--r:0.9deg; --i:5">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="product__art"><svg viewBox="0 0 200 250" aria-hidden="true"><path d="M70 40 Q100 10 130 40 L160 56 L184 150 L162 156 L150 110 L150 224 L50 224 L50 110 L38 156 L16 150 L40 56Z" fill="#3A3A38" stroke="#121212" stroke-width="3" stroke-linejoin="round"/><path d="M78 44 Q100 76 122 44" fill="#000" opacity=".5"/><path d="M92 70 L92 100 M108 70 L108 100" stroke="#EFEDE6" stroke-width="3"/><rect x="72" y="160" width="56" height="34" rx="4" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><text x="100" y="140" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="22" fill="#FF5A1F">KERB</text></svg><span class="product__size micro">450 gsm</span></div>
+          <h3>Concrete hood</h3>
+          <p class="product__spec micro">Brushed fleece, double hood</p>
+          <div class="product__buy"><span class="price price--orange">EUR 69</span><button class="add" type="button" data-add="concrete-hood" aria-label="Add Concrete hood to cart">Add +</button></div>
+        </li>
+        <li class="product" data-cat="decks" data-arrive style="--r:-1.5deg; --i:0">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="product__art"><svg viewBox="0 0 200 280" aria-hidden="true"><defs><clipPath id="d6"><rect x="60" y="20" width="80" height="240" rx="40"/></clipPath></defs><g transform="rotate(14 100 140)"><rect x="66" y="28" width="80" height="240" rx="40" fill="#000" opacity=".45"/><g clip-path="url(#d6)"><rect x="60" y="20" width="80" height="240" fill="#8D8B85"/><path d="M60 60 Q100 50 140 64 L140 96 Q132 94 130 120 Q128 96 120 98 Q112 99 110 140 Q107 100 96 100 Q86 100 84 116 Q81 100 72 100 Q66 100 60 104Z" fill="#C6F432"/><circle cx="100" cy="190" r="22" fill="none" stroke="#121212" stroke-width="6"/><circle cx="100" cy="190" r="6" fill="#121212"/></g><rect x="60" y="20" width="80" height="240" rx="40" fill="none" stroke="#121212" stroke-width="3"/><g fill="#121212"><circle cx="88" cy="62" r="3"/><circle cx="112" cy="62" r="3"/><circle cx="88" cy="80" r="3"/><circle cx="112" cy="80" r="3"/><circle cx="88" cy="200" r="3"/><circle cx="112" cy="200" r="3"/><circle cx="88" cy="218" r="3"/><circle cx="112" cy="218" r="3"/></g></g></svg><span class="product__size micro">8.38 inch</span></div>
+          <h3>Night Patrol deck</h3>
+          <p class="product__spec micro">Mellow concave, 7-ply maple</p>
+          <div class="product__buy"><span class="price price--orange">EUR 64</span><button class="add" type="button" data-add="night-patrol-deck" aria-label="Add Night Patrol deck to cart">Add +</button></div>
+        </li>
+        <li class="product" data-cat="apparel" data-arrive style="--r:1.2deg; --i:1">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="product__art"><svg viewBox="0 0 200 250" aria-hidden="true"><path d="M58 40 L82 28 Q100 44 118 28 L142 40 L176 72 L156 96 L144 86 L144 222 L56 222 L56 86 L44 96 L24 72Z" fill="#EFEDE6" stroke="#121212" stroke-width="3" stroke-linejoin="round"/><text x="100" y="120" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="30" fill="#121212">KERB</text><text x="100" y="146" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="18" fill="#121212">DOGS</text><path d="M70 162 Q100 152 130 164" stroke="#C6F432" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span class="product__size micro">240 gsm</span></div>
+          <h3>Chalk tee</h3>
+          <p class="product__spec micro">Boxy fit, cotton jersey</p>
+          <div class="product__buy"><span class="price">EUR 32</span><button class="add" type="button" data-add="chalk-tee" aria-label="Add Chalk tee to cart">Add +</button></div>
+        </li>
+        <li class="product" data-cat="wheels" data-arrive style="--r:-0.8deg; --i:2">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="product__art"><svg viewBox="0 0 200 250" aria-hidden="true"><circle cx="70" cy="90" r="46" fill="#EFEDE6" stroke="#121212" stroke-width="3"/><circle cx="70" cy="90" r="25.3" fill="#C6F432" stroke="#121212" stroke-width="3"/><circle cx="70" cy="90" r="8.28" fill="#121212"/><circle cx="132" cy="120" r="46" fill="#EFEDE6" stroke="#121212" stroke-width="3"/><circle cx="132" cy="120" r="25.3" fill="#C6F432" stroke="#121212" stroke-width="3"/><circle cx="132" cy="120" r="8.28" fill="#121212"/><circle cx="80" cy="180" r="40" fill="#EFEDE6" stroke="#121212" stroke-width="3"/><circle cx="80" cy="180" r="22.0" fill="#C6F432" stroke="#121212" stroke-width="3"/><circle cx="80" cy="180" r="7.199999999999999" fill="#121212"/><circle cx="140" cy="196" r="36" fill="#EFEDE6" stroke="#121212" stroke-width="3"/><circle cx="140" cy="196" r="19.8" fill="#C6F432" stroke="#121212" stroke-width="3"/><circle cx="140" cy="196" r="6.4799999999999995" fill="#121212"/><path d="M30 236 Q100 220 176 238" stroke="#FF5A1F" stroke-width="6" fill="none" stroke-linecap="round"/></svg><span class="product__size micro">56 mm / 99A</span></div>
+          <h3>Crust wheels</h3>
+          <p class="product__spec micro">Set of four, rough-ground ready</p>
+          <div class="product__buy"><span class="price">EUR 40</span><button class="add" type="button" data-add="crust-wheels" aria-label="Add Crust wheels to cart">Add +</button></div>
+        </li>
+        <li class="product" data-cat="apparel" data-arrive style="--r:1.6deg; --i:3">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="product__art"><svg viewBox="0 0 200 250" aria-hidden="true"><path d="M70 40 Q100 10 130 40 L160 56 L184 150 L162 156 L150 110 L150 224 L50 224 L50 110 L38 156 L16 150 L40 56Z" fill="#9DBF2A" stroke="#121212" stroke-width="3" stroke-linejoin="round"/><path d="M78 44 Q100 76 122 44" fill="#000" opacity=".5"/><path d="M92 70 L92 100 M108 70 L108 100" stroke="#EFEDE6" stroke-width="3"/><rect x="72" y="160" width="56" height="34" rx="4" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><text x="100" y="140" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="22" fill="#FF5A1F">KERB</text></svg><span class="product__size micro">450 gsm</span></div>
+          <h3>Lime hood</h3>
+          <p class="product__spec micro">Brushed fleece, kangaroo pocket</p>
+          <div class="product__buy"><span class="price">EUR 69</span><button class="add" type="button" data-add="lime-hood" aria-label="Add Lime hood to cart">Add +</button></div>
+        </li>
+        <li class="product" data-cat="decks" data-arrive style="--r:-1.2deg; --i:4">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="product__art"><svg viewBox="0 0 200 280" aria-hidden="true"><defs><clipPath id="d10"><rect x="60" y="20" width="80" height="240" rx="40"/></clipPath></defs><g transform="rotate(-10 100 140)"><rect x="66" y="28" width="80" height="240" rx="40" fill="#000" opacity=".45"/><g clip-path="url(#d10)"><rect x="60" y="20" width="80" height="240" fill="#C6F432"/><path d="M60 120 L140 90 L140 120 L60 150Z" fill="#FF5A1F"/><path d="M60 170 L140 140 L140 165 L60 195Z" fill="#121212"/></g><rect x="60" y="20" width="80" height="240" rx="40" fill="none" stroke="#121212" stroke-width="3"/><g fill="#121212"><circle cx="88" cy="62" r="3"/><circle cx="112" cy="62" r="3"/><circle cx="88" cy="80" r="3"/><circle cx="112" cy="80" r="3"/><circle cx="88" cy="200" r="3"/><circle cx="112" cy="200" r="3"/><circle cx="88" cy="218" r="3"/><circle cx="112" cy="218" r="3"/></g></g></svg><span class="product__size micro">9.0 inch</span></div>
+          <h3>Pool Wide deck</h3>
+          <p class="product__spec micro">Wide shape for bowls</p>
+          <div class="product__buy"><span class="price price--orange">EUR 68</span><button class="add" type="button" data-add="pool-wide-deck" aria-label="Add Pool Wide deck to cart">Add +</button></div>
+        </li>
+        <li class="product" data-cat="apparel" data-arrive style="--r:0.9deg; --i:5">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="product__art"><svg viewBox="0 0 200 250" aria-hidden="true"><path d="M58 40 L82 28 Q100 44 118 28 L142 40 L176 72 L156 96 L144 86 L144 222 L56 222 L56 86 L44 96 L24 72Z" fill="#5A5955" stroke="#121212" stroke-width="3" stroke-linejoin="round"/><text x="100" y="120" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="30" fill="#C6F432">KERB</text><text x="100" y="146" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="18" fill="#C6F432">DOGS</text><path d="M70 162 Q100 152 130 164" stroke="#C6F432" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span class="product__size micro">240 gsm</span></div>
+          <h3>Spray tee</h3>
+          <p class="product__spec micro">Regular fit, cotton jersey</p>
+          <div class="product__buy"><span class="price price--orange">EUR 32</span><button class="add" type="button" data-add="spray-tee" aria-label="Add Spray tee to cart">Add +</button></div>
+        </li>
+      </ul>
+      <p class="empty" data-shop-empty hidden>Nothing here yet. The next drop lands soon.</p>
+    </div>
+  </section>
+</main>
+<footer class="street footer">
+  <div class="shell">
+    <p class="footer__mark" aria-hidden="true">Kerb Dogs</p>
+    <div class="footer__cols micro">
+      <div><h2>Shop</h2><ul><li><a href="shop.html?cat=decks">Decks</a></li><li><a href="shop.html?cat=wheels">Wheels</a></li><li><a href="shop.html?cat=apparel">Apparel</a></li><li><a href="shop.html">Everything</a></li></ul></div>
+      <div><h2>Spots</h2><ul><li><a href="index.html#spots">Le Prado bowl</a></li><li><a href="index.html#spots">La Friche curbs</a></li><li><a href="index.html#spots">Palais ledges</a></li><li><a href="index.html#spots">Station rail</a></li></ul></div>
+      <div><h2>Help</h2><ul><li>Shipping: 2 to 4 days in France</li><li>Returns: 30 days, unridden</li><li>Pick up at the shop, 13008</li></ul></div>
+      <div><h2>Contact</h2><ul><li><a href="mailto:crew@kerbdogs.example">crew@kerbdogs.example</a></li><li>Tue to Sat, 11:00 to 19:00</li></ul></div>
+    </div>
+    <div class="footer__base micro"><span>&copy; <span data-year>2026</span> Kerb Dogs Skate Co. Sample shop, sample prices.</span><span>Built with the Kerb template by Cardzo</span></div>
+  </div>
+</footer>
+<p class="toast" role="status" aria-live="polite" data-toast hidden></p>
+</body>
+</html>

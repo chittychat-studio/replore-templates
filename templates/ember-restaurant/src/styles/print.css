@@ -1,0 +1,36 @@
+/*
+  print.css: a clean printed menu (and readable prints of every other page). Black on white,
+  no navigation, no controls, every dish shown even when filters are on screen.
+*/
+@media print {
+  @page { margin: 16mm 14mm; }
+  :root, [data-palette], [data-theme] {
+    --bg: #fff; --surface: #fff; --surface-2: #fff; --ink: #000; --muted: #333;
+    --accent: #000; --accent-ink: #fff; --accent-text: #000; --field: #fff; --field-ink: #000;
+  }
+  html, body { background: #fff !important; color: #000 !important; font-size: 10.5pt; }
+  .site-header, .skip-link, .site-footer__grid, .site-footer__name, .menu-filter, .menu-print, .menu-empty,
+  .hero__scene, .shot, .button, .text-button, .icon-button, .booking-field, .form, .success,
+  .fire-status, .gift-aside .gift-card { display: none !important; }
+  .site-footer { padding: 0; }
+  .site-footer__legal { margin-top: 8mm; font-size: 8pt; }
+  [data-reveal-state], .st .st-wi { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  [data-menu-section][hidden], [data-dish][hidden] { display: grid !important; }
+  .page-head { padding: 0 0 6mm; }
+  .page-title { font-size: 30pt; }
+  .page-lead { font-size: 12pt; }
+  .menu-layout { display: block; padding: 0; }
+  .menu-aside { position: static; display: block; margin-bottom: 6mm; }
+  .season { padding: 0; }
+  .diet-key { display: flex; gap: 6mm; margin-top: 3mm; }
+  .menu-body { display: block; columns: 2; column-gap: 10mm; }
+  .menu-section { break-inside: avoid; margin-bottom: 7mm; display: block; }
+  .menu-section__title, .tasting__title { font-size: 15pt; margin-bottom: 2mm; }
+  .dish-rows { gap: 2.5mm; }
+  .dish-row { break-inside: avoid; }
+  .dish-row__name { font-size: 11pt; }
+  .diet__tag { background: none; border: 0.5pt solid #000; }
+  .tasting { break-inside: avoid; padding: 0; background: none; }
+  .tasting__amount { font-size: 15pt; }
+  a { color: #000; text-decoration: none; }
+}

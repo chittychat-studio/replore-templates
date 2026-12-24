@@ -1,0 +1,13 @@
+/*
+  theme.css: which engine palette and type pairing the site uses.
+  To change the palette: swap the second import for another file in src/engine/tokens/themes/
+  (ink, terracotta, forest, cobalt, citrus, plum, sand, graphite, coral, mint, ember, glacier)
+  and set the same name as `palette` in src/data/content.ts.
+  Order matters: base, palette, type, motion, scene, then the site's own layer.
+*/
+@import "../engine/tokens/base.css";
+@import "../engine/tokens/themes/obra.css";
+@import "../engine/tokens/type/poster.css";
+@import "../engine/motion/motion.css";
+@import "../engine/three/scene.css";
+@import "./global.css";

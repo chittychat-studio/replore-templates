@@ -1,0 +1,106 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { status, type DayState } from "../content";
+import { formatDate } from "../lib/inline";
+
+const checked = new Date(status.overall.checked);
+const dayIso = (back: number) => new Date(checked.getTime() - back * 86_400_000).toISOString().slice(0, 10);
+const checkedLabel = `${formatDate(status.overall.checked)}, ${status.overall.checked.slice(11, 16)} UTC`;
+
+const rows = status.components.map((c) => {
+  const days: { s: DayState; label?: string }[] = [];
+  for (let back = status.days - 1; back >= 0; back--) {
+    const s = c.issues[back] ?? "ok";
+    days.push({ s, label: s === "ok" ? undefined : `${formatDate(dayIso(back))}: ${status.stateLabels[s]}` });
+  }
+  const bad = days.filter((d) => d.s !== "ok");
+  const today = c.issues[0] ?? "ok";
+  const summary = bad.length
+    ? `${status.stateLabels.ok} on ${status.days - bad.length} of the last ${status.days} days. ${bad.map((d) => d.label).join(". ")}.`
+    : `${status.stateLabels.ok} on all of the last ${status.days} days.`;
+  return { ...c, days, today, summary };
+});
+---
+<BaseLayout title="Status" description={`${status.title}: ${status.overall.title}.`} current="/status/">
+  <header class="container page-head">
+    <h1>{status.title}</h1>
+    <p class="sample-note" style="margin-top: var(--space-s)">{status.note}</p>
+  </header>
+
+  <section class="container" aria-labelledby="now-title">
+    <div class="overall" data-state={status.overall.state}>
+      <span class="overall__dot" aria-hidden="true"></span>
+      <h2 id="now-title">{status.overall.title}</h2>
+      <p>Checked <time datetime={status.overall.checked}>{checkedLabel}</time></p>
+    </div>
+
+    <div class="components">
+      {rows.map((c) => (
+        <section class="component" aria-label={c.name}>
+          <div class="component__head">
+            <div>
+              <h3>{c.name}</h3>
+              <p class="component__text">{c.text}</p>
+            </div>
+            <span class="component__state" style={c.today !== "ok" ? `color: var(--${c.today === "down" ? "down" : "warn"})` : undefined}>{status.stateLabels[c.today]}, {c.uptime} uptime</span>
+          </div>
+          <div class="days" aria-hidden="true">
+            {c.days.map((d) => <span data-s={d.s === "ok" ? undefined : d.s} title={d.label} />)}
+          </div>
+          <p class="sr-only">{c.summary}</p>
+          <div class="days__scale" aria-hidden="true">
+            <span class="full">{status.days} days ago</span><span class="short">45 days ago</span><span>Today</span>
+          </div>
+        </section>
+      ))}
+    </div>
+    <div class="status-key" aria-hidden="true">
+      <span><i></i>{status.stateLabels.ok}</span>
+      <span><i data-s="degraded"></i>{status.stateLabels.degraded}</span>
+      <span><i data-s="down"></i>{status.stateLabels.down}</span>
+    </div>
+  </section>
+
+  <section class="container block" aria-labelledby="incidents-title">
+    <div class="block__head"><h2 id="incidents-title">Past incidents</h2></div>
+    <div class="incidents">
+      {status.incidents.map((inc) => (
+        <article class="incident" aria-labelledby={`inc-${inc.date}`}>
+          <div class="incident__head">
+            <h3 id={`inc-${inc.date}`}>{inc.title}</h3>
+            <span class="impact" data-s={inc.impact}>{status.stateLabels[inc.impact]}, <time datetime={inc.date}>{formatDate(inc.date)}</time></span>
+          </div>
+          <ol class="updates" role="list">
+            {inc.updates.map((u) => (
+              <li>
+                <div><b>{u.state}</b><time datetime={`${inc.date}T${u.time}`}>{u.time} UTC</time></div>
+                <p>{u.text}</p>
+              </li>
+            ))}
+          </ol>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="container block" style="padding-top: 0" aria-labelledby="subscribe-title">
+    <div class="subscribe">
+      <div>
+        <h2 id="subscribe-title">{status.subscribe.title}</h2>
+        <p style="margin-top: var(--space-2xs)">{status.subscribe.text}</p>
+      </div>
+      <form data-subscribe novalidate action="#" method="post">
+        <label for="sub-email">{status.subscribe.label}</label>
+        <div class="subscribe__row">
+          <input class="input" id="sub-email" name="email" type="email" autocomplete="email" required placeholder={status.subscribe.placeholder} aria-describedby="sub-msg" />
+          <button class="button" type="submit"><span class="spinner" aria-hidden="true"></span><span data-label>{status.subscribe.button}</span></button>
+        </div>
+        <p class="form-msg" id="sub-msg" role="status" data-msg></p>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    import "../scripts/subscribe";
+  </script>
+</BaseLayout>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-palette="latelot" data-type="latelot">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Late Lot: a Friday night market on the top deck of a car park</title>
+<meta name="description" content="Late Lot is a free Friday night market on the top deck of a multi-storey car park: street food, makers, a brass band and games, four Fridays in July. Sample event site made with the Top Deck template by Cardzo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFF4E2">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="engine/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <clipPath id="clip-star" clipPathUnits="objectBoundingBox"><path d="M.5 0 .61 .27 .9 .1 .76 .39 1 .5 .76 .61 .9 .9 .61 .73 .5 1 .39 .73 .1 .9 .24 .61 0 .5 .24 .39 .1 .1 .39 .27Z"/></clipPath>
+  <clipPath id="clip-scallop" clipPathUnits="objectBoundingBox"><path d="M0.5000 0.0700 A0.0836 0.0836 0 0 1 0.6471 0.0959 A0.0836 0.0836 0 0 1 0.7764 0.1706 A0.0836 0.0836 0 0 1 0.8724 0.2850 A0.0836 0.0836 0 0 1 0.9235 0.4253 A0.0836 0.0836 0 0 1 0.9235 0.5747 A0.0836 0.0836 0 0 1 0.8724 0.7150 A0.0836 0.0836 0 0 1 0.7764 0.8294 A0.0836 0.0836 0 0 1 0.6471 0.9041 A0.0836 0.0836 0 0 1 0.5000 0.9300 A0.0836 0.0836 0 0 1 0.3529 0.9041 A0.0836 0.0836 0 0 1 0.2236 0.8294 A0.0836 0.0836 0 0 1 0.1276 0.7150 A0.0836 0.0836 0 0 1 0.0765 0.5747 A0.0836 0.0836 0 0 1 0.0765 0.4253 A0.0836 0.0836 0 0 1 0.1276 0.2850 A0.0836 0.0836 0 0 1 0.2236 0.1706 A0.0836 0.0836 0 0 1 0.3529 0.0959 A0.0836 0.0836 0 0 1 0.5000 0.0700Z"/></clipPath>
+  <clipPath id="clip-ticket" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.38A.1 .1 0 0 0 1 .62V1H0V.62A.1 .1 0 0 0 0 .38Z"/></clipPath>
+</svg>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="logo" href="index.html" aria-label="Late Lot, home"><span class="logo__a">Late</span><span class="logo__b">Lot</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#night">The night</a><a href="#stalls">Stalls</a><a href="#lineup">Line-up</a><a href="#trade">Trade</a><a href="#getting">Getting here</a>
+    </nav>
+    <div class="bar__end">
+      <button class="toggle" type="button" data-theme-toggle aria-label="Night mode (dark theme)" aria-pressed="false"><span class="toggle__moon" aria-hidden="true"></span><span class="toggle__txt">Night</span></button>
+      <a class="sticker-btn sticker-btn--butter" href="plan.html">My night <span class="count" data-count>0</span></a>
+      <a class="sticker-btn sticker-btn--magenta bar__trade" href="#trade">Book a stall</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- Hero: the words drop in and the stickers slap on (anime.js); the collage drifts apart as you scroll (Motion scroll) -->
+<section class="hero" aria-labelledby="hero-title" data-hero>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="hero__tags"><span class="tag tag--butter">Four Fridays in July</span><span class="tag tag--cyan" data-entry>Free entry</span></p>
+      <h1 id="hero-title" class="hero__title" data-title>
+        <span class="w w--1">Late</span> <span class="w w--2">Lot</span>
+        <span class="w w--script">night market</span>
+      </h1>
+      <p class="hero__intro">Street food, makers, a brass band and games on the top deck of the Station Road car park, from five until midnight, with the whole city lit up below the rail.</p>
+      <ol class="dates" role="list" data-dates></ol>
+      <p class="hero__cta"><a class="big-btn big-btn--tangerine" href="#lineup">Plan your night</a><a class="big-btn big-btn--butter" href="#trade">Book a stall</a></p>
+    </div>
+    <div class="hero__art" aria-hidden="true" data-art>
+      <div class="cut cut--circle" data-layer="0.9"><img src="assets/img/lanterns.webp" width="853" height="853" alt=""></div>
+      <div class="cut cut--scallop" data-layer="-0.6"><img src="assets/img/hotdog.webp" width="900" height="900" alt=""></div>
+      <div class="sticker sticker--level" data-layer="1.4"><small>Car park roof</small>Level 5</div>
+      <div class="sticker sticker--burst" data-layer="-1.1"><svg viewBox="0 0 200 200"><path d="M100 4 116 46 158 24 148 70 196 76 160 104 190 140 142 140 150 188 110 162 84 200 72 154 26 170 48 128 4 110 46 88 18 50 64 54 64 8 92 40Z"/></svg><span>Free<br>entry</span></div>
+      <div class="sticker sticker--time" data-layer="0.5">5pm till<br>midnight</div>
+      <svg class="squiggle" viewBox="0 0 300 80" data-layer="-0.3"><path d="M4 50 C 40 10, 70 10, 90 44 S 140 80, 160 40 S 220 6, 240 44 S 280 70, 296 30"/></svg>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee__track" data-marquee></div></div>
+</section>
+
+<!-- Night falls (signature): pinned; the sky runs from 17:00 to midnight as you scroll, bulbs switch on, awnings open, the programme pops up (Motion scroll) -->
+<section class="night" id="night" aria-labelledby="night-title" data-night>
+  <div class="night__stick">
+    <div class="wrap night__head">
+      <p class="tag tag--plum">The night, scrolled</p>
+      <h2 id="night-title" class="h2">When night <span class="script">falls</span> on the deck</h2>
+      <p class="clock" aria-live="off"><span data-clock>17:00</span><small data-clock-what>Gates open</small></p>
+    </div>
+    <div class="deck" data-deck><noscript><p class="wrap">From 17:00 the grills light, at 20:00 four hundred bulbs switch on, at 21:00 the brass band marches up the ramp, and the lights go out at midnight.</p></noscript></div>
+    <ol class="wrap moments" role="list" data-moments></ol>
+  </div>
+</section>
+
+<!-- Stalls: a wall of sticker cards in cut-out shapes; filters reshuffle the wall (Motion); heart saves to my night -->
+<section class="stalls" id="stalls" aria-labelledby="stalls-title">
+  <div class="wrap sec-head">
+    <p class="tag tag--magenta">Twelve stalls a Friday</p>
+    <h2 id="stalls-title" class="h2">The stalls <span class="script">and</span> snacks</h2>
+    <div class="chips" role="group" aria-label="Filter stalls" data-kinds></div>
+  </div>
+  <div class="wrap wall" data-wall></div>
+  <p class="wrap wall__empty" data-wall-empty hidden>Nothing in this aisle yet. Try another filter.</p>
+</section>
+
+<!-- Line-up: Friday tabs, fat coloured bands; hearts add acts to my night -->
+<section class="lineup" id="lineup" aria-labelledby="lineup-title">
+  <div class="wrap sec-head">
+    <p class="tag tag--cyan">Running order</p>
+    <h2 id="lineup-title" class="h2">This Friday's <span class="script">line-up</span></h2>
+    <div class="fridays" role="tablist" aria-label="Choose a Friday" data-fridays></div>
+  </div>
+  <ol class="wrap bands" role="list" data-bands aria-live="polite"></ol>
+  <p class="wrap lineup__foot"><a class="big-btn big-btn--magenta" href="plan.html">See my night <span class="count" data-count>0</span></a></p>
+</section>
+
+<!-- Trade: book a stall with a live pitch fee -->
+<section class="trade" id="trade" aria-labelledby="trade-title">
+  <div class="wrap trade__panel">
+    <div class="trade__head">
+      <p class="tag tag--magenta">Traders and makers</p>
+      <h2 id="trade-title" class="h2">Bring a <span class="script">stall</span> to Late Lot</h2>
+      <p data-pitch-note></p>
+    </div>
+    <form class="tform" novalidate data-trade>
+      <fieldset class="tset"><legend>1. What do you sell?</legend><div class="opts" data-pkinds></div></fieldset>
+      <fieldset class="tset"><legend>2. Pitch size</legend><div class="opts" data-psizes></div></fieldset>
+      <fieldset class="tset"><legend>3. Which Fridays?</legend><div class="opts opts--nights" data-pnights></div></fieldset>
+      <div class="trow">
+        <label class="tfld"><span>Your name</span><input name="name" autocomplete="name" required></label>
+        <label class="tfld"><span>Stall name</span><input name="stall" required></label>
+        <label class="tfld"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <p class="terr" role="alert" data-trade-err hidden></p>
+      <aside class="fee" aria-live="polite">
+        <p class="fee__lbl">Pitch fee</p>
+        <p class="fee__sum" data-fee>EUR 0</p>
+        <p class="fee__how" data-fee-how>Choose at least one Friday.</p>
+        <button class="big-btn big-btn--magenta" type="submit" data-trade-go>Send the application</button>
+      </aside>
+      <div class="tdone" data-trade-done hidden tabindex="-1">
+        <p class="tdone__title">You're on the list!</p>
+        <p data-trade-summary></p>
+        <button class="linkbtn" type="button" data-trade-again>Change the application</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Getting here: the car park levels; a lift car rides up to level 5 as you scroll (Motion scroll) -->
+<section class="getting" id="getting" aria-labelledby="getting-title" data-getting>
+  <div class="wrap sec-head">
+    <p class="tag tag--butter">Getting here</p>
+    <h2 id="getting-title" class="h2">Up to the <span class="script">roof</span></h2>
+    <p class="sec-head__note" data-place></p>
+  </div>
+  <div class="wrap getting__grid">
+    <div class="levels" data-levels>
+      <div class="lift" aria-hidden="true"><span class="lift__car" data-lift>1</span></div>
+    </div>
+    <div class="faq" data-faq></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="checker" aria-hidden="true"></div>
+  <div class="wrap foot__in">
+    <p class="foot__mark" aria-hidden="true">Late Lot</p>
+    <div class="foot__cols">
+      <p data-footdates></p>
+      <p><a data-email-link data-email href="#"></a></p>
+      <nav class="foot__nav" aria-label="Footer"><a href="#night">The night</a><a href="#stalls">Stalls</a><a href="#lineup">Line-up</a><a href="plan.html">My night</a><a href="#trade">Trade</a><a href="#getting">Getting here</a></nav>
+    </div>
+    <p class="small foot__note" data-footnote></p>
+  </div>
+</footer>
+</body>
+</html>

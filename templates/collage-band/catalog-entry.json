@@ -1,0 +1,22 @@
+{
+  "slug": "collage-band",
+  "title": "Cut-up",
+  "category": "Indie band",
+  "style": "Collage Art",
+  "family": "Bold and expressive",
+  "tags": [
+    "band",
+    "music",
+    "tour",
+    "collage",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Tour",
+    "404"
+  ],
+  "signature": "The cut-up: four photo strips slide in from alternating sides and land out of register to make the sleeve, the band name is slapped down on two torn paper strips and a pen arrow draws itself; then every song re-cuts the sleeve from its own strips"
+}

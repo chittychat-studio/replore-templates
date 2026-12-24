@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-palette="crumb" data-type="crumb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All gone: Crumb and Co</title>
+<meta name="description" content="This page has sold out. Sample site built with the Crumb and Co template.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="404">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+<main id="main" tabindex="-1" class="container lost">
+  <div>
+    <!-- an empty plate with crumbs, drawn in ink -->
+    <svg viewBox="0 0 300 140" aria-hidden="true">
+      <ellipse class="ink" cx="150" cy="90" rx="130" ry="36"/>
+      <ellipse class="ink ink--thin" cx="150" cy="88" rx="92" ry="22"/>
+      <g class="ink"><path d="M120 84l3 2M138 92l2-3M160 82l3 1M176 94l2 2M150 96l-2 2M196 86l3-1"/></g>
+      <path class="ink ink--thin" d="M230 20c10 6 12 16 6 26M250 14c12 8 14 22 6 34"/>
+    </svg>
+    <p class="hand" style="color:var(--accent-text)">404, sorry</p>
+    <h1 class="lettered">This page sold out early</h1>
+    <p>Someone got here before you. Today's board and the whole menu are still on the shelf.</p>
+    <div class="lost__go">
+      <a class="button" href="index.html" data-press>Today's board</a>
+      <a class="button button--line" href="menu.html" data-press>Everything we bake</a>
+    </div>
+  </div>
+</main>
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-palette="ochre" data-type="ochre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ochre and Ash: wheel-thrown pottery, made by hand, used every day</title>
+<meta name="description" content="Ochre and Ash is a two-person ceramics studio selling small batches of wheel-thrown cups, bowls and vases. Sample shop built with the Ochre and Ash template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#7A5F43">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/league-spartan-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead masthead--clay" id="masthead"></header>
+
+<!-- organic masks, shared by every masked photo (objectBoundingBox: they scale with the image) -->
+<svg class="masks" width="0" height="0" aria-hidden="true" focusable="false">
+  <clipPath id="m1" clipPathUnits="objectBoundingBox"><path d="M.5 0C.82 0 .96 .18 .97 .42 .99 .72 .86 1 .5 1 .16 1 .02 .78 .03 .46 .04 .18 .2 0 .5 0Z"/></clipPath>
+  <clipPath id="m2" clipPathUnits="objectBoundingBox"><path d="M.12 .06C.38-.02 .78 .01 .93 .12 1.02 .36 .99 .74 .9 .92 .66 1.01 .26 .99 .08 .88-.01 .62 .01 .28 .12 .06Z"/></clipPath>
+  <clipPath id="m3" clipPathUnits="objectBoundingBox"><path d="M.5 .02C.8 .02 .97 .26 .98 .55L1 1H0L.02 .55C.03 .26 .2 .02 .5 .02Z"/></clipPath>
+  <clipPath id="m4" clipPathUnits="objectBoundingBox"><path d="M.04 .5C.12 .14 .42 0 .62 .03 .88 .07 1 .3 .98 .55 .95 .85 .7 1 .42 .98 .16 .95 0 .8 .04 .5Z"/></clipPath>
+  <clipPath id="m5" clipPathUnits="objectBoundingBox"><path d="M.5 0C.86 .22 1 .5 .9 .78 .8 .96 .62 1 .5 1 .38 1 .2 .96 .1 .78 0 .5 .14 .22 .5 0Z"/></clipPath>
+  <clipPath id="m6" clipPathUnits="objectBoundingBox"><path d="M.06 .1C.3 0 .7 .04 .96 0 1 .4 .97 .7 1 .98 .66 1 .3 .96 .02 1 .04 .66 0 .36 .06 .1Z"/></clipPath>
+</svg>
+
+<main id="main" tabindex="-1">
+
+  <!-- EDIT: hero (cut-paper composition; photos sit inside two of the shapes) -->
+  <section class="hero" aria-labelledby="hero-h">
+    <svg class="hero__cuts" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <clipPath id="w1"><path d="M1030 80C1150 80 1206 170 1206 300 1206 450 1150 560 1030 560 905 560 858 470 860 320 862 170 916 80 1030 80Z"/></clipPath>
+        <clipPath id="w2"><path d="M100 640C118 530 220 470 330 474 460 478 534 560 520 664 506 768 410 806 300 802 170 798 84 740 100 640Z"/></clipPath>
+      </defs>
+      <g class="cut cut--from-r"><path class="f-cut" d="M1052 98C1172 98 1228 188 1228 318 1228 468 1172 578 1052 578 927 578 880 488 882 338 884 188 938 98 1052 98Z"/></g>
+      <g class="cut cut--from-r win"><image href="assets/photos/vase-celadon.webp" x="840" y="70" width="380" height="500" preserveAspectRatio="xMidYMid slice" clip-path="url(#w1)"/></g>
+      <g class="cut cut--from-l"><path class="f-cut" d="M300 420C440 340 640 372 760 420S990 520 1110 470L1140 548C1010 610 860 590 740 540S520 470 330 520Z"/></g>
+      <g class="cut cut--from-l"><path class="f-cut" d="M118 662C136 552 238 492 348 496 478 500 552 582 538 686 524 790 428 828 318 824 188 820 102 762 118 662Z"/></g>
+      <g class="cut cut--from-l win"><image href="assets/photos/hero-wheel.webp" x="90" y="460" width="440" height="350" preserveAspectRatio="xMidYMid slice" clip-path="url(#w2)"/></g>
+      <g class="cut cut--from-r"><path class="f-cut" d="M1262 300C1316 268 1384 292 1396 352 1408 414 1366 452 1312 450 1258 448 1232 410 1236 370 1238 336 1246 312 1262 300Z"/></g>
+      <g class="cut cut--from-b"><path class="f-cut" d="M680 560C730 610 742 690 708 770 680 736 640 680 644 620 646 596 660 574 680 560Z"/></g>
+      <g class="cut cut--from-t"><path class="f-olive" d="M660 70C720 70 752 112 752 160 692 160 660 120 660 70Z"/></g>
+    </svg>
+    <h1 class="hero__h" id="hero-h"><span class="hero__tl">Made<br>by hand</span><span class="hero__br">Used<br>every day</span></h1>
+    <p class="cap cap--tr">Batch 14, autumn glazes. Opens Friday at noon.</p>
+    <p class="cap cap--bl">Studio open Saturdays, 10 to 4</p>
+    <a class="hero__cta button" href="shop.html">Shop batch 14</a>
+  </section>
+
+  <!-- EDIT: shelves (pieces come from content.js "pieces") -->
+  <section class="section shelves" id="batch" aria-labelledby="batch-h">
+    <div class="container">
+      <div class="head">
+        <h2 id="batch-h">Batch 14 is on the shelf</h2>
+        <p class="lead">Thrown, trimmed and fired over six weeks. When a piece is gone, it is gone; the next batch will be different.</p>
+      </div>
+      <div class="shelf" data-shelf="1"></div>
+      <div class="shelf shelf--2" data-shelf="2"></div>
+      <p class="shelves__more"><a class="link-slide" href="shop.html">See every piece, by glaze</a></p>
+    </div>
+  </section>
+
+  <!-- EDIT: making (pinned: the lump becomes a vase as you scroll) -->
+  <section class="making" id="making" aria-labelledby="making-h">
+    <div class="making__track">
+      <div class="making__pin">
+        <div class="container making__grid">
+          <div class="making__copy">
+            <p class="cap">How a vase is thrown</p>
+            <h2 id="making-h">From lump to vessel</h2>
+            <ol class="steps" id="steps">
+              <li class="step is-on"><span class="step__n">01</span><span><strong>Wedge</strong> Knead the clay until there is no air left in it.</span></li>
+              <li class="step"><span class="step__n">02</span><span><strong>Centre</strong> Push it up and down on the wheel until it spins without a wobble.</span></li>
+              <li class="step"><span class="step__n">03</span><span><strong>Open</strong> Press a thumb into the middle and draw the floor out.</span></li>
+              <li class="step"><span class="step__n">04</span><span><strong>Pull</strong> Lift the walls in three slow passes, then shape the neck.</span></li>
+            </ol>
+          </div>
+          <figure class="wheel" aria-label="A dark clay silhouette that changes from a low lump into a tall vase as the steps go by">
+            <svg viewBox="0 0 400 460" aria-hidden="true">
+              <path class="wheel__vessel f-cut" id="vessel" d="M50 380Q200 230 350 380Z"/>
+              <g class="wheel__head">
+                <ellipse cx="200" cy="392" rx="170" ry="26" class="f-olive"/>
+                <g class="wheel__spin-wrap" transform="translate(200 392) scale(1 0.15)">
+                  <g class="wheel__spin">
+                    <circle r="150" class="wheel__ring"/>
+                    <path d="M0-150V-110M150 0H110M0 150V110M-150 0H-110M106-106 78-78M106 106 78 78M-106 106-78 78M-106-106-78-78" class="wheel__ticks"/>
+                  </g>
+                </g>
+              </g>
+              <rect x="150" y="418" width="100" height="30" rx="6" class="f-cut"/>
+            </svg>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: glazes (from content.js "glazes") -->
+  <section class="section glazes" id="glazes" aria-labelledby="glazes-h">
+    <div class="container">
+      <div class="head">
+        <h2 id="glazes-h">Five glazes, mixed in the studio</h2>
+        <p class="lead">Each one is made from ash, local clay and a little iron. Tap one to see the pieces wearing it.</p>
+      </div>
+      <ul class="chips" id="chips" role="list"></ul>
+    </div>
+  </section>
+
+  <!-- EDIT: workshops (from content.js "workshops") -->
+  <section class="section workshops" id="workshops" aria-labelledby="ws-h">
+    <div class="container workshops__grid">
+      <figure class="workshops__photo">
+        <img src="assets/photos/wheel-hands.webp" width="1200" height="900" loading="lazy" alt="Two hands, wet with slip, centring a small bowl on a turning wheel">
+        <figcaption class="cap">Saturday mornings, six seats, all clay and aprons included.</figcaption>
+      </figure>
+      <div>
+        <h2 id="ws-h">Sit at the wheel with us</h2>
+        <p class="lead">Small classes in the studio, for complete beginners and for people who have thrown before.</p>
+        <ul class="dates" id="dates" role="list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: letter -->
+  <section class="letter">
+    <div class="container letter__grid">
+      <h2>Hear about the next batch</h2>
+      <form class="signup" id="signup" novalidate>
+        <label class="cap" for="email">Email address. One letter a batch, about six a year.</label>
+        <div class="signup__row">
+          <input id="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="signup-msg">
+          <button class="button button--dark" type="submit">Tell me</button>
+        </div>
+        <p class="signup__msg" id="signup-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+  <div class="weave" aria-hidden="true"></div>
+</main>
+
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

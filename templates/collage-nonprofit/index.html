@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mend Club: a free repair cafe, third Saturday of every month (sample nonprofit site)</title>
+<meta name="description" content="Mend Club is a volunteer-run repair cafe. Bring a broken lamp, jumper, radio or bike and fix it side by side with a volunteer. Sample nonprofit site built with the Mend template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F1ECE2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13171D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},4500)}</script>
+<link rel="preload" href="assets/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/edges.css">
+<link rel="stylesheet" href="css/mend.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/render.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="wordmark" href="index.html" aria-label="Mend Club, home"><span class="wordmark__name">Mend<br>Club</span><span class="wordmark__sub">Repair cafe<br>Est. 2019 (sample)</span></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#next"><span>01</span> Next cafe</a>
+      <a href="#fix"><span>02</span> What we fix</a>
+      <a href="#how"><span>03</span> How it goes</a>
+      <a href="#give"><span>04</span> Give</a>
+      <a href="#volunteer"><span>05</span> Volunteer</a>
+      <a href="cafes.html"><span>06</span> Calendar</a>
+    </nav>
+    <a class="btn btn--denim topbar__cta" href="#give">Give £10</a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <svg class="topbar__stitch" viewBox="0 0 1440 6" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3H1440"/></svg>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: the headline across the top; intro and buttons bottom left; the split pocket, taped and sewn, on the right
+       with the next cafe's ticket hanging off its edge on a string. -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <p class="label-tape hero__issue"><span>Free repair cafe</span> <span>Third Saturday, every month</span></p>
+      <p class="hero__aside mono">Community workbench<br>Open to all, no fee</p>
+      <h1 class="hero__title display" id="hero-title">Broken things, <span class="hl">mended</span> together</h1>
+
+      <div class="hero__intro">
+        <p class="lead">Bring a lamp that flickers, a jumper with a hole or a bike with a flat. A volunteer sits down with you and you fix it together, with tea.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--ink" href="#next">Bring something</a>
+          <a class="btn btn--mint" href="#give">Give £10</a>
+        </div>
+        <p class="hero__note mono">No fee, no booking, no warranty. Just hands, solder and thread.</p>
+      </div>
+
+      <figure class="hero__mend" data-hero-mend>
+        <div class="mend-frame">
+          <svg class="mend" viewBox="0 0 1200 900" role="img" aria-labelledby="mend-cap">
+            <defs>
+              <clipPath id="half-l"><polygon points="0,0 609,0 627,20 611,40 631,60 618,80 635,100 622,120 636,140 619,160 637,180 622,200 631,220 618,240 630,260 609,280 619,300 600,320 618,340 595,360 609,380 591,400 597,420 582,440 590,460 578,480 586,500 573,520 583,540 567,560 583,580 565,600 580,620 565,640 582,660 567,680 582,700 567,720 592,740 574,760 596,780 584,800 600,820 592,840 606,860 596,880 616,900 0,900"/></clipPath>
+              <clipPath id="half-r"><polygon points="1200,0 609,0 627,20 611,40 631,60 618,80 635,100 622,120 636,140 619,160 637,180 622,200 631,220 618,240 630,260 609,280 619,300 600,320 618,340 595,360 609,380 591,400 597,420 582,440 590,460 578,480 586,500 573,520 583,540 567,560 583,580 565,600 580,620 565,640 582,660 567,680 582,700 567,720 592,740 574,760 596,780 584,800 600,820 592,840 606,860 596,880 616,900 1200,900"/></clipPath>
+            </defs>
+            <g class="mend__half" data-half="l"><image href="assets/img/hero-jeans.webp" width="1200" height="900" clip-path="url(#half-l)"/></g>
+            <g class="mend__half" data-half="r"><image href="assets/img/hero-jeans.webp" width="1200" height="900" clip-path="url(#half-r)"/></g>
+            <polyline class="mend__seam" points="609,0 627,20 611,40 631,60 618,80 635,100 622,120 636,140 619,160 637,180 622,200 631,220 618,240 630,260 609,280 619,300 600,320 618,340 595,360 609,380 591,400 597,420 582,440 590,460 578,480 586,500 573,520 583,540 567,560 583,580 565,600 580,620 565,640 582,660 567,680 582,700 567,720 592,740 574,760 596,780 584,800 600,820 592,840 606,860 596,880 616,900" data-seam/>
+            <path class="mend__stitch" data-stitch d="M611 12 L643 28 L602 72 L634 88 L620 132 L652 148 L606 192 L638 208 L614 252 L646 268 L584 312 L616 328 L593 372 L625 388 L566 432 L598 448 L570 492 L602 508 L551 552 L583 568 L564 612 L596 628 L551 672 L583 688 L576 732 L608 748 L568 792 L600 808 L590 852 L622 868"/>
+          </svg>
+          <span class="tape tape--a" data-tape style="--r:-4deg"></span>
+          <span class="tape tape--b" data-tape style="--r:3deg"></span>
+          <span class="tape tape--c" data-tape style="--r:-2deg"></span>
+        </div>
+        <figcaption class="cap" id="mend-cap"><span>Fig. 01</span> A pocket split along the seam, taped, then sewn with orange thread at the textile table (sample)</figcaption>
+
+        <div class="hang" data-hang>
+          <span class="hang__string" aria-hidden="true"></span>
+          <div class="ticket ticket--hang">
+            <span class="ticket__hole" aria-hidden="true"></span>
+            <p class="ticket__kicker">Admit one, free</p>
+            <p class="ticket__no">No. <span data-ticket-no>0419</span></p>
+            <dl class="ticket__rows">
+              <div><dt>Next repair cafe</dt><dd data-next-date>Saturday 21 November</dd></div>
+              <div><dt>Doors</dt><dd>10:00 to 14:00</dd></div>
+              <div><dt>Where</dt><dd>St Brigid's Hall, 14 Kiln Lane</dd></div>
+            </dl>
+            <p class="ticket__stamp">Tested, mended, kept</p>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 01 Next repair cafe: one long perforated ticket strip. -->
+  <section class="section block" id="next" aria-labelledby="next-title">
+    <div class="wrap">
+      <header class="sec-head" data-sec-head>
+        <p class="sec-num">01 / Schedule and place</p>
+        <h2 id="next-title">Next repair <span class="hl">cafe</span></h2>
+        <p class="sec-aside mono" data-next-countdown>The third Saturday of every month</p>
+      </header>
+
+      <article class="strip" data-strip aria-label="Next repair cafe ticket">
+        <div class="strip__stub">
+          <p class="strip__kicker">Cafe pass</p>
+          <p class="strip__date"><span data-next-day>21</span><small data-next-month>Nov</small></p>
+          <p class="strip__weekday mono" data-next-weekday>Saturday</p>
+          <p class="strip__no mono">No. <span data-ticket-no>0419</span></p>
+          <p class="strip__free">Free admission</p>
+        </div>
+        <div class="strip__main">
+          <p class="strip__badge"><span>Confirmed</span> Doors open 10:00, last item taken at 13:15</p>
+          <div class="strip__facts">
+            <div><p class="k">When</p><p class="v" data-next-date>Saturday 21 November</p><p class="s mono">10:00 to 14:00</p></div>
+            <div><p class="k">Where</p><p class="v">St Brigid's Hall</p><p class="s mono">14 Kiln Lane, ground floor, step-free</p></div>
+          </div>
+          <div class="strip__bring">
+            <p class="k">Bring with you</p>
+            <ol>
+              <li>The broken thing, clean and dry</li>
+              <li>Its plug, charger or any loose parts</li>
+              <li>Spare buttons, patches or the part, if you have them</li>
+              <li>An hour, so you can learn how it was fixed</li>
+            </ol>
+          </div>
+          <div class="strip__actions">
+            <button class="btn btn--ink" type="button" data-ics="next">Add to my calendar</button>
+            <a class="link-slide mono" href="cafes.html">All dates and evening mending</a>
+          </div>
+        </div>
+        <div class="strip__tea">
+          <p class="strip__kicker">Tea stub</p>
+          <p class="strip__teanote">Tea, coffee and something baked by the hall's Thursday group, free while it lasts.</p>
+          <p class="strip__teabox mono">Soup from 12:00</p>
+          <p class="strip__tiny mono">Donations at the hatch pay for the hall.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 02 What we fix: an uneven board of cut-out photos, each with a typed repair ticket. Built from js/content.js. -->
+  <section class="section block" id="fix" aria-labelledby="fix-title">
+    <div class="wrap">
+      <header class="sec-head" data-sec-head>
+        <p class="sec-num">02 / Recent repairs</p>
+        <h2 id="fix-title">What we <span class="hl">fix</span></h2>
+        <p class="sec-aside mono">Anything you can carry in one trip. These six came through last season (sample tickets).</p>
+      </header>
+      <div class="board" data-board></div>
+
+      <form class="check" data-canfix aria-labelledby="check-title" novalidate>
+        <div class="check__head">
+          <p class="sec-num">Will we take it?</p>
+          <h3 id="check-title">Type the thing, get a straight answer</h3>
+        </div>
+        <div class="check__row">
+          <label class="sr-only" for="canfix-q">What is broken?</label>
+          <input class="input check__input" id="canfix-q" name="q" type="text" list="canfix-list" autocomplete="off" placeholder="e.g. kettle, jumper, laptop">
+          <datalist id="canfix-list"></datalist>
+          <button class="btn btn--ink" type="submit">Check</button>
+        </div>
+        <p class="check__answer" data-canfix-answer aria-live="polite" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 03 How a repair goes: four steps pinned along a stitch line that sews itself as you scroll. -->
+  <section class="section block" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <header class="sec-head" data-sec-head>
+        <p class="sec-num">03 / At the bench</p>
+        <h2 id="how-title">How a repair <span class="hl">goes</span></h2>
+        <p class="sec-aside mono">About an hour, door to door.</p>
+      </header>
+      <div class="route" data-route>
+        <svg class="route__line" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+          <path class="route__dash" d="M0 60 C 200 10, 380 110, 600 60 S 1000 10, 1200 60"/>
+        </svg>
+        <span class="route__cover" data-route-cover aria-hidden="true"></span>
+        <svg class="route__needle" data-route-needle viewBox="0 0 120 24" aria-hidden="true"><path d="M2 12 L104 9 Q118 12 104 15 Z"/><ellipse cx="96" cy="12" rx="5" ry="1.6"/><path class="route__tail" d="M2 12 C -20 12, -30 4, -46 8"/></svg>
+        <ol class="route__steps" role="list">
+          <li class="step step--up" style="--r:-1.5deg">
+            <span class="step__num">01</span>
+            <h3>Sign in at the front table</h3>
+            <p>Say what is wrong. We write it on a paper ticket with your queue number.</p>
+            <p class="step__foot mono">Ticket stamped</p>
+          </li>
+          <li class="step step--down" style="--r:1.2deg">
+            <span class="step__num step__num--mint">02</span>
+            <h3>Wait with tea</h3>
+            <p>Sit in the hall and watch other fixes happen. Most waits are under twenty minutes.</p>
+            <p class="step__foot mono">Kettle always on</p>
+          </li>
+          <li class="step step--up" style="--r:0.8deg">
+            <span class="step__num step__num--orange">03</span>
+            <h3>Fix it side by side</h3>
+            <p>You hold the torch, the fixer explains. You do as much of the work as you want to.</p>
+            <p class="step__foot mono">Tools shared</p>
+          </li>
+          <li class="step step--down" style="--r:-1deg">
+            <span class="step__num step__num--denim">04</span>
+            <h3>Take it home working</h3>
+            <p>Anything with a plug is tested at the safety table before it leaves. Your ticket gets its stamp.</p>
+            <p class="step__foot mono">Tested, mended, kept</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 What your money mends: amount picker beside a bundle of manila tags; the chosen tag swings forward. -->
+  <section class="section block" id="give" aria-labelledby="give-title">
+    <div class="wrap">
+      <header class="sec-head" data-sec-head>
+        <p class="sec-num">04 / The tool fund</p>
+        <h2 id="give-title">What your money <span class="hl">mends</span></h2>
+        <p class="sec-aside mono">Every volunteer is unpaid. Gifts buy parts, tools and the hall.</p>
+      </header>
+      <div class="give">
+        <form class="give__card" data-give aria-label="Give to the tool fund" novalidate>
+          <fieldset class="give__amounts">
+            <legend class="k">Choose an amount</legend>
+            <div class="give__grid" data-give-amounts></div>
+          </fieldset>
+          <fieldset class="give__freq">
+            <legend class="k">How often</legend>
+            <label><input type="radio" name="freq" value="once" checked> <span>Once</span></label>
+            <label><input type="radio" name="freq" value="monthly"> <span>Every month</span></label>
+          </fieldset>
+          <button class="btn btn--orange give__go" type="submit" data-give-label>Give £10 to the tool fund</button>
+          <p class="give__fine mono">Costs on the tags are sample prices. Set your own in js/content.js.</p>
+          <p class="give__done" data-give-done tabindex="-1" hidden>Thank you. This is a sample page, so nothing was charged. Connect your payment provider to take real gifts.</p>
+        </form>
+        <div class="tags" data-tags aria-live="polite">
+          <span class="tags__nail" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Volunteer: a torn sheet with skill chips and a short form. -->
+  <section class="section block" id="volunteer" aria-labelledby="vol-title">
+    <div class="wrap">
+      <header class="sec-head" data-sec-head>
+        <p class="sec-num">05 / Join the bench</p>
+        <h2 id="vol-title">Volunteer at the <span class="hl">bench</span></h2>
+      </header>
+      <div class="sheet-wrap" data-sheet>
+        <div class="sheet torn-all2">
+          <div class="sheet__left">
+            <p class="label-mint">Fixers, sewers and tea makers</p>
+            <h3 class="sheet__title">You do not need to be an engineer.</h3>
+            <p>If you can sew on a button, wire a plug, true a wheel or make a newcomer feel at home with a mug of tea, there is a seat for you. We fix in pairs, so you learn as you go.</p>
+            <ul class="sheet__list" role="list">
+              <li>One Saturday morning a month, when it suits you</li>
+              <li>Lunch, tea and the shared tool chest</li>
+              <li>A safety walk-through before your first electrical repair</li>
+            </ul>
+            <figure class="sheet__photo">
+              <img class="torn-all1" src="assets/img/bench-tools.webp" width="1000" height="667" alt="Hammer, pliers, screwdrivers and hex keys laid out on a wooden bench" loading="lazy" decoding="async">
+              <span class="tape tape--s" style="--r:6deg" aria-hidden="true"></span>
+              <figcaption class="cap"><span>Fig. 02</span> The shared tool chest, laid out before doors open</figcaption>
+            </figure>
+          </div>
+          <form class="sheet__form" data-sample-form novalidate>
+            <fieldset class="chips">
+              <legend class="k">What could you help with? Pick any</legend>
+              <div class="chips__row">
+                <button type="button" class="chip" aria-pressed="true">Sewing and textiles</button>
+                <button type="button" class="chip" aria-pressed="false">Wiring and lamps</button>
+                <button type="button" class="chip" aria-pressed="false">Bikes</button>
+                <button type="button" class="chip" aria-pressed="false">Woodwork</button>
+                <button type="button" class="chip" aria-pressed="false">Small electronics</button>
+                <button type="button" class="chip" aria-pressed="false">Tea and the front table</button>
+              </div>
+            </fieldset>
+            <div class="fields">
+              <label class="f"><span class="k">Your name</span><input class="input" name="name" type="text" autocomplete="name" required placeholder="e.g. Robin Hale"></label>
+              <label class="f"><span class="k">Email</span><input class="input" name="email" type="email" autocomplete="email" required placeholder="you@example.org"></label>
+              <label class="f"><span class="k">Tools or skills you bring</span><input class="input" name="skills" type="text" placeholder="e.g. multimeter, darning, spoke key"></label>
+              <label class="f"><span class="k">First cafe you could come to</span><select class="input" name="month" data-vol-months></select></label>
+            </div>
+            <p class="form-err" data-err hidden>Please add your name and an email we can reply to.</p>
+            <div class="sheet__send">
+              <button class="btn btn--denim" type="submit">Join the bench</button>
+              <p class="mono small">We reply within a week, by a person.</p>
+            </div>
+            <p class="form-done" data-form-done tabindex="-1" hidden>Thank you, you are on the list. This is a sample form, so nothing was sent.</p>
+            <div class="first">
+              <p class="k">Your first morning</p>
+              <ol role="list">
+                <li><time>09:30</time><span>Arrive, meet the fixer you will pair with, choose a table.</span></li>
+                <li><time>10:00</time><span>Doors open. You watch the first repair, then take the second.</span></li>
+                <li><time>12:00</time><span>Soup and a sit-down in shifts.</span></li>
+                <li><time>14:00</time><span>Pack down together. Notes go up on the board.</span></li>
+              </ol>
+            </div>
+          </form>
+        </div>
+        <span class="tape tape--sheet-a" style="--r:-3deg" aria-hidden="true"></span>
+        <span class="tape tape--sheet-b" style="--r:4deg" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Notes from the bench: three pinned notes of different widths. -->
+  <section class="section block" id="notes" aria-labelledby="notes-title">
+    <div class="wrap">
+      <header class="sec-head" data-sec-head>
+        <p class="sec-num">06 / Field notes</p>
+        <h2 id="notes-title">Notes from the <span class="hl">bench</span></h2>
+        <p class="sec-aside mono">Pinned up at the end of each cafe. Sample notes.</p>
+      </header>
+      <div class="notes">
+        <figure class="note note--a" data-depth="-30">
+          <span class="pin" aria-hidden="true"></span>
+          <p class="note__kicker">Bench note, electrical table</p>
+          <blockquote><p>An old anglepoise came in dead and went home lit. A wire had snapped inside the base. Its owner stripped and re-made the joint herself.</p></blockquote>
+          <figcaption>Dee, volunteer fixer</figcaption>
+        </figure>
+        <figure class="note note--b" data-depth="20">
+          <span class="pin pin--orange" aria-hidden="true"></span>
+          <p class="note__kicker">Neighbour note</p>
+          <blockquote><p>My son's school jumper had a hole the size of a coin at the elbow. Now it has a mint patch he chose himself, and he shows it to everyone.</p></blockquote>
+          <figcaption>Priya, came with a jumper</figcaption>
+        </figure>
+        <figure class="note note--c" data-depth="-12">
+          <span class="pin pin--denim" aria-hidden="true"></span>
+          <p class="note__kicker">Front table tally (sample numbers)</p>
+          <table class="tally">
+            <caption class="sr-only">Things brought in and what happened to them, sample cafe</caption>
+            <tbody>
+              <tr><th scope="row">Brought in</th><td>31</td></tr>
+              <tr><th scope="row">Fixed on the day</th><td>22</td></tr>
+              <tr><th scope="row">Need a part, back next month</th><td>4</td></tr>
+              <tr><th scope="row">Could not be saved</th><td>5</td></tr>
+            </tbody>
+          </table>
+          <figcaption>Written up by the front table</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot" aria-labelledby="foot-name">
+  <div class="wrap">
+    <div class="foot__top">
+      <p class="foot__name monument" id="foot-name"><span data-foot-word="a">Mend</span> <span data-foot-word="b">Club</span></p>
+      <div class="foot__card">
+        <p class="k">The hall</p>
+        <p>St Brigid's Hall, 14 Kiln Lane. Third Saturday of every month, 10:00 to 14:00.</p>
+        <p class="mono small">Step-free entrance on the side lane. Bike racks by the hall door.</p>
+      </div>
+    </div>
+    <p class="foot__tag mono">A volunteer-run repair cafe. Sample organisation: every name, place, date and price on this site is sample content.</p>
+    <nav class="foot__nav" aria-label="Footer">
+      <a href="#next">Next cafe</a>
+      <a href="cafes.html">Cafe calendar</a>
+      <a href="#give">Give to the tool fund</a>
+      <a href="#volunteer">Volunteer</a>
+      <a href="cafes.html#cannot">What we cannot take</a>
+    </nav>
+    <p class="foot__legal mono small">© <span data-year>2026</span> Mend Club (sample). Reduce, repair, remember.</p>
+  </div>
+</footer>
+</body>
+</html>

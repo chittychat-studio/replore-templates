@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-palette="harbour" data-type="precise">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nadia Rahimi, product engineer</title>
+  <meta name="description" content="Nadia Rahimi builds offline-first and realtime software for field teams, transit and logistics. Sample portfolio.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0B1721">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    /* Before first paint: the remembered theme, and the js class that lets the hero headline
+       wait for its entrance. Not set from disk, where ES modules (and so the entrance) cannot run. */
+    (function () {
+      var d = document.documentElement;
+      try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") d.setAttribute("data-theme", t); } catch (e) {}
+      if (location.protocol !== "file:" && "noModule" in document.createElement("script")) d.classList.add("js");
+    })();
+  </script>
+  <link rel="preload" href="engine/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="engine/tokens/base.css">
+  <link rel="stylesheet" href="engine/tokens/themes/harbour.css">
+  <link rel="stylesheet" href="engine/tokens/type/precise.css">
+  <link rel="stylesheet" href="engine/motion/motion.css">
+  <link rel="stylesheet" href="engine/three/scene.css">
+  <link rel="stylesheet" href="css/folio.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <noscript>
+      <div class="container noscript">
+        <h1>This portfolio needs JavaScript.</h1>
+        <p>Its pages are drawn from one content file by a small script. Turn JavaScript on and refresh to see them.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <dialog class="palette" id="palette" aria-label="Search the site">
+    <div class="palette__box">
+      <svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.75" cy="8.75" r="5.25"/><path d="m12.6 12.6 4 4"/></svg>
+      <label class="sr-only" for="palette-input">Search pages, projects and posts</label>
+      <input class="palette__input" id="palette-input" type="text" role="combobox" aria-controls="palette-list" aria-expanded="true" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="palette__list" id="palette-list" role="listbox" aria-label="Results"></div>
+    <p class="palette__empty" id="palette-empty" hidden></p>
+    <div class="palette__foot"><span id="palette-hint"></span></div>
+    <p class="sr-only" id="palette-status" role="status"></p>
+  </dialog>
+
+  <button class="jump" id="jump" type="button" data-palette-open aria-haspopup="dialog">
+    <svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.75" cy="8.75" r="5.25"/><path d="m12.6 12.6 4 4"/></svg>
+    <span class="jump__label">Search</span><span class="jump__menu">Menu</span>
+    <kbd data-kbd>Ctrl K</kbd>
+  </button>
+
+  <p class="sr-only" id="live-region" role="status" aria-live="polite"></p>
+
+  <!-- All copy lives in content.js. The next three are classic scripts, so the site also works
+       when index.html is opened straight from disk. enhance.js adds the 3D field and motion. -->
+  <script src="engine/vendor/motion/motion.js" defer></script>
+  <script src="content.js" defer></script>
+  <script src="js/highlight.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script type="module" src="js/enhance.js"></script>
+</body>
+</html>

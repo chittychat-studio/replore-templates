@@ -1,0 +1,142 @@
+/*
+  drawings.css: how the code-drawn SVGs look. Every colour is a theme role, so plans, sections
+  and the massing model redraw themselves in light and dark without new files.
+  --dw-ground is the colour of the panel a drawing sits on; openings in walls are cut with it.
+*/
+
+.dw {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  --dw-line: var(--ink);
+  font-family: var(--font-text);
+}
+
+.dw-t { fill: var(--ink); font-size: 14px; font-weight: 450; font-variant-numeric: lining-nums; }
+.dw-t--s { font-size: 12px; }
+.dw-t--muted { fill: var(--muted); }
+.dw-t--label { font-weight: 600; }
+.dw-t--street { fill: var(--muted); letter-spacing: 0.02em; }
+.dw-t--water { fill: var(--accent-text); font-family: var(--font-display); font-style: italic; font-size: 18px; }
+.dw-t--pin { fill: var(--bg); font-size: 12.5px; font-weight: 600; }
+
+.dw-l, .dw-wall-in, .dw-dim, .dw-glass, .dw-leaf, .dw-swing, .dw-leader, .dw-roof, .dw-roof-line, .dw-ground {
+  fill: none;
+  stroke: var(--dw-line);
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: square;
+}
+.dw-l { stroke-width: 1.2; }
+.dw-l--thin { stroke-width: 0.75; stroke-opacity: 0.55; }
+.dw-wall-in { stroke-linecap: butt; }
+.dw-dim { stroke-width: 0.8; }
+.dw-glass { stroke-width: 0.9; }
+.dw-leaf { stroke-width: 1.5; }
+.dw-swing { stroke-width: 0.8; stroke-dasharray: 3 3; stroke-opacity: 0.7; }
+.dw-leader { stroke-width: 0.8; }
+.dw-roof, .dw-roof-line { stroke-width: 3; stroke-linejoin: miter; }
+.dw-ground { stroke-width: 2.2; }
+
+.dw-fill-ink { fill: var(--dw-line); }
+.dw-fill-none { fill: none; stroke: var(--dw-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.dw-hatch { stroke: var(--dw-line); stroke-width: 0.8; stroke-opacity: 0.5; }
+.dw-gap { fill: var(--dw-ground, var(--bg)); }
+
+.dw-room { fill: color-mix(in srgb, var(--ink) 3%, var(--dw-ground, var(--bg))); }
+.dw-core { stroke: var(--dw-line); stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.dw-circ { fill: color-mix(in srgb, var(--ink) 6%, var(--dw-ground, var(--bg))); }
+.dw-court { fill: color-mix(in srgb, var(--accent) 9%, var(--dw-ground, var(--bg))); }
+.dw-tree {
+  fill: color-mix(in srgb, var(--accent) 16%, var(--dw-ground, var(--bg)));
+  stroke: var(--accent-text);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.dw-outdoor {
+  fill: color-mix(in srgb, var(--ink) 5%, var(--dw-ground, var(--bg)));
+  stroke: var(--dw-line);
+  stroke-width: 0.9;
+  stroke-dasharray: 5 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.dw-facade, .dw-podium, .dw-glass-f, .dw-loggia {
+  stroke: var(--dw-line);
+  vector-effect: non-scaling-stroke;
+}
+.dw-facade { fill: color-mix(in srgb, var(--ink) 4%, var(--dw-ground, var(--bg))); stroke-width: 1.4; }
+.dw-podium { fill: color-mix(in srgb, var(--ink) 11%, var(--dw-ground, var(--bg))); stroke-width: 1.4; }
+.dw-glass-f { fill: color-mix(in srgb, var(--accent) 13%, var(--dw-ground, var(--bg))); stroke-width: 0.9; }
+.dw-loggia { fill: color-mix(in srgb, var(--ink) 15%, var(--dw-ground, var(--bg))); stroke-width: 0.9; }
+
+/* Site plan and map */
+.dw-plate { fill: color-mix(in srgb, var(--ink) 4%, var(--dw-ground, var(--bg))); }
+.dw-water { fill: color-mix(in srgb, var(--accent) 15%, var(--dw-ground, var(--bg))); }
+.dw-fp { fill: color-mix(in srgb, var(--ink) 20%, var(--dw-ground, var(--bg))); }
+.dw-fp--tall { fill: color-mix(in srgb, var(--ink) 34%, var(--dw-ground, var(--bg))); }
+.dw-fp-site { fill: var(--accent); }
+.dw-site-pad {
+  fill: none;
+  stroke: var(--accent-text);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+}
+.dw-pin-dot { fill: var(--accent); stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.dw-pin-core { fill: var(--ink); }
+.dw-pin-label { fill: var(--ink); }
+
+/* Axonometric massing (the 3D model's still) */
+.ax polygon {
+  stroke: color-mix(in srgb, var(--ink) 34%, transparent);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.ax-plate { fill: var(--surface-2); }
+.ax-plate-side { fill: color-mix(in srgb, var(--surface-2) 86%, var(--ink)); }
+.ax-plate-side.ax-r { fill: color-mix(in srgb, var(--surface-2) 76%, var(--ink)); }
+.ax-plot { fill: color-mix(in srgb, var(--surface-2) 90%, var(--ink)); }
+.ax-plot--empty {
+  fill: color-mix(in srgb, var(--accent) 10%, var(--surface-2));
+  stroke: var(--accent-text);
+  stroke-width: 1.6;
+  stroke-dasharray: 6 4;
+}
+.ax-ctx .ax-t { fill: color-mix(in srgb, var(--bg) 65%, var(--surface)); }
+.ax-ctx .ax-l { fill: color-mix(in srgb, var(--surface) 94%, var(--ink)); }
+.ax-ctx .ax-r { fill: color-mix(in srgb, var(--surface-2) 82%, var(--ink)); }
+.ax-site .ax-t { fill: color-mix(in srgb, var(--accent) 78%, var(--bg)); }
+.ax-site .ax-l { fill: var(--accent); }
+.ax-site .ax-r { fill: color-mix(in srgb, var(--accent) 74%, #000); }
+.ax-site polygon { stroke: color-mix(in srgb, var(--ink) 45%, transparent); }
+
+/* Residences stack */
+.stack-unit { cursor: pointer; }
+.stack-cell {
+  fill: var(--dw-ground, var(--bg));
+  stroke: var(--dw-line);
+  stroke-width: 0.9;
+  vector-effect: non-scaling-stroke;
+  transition: fill var(--dur-hover) var(--ease-out), stroke-width var(--dur-hover) var(--ease-out);
+}
+.stack-unit.is-available .stack-cell { fill: color-mix(in srgb, var(--accent) 26%, var(--dw-ground, var(--bg))); }
+.stack-unit.is-reserved .stack-cell { fill: color-mix(in srgb, var(--ink) 9%, var(--dw-ground, var(--bg))); }
+.stack-unit.is-sold .stack-cell { fill: color-mix(in srgb, var(--ink) 22%, var(--dw-ground, var(--bg))); }
+.stack-mark { stroke: var(--dw-line); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.stack-mark--sold { stroke-opacity: 0.55; }
+.stack-unit.is-sold .stack-id { fill: var(--muted); }
+.stack-unit.is-muted { opacity: 0.28; }
+.stack-unit.is-selected .stack-cell { fill: var(--accent); stroke-width: 2.4; }
+.stack-unit.is-selected .stack-id { fill: var(--accent-ink); font-weight: 650; }
+@media (hover: hover) and (pointer: fine) {
+  .stack-unit:hover .stack-cell { stroke-width: 2.4; }
+}
+.stack-id { font-weight: 550; pointer-events: none; }
+
+@media (forced-colors: active) {
+  .dw * { forced-color-adjust: auto; }
+  .stack-unit.is-selected .stack-cell { stroke: Highlight; }
+}
+.dw-clip { overflow: hidden; }

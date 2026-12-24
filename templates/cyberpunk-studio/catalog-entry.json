@@ -1,0 +1,21 @@
+{
+  "slug": "cyberpunk-studio",
+  "title": "Glasshound",
+  "category": "Game studio",
+  "style": "Cyberpunk",
+  "family": "Tech and future",
+  "tags": [
+    "game",
+    "studio",
+    "launch",
+    "3d",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, three.js 0.186.1, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Devlog post",
+    "404"
+  ],
+  "signature": "A faceted chrome mask turns in front of a giant word inside a HUD frame, its acid yellow eye slit flickers on once, then it follows the pointer"
+}

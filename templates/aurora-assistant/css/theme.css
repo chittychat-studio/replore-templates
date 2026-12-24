@@ -1,0 +1,95 @@
+/*
+  theme.css: the Morrow palette (light "daylight" and dark "polar night") and the type pairing.
+  Template-local, on the engine's colour roles. The boot script in each page's <head> sets
+  data-theme="light" or "dark" (remembered choice first, then the OS).
+  Aurora style: soft light curtains are allowed here (owner's style list). Never purple or pink.
+*/
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("../fonts/figtree-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Martian Mono";
+  src: url("../fonts/martian-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-stretch: 75% 112.5%;
+  font-display: swap;
+}
+
+:root {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", monospace;
+  --display-weight: 640;
+  --display-tracking: -0.045em;
+  --display-leading: 0.92;
+  --heading-weight: 620;
+  --heading-tracking: -0.035em;
+  --text-weight: 420;
+  --strong-weight: 640;
+  --radius-control: var(--radius-pill);
+  --radius-card: 24px;
+  --radius-media: 20px;
+
+  /* light: daylight */
+  color-scheme: light;
+  --bg: #F5F3EC;
+  --surface: #FFFFFF;
+  --surface-2: #ECE9DF;
+  --ink: #10201E;
+  --muted: #4B5956;
+  --accent: #10201E;
+  --accent-ink: #F5F3EC;
+  --accent-text: #0E6B58;
+  --field: #10201E;
+  --field-ink: #EAF4EF;
+  --border: color-mix(in srgb, #10201E 16%, transparent);
+  --rule: color-mix(in srgb, #10201E 22%, transparent);
+  --focus: #0E6B58;
+  --card: #FFFFFF;
+  --card-ink: #10201E;
+  --chip: #E9F5EF;
+
+  /* the curtains */
+  --c-mint: #9BE8C4;
+  --c-glacier: #9ED6EE;
+  --c-honey: #F3CF7A;
+  --c-sea: #5CC8B0;
+  --curtain-alpha: 0.85;
+  --sky-top: #F5F3EC;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #071317;
+  --surface: #0E1E24;
+  --surface-2: #142A31;
+  --ink: #E6F1EC;
+  --muted: #9DB2AC;
+  --accent: #8EF0C2;
+  --accent-ink: #062018;
+  --accent-text: #8EF0C2;
+  --field: #E6F1EC;
+  --field-ink: #071317;
+  --border: color-mix(in srgb, #E6F1EC 14%, transparent);
+  --rule: color-mix(in srgb, #E6F1EC 20%, transparent);
+  --focus: #8EF0C2;
+  --card: #0F2128;
+  --card-ink: #E6F1EC;
+  --chip: #15333A;
+
+  --c-mint: #2FE08F;
+  --c-glacier: #34B6E4;
+  --c-honey: #E7B34A;
+  --c-sea: #11A58E;
+  --curtain-alpha: 0.75;
+}

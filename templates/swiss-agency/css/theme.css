@@ -1,0 +1,85 @@
+/*
+  theme.css: the Kontur palette and type, in the engine's role names.
+  Palette "kontur": paper white, black ink, grey captions, and one signal yellow used only as flat fields
+  (a square, a band, a bar, a row highlight), never as text on paper. Dark: near-black paper, the same yellow.
+  Type pairing "kontur": Host Grotesk alone, from 400 to 800 (SIL OFL 1.1, self-hosted from engine/fonts/).
+  Original work for Cardzo. MIT licence.
+*/
+@font-face {
+  font-family: "Host Grotesk";
+  src: url("../engine/fonts/host-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-type="kontur"] {
+  --font-display: "Host Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-text: "Host Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.045em;
+  --display-leading: 0.86;
+  --heading-weight: 600;
+  --heading-tracking: -0.03em;
+  --text-weight: 400;
+  --strong-weight: 600;
+}
+
+[data-palette="kontur"] {
+  color-scheme: light;
+  --bg: #F3F2EE;
+  --surface: #E9E8E3;
+  --surface-2: #DEDDD7;
+  --ink: #111111;
+  --muted: #64645E;
+  --accent: #FFD000;
+  --accent-ink: #111111;
+  --accent-text: #111111;
+  --field: #111111;
+  --field-ink: #F3F2EE;
+  --border: #111111;
+  --rule: #111111;
+  --rule-soft: #D3D2CC;
+  --focus: #111111;
+  --paper: #F3F2EE;
+  --black: #111111;
+}
+
+[data-palette="kontur"][data-theme="dark"],
+[data-theme="dark"] [data-palette="kontur"] {
+  color-scheme: dark;
+  --bg: #0F0F0F;
+  --surface: #181818;
+  --surface-2: #222222;
+  --ink: #F1F0EC;
+  --muted: #A09F99;
+  --accent: #FFD000;
+  --accent-ink: #111111;
+  --accent-text: #FFD000;
+  --field: #1B1B1B;
+  --field-ink: #F1F0EC;
+  --border: #F1F0EC;
+  --rule: #F1F0EC;
+  --rule-soft: #2E2E2C;
+  --focus: #FFD000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="kontur"] {
+    color-scheme: dark;
+    --bg: #0F0F0F;
+    --surface: #181818;
+    --surface-2: #222222;
+    --ink: #F1F0EC;
+    --muted: #A09F99;
+    --accent: #FFD000;
+    --accent-ink: #111111;
+    --accent-text: #FFD000;
+    --field: #1B1B1B;
+    --field-ink: #F1F0EC;
+    --border: #F1F0EC;
+    --rule: #F1F0EC;
+    --rule-soft: #2E2E2C;
+    --focus: #FFD000;
+  }
+}

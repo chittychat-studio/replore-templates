@@ -1,0 +1,23 @@
+{
+  "slug": "cyberpunk-exchange",
+  "title": "Gridnine",
+  "category": "Crypto exchange / trading platform landing",
+  "style": "Cyberpunk",
+  "family": "Tech and future",
+  "tags": [
+    "crypto",
+    "exchange",
+    "trading",
+    "fintech",
+    "terminal",
+    "dark",
+    "three.js"
+  ],
+  "stack": "HTML, CSS, ES modules, three.js 0.186.1, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "All markets",
+    "404"
+  ],
+  "signature": "A three.js night skyline whose towers are the last 30 hourly candles of the hero pair, standing on a wet floor with two more markets in the fog behind; the newest tower moves with the sample price and the camera rises as you scroll"
+}

@@ -1,0 +1,64 @@
+---
+/*
+  BaseLayout: every page. Sets the palette and type pairing on <html>, loads the engine CSS in
+  order, applies the remembered theme before first paint, and wraps the page in the header and
+  footer.
+*/
+import "../engine/tokens/base.css";
+import "../engine/tokens/themes/graphite.css";
+import "../engine/tokens/type/poster.css";
+import "../engine/motion/motion.css";
+import "../engine/three/scene.css";
+import "../styles/global.css";
+import archivo from "../engine/fonts/archivo-latin-standard-normal.woff2?url";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { event } from "../data/event";
+
+interface Props {
+  /** Page title; the event name is appended. Leave out on the home page. */
+  title?: string;
+  description?: string;
+  /** Current section for the header's aria-current. */
+  current?: string;
+}
+
+const { title, description = event.description, current } = Astro.props;
+const fullTitle = title ? `${title} | ${event.fullName}` : `${event.fullName}: ${event.city}, April 2027`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+
+// Before first paint: mark that script runs, and apply a remembered light or dark choice.
+const boot = `document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}`;
+---
+<!doctype html>
+<html lang="en" data-palette="graphite" data-type="poster">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline set:html={boot} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#E9EAEC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header current={current} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>

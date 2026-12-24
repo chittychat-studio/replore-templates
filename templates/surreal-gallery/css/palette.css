@@ -1,0 +1,59 @@
+/*
+  Palette: hollow (template-local). Bone and slate, dusk rose, one warm light that belongs only to
+  the impossible objects. Light and dark with the engine's roles.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="hollow"] {
+  color-scheme: light;
+  --bg: #EDE6DA;
+  --surface: #E3DACB;
+  --surface-2: #D6CCBB;
+  --ink: #1A2A30;
+  --muted: #4E5E61;
+  --accent: #2C4650;
+  --accent-ink: #EDE6DA;
+  --accent-text: #7A4E4A;
+  --field: #2C4650;
+  --field-ink: #EDE6DA;
+  --border: #7E8A88;
+  --focus: #2C4650;
+  --rose: #C9A3A0;
+  --lamp: #F2B544;
+  --rule: rgb(26 42 48 / .16);
+}
+[data-palette="hollow"][data-theme="dark"],
+[data-theme="dark"] [data-palette="hollow"] {
+  color-scheme: dark;
+  --bg: #16242A;
+  --surface: #1D2E35;
+  --surface-2: #26393F;
+  --ink: #EDE6DA;
+  --muted: #A9B4B2;
+  --accent: #C9A3A0;
+  --accent-ink: #16242A;
+  --accent-text: #D9B6B2;
+  --field: #EDE6DA;
+  --field-ink: #16242A;
+  --border: #6E7E7E;
+  --focus: #D9B6B2;
+  --rose: #C9A3A0;
+  --rule: rgb(237 230 218 / .16);
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="hollow"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #16242A;
+    --surface: #1D2E35;
+    --surface-2: #26393F;
+    --ink: #EDE6DA;
+    --muted: #A9B4B2;
+    --accent: #C9A3A0;
+    --accent-ink: #16242A;
+    --accent-text: #D9B6B2;
+    --field: #EDE6DA;
+    --field-ink: #16242A;
+    --border: #6E7E7E;
+    --focus: #D9B6B2;
+    --rule: rgb(237 230 218 / .16);
+  }
+}

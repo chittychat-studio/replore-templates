@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lucky Spoon: pancakes all day, pie until two</title>
+<meta name="description" content="The Lucky Spoon is a roadside diner on Route 9, open from six in the morning until two at night. Sample site built with the Lucky Spoon template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7EEDD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14202C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("dn-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var d=document.documentElement;d.setAttribute("data-theme",t);d.classList.add("js");setTimeout(function(){if(!d.classList.contains("ready"))d.classList.remove("js")},2500)})();</script>
+<link rel="preload" href="engine/fonts/leckerli-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="engine/fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Header: script name, four links, the theme switch and one action. -->
+<header class="dn-head" id="top">
+  <div class="dn-shell dn-head__in">
+    <a class="dn-logo" href="index.html" aria-label="The Lucky Spoon, home"><small>the</small> Lucky Spoon</a>
+    <nav aria-label="Main">
+      <ul role="list" class="dn-nav" id="dn-nav">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#pies">Pie case</a></li>
+        <li><a href="#hours">Hours</a></li>
+        <li><a href="menu.html">Full menu</a></li>
+      </ul>
+    </nav>
+    <div class="dn-head__end">
+      <button class="dn-theme" type="button" data-theme-toggle aria-label="Switch to the night menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g class="dn-theme__sun" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g><path class="dn-theme__moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="dn-btn dn-btn--small" href="#menu">Order ahead</a>
+      <button class="dn-menu" type="button" aria-expanded="false" aria-controls="dn-nav" data-menu><span class="sr-only">Menu</span><span aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <div class="dn-checker" aria-hidden="true"></div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: the roof sign switches on letter by letter, then its bulbs chase. The hanging tag reads the real clock. -->
+  <section class="dn-hero" aria-labelledby="hero-title">
+    <div class="dn-shell dn-hero__in">
+      <figure class="dn-sign" aria-label="The Lucky Spoon diner sign">
+        <svg viewBox="0 0 900 400" role="img" aria-hidden="true" data-sign>
+          <path class="dn-sign__chain" d="M330 292v38M570 292v38"/>
+          <rect class="dn-sign__panel" x="40" y="22" width="820" height="272" rx="50"/>
+          <rect class="dn-sign__inline" x="62" y="44" width="776" height="228" rx="34"/>
+          <path class="dn-sign__track" d="M96 74H804a18 18 0 0 1 18 18V224a18 18 0 0 1-18 18H96a18 18 0 0 1-18-18V92a18 18 0 0 1 18-18Z" fill="none" data-bulb-track/>
+          <g data-bulbs></g>
+          <text class="dn-sign__the" x="450" y="110" text-anchor="middle">THE</text>
+          <text class="dn-sign__name" x="450" y="206" text-anchor="middle" data-sign-name>Lucky Spoon</text>
+          <g class="dn-sign__tag" data-open-tag>
+            <rect x="262" y="326" width="376" height="58" rx="29"/>
+            <text x="450" y="364" text-anchor="middle" data-open-text>OPEN 6:00 TO 2:00</text>
+          </g>
+        </svg>
+      </figure>
+      <h1 class="dn-hero__title" id="hero-title">Pancakes all day.<br>Pie until two.</h1>
+      <p class="dn-hero__lead">Twelve stools, six booths and a pie case that turns, on Route 9. Breakfast never stops and the grill stays hot for the night shift.</p>
+      <div class="dn-hero__cta">
+        <a class="dn-btn" href="#menu">Start a guest check</a>
+        <a class="dn-btn dn-btn--line" href="#hours" data-open-line>See the hours</a>
+      </div>
+    </div>
+    <!-- The counter: six stools on a checker floor. Each seat spins when you touch it. -->
+    <svg class="dn-counter" viewBox="0 0 1440 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true" data-counter>
+      <defs>
+        <pattern id="dn-floor" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" class="dn-floor-a"/><rect width="20" height="20" class="dn-floor-b"/><rect x="20" y="20" width="20" height="20" class="dn-floor-b"/></pattern>
+      </defs>
+      <rect y="160" width="1440" height="50" fill="url(#dn-floor)"/>
+      <rect class="dn-counter__front" y="62" width="1440" height="98"/>
+      <rect class="dn-counter__band" y="96" width="1440" height="14"/>
+      <rect class="dn-counter__top" y="48" width="1440" height="16" rx="3"/>
+      <g class="dn-stools">
+        <g class="dn-stool" transform="translate(160 0)"><rect class="dn-stool__pole" x="-7" y="96" width="14" height="88"/><ellipse class="dn-stool__foot" cx="0" cy="186" rx="40" ry="9"/><g class="dn-stool__seat"><rect class="dn-stool__rim" x="-58" y="82" width="116" height="20" rx="10"/><ellipse class="dn-stool__top" cx="0" cy="82" rx="58" ry="15"/></g></g>
+        <g class="dn-stool" transform="translate(380 0)"><rect class="dn-stool__pole" x="-7" y="96" width="14" height="88"/><ellipse class="dn-stool__foot" cx="0" cy="186" rx="40" ry="9"/><g class="dn-stool__seat"><rect class="dn-stool__rim" x="-58" y="82" width="116" height="20" rx="10"/><ellipse class="dn-stool__top" cx="0" cy="82" rx="58" ry="15"/></g></g>
+        <g class="dn-stool" transform="translate(600 0)"><rect class="dn-stool__pole" x="-7" y="96" width="14" height="88"/><ellipse class="dn-stool__foot" cx="0" cy="186" rx="40" ry="9"/><g class="dn-stool__seat"><rect class="dn-stool__rim" x="-58" y="82" width="116" height="20" rx="10"/><ellipse class="dn-stool__top" cx="0" cy="82" rx="58" ry="15"/></g></g>
+        <g class="dn-stool" transform="translate(840 0)"><rect class="dn-stool__pole" x="-7" y="96" width="14" height="88"/><ellipse class="dn-stool__foot" cx="0" cy="186" rx="40" ry="9"/><g class="dn-stool__seat"><rect class="dn-stool__rim" x="-58" y="82" width="116" height="20" rx="10"/><ellipse class="dn-stool__top" cx="0" cy="82" rx="58" ry="15"/></g></g>
+        <g class="dn-stool" transform="translate(1060 0)"><rect class="dn-stool__pole" x="-7" y="96" width="14" height="88"/><ellipse class="dn-stool__foot" cx="0" cy="186" rx="40" ry="9"/><g class="dn-stool__seat"><rect class="dn-stool__rim" x="-58" y="82" width="116" height="20" rx="10"/><ellipse class="dn-stool__top" cx="0" cy="82" rx="58" ry="15"/></g></g>
+        <g class="dn-stool" transform="translate(1280 0)"><rect class="dn-stool__pole" x="-7" y="96" width="14" height="88"/><ellipse class="dn-stool__foot" cx="0" cy="186" rx="40" ry="9"/><g class="dn-stool__seat"><rect class="dn-stool__rim" x="-58" y="82" width="116" height="20" rx="10"/><ellipse class="dn-stool__top" cx="0" cy="82" rx="58" ry="15"/></g></g>
+      </g>
+    </svg>
+  </section>
+
+  <!-- No. 01 The menu and the guest check. Menu data in js/content.js; the check is shared with menu.html. -->
+  <section class="dn-menu-sec" id="menu" aria-labelledby="menu-title">
+    <div class="dn-shell">
+      <div class="dn-sechead">
+        <p class="dn-ticket">No. 01</p>
+        <h2 id="menu-title" class="dn-h2">Tap the menu. We'll write the check.</h2>
+      </div>
+      <div class="dn-menu-grid">
+        <div class="dn-card">
+          <div class="dn-tabs" role="tablist" aria-label="Menu sections" data-menu-tabs>
+            <button role="tab" type="button" aria-selected="true" data-cat="breakfast">Breakfast</button>
+            <button role="tab" type="button" aria-selected="false" data-cat="lunch" tabindex="-1">Lunch</button>
+            <button role="tab" type="button" aria-selected="false" data-cat="pie" tabindex="-1">Pie and shakes</button>
+          </div>
+          <div class="dn-card__body" role="tabpanel" data-menu-panel aria-live="polite"></div>
+        </div>
+        <aside class="dn-check" aria-label="Your guest check" data-check></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- No. 02 The pie case: six drawn slices on a turning stand. -->
+  <section class="dn-pies" id="pies" aria-labelledby="pies-title">
+    <div class="dn-shell dn-pies__grid">
+      <div class="dn-pies__copy">
+        <p class="dn-ticket">No. 02</p>
+        <h2 id="pies-title" class="dn-h2">The case turns. You point.</h2>
+        <p>Six pies a day, baked before the breakfast rush. When a pie is gone it is gone; the case tells you which are left.</p>
+        <div class="dn-pies__now" aria-live="polite">
+          <p class="dn-pies__name" data-pie-name>Cherry</p>
+          <p class="dn-pies__note"><span data-pie-note>Lattice top, sour cherries</span> <b data-pie-price>$5.25</b></p>
+        </div>
+        <div class="dn-pies__ctl">
+          <button class="dn-round" type="button" data-pie-prev aria-label="Previous pie"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="dn-round" type="button" data-pie-next aria-label="Next pie"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="dn-btn dn-btn--line dn-btn--small" type="button" data-pie-add>Add a slice to the check</button>
+        </div>
+      </div>
+      <div class="dn-case" aria-hidden="true">
+        <div class="dn-case__dome"></div>
+        <div class="dn-case__stage"><div class="dn-case__ring" data-pie-ring></div></div>
+        <div class="dn-case__stand"><i></i><b></b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- No. 03 Photo strip: three pill-shaped photos with captions. Pixabay demo photos, see IMAGES.md. -->
+  <section class="dn-photos" aria-labelledby="photos-title">
+    <div class="dn-shell">
+      <div class="dn-sechead dn-sechead--row">
+        <div><p class="dn-ticket">No. 03</p><h2 id="photos-title" class="dn-h2">What the counter sees.</h2></div>
+        <p class="dn-sechead__aside">Plates leave the window in under ten minutes most mornings. Sample photos.</p>
+      </div>
+      <ul class="dn-strip" role="list">
+        <li class="dn-pill dn-pill--a" data-in><img src="assets/pancakes.webp" alt="A tall stack of pancakes topped with blueberries" width="600" height="840" loading="lazy"><p><b>Tall stack</b> Five high, blueberries folded in.</p></li>
+        <li class="dn-pill dn-pill--b" data-in><img src="assets/booth.webp" alt="An empty diner booth with teal walls and a checkered floor" width="600" height="840" loading="lazy"><p><b>Booth six</b> The one by the window, seats four.</p></li>
+        <li class="dn-pill dn-pill--c" data-in><img src="assets/shake.webp" alt="A chocolate shake with whipped cream and a yellow straw" width="600" height="840" loading="lazy"><p><b>Chocolate malt</b> The steel cup comes too.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- No. 04 Hours: a plain table; today's row is marked and the line above it reads the real clock. -->
+  <section class="dn-hours" id="hours" aria-labelledby="hours-title">
+    <div class="dn-shell dn-hours__grid">
+      <div>
+        <p class="dn-ticket">No. 04</p>
+        <h2 id="hours-title" class="dn-h2">Up early. Up late.</h2>
+        <p class="dn-hours__now" data-open-now>Open from six in the morning.</p>
+        <ul class="dn-facts" role="list">
+          <li><b>12</b> stools at the counter</li>
+          <li><b>6</b> booths, each seats four</li>
+          <li><b>1</b> pie case, refilled at dawn</li>
+        </ul>
+      </div>
+      <table class="dn-table">
+        <caption class="sr-only">Opening hours</caption>
+        <thead><tr><th scope="col">Day</th><th scope="col">Doors</th><th scope="col">Grill closes</th></tr></thead>
+        <tbody data-hours-rows></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- No. 05 Find us: a postcard with a drawn Route 9 shield. -->
+  <section class="dn-visit" aria-labelledby="visit-title">
+    <div class="dn-shell">
+      <div class="dn-postcard" data-in>
+        <div class="dn-postcard__art" aria-hidden="true">
+          <svg viewBox="0 0 320 340">
+            <path class="dn-shield" d="M160 20c38 20 82 22 120 10 6 70 2 150-28 210-22 44-56 70-92 86-36-16-70-42-92-86C38 180 34 100 40 30c38 12 82 10 120-10Z"/>
+            <text x="160" y="118" text-anchor="middle" class="dn-shield__small">ROUTE</text>
+            <text x="160" y="238" text-anchor="middle" class="dn-shield__num">9</text>
+          </svg>
+        </div>
+        <div class="dn-postcard__text">
+          <p class="dn-ticket">No. 05</p>
+          <h2 id="visit-title" class="dn-h2">Mile 41, Route 9.</h2>
+          <address>
+            1241 Old Route 9, Harlow Junction<br>
+            Parking for trucks out back
+          </address>
+          <p>Coming from the north, we are the long building with the red sign just past the grain elevator. Sample address.</p>
+          <a class="dn-btn" href="menu.html">Read the full menu</a>
+        </div>
+        <div class="dn-postcard__stamp" aria-hidden="true"><span>Greetings<br>from the<br>counter</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="dn-foot">
+  <div class="dn-checker" aria-hidden="true"></div>
+  <div class="dn-shell dn-foot__grid">
+    <div><a class="dn-logo" href="index.html"><small>the</small> Lucky Spoon</a><p>A roadside diner. Coffee is always on.</p></div>
+    <div><h3>Visit</h3><p>1241 Old Route 9<br>Harlow Junction</p></div>
+    <div><h3>Hours</h3><p>Mon to Fri 6:00 to 2:00<br>Sat 7:00 to 2:00, Sun 7:00 to 22:00</p></div>
+    <div><h3>More</h3><ul role="list"><li><a href="menu.html">Full menu</a></li><li><a href="#pies">Pie case</a></li><li><a href="404.html">Gift cards</a></li></ul></div>
+  </div>
+  <p class="dn-shell dn-foot__base">The Lucky Spoon is a sample brand. Names, prices and the address are sample content.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "slug": "surreal-perfume",
+  "title": "Oneiro",
+  "category": "Perfume launch",
+  "style": "Surreal design",
+  "family": "Crafted and organic",
+  "tags": [
+    "launch",
+    "beauty",
+    "fragrance",
+    "photography",
+    "scroll-motion",
+    "countdown",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "The notes",
+    "404"
+  ],
+  "signature": "A photographed glass perfume bottle floats in the air with a small cloud on the amber perfume inside and a pale stone moon for a stopper; soft drawn wisps rise out of its neck, and the bottle and words part in depth as the hero scrolls away"
+}

@@ -1,0 +1,42 @@
+---
+import "../styles/site.css";
+import font from "../fonts/gabarito-latin.woff2?url";
+import { withBase, abs } from "../lib/base.mjs";
+import { REPO } from "../lib/catalog.mjs";
+const { title, description, image, noindex = false } = Astro.props;
+const pic = image ? new URL(image, Astro.site).href : "https://replore.cardzo.co.in/og.jpg";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={abs(Astro.url.pathname)} />}
+    <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#cfdfe9" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Replore Templates" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(Astro.url.pathname)} />
+    <meta property="og:image" content={pic} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="brand" href="/" aria-label="Replore home">
+        <svg class="mark" width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 8V4.6" stroke="currentColor" stroke-width="2.6"/><circle cx="16" cy="3.4" r="2.6" fill="currentColor"/><rect x="2" y="7.5" width="28" height="22.5" rx="9" fill="currentColor"/><path d="M8.2 20.4a3.3 3.3 0 0 1 6 0M17.8 20.4a3.3 3.3 0 0 1 6 0" fill="none" stroke="var(--eye,#fff)" stroke-width="2.7" stroke-linecap="round"/></svg><span>Replore</span>
+      </a>
+      <nav class="nav" aria-label="Site"><a href={withBase("/")}>Templates</a><a href="/guides">Guides</a><a href={REPO} rel="noopener">GitHub</a></nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <p>Free and open source. <a href={withBase("/licence/")}>What you may do with them</a></p>
+      <p>A <a href="https://cardzo.co.in" rel="noopener">Cardzo</a> product. Looking for code, not a design? <a href="/">Replore finds it on GitHub</a>.</p>
+    </footer>
+  </body>
+</html>

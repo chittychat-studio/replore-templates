@@ -1,0 +1,81 @@
+/*
+  theme.css: the Marigold palette (light "cream paper" and dark "espresso") and the type pairing.
+  Template-local, on the engine's colour roles. The boot script in each page's <head> always sets
+  data-theme="light" or "dark" (remembered choice first, then the OS).
+  Retro (1970s): flat colour, paper grain, stacked stripes. No gradients, no glows.
+*/
+
+@font-face {
+  font-family: "Shrikhand";
+  src: url("../fonts/shrikhand-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Karla";
+  src: url("../fonts/karla-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: "Shrikhand", "Cooper Black", Georgia, serif;
+  --font-text: "Karla", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-leading: 0.98;
+  --heading-weight: 400;
+  --heading-tracking: -0.005em;
+  --text-weight: 400;
+  --strong-weight: 700;
+  --radius-control: var(--radius-pill);
+  --radius-card: 24px;
+
+  /* fixed 70s inks, the same in both themes */
+  --orange: #D9622B;
+  --marigold: #E8A33D;
+  --brown: #3B2216;
+  --cream: #F4E6CC;
+  --avocado: #6F7F35;
+
+  /* light: cream paper */
+  color-scheme: light;
+  --bg: #F4E6CC;
+  --surface: #EEDAB6;
+  --surface-2: #E5CB9E;
+  --ink: #3B2216;
+  --muted: #6A4A35;
+  --accent: #B8481B;
+  --accent-ink: #FFF6E8;
+  --accent-text: #A5401A;
+  --field: #3B2216;
+  --field-ink: #F4E6CC;
+  --border: #8C6A50;
+  --focus: #A5401A;
+  --band: #3B2216;
+  --band-ink: #F4E6CC;
+  --band-muted: #D5BE9C;
+  --grain-opacity: 0.22;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #22130C;
+  --surface: #311C12;
+  --surface-2: #40261A;
+  --ink: #F4E6CC;
+  --muted: #D0B894;
+  --accent: #E8A33D;
+  --accent-ink: #2A170E;
+  --accent-text: #F0B457;
+  --field: #F4E6CC;
+  --field-ink: #3B2216;
+  --border: #9C7B5C;
+  --focus: #F0B457;
+  --band: #120A06;
+  --band-ink: #F4E6CC;
+  --band-muted: #C9B08C;
+  --grain-opacity: 0.3;
+}

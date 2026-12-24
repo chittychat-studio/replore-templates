@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidepool: payday, sorted into calm (sample finance app)</title>
+<meta name="description" content="Tidepool splits each payday into pots for bills, savings and spending. Sample personal finance app site built with the Tidepool template.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#071416" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EAF4F1" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/three/scene.css">
+<link rel="stylesheet" href="css/tidepool.css">
+<script defer src="js/site.js"></script>
+<script defer src="js/controls.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<div class="fields" aria-hidden="true"><span class="blob blob--1"></span><span class="blob blob--2"></span><span class="blob blob--3"></span><span class="blob blob--4"></span><span class="blob blob--5"></span><span class="blob blob--6"></span><span class="blob blob--7"></span><span class="blob blob--8"></span><span class="grain"></span></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="shell masthead">
+  <div class="glass masthead__row">
+    <a class="brand" href="index.html"><i aria-hidden="true"></i>Tidepool</a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#pots">Pots</a>
+      <a href="#spending">Spending</a>
+      <a href="#goals">Goals</a>
+      <a href="#pricing">Pricing</a>
+      <a href="help.html">Help</a>
+    </nav>
+    <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="btn btn--sand" href="#start">Get the app</a>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <!-- Hero -->
+  <section class="shell hero" aria-labelledby="hero-title">
+    <div class="hero__text">
+      <span class="glass badge">Pots for every payday</span>
+      <h1 class="display" id="hero-title">Payday, sorted <span>into calm</span></h1>
+      <p class="hero__intro">Tidepool splits your salary into pots for bills, savings and spending the moment it lands, so you always know what is safe to spend.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--sand" href="#start">Get the app</a>
+        <a class="btn" href="#pots">See how pots work</a>
+      </div>
+      <p class="hero__note">Free plan, no card needed. Sample product and figures.</p>
+    </div>
+    <div class="hero__app">
+      <figure class="pebble" data-pebble aria-hidden="true">
+        <img class="scene__fallback" src="assets/img/pebble-still.webp" alt="" width="268" height="268">
+      </figure>
+      <div class="glass app" aria-label="Sample app screen">
+        <div class="app__top">
+          <span class="app__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12h2"/></svg></span>
+          <div><p class="app__label">Available now</p><p class="app__bal tab">2,480.00 EUR <span class="sample">sample</span></p></div>
+        </div>
+        <div class="well cycle"><div><span class="app__label">This pay cycle</span><b>Day 4 of 30: bills covered</b></div>
+          <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="track" cx="24" cy="24" r="20"/><circle class="val" cx="24" cy="24" r="20" stroke-dasharray="125.7" stroke-dashoffset="27.6" data-ring="0.78"/></svg>
+        </div>
+        <ul class="pots" role="list">
+          <li class="well pot"><div class="pot__row"><span>Rent and bills</span><span class="tab">1,200 of 1,400 EUR</span></div><div class="bar"><i style="--v:0.86" data-bar></i></div></li>
+          <li class="well pot"><div class="pot__row"><span>Savings</span><span class="tab">450 EUR</span></div><div class="bar"><i style="--v:1" data-bar></i></div></li>
+          <li class="well pot"><div class="pot__row"><span>Spending</span><span class="tab">830 EUR left</span></div><div class="bar bar--sand"><i style="--v:0.62" data-bar></i></div></li>
+        </ul>
+        <div class="app__foot"><span>All amounts are sample data</span><span>Updated just now</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How pots work -->
+  <section class="shell section center" id="pots" aria-labelledby="pots-title">
+    <p class="kicker">How pots work</p>
+    <h2 id="pots-title">Set the rules once</h2>
+    <p class="lede">When your salary arrives, Tidepool fills each pot in your order. Whatever is left is yours to spend.</p>
+    <div class="glass flow" data-arrive>
+      <svg viewBox="0 0 900 200" role="img" aria-label="Diagram: payday flows into three pots, bills, savings and spending">
+        <path class="line" data-flow d="M250 100 C 380 100, 420 40, 560 40" stroke="var(--mint)"/>
+        <path class="line" data-flow d="M250 100 L 560 100" stroke="var(--mint)"/>
+        <path class="line" data-flow d="M250 100 C 380 100, 420 160, 560 160" stroke="var(--accent)" stroke-dasharray="5 6"/>
+        <rect x="130" y="80" width="120" height="40" rx="20" fill="var(--glass-2)" stroke="var(--glass-edge)"/><text class="lbl" x="190" y="105" text-anchor="middle">Payday</text>
+        <rect x="560" y="22" width="170" height="36" rx="18" fill="var(--glass-2)" stroke="var(--mint)"/><text class="lbl" x="645" y="45" text-anchor="middle">Bills pot</text>
+        <rect x="560" y="82" width="170" height="36" rx="18" fill="var(--glass-2)" stroke="var(--mint)"/><text class="lbl" x="645" y="105" text-anchor="middle">Savings pot</text>
+        <rect x="560" y="142" width="170" height="36" rx="18" fill="var(--glass-2)" stroke="var(--accent)"/><text class="lbl" x="645" y="165" text-anchor="middle">Spending pot</text>
+      </svg>
+    </div>
+    <ol class="steps" role="list" style="text-align:left">
+      <li class="glass" data-arrive style="--i:0"><span class="n">01</span><h3>Payday lands</h3><p>Tidepool spots your salary as it arrives. No need to move anything by hand.</p></li>
+      <li class="glass" data-arrive style="--i:1"><span class="n">02</span><h3>Pots fill by your rules</h3><p>Rent first, then savings, then everything else, in the order and amounts you set.</p></li>
+      <li class="glass" data-arrive style="--i:2"><span class="n">03</span><h3>Spend what is left</h3><p>Your card spends from the spending pot only, so bills money stays put.</p></li>
+    </ol>
+  </section>
+
+  <!-- Spending -->
+  <section class="shell section" id="spending" aria-labelledby="spend-title">
+    <div class="split">
+      <div class="glass spend" data-arrive>
+        <div class="spend__head"><span class="kicker" style="color:var(--muted)">This month</span><span class="sample">Sample data</span></div>
+        <div class="spend__body">
+          <div class="donut">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="46" stroke="var(--glass-edge)"/>
+              <circle cx="60" cy="60" r="46" stroke="#7FE3C4" stroke-dasharray="118.5 289" stroke-dashoffset="0" data-arc/>
+              <circle cx="60" cy="60" r="46" stroke="#A7E8E1" stroke-dasharray="72.3 289" stroke-dashoffset="-118.5" data-arc/>
+              <circle cx="60" cy="60" r="46" stroke="#F1D3A8" stroke-dasharray="34.7 289" stroke-dashoffset="-190.8" data-arc/>
+              <circle cx="60" cy="60" r="46" stroke="#2FAF92" stroke-dasharray="34.7 289" stroke-dashoffset="-225.5" data-arc/>
+              <circle cx="60" cy="60" r="46" stroke="#5E8C88" stroke-dasharray="28.8 289" stroke-dashoffset="-260.2" data-arc/>
+            </svg>
+            <div class="donut__mid"><span class="sample">Spent</span><b class="tab">830 EUR</b></div>
+          </div>
+          <ul class="cats" role="list">
+            <li class="well" style="--c:#7FE3C4"><i></i><span>Groceries</span><span class="tab">340 EUR</span></li>
+            <li class="well" style="--c:#A7E8E1"><i></i><span>Eating out</span><span class="tab">210 EUR</span></li>
+            <li class="well" style="--c:#F1D3A8"><i></i><span>Transport</span><span class="tab">100 EUR</span></li>
+            <li class="well" style="--c:#2FAF92"><i></i><span>Subscriptions</span><span class="tab">100 EUR</span></li>
+            <li class="well" style="--c:#5E8C88"><i></i><span>Other</span><span class="tab">80 EUR</span></li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <p class="kicker">Spending at a glance</p>
+        <h2 id="spend-title">See where it went, without the Sunday spreadsheet</h2>
+        <p class="lede">Every card payment is sorted into a category as it happens. Fix one and Tidepool remembers.</p>
+        <ul class="ticks" role="list"><li>Categories you can rename or merge</li><li>A weekly note when one category runs ahead of last month</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Goals -->
+  <section class="shell section center" id="goals" aria-labelledby="goals-title">
+    <p class="kicker">Goals</p>
+    <h2 id="goals-title">Savings with a name on them</h2>
+    <p class="lede">Give each goal a target and a date. Tidepool works out what to set aside each payday.</p>
+    <ul class="goals" role="list" style="text-align:left">
+      <li class="glass goal" data-arrive style="--i:0"><div class="goal__top"><div><span class="kicker" style="color:var(--muted)">Safety</span><h3>Emergency fund</h3></div><svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="track" cx="24" cy="24" r="20"/><circle class="val" cx="24" cy="24" r="20" stroke-dasharray="125.7" stroke-dashoffset="40.2" data-ring="0.68"/></svg></div><dl class="tab"><div><dt>Target</dt><dd>5,000 EUR</dd></div><div><dt>Saved</dt><dd>3,420 EUR</dd></div></dl><p class="goal__foot">150 EUR each payday (sample)</p></li>
+      <li class="glass goal" data-arrive style="--i:1"><div class="goal__top"><div><span class="kicker" style="color:var(--muted)">Travel</span><h3>Lisbon in June</h3></div><svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="track" cx="24" cy="24" r="20"/><circle class="val" cx="24" cy="24" r="20" stroke-dasharray="125.7" stroke-dashoffset="38.9" data-ring="0.69"/></svg></div><dl class="tab"><div><dt>Target</dt><dd>1,800 EUR</dd></div><div><dt>Saved</dt><dd>1,250 EUR</dd></div></dl><p class="goal__foot">100 EUR each payday (sample)</p></li>
+      <li class="glass goal" data-arrive style="--i:2"><div class="goal__top"><div><span class="kicker" style="color:var(--muted)">Things</span><h3>New bike</h3></div><svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="track" cx="24" cy="24" r="20"/><circle class="val" cx="24" cy="24" r="20" stroke-dasharray="125.7" stroke-dashoffset="35.2" data-ring="0.72" style="stroke:var(--accent)"/></svg></div><dl class="tab"><div><dt>Target</dt><dd>950 EUR</dd></div><div><dt>Saved</dt><dd>680 EUR</dd></div></dl><p class="goal__foot">60 EUR each payday (sample)</p></li>
+    </ul>
+  </section>
+
+  <!-- Card controls -->
+  <section class="shell section" id="card" aria-labelledby="card-title">
+    <div class="split split--flip">
+      <div class="glass controls" data-arrive>
+        <h3>Card controls</h3>
+        <ul class="toggles" role="list" data-toggles>
+          <li class="well"><span id="t1">Freeze card<small>Pause card payments until you turn it back on</small></span><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="t1"></button></li>
+          <li class="well"><span id="t2">Online payments<small>Allow payments on websites and in apps</small></span><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="t2"></button></li>
+          <li class="well"><span id="t3">Spending alerts<small>A note on your phone for every payment</small></span><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="t3"></button></li>
+        </ul>
+        <p class="status-line" aria-live="polite" data-toggle-status>Try the switches: this is a sample screen.</p>
+      </div>
+      <div>
+        <p class="kicker">Card controls</p>
+        <h2 id="card-title">Lost your card? Freeze it in one tap</h2>
+        <p class="lede">Turn the card off, block online payments or switch alerts on from the app, and turn them back just as fast.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="shell section center" id="pricing" aria-labelledby="pricing-title">
+    <p class="kicker">Pricing</p>
+    <h2 id="pricing-title">Two plans, no small print</h2>
+    <p class="lede">Prices are samples. Cancel Plus any time from the app.</p>
+    <div class="plans" style="text-align:left">
+      <div class="glass plan" data-arrive style="--i:0"><div class="plan__head"><h3>Free</h3><span class="plan__tag">Everyday</span></div><p class="plan__price tab">0 EUR <small>per month</small></p><ul><li>Up to 3 pots</li><li>Payday sorting</li><li>Virtual card</li><li class="off">Savings goals</li></ul><a class="btn" href="#start">Start free</a></div>
+      <div class="glass plan plan--lead" data-arrive style="--i:1"><div class="plan__head"><h3>Plus</h3><span class="plan__tag">Most flexible</span></div><p class="plan__price tab">3.99 EUR <small>per month</small></p><ul><li>Unlimited pots</li><li>Savings goals with dates</li><li>Physical card</li><li>Custom payday rules</li></ul><a class="btn btn--sand" href="#start">Try Plus for 30 days</a></div>
+    </div>
+  </section>
+
+  <!-- Questions -->
+  <section class="shell section center" id="faq" aria-labelledby="faq-title">
+    <p class="kicker">Questions</p>
+    <h2 id="faq-title">Good to know</h2>
+    <div class="glass faq" style="text-align:left">
+      <details><summary>How does Tidepool know when I get paid?</summary><p>You tell it which incoming payment is your salary the first time. After that it spots the same payment each month and asks before it sorts anything new.</p></details>
+      <details><summary>Can I move money between pots?</summary><p>Yes, any time, in either direction. Moves between your own pots are free.</p></details>
+      <details><summary>Is Tidepool a bank?</summary><p>In this sample, no: it is an app on top of a bank account. Replace this answer with your own regulatory wording.</p></details>
+      <details><summary>Can I change my rules later?</summary><p>Yes. Change the order or the amounts and the next payday follows the new rules.</p></details>
+    </div>
+    <p style="margin-top:1.4rem"><a href="help.html" style="color:var(--mint-text)">More help</a></p>
+  </section>
+
+  <!-- Final call -->
+  <section class="shell section" id="start" aria-labelledby="start-title">
+    <div class="glass final">
+      <p class="kicker">Get started</p>
+      <h2 id="start-title">Start your first pot</h2>
+      <p>Set up takes about five minutes. Your first payday does the rest.</p>
+      <div class="stores">
+        <a class="btn" href="#start"><small>Download for</small>iPhone</a>
+        <a class="btn" href="#start"><small>Download for</small>Android</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="shell footer">
+  <div class="glass footer__row">
+    <a class="brand" href="index.html" style="margin:0"><i aria-hidden="true"></i>Tidepool</a>
+    <nav aria-label="Footer"><a href="#pricing">Pricing</a><a href="help.html">Help</a><a href="help.html#contact">Contact</a><a href="#start">Get the app</a></nav>
+  </div>
+  <p class="footer__base">&copy; <span data-year>2026</span> Tidepool. A sample product: every name, amount and feature here is demo content. Built with the Tidepool template by Cardzo.</p>
+</footer>
+</body>
+</html>

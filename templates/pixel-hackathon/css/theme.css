@@ -1,0 +1,62 @@
+/*
+  theme.css: Shipyard 48's colours and fonts on top of the engine tokens.
+  Day (light): an 8-bit sky, cream panels, navy ink, tomato, sun and grass. Night (dark): the same harbour after
+  sunset, navy panels and cream ink. Flat colour, hard pixel edges, chunky borders, hard offset shadows.
+*/
+@font-face { font-family: "Jersey 10"; src: url("../fonts/jersey-10-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../fonts/ibm-plex-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --font-display: "Jersey 10", ui-monospace, monospace;
+  --font-text: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --display-weight: 400;
+  --heading-weight: 400;
+  --display-tracking: 0.01em;
+  --heading-tracking: 0.01em;
+  --display-leading: 0.82;
+  --text-display: clamp(5rem, 1rem + 13vw, 13rem);
+  --text-heading: clamp(3rem, 1.6rem + 4.6vw, 6.25rem);
+
+  --navy: #1B1F3B;
+  --tomato: #FF5A3C;
+  --sun: #FFC93C;
+  --grass: #46C25A;
+  --sky: #8FD3FF;
+  --sea: #2F7FD8;
+  --cream: #FFF3D6;
+
+  --bg: #FFF3D6;
+  --surface: #FFE9B8;
+  --panel: #FFFFFF;
+  --ink: #1B1F3B;
+  --muted: #4A4F6E;
+  --line: #1B1F3B;
+  --shadow: #1B1F3B;
+  --accent: #FF5A3C;
+  --accent-ink: #1B1F3B;
+  --accent-text: #C2321A;
+  --focus: #1B1F3B;
+  --hero-sky: #8FD3FF;
+  --band: #1B1F3B;
+  --band-ink: #FFF3D6;
+  --px: 4px;
+}
+
+[data-theme="dark"] {
+  --bg: #141834;
+  --surface: #1D2347;
+  --panel: #232A55;
+  --ink: #FFF3D6;
+  --muted: #C4C2D8;
+  --line: #FFF3D6;
+  --shadow: #070915;
+  --accent: #FF5A3C;
+  --accent-ink: #1B1F3B;
+  --accent-text: #FFC93C;
+  --focus: #FFC93C;
+  --hero-sky: #171D42;
+  --band: #FFC93C;
+  --band-ink: #1B1F3B;
+}

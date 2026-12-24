@@ -1,0 +1,246 @@
+---
+/*
+  One page per entry in `docs` (src/content.ts). Three columns on wide screens: the sidebar,
+  the article and "On this page". Below 80em the rail folds into the article; below 64em the
+  sidebar moves behind the "Menu" button in the docs bar.
+*/
+import Base from "../../layouts/Base.astro";
+import Blocks from "../../components/Blocks.astro";
+import Sidebar from "../../components/Sidebar.astro";
+import Toc from "../../components/Toc.astro";
+import Feedback from "../../components/Feedback.astro";
+import { docs, site } from "../../content";
+import { docUrl, formatDate, headingsOf, neighbours, readMinutes, sectionTitle, withBase } from "../../lib/docs";
+import type { DocPage } from "../../types";
+
+export function getStaticPaths() {
+  return docs.map((page) => ({ params: { slug: page.slug || undefined }, props: { page } }));
+}
+
+interface Props { page: DocPage }
+const { page } = Astro.props;
+const headings = headingsOf(page.blocks);
+const { prev, next } = neighbours(page.slug);
+const section = sectionTitle(page.section);
+const editHref = site.editUrl.replace("{slug}", page.slug || "index");
+const minutes = readMinutes(page.blocks);
+---
+<Base title={page.title} description={page.description} current={page.section === "reference" ? "/docs/client-api/" : page.section === "guides" ? "/docs/offline-mode/" : "/docs/"} bodyClass="is-docs">
+  <div class="docs-bar js-only" slot="before-main">
+    <div class="shell docs-bar__inner">
+      <button class="docs-bar__menu" type="button" aria-expanded="false" aria-controls="docs-sidebar" data-docs-menu>
+        <span>Menu</span>
+      </button>
+      <p class="docs-bar__where"><span>{section}</span> <span class="docs-bar__sep" aria-hidden="true">/</span> <span>{page.title}</span></p>
+    </div>
+  </div>
+
+  <div class="shell docs-grid">
+    <Sidebar current={page.slug} />
+
+    <article class="docs-article" aria-labelledby="doc-title">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol role="list">
+          <li><a href={withBase("/docs/")}>Docs</a></li>
+          <li><span>{section}</span></li>
+          <li><a href={docUrl(page.slug)} aria-current="page">{page.title}</a></li>
+        </ol>
+      </nav>
+
+      <header class="docs-head">
+        <h1 id="doc-title" class="docs-title">{page.title}</h1>
+        <p class="docs-desc">{page.description}</p>
+        <p class="docs-meta">
+          <span>{minutes} min read</span>
+          <span>Last updated <time datetime={page.updated}>{formatDate(page.updated)}</time></span>
+        </p>
+      </header>
+
+      <Toc headings={headings} variant="inline" />
+
+      <div class="prose" data-docs-prose>
+        <Blocks blocks={page.blocks} uid={page.slug || "intro"} />
+      </div>
+
+      <div class="docs-after">
+        <Feedback page={page.slug} />
+        <a class="edit-link" href={editHref} rel="noopener">Edit this page</a>
+      </div>
+
+      <nav class="pager" aria-label="Previous and next page">
+        {prev ? (
+          <a class="pager__link" href={docUrl(prev.slug)} rel="prev">
+            <span class="pager__dir">Previous</span>
+            <span class="pager__title">{prev.title}</span>
+          </a>
+        ) : <span />}
+        {next && (
+          <a class="pager__link pager__link--next" href={docUrl(next.slug)} rel="next">
+            <span class="pager__dir">Next</span>
+            <span class="pager__title">{next.title}</span>
+          </a>
+        )}
+      </nav>
+    </article>
+
+    <aside class="docs-rail">
+      <Toc headings={headings} variant="rail" />
+    </aside>
+  </div>
+
+  <script>
+    import "../../scripts/docs";
+  </script>
+</Base>
+
+<style>
+  .docs-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 var(--space-xl);
+  }
+  .docs-article { min-width: 0; padding-block: var(--space-l) 0; }
+  .docs-rail { display: none; }
+
+  /* Docs bar: phones and small tablets only. */
+  .docs-bar {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 40;
+    background: var(--bg);
+  }
+  .docs-bar__inner { display: flex; align-items: center; gap: 0.75rem; min-height: 3rem; }
+  .docs-bar__menu {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    margin-left: -0.75rem;
+    border: 0;
+    border-radius: var(--radius-m);
+    background: transparent;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .docs-bar__menu[aria-expanded="true"] { background: var(--surface); }
+  .docs-bar__where {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+    font-size: var(--text-small);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .docs-bar__where span:last-child { overflow: hidden; text-overflow: ellipsis; color: var(--ink); font-weight: 600; }
+  .docs-bar__sep { color: var(--muted); flex: none; }
+
+  /* Below 64em the sidebar is a panel under the docs bar, opened by Menu. */
+  @media (max-width: 63.99em) {
+    :global(.js) .docs-grid :global(.docs-sidebar) {
+      position: fixed;
+      inset: calc(var(--header-h) + 3rem) 0 0 0;
+      z-index: 39;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-inline: var(--gutter);
+      background: var(--bg);
+      opacity: 0;
+      transform: translateY(calc(-8px * var(--motion-travel)));
+      visibility: hidden;
+      transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out), visibility 0s linear 160ms;
+    }
+    :global(.js) .docs-grid :global(.docs-sidebar[data-open]) {
+      opacity: 1;
+      transform: none;
+      visibility: visible;
+      transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .docs-bar { display: none; }
+    .docs-grid { grid-template-columns: 15rem minmax(0, 1fr); }
+    .docs-grid :global(.docs-sidebar) {
+      position: sticky;
+      top: var(--header-h);
+      align-self: start;
+      max-height: calc(100svh - var(--header-h));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      margin-left: -0.75rem;
+    }
+    .docs-article { padding-top: var(--space-xl); max-width: 48rem; }
+  }
+  @media (min-width: 80em) {
+    .docs-grid { grid-template-columns: 15rem minmax(0, 48rem) 13rem; justify-content: space-between; }
+    .docs-rail { display: block; position: sticky; top: var(--header-h); align-self: start; max-height: calc(100svh - var(--header-h)); overflow-y: auto; }
+  }
+
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0; padding: 0; font-size: var(--text-small); color: var(--muted); }
+  .crumbs li + li::before { content: "/"; margin-right: 0.25rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); text-decoration: none; }
+  .crumbs a[aria-current] { color: var(--ink); }
+  @media (hover: hover) and (pointer: fine) {
+    .crumbs a:hover { text-decoration: underline; }
+  }
+
+  .docs-head { margin-top: var(--space-s); margin-bottom: var(--space-m); }
+  .docs-title {
+    font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+  }
+  .docs-desc { margin-top: var(--space-xs); font-size: var(--text-lead); line-height: 1.4; color: var(--muted); max-width: 40ch; }
+  .docs-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: var(--space-s); font-size: var(--text-small); color: var(--muted); }
+  .docs-article :global(.toc-inline) { margin-bottom: var(--space-l); }
+
+  .docs-after {
+    display: grid;
+    gap: var(--space-s);
+    margin-top: var(--space-2xl);
+  }
+  .edit-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    justify-self: start;
+    min-height: 2.75rem;
+    color: var(--muted);
+    font-size: var(--text-small);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .edit-link:hover { color: var(--ink); text-decoration: underline; }
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xs);
+    margin-top: var(--space-l);
+  }
+  .pager__link {
+    display: grid;
+    gap: 0.2rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-l);
+    background: var(--surface);
+    text-decoration: none;
+    transition: background-color var(--dur-hover) ease;
+  }
+  .pager__link--next { text-align: right; justify-items: end; grid-column: 2; }
+  .pager__dir { display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--text-small); color: var(--muted); }
+  .pager__title { font-weight: 650; font-size: 1.0625rem; color: var(--ink); }
+  @media (hover: hover) and (pointer: fine) {
+    .pager__link:hover { background: var(--surface-2); }
+  }
+  @media (max-width: 30em) {
+    .pager { grid-template-columns: 1fr; }
+    .pager__link--next { grid-column: auto; }
+  }
+</style>

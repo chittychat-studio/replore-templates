@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devlog: rain and hearing (Glasshound, sample studio)</title>
+<meta name="description" content="Glasshound Studio is a small game studio in Rotterdam making Static Harbor, a rain-soaked stealth action game. Sample studio site built with the Glasshound template.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="assets/fonts/oxanium-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/three/scene.css">
+<link rel="stylesheet" href="css/glasshound.css">
+<script defer src="js/site.js"></script>
+<script defer src="js/player.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="shell masthead__row">
+    <a class="brand" href="index.html">Glasshound</a>
+    <nav class="nav mono" id="site-nav" aria-label="Main">
+      <a href="index.html#game">01 Game</a>
+      <a href="index.html#trailer">02 Trailer</a>
+      <a href="devlog.html" aria-current="page">03 Devlog</a>
+      <a href="index.html#studio">04 Studio</a>
+      <a href="index.html#press">05 Press</a>
+    </nav>
+    <div class="masthead__end">
+      <a class="btn btn--solid notch" href="index.html#drop">Wishlist</a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="shell page-head" aria-labelledby="d-title">
+    <p class="mono y">Devlog // post 12 // 14 Nov</p>
+    <h1 id="d-title">How rain changes what the guards can hear</h1>
+    <p>Our sound team on mapping rainfall to hearing range, and why we cut the rain meter from the HUD. (Sample post.)</p>
+  </section>
+  <article class="shell article">
+    <figure class="notch"><img src="assets/img/window-rain.webp" alt="Rain drops on a window, city lights blurred behind them" width="1400" height="933" loading="lazy"><figcaption class="mono">Reference still for the storm pass</figcaption></figure>
+    <h2>Rain as a resource</h2>
+    <p>In early builds rain was a mood. Players liked it, but it did nothing. We wanted the weather to change how you move, so we tied it to the one sense every guard relies on: hearing.</p>
+    <p>Each guard has a hearing range that shrinks as the rain gets heavier. Footsteps on metal still carry; footsteps in puddles almost vanish. The result is that a storm turns into a window, and players start waiting for it.</p>
+    <h2>Why the meter had to go</h2>
+    <p>We built a rain meter into the HUD. Playtesters stared at it instead of the street. When we removed it, they started reading the world instead: the hiss on the roofs, the gutters running over, the guards pulling up their hoods.</p>
+    <figure class="notch"><img src="assets/img/cranes-night.webp" alt="Harbour cranes against a dark sky, toned blue-black" width="1600" height="1067" loading="lazy"><figcaption class="mono">The crane yard, where most of this was tuned</figcaption></figure>
+    <h2>What is next</h2>
+    <p>The next post covers the tide system: how the water rises street by street without breaking the frame rate.</p>
+    <p style="margin-top:2rem"><a class="btn" href="index.html#devlog">Back to all posts</a></p>
+  </article>
+</main>
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__cols">
+      <div><h2 class="y">Glasshound Studio</h2><p>An independent game studio of fourteen people on the Rotterdam waterfront (sample studio).</p></div>
+      <div><h2 class="y">Links</h2><ul class="mono"><li><a href="index.html#game">Static Harbor</a></li><li><a href="devlog.html">Devlog</a></li><li><a href="index.html#press">Press kit</a></li><li><a href="index.html#studio">Jobs</a></li></ul></div>
+      <div><h2 class="y">Contact</h2><ul class="mono"><li><a href="mailto:press@glasshound.example">press@glasshound.example</a></li><li><a href="mailto:jobs@glasshound.example">jobs@glasshound.example</a></li><li>Pier 7, Rotterdam (sample)</li></ul></div>
+    </div>
+    <p class="footer__word" aria-hidden="true">Glasshound</p>
+    <div class="footer__base mono"><span>&copy; <span data-year>2026</span> Glasshound Studio. Sample content.</span><span>Built with the Glasshound template by Cardzo</span></div>
+  </div>
+</footer>
+</body>
+</html>

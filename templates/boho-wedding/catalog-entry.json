@@ -1,0 +1,23 @@
+{
+  "slug": "boho-wedding",
+  "title": "Sage and Linen",
+  "category": "Wedding planner",
+  "style": "Bohemian",
+  "family": "Crafted and organic",
+  "tags": [
+    "wedding",
+    "planner",
+    "events",
+    "budget calculator",
+    "earthy",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "A wedding we planned",
+    "404"
+  ],
+  "signature": "Cut-paper pampas, eucalyptus and palm stems grow up both sides of an arched meadow photograph, leaf by leaf from the base, then sway; scroll parts them like a curtain. Further down a ribbon draws through the five planning milestones and ties a bow at each"
+}

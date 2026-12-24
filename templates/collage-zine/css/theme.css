@@ -1,0 +1,94 @@
+/*
+  theme.css: the "Foldover" palette and type for this template. Loaded after engine/tokens/base.css,
+  in place of an engine theme and type file.
+
+  Light is the cutting table by day: newsprint, xerox black, two riso inks (fluorescent pink, yellow).
+  Dark is the copy shop after closing: a black table under one lamp. The paper objects (cover, sheets,
+  slips) keep their own newsprint and inks in both themes, the way real paper would.
+
+  Type: Anton (condensed grotesk, headlines), Courier Prime (typewriter, body and captions). The
+  ransom-note letters add Young Serif and Bricolage Grotesque. All SIL Open Font License 1.1 (NOTICE.md).
+  Original work for Cardzo. MIT licence.
+*/
+@font-face { font-family: "Anton"; src: url("../assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("../assets/fonts/courier-prime-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("../assets/fonts/courier-prime-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("../assets/fonts/courier-prime-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Young Serif"; src: url("../assets/fonts/young-serif-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("../assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  /* paper and inks: the same in both themes */
+  --paper: #EFECE5;
+  --paper-2: #E4E0D6;
+  --xerox: #141414;
+  --pink: #FF4FA3;
+  --pink-text: #C4126B;     /* pink darkened for AA text on paper */
+  --yellow: #FFE33B;
+  --tape: rgba(255, 227, 59, 0.82);
+  --toner: rgba(20, 20, 20, 0.07);
+
+  /* page roles */
+  --bg: #E7E3DA;
+  --surface: #EFECE5;
+  --surface-2: #DCD7CB;
+  --ink: #141414;
+  --muted: #4A4741;
+  --accent: #141414;
+  --accent-ink: #EFECE5;
+  --accent-text: #C4126B;
+  --field: #141414;
+  --field-ink: #EFECE5;
+  --border: #141414;
+  --focus: #C4126B;
+  --dot: rgba(20, 20, 20, 0.16);
+  --drop: drop-shadow(0 1px 0 rgba(20, 20, 20, 0.25)) drop-shadow(5px 9px 0 rgba(20, 20, 20, 0.14));
+
+  --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
+  --font-text: "Courier Prime", "Courier New", ui-monospace, monospace;
+  --display-weight: 400;
+  --display-tracking: 0;
+  --heading-weight: 400;
+  --heading-tracking: 0.005em;
+  --strong-weight: 700;
+  --leading-body: 1.6;
+  --radius-control: 0;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171614;
+  --surface: #211F1C;
+  --surface-2: #2B2925;
+  --ink: #EFECE5;
+  --muted: #B4AFA4;
+  --accent: #EFECE5;
+  --accent-ink: #141414;
+  --accent-text: #FF7DBD;
+  --field: #EFECE5;
+  --field-ink: #141414;
+  --border: #EFECE5;
+  --focus: #FF7DBD;
+  --dot: rgba(239, 236, 229, 0.13);
+  --drop: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.6)) drop-shadow(6px 10px 0 rgba(0, 0, 0, 0.45));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #171614;
+    --surface: #211F1C;
+    --surface-2: #2B2925;
+    --ink: #EFECE5;
+    --muted: #B4AFA4;
+    --accent: #EFECE5;
+    --accent-ink: #141414;
+    --accent-text: #FF7DBD;
+    --field: #EFECE5;
+    --field-ink: #141414;
+    --border: #EFECE5;
+    --focus: #FF7DBD;
+    --dot: rgba(239, 236, 229, 0.13);
+    --drop: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.6)) drop-shadow(6px 10px 0 rgba(0, 0, 0, 0.45));
+  }
+}

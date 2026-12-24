@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The app: every room | Aubade (sample site)</title>
+<meta name="description" content="The Aubade app, room by room: light, heating and blinds, and the day each room is planned to have. Sample screens built with the Aubade template.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("au-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok")}</script>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/app.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script type="module" src="js/rooms.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__row wrap">
+    <a class="logo" href="index.html" aria-label="Aubade, home"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M2 18h24M6 18a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v4M4.5 6.5l2.6 2.6M23.5 6.5l-2.6 2.6" stroke="var(--cyan)" stroke-width="1.6"/></svg>AUBADE</a>
+    <p class="status mono" aria-label="Sample house status"><span>HOUSE <b data-st-time>19:00</b></span><span>OUTSIDE <b data-st-out>11 C</b></span><span class="status__mode" data-st-mode>HOME</span></p>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html#day">One day</a>
+      <a href="index.html#rooms">Rooms</a>
+      <a href="index.html#heating">Heating</a>
+      <a href="index.html#plans">Plans</a>
+      <a href="rooms.html" aria-current="page">The app</a>
+    </nav>
+    <div class="top__end">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn--ink btn--small" href="index.html#get">Get Aubade</a>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="wrap app">
+  <div class="app__head">
+    <p class="eyebrow mono">THE APP / SAMPLE SCREENS</p>
+    <h1 class="app__title">Every room, its day</h1>
+    <div class="app__time">
+      <label class="mono" for="t">HOUSE TIME <b data-now>19:00</b></label>
+      <input id="t" type="range" min="360" max="1380" step="5" value="1140" data-t>
+    </div>
+  </div>
+
+  <div class="app__grid frame">
+    <i class="cross cross--tl" aria-hidden="true"></i><i class="cross cross--br" aria-hidden="true"></i>
+    <nav class="app__rooms" aria-label="Rooms">
+      <p class="mono app__lbl">ROOMS</p>
+      <ul data-list></ul>
+    </nav>
+    <section class="panel" aria-live="polite" aria-labelledby="p-name">
+      <div class="panel__top">
+        <div>
+          <p class="mono app__lbl" data-p-floor>GROUND FLOOR</p>
+          <h2 class="panel__name" id="p-name" data-p-name>Living room</h2>
+          <p class="panel__why" data-p-why></p>
+        </div>
+        <p class="panel__temp mono"><b data-p-temp>21.5</b> C</p>
+      </div>
+      <div class="ctrls">
+        <label class="ctrl"><span class="mono">LIGHT <b data-v-light>0%</b></span><input type="range" min="0" max="100" step="5" data-c-light></label>
+        <div class="ctrl"><span class="mono">HEATING SETPOINT</span>
+          <div class="step mono"><button type="button" data-c-down aria-label="Lower setpoint">-</button><output data-c-set>21.0 C</output><button type="button" data-c-up aria-label="Raise setpoint">+</button></div>
+        </div>
+        <label class="ctrl"><span class="mono">BLINDS OPEN <b data-v-blind>100%</b></span><input type="range" min="0" max="100" step="10" data-c-blind></label>
+      </div>
+      <p class="panel__hold mono" data-hold hidden>MANUAL UNTIL THE NEXT SCHEDULED CHANGE <button type="button" data-resume>Resume schedule</button></p>
+      <div class="tl">
+        <p class="mono app__lbl">TODAY, LIGHT LEVEL</p>
+        <div class="tl__bar" data-tl><i class="tl__now" data-tl-now></i></div>
+        <p class="tl__ticks mono" aria-hidden="true"><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>23</span></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="dayplan" aria-labelledby="pl-title">
+    <h2 class="dayplan__h" id="pl-title" data-pl-title>The living room's day</h2>
+    <div class="dayplan__wrap">
+      <div class="dayplan__rail" aria-hidden="true"><i data-rail></i></div>
+      <ol class="dayplan__list" data-plan></ol>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <div class="foot__row">
+    <div>
+      <p class="logo">AUBADE</p>
+      <p class="foot__note">Aubade is a sample brand. The house, readings, schedule and prices on this site are sample content for the Aubade template.</p>
+    </div>
+    <nav class="mono" aria-label="Footer"><a href="index.html#day">ONE DAY</a><a href="index.html#rooms">ROOMS</a><a href="index.html#plans">PLANS</a><a href="rooms.html">THE APP</a></nav>
+  </div>
+  <p class="foot__base mono"><span>&copy; 2026 AUBADE (SAMPLE)</span><span>BUILT WITH THE AUBADE TEMPLATE BY CARDZO</span></p>
+</footer>
+</body>
+</html>

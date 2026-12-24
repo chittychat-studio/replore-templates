@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { changelog } from "../../content";
+import { inline, plain, formatDate } from "../../lib/inline";
+
+const anchor = (v: string) => `v${v.replace(/\./g, "-")}`;
+---
+<BaseLayout title="Changelog" description={plain(changelog.lead)} current="/changelog/">
+  <header class="container page-head">
+    <h1>{changelog.title}</h1>
+    <p class="lead">{changelog.lead}</p>
+    <div class="actions" style="margin-top: var(--space-m)">
+      <a class="button button--ghost button--small" href="/changelog/feed.xml">{changelog.feedLabel}</a>
+    </div>
+  </header>
+
+  <div class="container releases">
+    {changelog.releases.map((r) => (
+      <article class="release" id={anchor(r.version)} aria-labelledby={`${anchor(r.version)}-title`}>
+        <div class="release__meta">
+          <span class="version">{r.version}</span>
+          <time datetime={r.date}>{formatDate(r.date)}</time>
+        </div>
+        <h2 id={`${anchor(r.version)}-title`}><a href={`#${anchor(r.version)}`}>{r.title}</a></h2>
+        <p set:html={inline(r.text)} />
+        <ul class="changes" role="list">
+          {r.changes.map((c) => (
+            <li><span class={`kind kind--${c.kind}`}>{c.kind}</span><span set:html={inline(c.text)} /></li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+</BaseLayout>

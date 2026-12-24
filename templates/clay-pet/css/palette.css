@@ -1,0 +1,62 @@
+/*
+  Palette: crumb (template-local). Day: warm sand, cocoa for text and the hero card, tomato as the action colour,
+  sage, sky and butter as the clay pastels. Night: the kitchen after dark, a deep cocoa ground; the clay keeps its
+  colours so the bowls read the same.
+  Contrast: white on tomato button #C8432F 5.0:1; cocoa on sand 12.9:1; muted on sand 6.6:1; night text 12.4:1.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="crumb"] {
+  color-scheme: light;
+  --bg: #F6EBDD;
+  --surface: #FFFAF3;
+  --surface-2: #EFE1CE;
+  --band: #E3EBDB;
+  --ink: #3B2A22;
+  --muted: #6B5548;
+  --accent: #C8432F;
+  --accent-ink: #FFFFFF;
+  --accent-text: #A8361F;
+  --focus: #3B2A22;
+  --rule: rgba(59,42,34,.12);
+  --cocoa: #3B2A22;
+  --tomato: #E5533D;
+  --sage: #A9C5A0;
+  --sky: #BFD9E8;
+  --butter: #F3CF6B;
+  --lift: 0 1px 0 rgba(255,255,255,.9) inset, 0 -3px 0 rgba(59,42,34,.06) inset, 0 16px 32px -14px rgba(59,42,34,.3), 0 3px 6px rgba(59,42,34,.08);
+  --press: 0 2px 0 rgba(255,255,255,.45) inset, 0 -4px 0 rgba(59,42,34,.2) inset, 0 8px 16px -8px rgba(59,42,34,.45);
+}
+[data-palette="crumb"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #221812;
+  --surface: #33251D;
+  --surface-2: #3E2E25;
+  --band: #2A2A20;
+  --ink: #F8EBDA;
+  --muted: #D5C0AE;
+  --accent: #E5533D;
+  --accent-ink: #FFFFFF;
+  --accent-text: #FF9B85;
+  --focus: #F3CF6B;
+  --rule: rgba(248,235,218,.14);
+  --lift: 0 1px 0 rgba(255,255,255,.07) inset, 0 -3px 0 rgba(0,0,0,.25) inset, 0 16px 32px -14px rgba(0,0,0,.65), 0 3px 6px rgba(0,0,0,.25);
+  --press: 0 2px 0 rgba(255,255,255,.3) inset, 0 -4px 0 rgba(0,0,0,.25) inset, 0 8px 16px -8px rgba(0,0,0,.6);
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="crumb"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #221812;
+    --surface: #33251D;
+    --surface-2: #3E2E25;
+    --band: #2A2A20;
+    --ink: #F8EBDA;
+    --muted: #D5C0AE;
+    --accent: #E5533D;
+    --accent-ink: #FFFFFF;
+    --accent-text: #FF9B85;
+    --focus: #F3CF6B;
+    --rule: rgba(248,235,218,.14);
+    --lift: 0 1px 0 rgba(255,255,255,.07) inset, 0 -3px 0 rgba(0,0,0,.25) inset, 0 16px 32px -14px rgba(0,0,0,.65), 0 3px 6px rgba(0,0,0,.25);
+    --press: 0 2px 0 rgba(255,255,255,.3) inset, 0 -4px 0 rgba(0,0,0,.25) inset, 0 8px 16px -8px rgba(0,0,0,.6);
+  }
+}

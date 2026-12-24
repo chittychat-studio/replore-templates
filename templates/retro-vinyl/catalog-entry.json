@@ -1,0 +1,23 @@
+{
+  "slug": "retro-vinyl",
+  "title": "Side B",
+  "category": "Record shop",
+  "style": "Retro",
+  "family": "Nostalgic",
+  "tags": [
+    "shop",
+    "music",
+    "vinyl",
+    "retro",
+    "1970s",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), Motion 14.6.0, anime.js 4.5.0",
+  "pages": [
+    "Home",
+    "Crates",
+    "404"
+  ],
+  "signature": "A working turntable: pick a sleeve from the pile, the old record lifts off, the new one drops on, the tonearm swings over and the platter spins up at a true 33 or 45 rpm while the tracklist follows along"
+}

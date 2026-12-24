@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connection lost: page not found, Null Vector (sample site)</title>
+<meta name="description" content="Null Vector, a five-player team in an invented tactical shooter league: the next match, a playable replay of a clutch round, the roster with crosshairs, the bracket and the jersey. Sample team built with the Null Vector template.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04070A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok")}</script>
+<link rel="preload" href="assets/fonts/tektur-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script type="module" src="js/lost.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="logo" href="index.html" aria-label="Null Vector, home">
+      <svg viewBox="0 0 36 28" aria-hidden="true"><path d="M2 26 L12 2 H18 L8 26 Z"/><path class="logo__b" d="M16 26 L26 2 H34 L24 26 Z"/></svg>
+      <span>Null<b>/</b>Vector</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html#replay">Replay</a>
+      <a href="index.html#roster">Roster</a>
+      <a href="index.html#bracket">Bracket</a>
+      <a href="index.html#jersey">Jersey</a>
+      <a href="schedule.html">Schedule</a>
+    </nav>
+    <a class="btn btn--cyan btn--small hide-s" href="index.html#watch">Watch live</a>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+  <div class="ticker" aria-label="Recent results">
+    <div class="ticker__track mono" data-ticker></div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="lost" aria-labelledby="lost-title">
+    <div class="wrap lost__in">
+      <p class="label mono">Error 404 // Connection lost</p>
+      <h1 class="lost__t" id="lost-title">Disconnected <span class="cy">from the server</span></h1>
+      <p class="head__intro">The page you asked for is not on this site. Reconnect to the home page, or look up a match.</p>
+      <p class="lost__try mono" aria-live="polite">Reconnect attempt <b data-try>1</b> of 3 <span class="lost__bar" aria-hidden="true"><i data-bar></i></span></p>
+      <div class="actions"><a class="btn btn--cyan" href="index.html">Reconnect to home</a><a class="btn btn--line" href="schedule.html">See the schedule</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__mark" aria-hidden="true">NULL/VECTOR</p>
+    <div class="foot__grid">
+      <p class="foot__small">Null Vector is a sample team in an invented league. Every player, score, setting, date and price on this site is sample content for the Null Vector template.</p>
+      <nav class="foot__nav" aria-label="Footer"><a href="index.html#replay">Replay</a><a href="index.html#roster">Roster</a><a href="schedule.html">Schedule</a><a href="index.html#jersey">Jersey</a></nav>
+      <p class="foot__small mono">crew@nullvector.example<br>Press and partners: press@nullvector.example</p>
+    </div>
+    <div class="foot__base mono"><span>&copy; 2026 Null Vector (sample)</span><span>Built with the Null Vector template by Cardzo</span></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,150 @@
+/*
+  site.css: the Clay and Fern look. Bohemian, tonal and hand-made: flat cut-paper shapes in clay,
+  terracotta and olive that frame the type, photographs masked in tall arches, wide-tracked labels,
+  one woven stripe above the footer. Flat colour, no gradients, no glow.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+:root { --radius-control: 999px; --arch: 999px 999px 0 0; }
+.container { --container: 80rem; }
+.section { padding-block: clamp(4.5rem, 3rem + 5vw, 8rem); }
+.label { font-family: var(--font-text); font-size: .78rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.button { font-weight: 600; letter-spacing: .04em; padding: .95em 1.7em; }
+
+.masthead { background: var(--bg); }
+.mast__brand { font-family: var(--font-display); font-weight: 400; font-size: 1.8rem; letter-spacing: 0; }
+.mast__nav a { font-size: .82rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; }
+.mast__cta { min-height: 2.75rem; font-size: .92rem; }
+
+/* cut-paper shapes */
+.cut { position: absolute; display: block; overflow: visible; }
+.rb { fill: none; stroke-width: 22; stroke-linecap: butt; }
+.rb1 { stroke: var(--terracotta); } .rb2 { stroke: var(--clay); } .rb3 { stroke: var(--olive); }
+
+/* hero */
+.hero { padding-block: clamp(2rem, 1rem + 3vw, 4rem) clamp(3.5rem, 2rem + 4vw, 6rem); overflow: clip; }
+.hero__grid { display: grid; gap: var(--space-xl); align-items: center; }
+@media (min-width: 980px) { .hero__grid { grid-template-columns: 1.05fr 1fr; } }
+.hero__copy { display: grid; gap: var(--space-m); justify-items: start; position: relative; z-index: 1; }
+.hero h1.hero__title { max-width: 9.5ch; }
+.hero__lead { color: var(--muted); max-width: 30rem; }
+.hero__actions { display: flex; align-items: center; gap: var(--space-l); flex-wrap: wrap; }
+.hero__link { font-weight: 600; }
+.hero__art { position: relative; min-height: 640px; display: grid; place-items: center; }
+.arch { margin: 0; border-radius: var(--arch); overflow: hidden; background: var(--surface-2); }
+.arch img { width: 100%; height: 100%; object-fit: cover; }
+.arch--hero { width: min(440px, 78%); aspect-ratio: 3 / 4; position: relative; z-index: 1; }
+.cut--rainbow { width: 300px; left: -2%; top: 2%; z-index: 0; }
+.cut--sun { width: 230px; right: 2%; bottom: 6%; z-index: 2; }
+.cut--leaf { width: 150px; left: 6%; bottom: 10%; z-index: 2; transform: rotate(-8deg); }
+.cut--pebble { width: 110px; right: 6%; top: 8%; z-index: 0; }
+
+/* section heads */
+.head { display: grid; gap: var(--space-xs); margin-bottom: var(--space-xl); max-width: 40rem; }
+.head--row { max-width: none; display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: var(--space-s); }
+.head--row .link-slide { font-weight: 600; }
+
+/* three ways */
+.ways { background: var(--surface); }
+.ways__grid { display: grid; gap: var(--space-l); }
+@media (min-width: 900px) { .ways__grid { grid-template-columns: repeat(3, 1fr); } .way:nth-child(2) { margin-top: 3rem; } }
+.way { background: var(--bg); border-radius: var(--arch); padding: clamp(8.5rem, 7rem + 3vw, 10rem) var(--space-l) var(--space-l); display: grid; gap: var(--space-xs); justify-items: center; text-align: center; position: relative; }
+.way--sand { background: var(--surface-2); }
+.way__cut { width: 120px; height: 80px; position: absolute; top: 2.4rem; left: 50%; margin-left: -60px; }
+.way h3 { font-family: var(--font-display); font-weight: 400; font-size: 2.3rem; }
+.way p { color: var(--muted); max-width: 26ch; }
+.way__len { margin-top: var(--space-xs) !important; color: var(--accent-text); }
+
+/* week */
+.weekgrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+.wday { display: grid; gap: 10px; align-content: start; }
+.wday__name { text-align: center; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.wclass { background: var(--surface); border-radius: 18px; padding: 14px 12px; display: grid; gap: 2px; }
+.wclass__t { font-size: .8rem; font-weight: 700; letter-spacing: .08em; }
+.wclass__n { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.1; }
+.wclass__w { font-size: .82rem; color: var(--muted); }
+.wclass[data-k="slow"] { box-shadow: inset 0 4px 0 var(--terracotta); }
+.wclass[data-k="yin"] { box-shadow: inset 0 4px 0 var(--olive); }
+.wclass[data-k="clay"] { box-shadow: inset 0 4px 0 var(--clay); }
+.wclass[data-k="beginners"] { box-shadow: inset 0 4px 0 var(--ink); }
+@media (max-width: 900px) {
+  .weekgrid { grid-template-columns: 1fr; }
+  .wday { grid-template-columns: 4rem 1fr; align-items: start; }
+  .wday__name { border: 0; text-align: left; padding-top: 14px; }
+  .wday__list { display: grid; gap: 8px; }
+}
+
+/* the room */
+.room__grid { display: grid; gap: var(--space-l); position: relative; align-items: center; }
+@media (min-width: 980px) { .room__grid { grid-template-columns: 1fr 1.1fr 1fr; } .arch--b { margin-top: 8rem; } }
+.arch--a, .arch--b { aspect-ratio: 4 / 5; }
+.room__text { display: grid; gap: var(--space-s); padding-inline: var(--space-s); }
+.room__text p:not(.label) { color: var(--muted); }
+.cut--room { width: 120px; right: 30%; bottom: -40px; }
+
+/* teachers */
+.teachers { background: var(--surface); }
+.teachers__grid { display: grid; gap: var(--space-l); }
+@media (min-width: 900px) { .teachers__grid { grid-template-columns: repeat(3, 1fr); } }
+.teacher { margin: 0; display: grid; gap: var(--space-s); }
+.teacher .arch { aspect-ratio: 4 / 5; }
+.teacher figcaption { display: grid; gap: 4px; }
+.teacher b { font-family: var(--font-display); font-weight: 400; font-size: 2rem; }
+.teacher span { color: var(--muted); }
+
+/* prices: the one clay-brown band */
+.prices { background: var(--field); color: var(--field-ink); padding-block: clamp(4.5rem, 3rem + 5vw, 8rem); position: relative; overflow: hidden; }
+.prices .label { color: color-mix(in srgb, var(--field-ink) 75%, transparent); }
+.prices__grid { display: grid; gap: var(--space-l); }
+@media (min-width: 860px) { .prices__grid { grid-template-columns: repeat(3, 1fr); } }
+.price { border-top: 1px solid color-mix(in srgb, var(--field-ink) 40%, transparent); padding-top: var(--space-m); display: grid; gap: 6px; }
+.price__name { font-size: .82rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; margin: 0; }
+.price__amt { font-family: var(--font-display); font-size: clamp(3rem, 2rem + 3vw, 4.6rem); line-height: 1; margin: 0; }
+.price__note { opacity: .85; margin: 0; }
+
+/* visit */
+.visit__grid { display: grid; gap: var(--space-xl); align-items: center; }
+@media (min-width: 980px) { .visit__grid { grid-template-columns: 1fr 1.1fr; } }
+.visit h2 { margin: var(--space-xs) 0 var(--space-l); }
+.facts { margin: 0; display: grid; gap: var(--space-s); }
+.facts div { display: grid; grid-template-columns: 9rem 1fr; gap: var(--space-s); padding-top: var(--space-s); border-top: 1px solid var(--border); }
+.facts dt { font-size: .76rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: var(--muted); padding-top: .2em; }
+.facts dd { margin: 0; }
+.map { margin: 0; } .map svg { width: 100%; height: auto; }
+
+/* woven stripe, used once */
+.weave { height: 28px; background: url("../assets/weave.svg") repeat-x 0 0 / 48px 28px; }
+
+/* timetable page */
+.page-head { padding-block: var(--space-2xl) var(--space-l); display: grid; gap: var(--space-s); }
+.page-head .lead { color: var(--muted); max-width: 36rem; }
+.filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: var(--space-l); }
+.filter { border: 1px solid var(--border); background: transparent; border-radius: 999px; padding: .6em 1.2em; font-weight: 600; min-height: 44px; color: var(--ink); }
+.filter[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tt { width: 100%; }
+.tt th, .tt td { text-align: left; padding: 1em .6em; border-bottom: 1px solid var(--border); vertical-align: top; }
+.tt th { font-size: .76rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.tt td.tt__n { font-family: var(--font-display); font-size: 1.5rem; }
+.tt tr[hidden] { display: none; }
+.tt__book { border: 0; background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: .55em 1.1em; font-weight: 600; min-height: 40px; }
+.tt__book[aria-pressed="true"] { background: var(--olive); color: #FBF6EE; }
+.tt__empty { padding: var(--space-l) 0; color: var(--muted); }
+.tt__status { min-height: 1.5em; margin: var(--space-s) 0 0; font-weight: 600; color: var(--accent-text); }
+@media (max-width: 700px) { .tt thead { display: none; } .tt tr { display: grid; grid-template-columns: 1fr auto; padding: 10px 0; border-bottom: 1px solid var(--border); } .tt td { border: 0; padding: 2px 0; } }
+
+/* 404 */
+.lost { display: grid; gap: var(--space-m); justify-items: center; text-align: center; padding-block: var(--space-2xl); position: relative; }
+.lost .lead { color: var(--muted); margin-inline: auto; }
+.lost svg { width: min(340px, 80%); height: auto; }
+
+@media (max-width: 980px) {
+  .hero__art { min-height: 520px; }
+  .cut--rainbow { width: 220px; }
+  .cut--sun { width: 170px; }
+  .cut--leaf { width: 110px; }
+}
+
+/* hero pieces wait for the assembly; shown anyway after 3 s if the script never runs */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero__art .arch--hero, .js .hero__art .cut--sun, .js .hero__art .cut--leaf, .js .hero__art .cut--pebble { opacity: 0; animation: cut-safety 0s linear 3s forwards; }
+}
+@keyframes cut-safety { to { opacity: 1; } }

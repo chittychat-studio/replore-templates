@@ -1,0 +1,75 @@
+---
+/*
+  Hero: the newest release as a pill, the headline and first action with proof right under it on
+  the left, a working console on the right (create a destination in three languages, then a
+  terminal relaying sample events), and under both the signature scene: the relay field, where
+  each terminal line crosses as a packet.
+*/
+import CodeTabs from "./CodeTabs.astro";
+import Icon from "./Icon.astro";
+import { hero, createDestination, site, proof, changelog } from "../content";
+import { rowAt, VISIBLE_ROWS } from "../lib/terminal";
+
+const firstRows = Array.from({ length: VISIBLE_ROWS }, (_, i) => rowAt(i));
+const latest = changelog.releases[0];
+const latestHref = latest ? `/changelog/#v${latest.version.replace(/\./g, "-")}` : "/changelog/";
+// The first three proof figures sit under the buttons; the dashboard repeats them in context.
+const heroProof = proof.items.slice(0, 3);
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      {latest && (
+        <a class="announce" href={latestHref}>
+          <span class="announce__tag">New in {latest.version}</span>
+          <span class="announce__text">{latest.title}</span>
+          <span class="announce__go" aria-hidden="true">&rarr;</span>
+        </a>
+      )}
+      <h1 id="hero-title">{hero.title}</h1>
+      <p class="lead hero__lead">{hero.lead}</p>
+      <div class="actions">
+        <a class="button" href={site.primaryCta.href}>{site.primaryCta.label}</a>
+        <a class="button button--ghost" href={hero.secondary.href}>{hero.secondary.label}</a>
+      </div>
+      <p class="hero__note">{hero.note}</p>
+      <dl class="hero__proof" aria-label="Tern in numbers, sample figures">
+        {heroProof.map((p) => (
+          <div>
+            <dt>{p.short}</dt>
+            <dd>{p.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="hero__sample">{proof.heroNote}</p>
+    </div>
+
+    <div class="console">
+      <CodeTabs items={createDestination} title={hero.consoleTitle} id="hero-code" />
+      <div class="code terminal" data-terminal data-start={VISIBLE_ROWS}>
+        <div class="code__bar terminal__bar">
+          <span class="terminal__cmd"><span class="prompt" aria-hidden="true">$ </span>{hero.terminal.command}</span>
+          <button class="copy pause" type="button" data-terminal-toggle hidden>
+            <Icon name="pause" class="when-running" /><Icon name="play" class="when-paused" />
+            <span class="pause__label" data-terminal-label>Pause</span>
+          </button>
+        </div>
+        <div class="terminal__log" role="log" aria-live="off" aria-label="Sample relayed events" data-terminal-log>
+          {firstRows.map((r) => (
+            <div class="terminal__row" data-state={r.state}>
+              <span class="terminal__time">{r.time}</span>
+              <span class="terminal__source">{r.source}</span>
+              <span class="terminal__type">{r.type}</span>
+              <span class="terminal__result"><span class="terminal__code">{r.code}</span><span class="terminal__note">{r.note}</span></span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <figure class="scene hero__scene" data-relay-scene aria-hidden="true">
+    <img class="scene__fallback relay-fallback relay-fallback--light" src="/scene/relay-light.svg" alt="" width="2400" height="600" loading="lazy" decoding="async" />
+    <img class="scene__fallback relay-fallback relay-fallback--dark" src="/scene/relay-dark.svg" alt="" width="2400" height="600" loading="lazy" decoding="async" />
+  </figure>
+</section>

@@ -1,0 +1,68 @@
+/*
+  Palette: moss (template-local). Day: parchment and ink, like an old desktop chat client printed on paper; moss as
+  the action colour, coral, teal and sun as pixel accents. Night: the same windows after dark on a deep ink-green
+  desk; the pixel art keeps its colours.
+  Contrast: white on moss button #4E7A3C 4.9:1; white on title bar #2E7383 5.3:1; ink on parchment 12.2:1;
+  muted on parchment 6.1:1; night text 12.9:1.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="moss"] {
+  color-scheme: light;
+  --bg: #F1E7D0;
+  --desk: #E7DABB;
+  --surface: #FFFDF5;
+  --surface-2: #F6EEDB;
+  --ink: #2A2433;
+  --muted: #5B5163;
+  --line: #2A2433;
+  --accent: #4E7A3C;
+  --accent-ink: #FFFDF5;
+  --accent-text: #3F6A2F;
+  --focus: #3E8FA0;
+  --rule: rgba(42,36,51,.18);
+  --bar: #2E7383;
+  --bar-ink: #FFFDF5;
+  --shadow: #2A2433;
+  --moss: #5E8C4A;
+  --coral: #E2694A;
+  --teal: #3E8FA0;
+  --sun: #F0B84A;
+}
+[data-palette="moss"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1B2420;
+  --desk: #151C19;
+  --surface: #26302B;
+  --surface-2: #2F3A34;
+  --ink: #F1E7D0;
+  --muted: #C9C0AE;
+  --line: #F1E7D0;
+  --accent: #8DBA6A;
+  --accent-ink: #1B2420;
+  --accent-text: #A9D184;
+  --focus: #7CC3C9;
+  --rule: rgba(241,231,208,.2);
+  --bar: #2E6F7D;
+  --bar-ink: #F1E7D0;
+  --shadow: #0B100E;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="moss"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1B2420;
+    --desk: #151C19;
+    --surface: #26302B;
+    --surface-2: #2F3A34;
+    --ink: #F1E7D0;
+    --muted: #C9C0AE;
+    --line: #F1E7D0;
+    --accent: #8DBA6A;
+    --accent-ink: #1B2420;
+    --accent-text: #A9D184;
+    --focus: #7CC3C9;
+    --rule: rgba(241,231,208,.2);
+    --bar: #2E6F7D;
+    --bar-ink: #F1E7D0;
+    --shadow: #0B100E;
+  }
+}

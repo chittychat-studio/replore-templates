@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" data-palette="raster" data-type="raster">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saldo: four currencies, one business account</title>
+<meta name="description" content="Saldo is a business account for small studios that bill in CHF, EUR, USD and GBP. Sample site made with the Raster template by Cardzo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F1EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="engine/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="grid bar__in">
+    <a class="word" href="index.html" aria-label="Saldo, home">Saldo</a>
+    <p class="bar__meta cap">Business accounts, Zurich</p>
+    <nav class="nav" aria-label="Main">
+      <a href="#accounts">Accounts</a>
+      <a href="rates.html">Rates</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <button class="toggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+    </button>
+    <a class="btn btn--ink bar__cta" href="#open">Open an account</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero grid" aria-labelledby="hero-title">
+  <p class="hero__idx cap"><span>00</span><span>Saldo for studios</span></p>
+  <h1 class="hero__title" id="hero-title" data-split="lines">Four<br>currencies.<br>One account.</h1>
+
+  <form class="conv" data-conv aria-label="Currency converter, sample rates" novalidate>
+    <p class="conv__head cap"><span>01 Convert</span><span>Sample rates</span></p>
+    <div class="conv__row">
+      <label class="conv__amount"><span class="cap">You send</span>
+        <input class="conv__input" type="text" inputmode="decimal" value="5’000" data-amount aria-describedby="conv-err" autocomplete="off">
+      </label>
+      <label class="conv__cur"><span class="sr-only">From currency</span><select data-from></select></label>
+    </div>
+    <div class="conv__row conv__row--to">
+      <p class="conv__amount"><span class="cap">They get</span><output class="conv__out" data-out aria-live="polite">4 672.47</output></p>
+      <label class="conv__cur"><span class="sr-only">To currency</span><select data-to></select></label>
+    </div>
+    <dl class="conv__facts">
+      <div><dt class="cap">Rate</dt><dd data-rate>1 EUR = 0.9384 CHF</dd></div>
+      <div><dt class="cap">Our fee, 0.35%</dt><dd data-fee>EUR 17.50</dd></div>
+    </dl>
+    <p class="conv__err" id="conv-err" data-err hidden>Type an amount between 1 and 1 000 000.</p>
+    <div class="conv__go">
+      <button class="btn btn--accent" type="submit" data-move>Move it</button>
+      <button class="link" type="button" data-reset>Reset balances</button>
+    </div>
+  </form>
+
+  <figure class="poster" aria-labelledby="poster-cap">
+    <p class="poster__head cap"><span>Fig. 1</span><span>Balances by currency</span><span>Area = value in CHF</span></p>
+    <svg class="poster__svg" viewBox="0 0 600 600" role="img" aria-labelledby="poster-title" data-poster>
+      <title id="poster-title">Sample balances drawn as circles sized by their value in francs</title>
+      <g class="poster__grid" aria-hidden="true">
+        <path d="M0 0 H600 M0 200 H600 M0 400 H600 M0 600 H600 M0 0 V600 M200 0 V600 M400 0 V600 M600 0 V600"/>
+      </g>
+      <!-- positions and order come from site.js; fills by role -->
+      <g class="ball ball--a" data-ball="CHF"><g class="pop"><circle r="100"/><text class="ball__code" dy="0.35em">CHF</text></g></g>
+      <g class="ball ball--b" data-ball="EUR"><g class="pop"><circle r="100"/><text class="ball__code" dy="0.35em">EUR</text></g></g>
+      <g class="ball ball--c" data-ball="USD"><g class="pop"><circle r="100"/><text class="ball__code" dy="0.35em">USD</text></g></g>
+      <g class="ball ball--d" data-ball="GBP"><g class="pop"><circle r="100"/><text class="ball__code" dy="0.35em">GBP</text></g></g>
+      <circle class="ghost" data-ghost r="0" cx="0" cy="0"/>
+    </svg>
+    <figcaption class="poster__cap" id="poster-cap">
+      <ol class="legend" role="list" data-legend></ol>
+      <p class="cap">Fig. 1. Balances in four currencies, sized by value in CHF. Sample studio.</p>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="accts" id="accounts" aria-labelledby="accts-title">
+  <div class="grid">
+    <p class="label cap"><span>02</span><span>Local accounts</span></p>
+    <h2 class="accts__title" id="accts-title">Get paid like a local in four places.</h2>
+  </div>
+  <ol class="grid accts__cols" role="list" data-accounts></ol>
+</section>
+
+<section class="rates" aria-labelledby="rates-title">
+  <div class="grid">
+    <p class="label cap"><span>03</span><span>Today's rates</span></p>
+    <h2 class="rates__title" id="rates-title">The rate you see is the rate you get.</h2>
+    <p class="rates__note" data-rates-note>Sample rates, not live.</p>
+  </div>
+  <div class="grid">
+    <div class="tablewrap rates__wrap" role="region" aria-label="Today's sample rates" tabindex="0">
+      <table class="rtable">
+        <thead><tr><th scope="col">Pair</th><th scope="col" class="num">We buy</th><th scope="col" class="num">We sell</th><th scope="col" class="num">Change</th><th scope="col">Thirty days</th></tr></thead>
+        <tbody data-rates></tbody>
+      </table>
+    </div>
+    <p class="rates__more"><a class="link" href="rates.html">All pairs, charts and rate alerts</a></p>
+  </div>
+</section>
+
+<section class="say grid" aria-label="What we believe">
+  <figure class="say__fig" data-reveal="mask">
+    <img src="assets/img/facade.webp" width="682" height="853" alt="A curved office tower whose rows of square windows run diagonally against a black sky, in black and white." loading="lazy" decoding="async">
+    <figcaption class="cap"><span>Fig. 2</span><span>Office facade. Sample photo.</span></figcaption>
+  </figure>
+  <p class="label cap say__label"><span>04</span><span>Position</span></p>
+  <blockquote class="say__quote">
+    <p>A statement should read like a train timetable: what, when, how much, and nothing else.</p>
+  </blockquote>
+  <p class="say__small">We print every fee on the line it belongs to. If you have to ask what a number is, we set it wrong.</p>
+</section>
+
+<section class="app" aria-labelledby="app-title">
+  <div class="grid">
+    <p class="label cap"><span>05</span><span>The account</span></p>
+    <h2 class="app__title" id="app-title">Five things it does, and does quietly.</h2>
+  </div>
+  <div class="grid app__in">
+    <ol class="feats" role="list" data-features></ol>
+    <div class="stmt" aria-labelledby="stmt-title">
+      <div class="stmt__head">
+        <p class="stmt__title" id="stmt-title">Statement, October 2026</p>
+        <div class="stmt__tabs" role="group" aria-label="Filter by currency" data-filter>
+          <button type="button" aria-pressed="true" data-cur="all">All</button>
+          <button type="button" aria-pressed="false" data-cur="CHF">CHF</button>
+          <button type="button" aria-pressed="false" data-cur="EUR">EUR</button>
+          <button type="button" aria-pressed="false" data-cur="USD">USD</button>
+          <button type="button" aria-pressed="false" data-cur="GBP">GBP</button>
+        </div>
+      </div>
+      <table class="stable">
+        <caption class="sr-only">Sample statement lines</caption>
+        <thead><tr><th scope="col">Date</th><th scope="col">What</th><th scope="col" class="num">Amount</th></tr></thead>
+        <tbody data-statement></tbody>
+      </table>
+      <p class="stmt__empty" data-stmt-empty hidden>No lines in this currency this month.</p>
+      <p class="cap stmt__cap"><span>Fig. 3</span><span>The statement view. Sample studio, sample lines.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="price" id="pricing" aria-labelledby="price-title">
+  <div class="grid">
+    <p class="label cap"><span>06</span><span>Pricing</span></p>
+    <h2 class="price__title" id="price-title">Three plans. Every fee is on this table.</h2>
+  </div>
+  <div class="grid">
+    <div class="tablewrap price__wrap" role="region" aria-label="Plans compared" tabindex="0">
+      <table class="ptable" data-plans></table>
+    </div>
+  </div>
+</section>
+
+<section class="open" id="open" aria-labelledby="open-title">
+  <div class="grid open__in">
+    <p class="label cap"><span>07</span><span>Open an account</span></p>
+    <h2 class="open__title" id="open-title">Open an account in eight minutes.</h2>
+    <form class="open__form" data-open novalidate>
+      <label for="open-email" class="cap">Work email</label>
+      <div class="open__row">
+        <input id="open-email" class="open__input" type="email" autocomplete="email" placeholder="you@studio.example" required aria-describedby="open-msg">
+        <button class="btn btn--ink" type="submit">Start</button>
+      </div>
+      <p class="open__msg" id="open-msg" data-open-msg role="status"></p>
+    </form>
+    <p class="open__small">You will need your company's registration number and a passport. Sample flow: nothing is sent.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="grid foot__in">
+    <p class="foot__word">Saldo</p>
+    <div class="foot__col"><p class="cap">Product</p><a href="#accounts">Accounts</a><a href="rates.html">Rates</a><a href="#pricing">Pricing</a></div>
+    <div class="foot__col"><p class="cap">Legal</p><span>Licence details go here</span><span>Sample: Saldo holds none</span></div>
+    <div class="foot__col"><p class="cap">Contact</p><a href="mailto:hello@saldo.example">hello@saldo.example</a><span>Langstrasse 10, 8004 Zurich</span></div>
+    <p class="foot__note" data-sample>Saldo is an invented company. Every name, rate, fee and balance on this site is sample content for the Raster template by Cardzo.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "slug": "ledger-fintech",
+  "title": "Ledger",
+  "category": "Fintech app",
+  "style": "Minimalism",
+  "family": "Clean and structured",
+  "tags": [
+    "fintech",
+    "banking",
+    "saas",
+    "3d",
+    "light",
+    "dark"
+  ],
+  "stack": "Next.js 16, TypeScript, Tailwind CSS 4, three.js, Motion, anime.js",
+  "pages": [
+    "Home",
+    "Product",
+    "Pricing",
+    "Security",
+    "Open an account",
+    "Privacy",
+    "Terms",
+    "404"
+  ],
+  "signature": "A turning glass lens over three flat bands, the tax, bills and pay pots every payment is split into; a payment lands on it and draws into the three pots, and a working split calculator shows the same three colours"
+}

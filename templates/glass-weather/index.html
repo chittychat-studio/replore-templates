@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairweather: rain timing for people who go outside (sample site)</title>
+<meta name="description" content="A calm forecast app that tells you when the rain stops, minute by minute, for walks, rides and washing. Sample weather app site built with the Fairweather template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1F5FA8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1626" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok")}</script>
+<link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/glass.css">
+<script src="js/forecast.js"></script>
+<script defer src="js/site.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="sky" aria-hidden="true"><span class="sky__day"></span><span class="sky__night"></span></div>
+<header class="topbar">
+  <div class="wrap">
+    <div class="pill-nav glass">
+      <a class="logo" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="10" r="5"/><path d="M6 17h11a4 4 0 0 0 0-8 5 5 0 0 0-1 .1"/></svg>Fairweather</a>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="#next-hour">Next hour</a>
+        <a href="#ten-days">10 days</a>
+        <a href="#radar">Radar</a>
+        <a href="forecast.html">Cities</a>
+        <a href="#plans">Plans</a>
+      </nav>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn--white btn--small" href="#get">Get the app</a>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: rain on the window over the sky, the temperature on the left, the now card on the right -->
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas class="rain" data-rain aria-hidden="true"></canvas>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="place"><b>Bergen</b><span aria-hidden="true">/</span>Western Norway, 14:52</p>
+        <p class="big-deg" aria-label="14 degrees">14<span aria-hidden="true">&deg;</span></p>
+        <h1 class="hero__title" id="hero-title">Rain stops at 15:40.<br>Walk after that.</h1>
+        <p class="hero__lede">Fairweather tells you when the rain will stop, to the minute, so you can plan the walk, the ride home or the washing line. Sample forecast for a sample app.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--white" href="#get">Get the app</a>
+          <a class="btn btn--glass glass" href="forecast.html">See the forecast</a>
+        </div>
+      </div>
+
+      <article class="now glass" aria-label="Conditions now in Bergen, sample data">
+        <header class="now__head"><div><p class="now__city">Bergen, now</p><p class="now__cond">Passing drizzle</p></div><p class="chip">Humidity 88%</p></header>
+        <div class="now__row"><p class="now__deg">14<small>&deg;C</small></p><p class="now__wind"><b>18 km/h</b>from the north-west</p></div>
+        <div class="minutes" data-minutes>
+          <p class="minutes__head"><span><i class="dot" aria-hidden="true"></i>Rain clears in 48 min</span><span>Dry from 15:40</span></p>
+          <div class="minutes__bars" aria-hidden="true"><i style="--v:0.96"></i><i style="--v:0.87"></i><i style="--v:0.84"></i><i style="--v:0.82"></i><i style="--v:0.79"></i><i style="--v:0.77"></i><i style="--v:0.74"></i><i style="--v:0.79"></i><i style="--v:0.70"></i><i style="--v:0.68"></i><i style="--v:0.66"></i><i style="--v:0.63"></i><i style="--v:0.61"></i><i style="--v:0.59"></i><i style="--v:0.63"></i><i style="--v:0.54"></i><i style="--v:0.52"></i><i style="--v:0.50"></i><i style="--v:0.48"></i><i style="--v:0.47"></i><i style="--v:0.44"></i><i style="--v:0.49"></i><i style="--v:0.40"></i><i style="--v:0.38"></i><i style="--v:0.36"></i><i style="--v:0.34"></i><i style="--v:0.32"></i><i style="--v:0.30"></i><i style="--v:0.36"></i><i style="--v:0.27"></i><i style="--v:0.24"></i><i style="--v:0.23"></i><i style="--v:0.21"></i><i style="--v:0.20"></i><i style="--v:0.18"></i><i style="--v:0.23"></i><i style="--v:0.14"></i><i style="--v:0.13"></i><i style="--v:0.11"></i><i style="--v:0.10"></i><i style="--v:0.09"></i><i style="--v:0.08"></i><i style="--v:0.12"></i><i style="--v:0.04"></i><i style="--v:0.04"></i><i style="--v:0.04"></i><i style="--v:0.04"></i><i style="--v:0.04"></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i></div>
+          <p class="minutes__axis"><span>Now</span><span>+20 min</span><span>+40 min</span><span>+60</span></p>
+        </div>
+        <ol class="strip" role="list" aria-label="Next eight hours"><li class="hr hr--now"><span class="hr__t">Now</span><span class="hr__deg">14&deg;</span><span class="hr__c">Drizzle</span></li><li class="hr"><span class="hr__t">15:00</span><span class="hr__deg">14&deg;</span><span class="hr__c">Drizzle</span></li><li class="hr"><span class="hr__t">16:00</span><span class="hr__deg">15&deg;</span><span class="hr__c">Clearing</span></li><li class="hr"><span class="hr__t">17:00</span><span class="hr__deg">15&deg;</span><span class="hr__c">Fair</span></li><li class="hr"><span class="hr__t">18:00</span><span class="hr__deg">14&deg;</span><span class="hr__c">Fair</span></li><li class="hr"><span class="hr__t">19:00</span><span class="hr__deg">13&deg;</span><span class="hr__c">Calm</span></li><li class="hr"><span class="hr__t">20:00</span><span class="hr__deg">12&deg;</span><span class="hr__c">Clear</span></li><li class="hr"><span class="hr__t">21:00</span><span class="hr__deg">11&deg;</span><span class="hr__c">Clear</span></li></ol>
+        <button class="btn btn--glass btn--small play-hour" type="button" data-play-hour>Play the next hour</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- Next hour -->
+  <section class="block" id="next-hour" aria-labelledby="nh-title">
+    <div class="wrap">
+      <div class="panel glass">
+        <header class="panel__head">
+          <div><p class="kick">Next hour</p><h2 class="panel__title" id="nh-title">Will the washing dry? Hang it out after 15:40.</h2></div>
+          <p class="panel__lede">Rain radar and wind, turned into one sentence. Bars show rain in mm per hour, minute by minute.</p>
+        </header>
+        <div class="bigbars" data-bigbars aria-hidden="true"><i style="--v:0.96"></i><i style="--v:0.87"></i><i style="--v:0.84"></i><i style="--v:0.82"></i><i style="--v:0.79"></i><i style="--v:0.77"></i><i style="--v:0.74"></i><i style="--v:0.79"></i><i style="--v:0.70"></i><i style="--v:0.68"></i><i style="--v:0.66"></i><i style="--v:0.63"></i><i style="--v:0.61"></i><i style="--v:0.59"></i><i style="--v:0.63"></i><i style="--v:0.54"></i><i style="--v:0.52"></i><i style="--v:0.50"></i><i style="--v:0.48"></i><i style="--v:0.47"></i><i style="--v:0.44"></i><i style="--v:0.49"></i><i style="--v:0.40"></i><i style="--v:0.38"></i><i style="--v:0.36"></i><i style="--v:0.34"></i><i style="--v:0.32"></i><i style="--v:0.30"></i><i style="--v:0.36"></i><i style="--v:0.27"></i><i style="--v:0.24"></i><i style="--v:0.23"></i><i style="--v:0.21"></i><i style="--v:0.20"></i><i style="--v:0.18"></i><i style="--v:0.23"></i><i style="--v:0.14"></i><i style="--v:0.13"></i><i style="--v:0.11"></i><i style="--v:0.10"></i><i style="--v:0.09"></i><i style="--v:0.08"></i><i style="--v:0.12"></i><i style="--v:0.04"></i><i style="--v:0.04"></i><i style="--v:0.04"></i><i style="--v:0.04"></i><i style="--v:0.04"></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i></div>
+        <p class="minutes__axis minutes__axis--big"><span>14:52</span><span>15:12</span><span>15:32</span><span class="hot">15:40 dry</span><span>15:52</span></p>
+        <dl class="tiles">
+          <div><dt>Rain now</dt><dd>0.8 <small>mm/h</small></dd></div>
+          <div><dt>After 15:40</dt><dd>0.0 <small>mm</small></dd></div>
+          <div><dt>Gusts</dt><dd>24 <small>km/h</small></dd></div>
+          <div><dt>Drying</dt><dd>Good <small>from 16:00</small></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ten days -->
+  <section class="block" id="ten-days" aria-labelledby="td-title">
+    <div class="wrap">
+      <div class="panel glass">
+        <header class="panel__head">
+          <div><p class="kick">Ten days</p><h2 class="panel__title" id="td-title">The week ahead in Bergen</h2></div>
+          <p class="panel__lede">Lows and highs on one shared scale, so a cold day looks cold. Rain totals on the right.</p>
+        </header>
+        <ol class="days" role="list"><li class="day"><span class="day__n">Today</span><span class="day__c">Drizzle to clear</span><span class="day__lo">9&deg;</span><span class="range" aria-hidden="true"><i style="--a:40.0%;--b:100.0%"></i></span><span class="day__hi">15&deg;</span><span class="day__r">2.1 mm</span></li><li class="day"><span class="day__n">Sat</span><span class="day__c">Passing showers</span><span class="day__lo">8&deg;</span><span class="range" aria-hidden="true"><i style="--a:30.0%;--b:80.0%"></i></span><span class="day__hi">13&deg;</span><span class="day__r">3.4 mm</span></li><li class="day"><span class="day__n">Sun</span><span class="day__c">Steady rain</span><span class="day__lo">9&deg;</span><span class="range" aria-hidden="true"><i style="--a:40.0%;--b:70.0%"></i></span><span class="day__hi">12&deg;</span><span class="day__r">11.8 mm</span></li><li class="day"><span class="day__n">Mon</span><span class="day__c">Clearing</span><span class="day__lo">7&deg;</span><span class="range" aria-hidden="true"><i style="--a:20.0%;--b:70.0%"></i></span><span class="day__hi">12&deg;</span><span class="day__r">1.2 mm</span></li><li class="day"><span class="day__n">Tue</span><span class="day__c">Bright</span><span class="day__lo">6&deg;</span><span class="range" aria-hidden="true"><i style="--a:10.0%;--b:80.0%"></i></span><span class="day__hi">13&deg;</span><span class="day__r">0.0 mm</span></li><li class="day"><span class="day__n">Wed</span><span class="day__c">Fair</span><span class="day__lo">7&deg;</span><span class="range" aria-hidden="true"><i style="--a:20.0%;--b:90.0%"></i></span><span class="day__hi">14&deg;</span><span class="day__r">0.0 mm</span></li><li class="day"><span class="day__n">Thu</span><span class="day__c">Overcast</span><span class="day__lo">8&deg;</span><span class="range" aria-hidden="true"><i style="--a:30.0%;--b:70.0%"></i></span><span class="day__hi">12&deg;</span><span class="day__r">0.6 mm</span></li><li class="day"><span class="day__n">Fri</span><span class="day__c">Brisk wind</span><span class="day__lo">7&deg;</span><span class="range" aria-hidden="true"><i style="--a:20.0%;--b:60.0%"></i></span><span class="day__hi">11&deg;</span><span class="day__r">1.8 mm</span></li><li class="day"><span class="day__n">Sat</span><span class="day__c">Showers</span><span class="day__lo">6&deg;</span><span class="range" aria-hidden="true"><i style="--a:10.0%;--b:50.0%"></i></span><span class="day__hi">10&deg;</span><span class="day__r">4.2 mm</span></li><li class="day"><span class="day__n">Sun</span><span class="day__c">Bright spells</span><span class="day__lo">5&deg;</span><span class="range" aria-hidden="true"><i style="--a:0.0%;--b:60.0%"></i></span><span class="day__hi">11&deg;</span><span class="day__r">0.3 mm</span></li></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hour scrubber -->
+  <section class="block" id="hours" aria-labelledby="hs-title">
+    <div class="wrap">
+      <div class="panel glass scrub" data-scrub>
+        <div class="scrub__window" aria-hidden="true"><span class="sw__day"></span><span class="sw__night" data-sw-night></span><span class="sw__glow" data-sw-glow></span></div>
+        <div class="scrub__body">
+          <p class="kick">Hour by hour</p>
+          <h2 class="panel__title" id="hs-title">Drag through the next 24 hours</h2>
+          <p class="scrub__read" aria-live="polite"><span class="scrub__time" data-s-time>14:00</span><span class="scrub__deg" data-s-deg>14&deg;</span></p>
+          <p class="scrub__cond" data-s-cond>Drizzle, 0.4 mm/h, wind 18 km/h</p>
+          <label class="sr-only" for="hour">Hour</label>
+          <input class="scrub__input" id="hour" type="range" min="0" max="23" value="0" step="1" data-hour>
+          <p class="scrub__ticks" aria-hidden="true"><span>14:00</span><span>20:00</span><span>02:00</span><span>08:00</span><span>13:00</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Radar -->
+  <section class="block" id="radar" aria-labelledby="rd-title">
+    <div class="wrap">
+      <div class="panel glass">
+        <header class="panel__head">
+          <div><p class="kick">Rain radar</p><h2 class="panel__title" id="rd-title">The shower is already leaving the coast</h2></div>
+          <p class="panel__lede">Sample radar frames from an hour ago to an hour ahead. Press play or drag the time.</p>
+        </header>
+        <div class="radar" data-radar>
+          <svg class="radar__map" viewBox="0 0 800 420" role="img" aria-label="Map of a fjord coast with a band of rain moving east, inland, away from the city">
+            <defs><filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+            <path class="sea" d="M0 0 H800 V420 H0 Z"/>
+            <path class="land" d="M330 0 C 350 40 300 70 340 110 C 380 150 330 170 360 200 C 400 240 350 260 380 300 C 410 340 360 380 390 420 L 800 420 L 800 0 Z"/>
+            <path class="land" d="M250 140 C 270 130 290 150 280 170 C 270 190 240 180 245 160 Z M200 260 C 230 250 250 280 230 300 C 210 315 185 290 200 260 Z"/>
+            <path class="fjord" d="M360 200 C 450 190 520 230 640 210 C 700 200 740 220 800 215"/>
+            <path class="fjord" d="M380 300 C 470 310 540 290 620 320"/>
+            <g class="cells" data-cells filter="url(#soft)">
+              <ellipse cx="250" cy="150" rx="120" ry="60" class="c1"/><ellipse cx="300" cy="250" rx="90" ry="50" class="c2"/><ellipse cx="180" cy="330" rx="70" ry="40" class="c1"/>
+            </g>
+            <circle class="city" cx="372" cy="208" r="6"/><text class="city-l" x="384" y="204">Bergen</text>
+          </svg>
+          <div class="radar__bar">
+            <button class="btn btn--glass btn--small" type="button" data-radar-play aria-pressed="false">Play</button>
+            <label class="sr-only" for="rframe">Radar time</label>
+            <input class="scrub__input" id="rframe" type="range" min="0" max="12" value="6" data-radar-frame>
+            <output class="radar__t" data-radar-time for="rframe">Now</output>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Widgets -->
+  <section class="block" id="widgets" aria-labelledby="wg-title">
+    <div class="wrap">
+      <header class="block__head"><p class="kick on-sky">Widgets</p><h2 class="block__title on-sky" id="wg-title">The answer on your home screen</h2></header>
+      <div class="widgets">
+        <article class="widget widget--s glass" data-rise><p class="w__k">Bergen</p><p class="w__deg">14&deg;</p><p class="w__c">Drizzle, dry 15:40</p></article>
+        <article class="widget widget--m glass" data-rise><p class="w__k">Next hour</p><div class="minutes__bars minutes__bars--w" aria-hidden="true"><i style="--v:0.96"></i><i style="--v:0.87"></i><i style="--v:0.84"></i><i style="--v:0.82"></i><i style="--v:0.79"></i><i style="--v:0.77"></i><i style="--v:0.74"></i><i style="--v:0.79"></i><i style="--v:0.70"></i><i style="--v:0.68"></i><i style="--v:0.66"></i><i style="--v:0.63"></i><i style="--v:0.61"></i><i style="--v:0.59"></i><i style="--v:0.63"></i><i style="--v:0.54"></i><i style="--v:0.52"></i><i style="--v:0.50"></i><i style="--v:0.48"></i><i style="--v:0.47"></i><i style="--v:0.44"></i><i style="--v:0.49"></i><i style="--v:0.40"></i><i style="--v:0.38"></i><i style="--v:0.36"></i><i style="--v:0.34"></i><i style="--v:0.32"></i><i style="--v:0.30"></i><i style="--v:0.36"></i><i style="--v:0.27"></i><i style="--v:0.24"></i><i style="--v:0.23"></i><i style="--v:0.21"></i><i style="--v:0.20"></i><i style="--v:0.18"></i><i style="--v:0.23"></i><i style="--v:0.14"></i><i style="--v:0.13"></i><i style="--v:0.11"></i><i style="--v:0.10"></i><i style="--v:0.09"></i><i style="--v:0.08"></i><i style="--v:0.12"></i><i style="--v:0.04"></i><i style="--v:0.04"></i><i style="--v:0.04"></i><i style="--v:0.04"></i><i style="--v:0.04"></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i><i style="--v:0.04" data-dry></i></div><p class="w__c">Rain stops in 48 min</p></article>
+        <article class="widget widget--l glass" data-rise><p class="w__k">Good window for a walk</p><p class="w__big">16:00 to 21:00</p><ol class="strip strip--w" role="list"><li class="hr hr--now"><span class="hr__t">Now</span><span class="hr__deg">14&deg;</span><span class="hr__c">Drizzle</span></li><li class="hr"><span class="hr__t">15:00</span><span class="hr__deg">14&deg;</span><span class="hr__c">Drizzle</span></li><li class="hr"><span class="hr__t">16:00</span><span class="hr__deg">15&deg;</span><span class="hr__c">Clearing</span></li><li class="hr"><span class="hr__t">17:00</span><span class="hr__deg">15&deg;</span><span class="hr__c">Fair</span></li><li class="hr"><span class="hr__t">18:00</span><span class="hr__deg">14&deg;</span><span class="hr__c">Fair</span></li><li class="hr"><span class="hr__t">19:00</span><span class="hr__deg">13&deg;</span><span class="hr__c">Calm</span></li><li class="hr"><span class="hr__t">20:00</span><span class="hr__deg">12&deg;</span><span class="hr__c">Clear</span></li><li class="hr"><span class="hr__t">21:00</span><span class="hr__deg">11&deg;</span><span class="hr__c">Clear</span></li></ol></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plans -->
+  <section class="block" id="plans" aria-labelledby="pl-title">
+    <div class="wrap">
+      <header class="block__head block__head--c"><p class="kick on-sky">Plans</p><h2 class="block__title on-sky" id="pl-title">No ads in either plan</h2><p class="on-sky block__lede">Your location stays on your phone. Prices are samples.</p></header>
+      <div class="plans">
+        <article class="plan glass" data-rise>
+          <p class="plan__name">Free</p><p class="plan__price">0 <small>EUR</small></p>
+          <ul role="list"><li>Next hour and ten days</li><li>Hour by hour</li><li>Radar, last hour</li><li>One small widget</li></ul>
+          <a class="btn btn--glass" href="#get">Get the app</a>
+        </article>
+        <article class="plan plan--plus glass" data-rise>
+          <p class="plan__name">Plus <span class="chip chip--warm">For daily walkers</span></p><p class="plan__price">19 <small>EUR a year</small></p>
+          <ul role="list"><li>Minute alerts when rain starts or stops</li><li>Radar, an hour ahead</li><li>Drying and cycling windows</li><li>All widget sizes</li><li>Saved places, as many as you like</li></ul>
+          <a class="btn btn--white" href="#get">Try Plus for 14 days</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Get the app -->
+  <section class="block block--last" id="get" aria-labelledby="get-title">
+    <div class="wrap">
+      <div class="get">
+        <img class="get__bg" src="assets/img/above-clouds.webp" alt="" width="1280" height="720" loading="lazy">
+        <div class="get__panel glass">
+          <h2 class="panel__title" id="get-title">Made for days outside, not for staring at radar</h2>
+          <p>For iPhone and Android. Free to start, no account needed.</p>
+          <p class="get__links"><a class="btn btn--white" href="#" data-store="App Store">App Store</a><a class="btn btn--glass glass" href="#" data-store="Google Play">Google Play</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__bar glass">
+      <a class="logo" href="index.html">Fairweather</a>
+      <nav class="foot__nav" aria-label="Footer"><a href="index.html#next-hour">Next hour</a><a href="forecast.html">Cities</a><a href="index.html#radar">Radar</a><a href="index.html#plans">Plans</a></nav>
+      <p class="foot__fine">&copy; <span data-year>2026</span> Fairweather (sample app). Forecasts, prices and cities on this site are sample data. Built with the Fairweather template by Cardzo.</p>
+    </div>
+  </div>
+</footer>
+<p class="toast glass" data-toast role="status" hidden></p>
+</body>
+</html>

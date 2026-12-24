@@ -1,0 +1,24 @@
+{
+  "slug": "graffiti-youth",
+  "title": "Fresh Coat",
+  "category": "Youth club",
+  "style": "Graffiti",
+  "family": "Bold and expressive",
+  "tags": [
+    "youth club",
+    "community",
+    "after school",
+    "timetable",
+    "booking",
+    "graffiti",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "What's on",
+    "404"
+  ],
+  "signature": "A paint roller sweeps a fresh yellow coat across a whitewashed wall and the headline is sprayed on letter by letter; below it a wall rota of twelve panels where painted ones are rollered in and free ones can be claimed"
+}

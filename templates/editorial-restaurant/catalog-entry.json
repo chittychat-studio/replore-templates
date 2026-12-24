@@ -1,0 +1,24 @@
+{
+  "slug": "editorial-restaurant",
+  "title": "Folio",
+  "category": "Restaurant",
+  "style": "Editorial",
+  "family": "Clean and structured",
+  "tags": [
+    "restaurant",
+    "menu",
+    "booking",
+    "editorial",
+    "magazine",
+    "video",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Menu",
+    "404"
+  ],
+  "signature": "Tonight's menu as a contents page that holds still while you scroll: each course steps in and its photograph is wiped up like a turned page while the caption changes"
+}

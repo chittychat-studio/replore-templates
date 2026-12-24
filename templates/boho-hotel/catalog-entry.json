@@ -1,0 +1,22 @@
+{
+  "slug": "boho-hotel",
+  "title": "Casa Anil",
+  "category": "Boutique hotel",
+  "style": "Bohemian",
+  "family": "Crafted and organic",
+  "tags": [
+    "hotel",
+    "travel",
+    "booking",
+    "rooms",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Rooms",
+    "404"
+  ],
+  "signature": "An indigo cloth with kilim bands unrolls from the header rail over a courtyard photograph, its fringe swings and settles, and the booking strip weaves itself across; further down, a pinned day where the sun crosses an arc from bread at 07:30 to lanterns at night as you scroll"
+}

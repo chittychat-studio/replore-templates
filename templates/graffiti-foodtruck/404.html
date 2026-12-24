@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No truck here / Noodle Riot (sample)</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("nr-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  .nr-lost { min-height: 100svh; background: var(--tarmac); color: var(--tarmac-ink); display: grid; align-content: center; padding-block: 4rem; overflow: hidden; }
+  .nr-bay { position: relative; border: 6px dashed #F2EFE8; border-bottom: 0; padding: 3rem clamp(1.5rem, 5vw, 4rem) 2.5rem; max-width: 62rem; }
+  .nr-bay h1 { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(4rem, 1.5rem + 10vw, 10rem); line-height: .82; }
+  .nr-bay h1 span { color: var(--chilli); }
+  .nr-bay p { font-size: var(--text-lead); max-width: 34ch; margin: 1.5rem 0 2rem; }
+  .nr-bay__paint { position: absolute; right: clamp(1rem, 4vw, 3rem); top: -1.6rem; font-family: var(--font-display); font-weight: 900; font-size: 1.4rem; padding: .2rem .7rem; background: #FFD84A; color: #141414; transform: rotate(3deg); }
+</style>
+</head>
+<body>
+<main class="nr-lost">
+  <div class="nr-wrap">
+    <div class="nr-bay">
+      <span class="nr-bay__paint">404</span>
+      <h1>No truck <span>here</span></h1>
+      <p>This page drove off. The truck is somewhere else today, and so is the page you wanted.</p>
+      <div class="nr-actions"><a class="nr-btn" href="index.html#where">Find today's spot</a><a class="nr-btn nr-btn--ghost" href="index.html">Front page</a></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

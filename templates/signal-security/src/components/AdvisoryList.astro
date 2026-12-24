@@ -1,0 +1,70 @@
+---
+/*
+  AdvisoryList: advisories as rows (date and severity, title, summary, who it affects). Used
+  on the home page (latest three) and the advisories page (all, with a severity filter that
+  lives in pages/advisories/index.astro).
+*/
+import type { Advisory } from "../content";
+import { formatDate } from "../lib/format";
+import Severity from "./Severity.astro";
+
+interface Props {
+  items: Advisory[];
+  /** Show who each one affects (the full list); the home page leaves it out. */
+  detail?: boolean;
+}
+const { items, detail = false } = Astro.props;
+---
+<ul class="advisories" role="list">
+  {items.map((a) => (
+    <li class="advisory" data-severity={a.severity} data-reveal>
+      <div class="advisory__meta">
+        <Severity level={a.severity} />
+        <time datetime={a.date}>{formatDate(a.date)}</time>
+      </div>
+      <div class="advisory__main">
+        <h3 class="advisory__title">
+          <a href={`/advisories/${a.slug}/`}>{a.title}</a>
+        </h3>
+        <p class="advisory__summary">{a.summary}</p>
+        {detail && <p class="advisory__affects"><span>Affects:</span> {a.affects}</p>}
+      </div>
+      <span class="advisory__go" aria-hidden="true">Read</span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .advisories { display: grid; gap: var(--space-3xs); margin: 0; }
+  .advisory {
+    position: relative;
+    display: grid;
+    gap: var(--space-s) var(--space-xl);
+    padding: var(--space-m);
+    background: var(--surface);
+    transition: background-color var(--dur-hover) ease;
+  }
+  .advisory__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-m); color: var(--muted); font-size: var(--text-small); }
+  .advisory__meta :global(.severity) { color: var(--ink); }
+  .advisory__meta :global(.severity--critical) { color: var(--accent-text); }
+  .advisory__title { font-size: var(--text-lead); line-height: 1.22; max-width: 34ch; }
+  .advisory__title a { text-decoration: none; }
+  /* The whole row is the link's target area; the link text stays the accessible name. */
+  .advisory__title a::after { content: ""; position: absolute; inset: 0; }
+  .advisory__title a:focus-visible { outline: none; }
+  .advisory:has(a:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .advisory__summary { margin-top: var(--space-2xs); max-width: 60ch; }
+  .advisory__affects { margin-top: var(--space-2xs); font-size: var(--text-small); color: var(--muted); }
+  .advisory__affects span { font-weight: var(--strong-weight); color: var(--ink); }
+  .advisory__go { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .advisory:hover { background: var(--surface-2); }
+    .advisory:hover .advisory__title a { text-decoration: underline; }
+  }
+  @media (min-width: 56em) {
+    .advisory { grid-template-columns: 13rem minmax(0, 1fr) auto; align-items: start; padding: var(--space-m) var(--space-l); }
+    .advisory__meta { flex-direction: column; align-items: flex-start; gap: var(--space-3xs); padding-top: 0.3em; }
+    .advisory__go { display: block; margin-top: 0.2em; font-weight: var(--strong-weight); color: var(--accent-text); transition: transform var(--dur-hover) var(--ease-out); }
+    .advisory:hover .advisory__go { transform: translateX(calc(4px * var(--motion-travel))); }
+  }
+</style>

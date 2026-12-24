@@ -1,0 +1,24 @@
+{
+  "slug": "swiss-conference",
+  "title": "Grid",
+  "category": "Conference / event",
+  "style": "Swiss Design",
+  "family": "Clean and structured",
+  "tags": [
+    "conference",
+    "event",
+    "swiss",
+    "typography",
+    "schedule",
+    "tickets",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Programme",
+    "404"
+  ],
+  "signature": "The poster sets itself: the 12 grid columns rise, the headline slides up out of its slots, the red date block wipes in and the seat bar fills; press G to lay the grid over any page"
+}

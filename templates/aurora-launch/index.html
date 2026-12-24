@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sundial: a desk lamp that keeps time with the sun (sample launch page)</title>
+<meta name="description" content="Sundial is a desk lamp that follows the sun: clear daylight in the morning, warm amber by night. Join the waitlist before launch day. Sample launch page built with the Daylight template.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#12141A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},4500)}</script>
+<link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/sundial.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/render.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- The light fields behind every page: four layers (dawn blue, noon sage, golden amber, night clay) whose opacity
+     follows the lamp's hour. Fixed, behind everything, pointer-events none. -->
+<div class="sky" aria-hidden="true" data-sky>
+  <span class="field field--dawn"></span>
+  <span class="field field--noon"></span>
+  <span class="field field--gold"></span>
+  <span class="field field--night"></span>
+</div>
+
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="wordmark" href="index.html" aria-label="Sundial, home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 14 L14 4" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="14" r="3" style="fill:var(--lamp)"/></svg>Sundial</a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#day">A day in light</a>
+      <a href="#ideas">Ideas</a>
+      <a href="#specs">Specs</a>
+      <a href="#plan">Launch plan</a>
+      <a href="specs.html">Full specs</a>
+    </nav>
+    <p class="topbar__live mono" aria-live="off"><span class="dot" aria-hidden="true"></span><span data-now-clock>21:00</span> · <span data-now-k>2700</span>K</p>
+    <a class="btn btn--ghost topbar__cta" href="#reserve">Reserve</a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- The slim launch bar that slides in once the hero has gone. -->
+<div class="launchbar" data-launchbar aria-hidden="true">
+  <div class="wrap launchbar__row">
+    <p class="mono">Sundial, first batch</p>
+    <p class="mono">Launch day 3 March · <span data-countdown-short>129d 09h</span></p>
+    <a class="launchbar__go mono" href="#reserve" tabindex="-1">Reserve early-bird</a>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: headline, waitlist and countdown on the left; the drawn lamp on the right, set to the visitor's own hour. -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="tag mono">07:00 to 23:00 · a lamp that follows the sun</p>
+        <h1 class="hero__title display" id="hero-title" data-hero-title>Light that keeps time with your day</h1>
+        <p class="lead">A desk lamp tuned to the sky outside your window: clear, cool light for the morning's hard thinking, easing into warm amber as the evening comes in.</p>
+        <form class="wait" data-wait novalidate>
+          <label class="sr-only" for="wait-email">Email address</label>
+          <input class="wait__input" id="wait-email" name="email" type="email" autocomplete="email" required placeholder="Your email for the waitlist">
+          <button class="btn btn--lamp" type="submit">Join the waitlist</button>
+          <p class="wait__err" data-wait-err hidden>That email looks unfinished. Check it and try again.</p>
+          <p class="wait__done" data-wait-done tabindex="-1" hidden>You are on the list. We will write once, the morning reservations open. (Sample form: nothing was sent.)</p>
+        </form>
+        <div class="count mono" aria-label="Time until launch day" data-countdown>
+          <span><b data-cd="d">129</b> days</span><span><b data-cd="h">09</b> hrs</span><span><b data-cd="m">22</b> min</span><span><b data-cd="s">41</b> sec</span>
+          <em>to launch day, 3 March</em>
+        </div>
+      </div>
+
+      <figure class="hero__lamp" data-hero-lamp>
+        <svg class="lamp" viewBox="0 0 520 620" role="img" aria-labelledby="lamp-cap">
+          <defs>
+            <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" style="stop-color:var(--lamp);stop-opacity:.75"/>
+              <stop offset="1" style="stop-color:var(--lamp);stop-opacity:0"/>
+            </linearGradient>
+            <radialGradient id="pool" cx=".5" cy=".5" r=".5">
+              <stop offset="0" style="stop-color:var(--lamp);stop-opacity:.55"/>
+              <stop offset="1" style="stop-color:var(--lamp);stop-opacity:0"/>
+            </radialGradient>
+          </defs>
+          <ellipse class="lamp__pool" data-lamp-pool cx="190" cy="560" rx="200" ry="34" fill="url(#pool)"/>
+          <path class="lamp__cone" data-lamp-cone d="M146 168 L196 168 L380 560 L-30 560 Z" fill="url(#cone)"/>
+          <path class="lamp__arm" data-lamp-arm d="M372 548 L372 250 C372 70, 172 40, 170 152"/>
+          <rect class="lamp__head" data-lamp-head x="134" y="148" width="74" height="22" rx="11"/>
+          <rect class="lamp__glow" data-lamp-glow x="142" y="164" width="58" height="6" rx="3"/>
+          <rect class="lamp__dial" x="362" y="398" width="20" height="30" rx="4"/>
+          <ellipse class="lamp__base" cx="372" cy="556" rx="74" ry="12"/>
+          <g class="lamp__notes mono">
+            <path d="M386 412 H446"/><text x="452" y="416">One dial</text>
+            <path d="M330 106 L380 82"/><text x="386" y="80">Arm, 38 cm</text>
+          </g>
+        </svg>
+        <figcaption class="lamp__cap mono" id="lamp-cap">Your time <span data-now-clock>21:00</span>: Sundial would be at <span data-now-k>2700</span>K, <span data-now-name>wind down</span>.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 01 A day in light: the section pins while you scroll and the hour runs 07:00 to 23:00; the slider can also be
+       dragged. The kelvin, brightness, the lamp and the page's light all follow it. -->
+  <section class="day" id="day" aria-labelledby="day-title" data-day>
+    <div class="day__pin">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-num mono">01 / The day curve</p>
+          <h2 id="day-title">A day in <em>light</em></h2>
+          <p class="sec-aside">Scroll, or drag the sun. Sundial reads the time and your sunrise and sunset, and moves through the same colours the sky does.</p>
+        </header>
+        <div class="readout" aria-live="polite">
+          <div><p class="k mono">Hour</p><p class="v mono" data-day-clock>07:00</p></div>
+          <div><p class="k mono">Colour temperature</p><p class="v mono"><span data-day-k>5000</span>K</p></div>
+          <div><p class="k mono">Brightness</p><p class="v mono"><span data-day-b>60</span>%</p></div>
+          <div><p class="k mono">Mode</p><p class="v v--serif" data-day-name>Dawn daylight</p></div>
+          <span class="readout__swatch" data-day-swatch aria-hidden="true"></span>
+        </div>
+        <div class="track">
+          <label class="sr-only" for="day-range">Hour of the day</label>
+          <input class="track__range" id="day-range" type="range" min="7" max="23" step="0.25" value="7" data-day-range aria-valuetext="07:00, 5000 kelvin">
+          <ol class="track__hours mono" role="list" data-day-hours></ol>
+        </div>
+        <p class="day__note mono">Sample curve. On a real lamp the curve follows your own sunrise and sunset through the year.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Three ideas, one per screen, photos alternating sides. -->
+  <section class="ideas" id="ideas" aria-labelledby="ideas-title">
+    <div class="wrap">
+      <header class="sec-head sec-head--solo">
+        <p class="sec-num mono">02 / Three ideas</p>
+        <h2 id="ideas-title">Three ideas, <em>nothing else</em></h2>
+      </header>
+      <article class="idea">
+        <figure class="idea__photo"><img src="assets/img/idea-morning.webp" width="1100" height="688" alt="An empty desk and chairs by tall windows full of morning light" loading="lazy" decoding="async" data-idea-img></figure>
+        <div class="idea__text">
+          <p class="sec-num mono">07:00 / 6500K at noon</p>
+          <h3>It follows the sun</h3>
+          <p>A small clock in the base knows when the sun rises and sets where you live. The light starts clear and cool, and drifts warmer through the afternoon without you touching it.</p>
+        </div>
+      </article>
+      <article class="idea idea--flip">
+        <figure class="idea__photo"><img src="assets/img/idea-sunset.webp" width="1100" height="688" alt="An open notebook and pen in a pool of lamplight on a dark desk" loading="lazy" decoding="async" data-idea-img></figure>
+        <div class="idea__text">
+          <p class="sec-num mono">19:00 / down to 2200K</p>
+          <h3>It dims after sunset</h3>
+          <p>As it gets dark outside, Sundial lowers itself to a warm, low amber, enough to finish a page or write tomorrow's list, not enough to keep you up.</p>
+        </div>
+      </article>
+      <article class="idea">
+        <figure class="idea__photo"><img src="assets/img/idea-dial.webp" width="1100" height="688" alt="A notebook, pen, coffee cup and laptop on a wooden desk" loading="lazy" decoding="async" data-idea-img></figure>
+        <div class="idea__text">
+          <p class="sec-num mono">Any time / one dial</p>
+          <h3>One dial, no app</h3>
+          <p>Turn the dial on the base for brighter or dimmer. Press it once and the sun takes over again. There is no account, no app and nothing to update.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 Specs: a two-column table with hairlines. -->
+  <section class="block" id="specs" aria-labelledby="specs-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-num mono">03 / Specifications</p>
+        <h2 id="specs-title">The <em>details</em></h2>
+        <p class="sec-aside mono">Sample specs. <a href="specs.html">Full sheet and the day curve chart</a></p>
+      </header>
+      <dl class="specs">
+        <div><dt class="mono">Size</dt><dd>46 cm tall, 38 cm arm reach, 18 cm round base</dd></div>
+        <div><dt class="mono">Light</dt><dd>2200K to 6500K, up to 800 lumens, no visible flicker</dd></div>
+        <div><dt class="mono">Materials</dt><dd>Steel base, aluminium arm and head, frosted diffuser</dd></div>
+        <div><dt class="mono">Controls</dt><dd>One dial on the base: turn to dim, press to hand back to the sun</dd></div>
+        <div><dt class="mono">Power</dt><dd>USB-C, 20 W plug and 2 m fabric cable in the box</dd></div>
+        <div><dt class="mono">Warranty</dt><dd>Two years, with replaceable LED board and cable</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 04 Launch plan: four dated steps on one line; today's step is lit. -->
+  <section class="block" id="plan" aria-labelledby="plan-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-num mono">04 / Launch plan</p>
+        <h2 id="plan-title">From waitlist to <em>your desk</em></h2>
+      </header>
+      <ol class="plan" role="list" data-plan></ol>
+    </div>
+  </section>
+
+  <!-- 05 Reserve: early-bird price beside the later one, finish, quantity, total. -->
+  <section class="block" id="reserve" aria-labelledby="reserve-title">
+    <div class="wrap reserve">
+      <div class="reserve__intro">
+        <p class="sec-num mono">05 / Reserve</p>
+        <h2 id="reserve-title">Reserve your <em>Sundial</em></h2>
+        <p>Waitlist members get the early-bird price on the first batch. Reserving costs nothing today; you pay when your lamp is ready to ship.</p>
+        <div class="price">
+          <p class="price__now mono"><span data-price-now>$289</span></p>
+          <p class="price__later mono">later <s data-price-later>$349</s></p>
+          <p class="price__note mono">Sample prices</p>
+        </div>
+        <svg class="mini" viewBox="0 0 200 220" aria-hidden="true" data-mini>
+          <path class="mini__arm" d="M150 206 L150 96 C150 26, 70 14, 68 60"/>
+          <rect class="mini__head" x="52" y="54" width="34" height="10" rx="5"/>
+          <ellipse class="mini__base" cx="150" cy="208" rx="32" ry="6"/>
+        </svg>
+      </div>
+      <form class="panel" data-reserve novalidate>
+        <fieldset class="finishes">
+          <legend class="k mono">Finish</legend>
+          <div class="finishes__row" data-finishes></div>
+        </fieldset>
+        <div class="qty">
+          <p class="k mono" id="qty-label">Quantity</p>
+          <div class="qty__ctl" role="group" aria-labelledby="qty-label">
+            <button type="button" class="qty__btn" data-qty="-1" aria-label="One fewer">-</button>
+            <output class="mono" data-qty-out aria-live="polite">1</output>
+            <button type="button" class="qty__btn" data-qty="1" aria-label="One more">+</button>
+          </div>
+        </div>
+        <dl class="sum mono">
+          <div><dt>Early-bird total</dt><dd data-total>$289</dd></div>
+          <div><dt>You save</dt><dd data-save>$60</dd></div>
+          <div><dt>Pay today</dt><dd>$0</dd></div>
+        </dl>
+        <label class="f"><span class="k mono">Email for your reservation</span><input class="wait__input wait__input--panel" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <p class="wait__err" data-err hidden>Add an email so we can hold your lamp.</p>
+        <button class="btn btn--lamp btn--wide" type="submit" data-reserve-go>Reserve 1 Bone Sundial</button>
+        <p class="wait__done" data-form-done tabindex="-1" hidden>Held. Your reservation is in the queue. (Sample form: nothing was sent and nothing was charged.)</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 06 Questions -->
+  <section class="block" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq">
+      <header>
+        <p class="sec-num mono">06 / Questions</p>
+        <h2 id="faq-title">Asked <em>before</em></h2>
+      </header>
+      <div class="faq__list">
+        <details><summary>Does it need wifi or an app?</summary><p>No. Set the time zone once with the dial when you first plug it in; everything else happens in the lamp.</p></details>
+        <details><summary>How does it know when the sun sets where I am?</summary><p>It works out sunrise and sunset from the date and your rough latitude, which you choose from a short list during setup. No location tracking.</p></details>
+        <details><summary>Can I keep it bright for a late night?</summary><p>Yes. Turn the dial and it stays where you put it until you press the dial or the next morning comes.</p></details>
+        <details><summary>What happens if the light board fails?</summary><p>The LED board and the cable both come out with one screw. We send a replacement inside the warranty and sell them after it.</p></details>
+        <details><summary>Can I change my mind about the reservation?</summary><p>Yes, any time before it ships, from the link in your reservation email. You have paid nothing until then.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__name" data-foot-name>Sundial</p>
+    <p class="foot__line">A lamp that keeps time with your day. Sample product: every name, date, price and spec here is sample content.</p>
+    <nav class="foot__nav mono" aria-label="Footer">
+      <a href="#day">A day in light</a><a href="specs.html">Full specs</a><a href="#plan">Launch plan</a><a href="#reserve">Reserve</a><a href="#faq">Questions</a>
+    </nav>
+    <p class="foot__legal mono">© <span data-year>2026</span> Sundial (sample)</p>
+  </div>
+</footer>
+</body>
+</html>

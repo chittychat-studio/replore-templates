@@ -1,0 +1,20 @@
+/*
+  Type pairing: waymark (template-local). Sora, a geometric sans with sharp terminals, for display and
+  labels; Manrope, an open grotesk, for text. Both SIL Open Font License 1.1 (fonts/LICENSE-*.txt).
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+@font-face { font-family: "Sora"; src: url("../fonts/sora-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("../fonts/manrope-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+[data-type="waymark"] {
+  --font-display: "Sora", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-text: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display-weight: 750;
+  --display-tracking: -0.045em;
+  --display-leading: 0.98;
+  --heading-weight: 700;
+  --heading-tracking: -0.035em;
+  --text-weight: 450;
+  --strong-weight: 700;
+  --text-display: clamp(2.6rem, 1rem + 5.2vw, 5.6rem);
+  --text-heading: clamp(2rem, 1.2rem + 2.6vw, 3.6rem);
+}

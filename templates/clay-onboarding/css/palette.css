@@ -1,0 +1,68 @@
+/*
+  Palette: hearth (template-local). Day: oat cream, deep plum for text and the one anchor card, peach as the action
+  colour, mint, powder blue and butter as the clay pastels. Night ("lights on"): a deep plum evening; the clay
+  stays the same colours so the objects read as the same things.
+  Contrast: plum on peach button 7.1:1; plum on oat 12.6:1; muted on oat 6.2:1; night text on night ground 13.2:1.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="hearth"] {
+  color-scheme: light;
+  --bg: #FBF3E4;
+  --surface: #FFFDF8;
+  --surface-2: #F4E9D6;
+  --stage: #B9D3F0;
+  --stage-2: #A9C6E8;
+  --ink: #3A2340;
+  --muted: #6A5670;
+  --accent: #F4A98A;
+  --accent-ink: #3A2340;
+  --accent-text: #A4472A;
+  --border: rgba(58,35,64,.1);
+  --focus: #3A2340;
+  --rule: rgba(58,35,64,.12);
+  --plum: #3A2340;
+  --peach: #F4A98A;
+  --mint: #A8DBC5;
+  --blue: #B9D3F0;
+  --butter: #F6D776;
+  --lift: 0 1px 0 rgba(255,255,255,.9) inset, 0 -3px 0 rgba(58,35,64,.06) inset, 0 14px 30px -12px rgba(58,35,64,.28), 0 3px 6px rgba(58,35,64,.08);
+  --press: 0 2px 0 rgba(255,255,255,.6) inset, 0 -4px 0 rgba(58,35,64,.14) inset, 0 6px 14px -6px rgba(58,35,64,.35);
+}
+[data-palette="hearth"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #241629;
+  --surface: #33223A;
+  --surface-2: #3D2B45;
+  --stage: #2E3C63;
+  --stage-2: #27345A;
+  --ink: #FBEEDF;
+  --muted: #D2C1D3;
+  --accent: #F4A98A;
+  --accent-ink: #3A2340;
+  --accent-text: #F8BBA2;
+  --border: rgba(251,238,223,.12);
+  --focus: #F6D776;
+  --rule: rgba(251,238,223,.14);
+  --lift: 0 1px 0 rgba(255,255,255,.08) inset, 0 -3px 0 rgba(0,0,0,.2) inset, 0 14px 30px -12px rgba(0,0,0,.6), 0 3px 6px rgba(0,0,0,.25);
+  --press: 0 2px 0 rgba(255,255,255,.35) inset, 0 -4px 0 rgba(58,35,64,.2) inset, 0 6px 14px -6px rgba(0,0,0,.6);
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="hearth"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #241629;
+    --surface: #33223A;
+    --surface-2: #3D2B45;
+    --stage: #2E3C63;
+    --stage-2: #27345A;
+    --ink: #FBEEDF;
+    --muted: #D2C1D3;
+    --accent: #F4A98A;
+    --accent-ink: #3A2340;
+    --accent-text: #F8BBA2;
+    --border: rgba(251,238,223,.12);
+    --focus: #F6D776;
+    --rule: rgba(251,238,223,.14);
+    --lift: 0 1px 0 rgba(255,255,255,.08) inset, 0 -3px 0 rgba(0,0,0,.2) inset, 0 14px 30px -12px rgba(0,0,0,.6), 0 3px 6px rgba(0,0,0,.25);
+    --press: 0 2px 0 rgba(255,255,255,.35) inset, 0 -4px 0 rgba(58,35,64,.2) inset, 0 6px 14px -6px rgba(0,0,0,.6);
+  }
+}

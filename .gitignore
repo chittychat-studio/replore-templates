@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.next/
+out/
+site/live/
+*.log
+zips/

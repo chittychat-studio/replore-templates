@@ -1,0 +1,41 @@
+---
+import Mark from "./Mark.astro";
+import Icon from "./Icon.astro";
+import { site } from "../content";
+
+interface Props { current?: string }
+const { current } = Astro.props;
+const isCurrent = (href: string) => (current && href.startsWith(current) ? "page" : undefined);
+---
+<header class="site-header" data-header>
+  <div class="container site-header__bar">
+    <a class="brand" href="/"><Mark /><span>{site.name}</span><span class="sr-only">, home</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul role="list">
+        {site.nav.map((l) => <li><a href={l.href} aria-current={isCurrent(l.href)}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__end">
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <Icon name="sun" class="sun" /><Icon name="moon" class="moon" />
+        <span class="sr-only">Dark theme</span>
+      </button>
+      <a class="button button--ghost button--small signin" href={site.signIn.href}>{site.signIn.label}</a>
+      <a class="button button--small" href={site.primaryCta.href}>{site.primaryCta.label}</a>
+      <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <Icon name="menu" class="open" /><Icon name="close" class="close" />
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden data-menu>
+    <nav class="container" aria-label="Main, small screens">
+      <ul role="list">
+        {site.nav.map((l) => <li><a href={l.href} aria-current={isCurrent(l.href)}>{l.label}</a></li>)}
+      </ul>
+      <div class="actions">
+        <a class="button button--ghost" href={site.signIn.href}>{site.signIn.label}</a>
+      </div>
+    </nav>
+  </div>
+</header>

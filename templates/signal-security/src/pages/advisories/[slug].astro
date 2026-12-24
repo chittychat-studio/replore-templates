@@ -1,0 +1,121 @@
+---
+/*
+  One advisory: severity, date and who it affects up top; the account; then what to do, as a
+  real ordered list; then a way to ask Ward to check. Previous and next advisories at the foot.
+*/
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Severity from "../../components/Severity.astro";
+import { advisories, site, type Advisory } from "../../content";
+import { formatDate } from "../../lib/format";
+
+export const getStaticPaths = (() => {
+  const sorted = [...advisories].sort((a, b) => b.date.localeCompare(a.date));
+  return sorted.map((a, i) => ({
+    params: { slug: a.slug },
+    props: { advisory: a, newer: sorted[i - 1] ?? null, older: sorted[i + 1] ?? null },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props { advisory: Advisory; newer: Advisory | null; older: Advisory | null }
+const { advisory: a, newer, older } = Astro.props;
+---
+<BaseLayout title={a.title} description={a.summary} current="advisories">
+  <article class="shell advisory-page">
+    <header class="adv-head">
+      <a class="text-link back" href="/advisories/">Back to all advisories</a>
+      <h1>{a.title}</h1>
+      <dl class="adv-facts">
+        <div><dt>Severity</dt><dd><Severity level={a.severity} /></dd></div>
+        <div><dt>Published</dt><dd><time datetime={a.date}>{formatDate(a.date)}</time></dd></div>
+        <div><dt>Affects</dt><dd>{a.affects}</dd></div>
+      </dl>
+    </header>
+
+    <div class="adv-body">
+      <div class="prose">
+        <p class="adv-summary">{a.summary}</p>
+        <h2>What we are seeing</h2>
+        {a.body.map((p) => <p>{p}</p>)}
+        <h2>What to do</h2>
+        <ol class="actions">
+          {a.actions.map((x) => <li>{x}</li>)}
+        </ol>
+        {site.sample && <p class="sample-note adv-sample">Sample advisory, written for the fictional company in this template.</p>}
+      </div>
+
+      <aside class="adv-aside" aria-label="Get help with this">
+        <h2 class="adv-aside__h">Want us to check for this?</h2>
+        <p>We can look across your devices and accounts for the signs in this advisory, usually the same day.</p>
+        <a class="button" href="/contact/">Book an assessment</a>
+        <p class="adv-aside__or">Seeing it right now? Call <a href={site.emergency.phoneHref}>{site.emergency.phone}</a>.</p>
+      </aside>
+    </div>
+
+    <nav class="adv-nav" aria-label="More advisories">
+      {newer ? (
+        <a href={`/advisories/${newer.slug}/`}><span>Newer</span>{newer.title}</a>
+      ) : <span></span>}
+      {older && (
+        <a class="adv-nav__older" href={`/advisories/${older.slug}/`}><span>Older</span>{older.title}</a>
+      )}
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .advisory-page { padding-block: var(--space-l) var(--space-3xl); }
+  .back { color: var(--ink); margin-bottom: var(--space-l); }
+  .adv-head h1 {
+    font-size: clamp(2.25rem, 1.2rem + 3.6vw, 4.5rem);
+    letter-spacing: var(--display-tracking);
+    line-height: 1;
+    max-width: 22ch;
+  }
+  .adv-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--space-s) var(--space-l);
+    margin: var(--space-l) 0 0;
+    padding: var(--space-m);
+    background: var(--surface);
+  }
+  .adv-facts dt { font-size: var(--text-small); color: var(--muted); }
+  .adv-facts dd { margin: 0.25em 0 0; font-weight: var(--strong-weight); }
+  .adv-body { display: grid; gap: var(--space-2xl); margin-top: var(--space-2xl); }
+  .adv-summary { font-size: var(--text-lead); line-height: 1.38; }
+  .actions { padding-left: 1.4em; display: grid; gap: 0.6em; }
+  .actions li::marker { font-weight: 700; color: var(--accent-text); }
+  .adv-sample { margin-top: var(--space-xl); }
+  .adv-aside {
+    align-self: start;
+    display: grid;
+    gap: var(--space-s);
+    justify-items: start;
+    padding: var(--space-l);
+    background: var(--field);
+    color: var(--field-ink);
+  }
+  .adv-aside .button { background: var(--field-ink); color: var(--field); }
+  .adv-aside :global(:focus-visible) { outline-color: var(--field-ink); }
+  .adv-aside__h { font-size: var(--text-lead); letter-spacing: -0.02em; }
+  .adv-aside__or { font-size: var(--text-small); }
+  .adv-nav { display: grid; gap: var(--space-3xs); margin-top: var(--space-2xl); }
+  .adv-nav a {
+    display: grid;
+    gap: 0.3em;
+    padding: var(--space-m);
+    background: var(--surface);
+    text-decoration: none;
+    font-weight: var(--strong-weight);
+    transition: background-color var(--dur-hover) ease;
+  }
+  .adv-nav a span { font-size: var(--text-small); color: var(--muted); font-weight: 400; }
+  .adv-nav__older { text-align: right; }
+  @media (hover: hover) and (pointer: fine) { .adv-nav a:hover { background: var(--surface-2); } }
+  @media (min-width: 64em) {
+    .adv-body { grid-template-columns: minmax(0, 1fr) 22rem; column-gap: var(--space-2xl); }
+    .adv-aside { position: sticky; top: calc(var(--header-h) + var(--space-l)); }
+    .adv-nav { grid-template-columns: 1fr 1fr; }
+  }
+</style>

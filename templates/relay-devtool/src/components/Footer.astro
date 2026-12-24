@@ -1,0 +1,25 @@
+---
+import Mark from "./Mark.astro";
+import { site } from "../content";
+const year = 2026;
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand" href="/"><Mark /><span>{site.name}</span><span class="sr-only">, home</span></a>
+        <p class="site-footer__line">{site.footer.line}</p>
+      </div>
+      {site.footer.groups.map((g) => (
+        <nav aria-label={g.title}>
+          <h2>{g.title}</h2>
+          <ul role="list">{g.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+      ))}
+    </div>
+    <div class="site-footer__legal">
+      <p>{site.footer.legal}</p>
+      <p>&copy; {year} {site.name}</p>
+    </div>
+  </div>
+</footer>

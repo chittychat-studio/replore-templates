@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specs: Reach 7 picking cell, Corvid Robotics (sample site)</title>
+<meta name="description" content="The full Reach 7 spec sheet: arm, gripper, perception and site needs, the two cell options, and a site checklist. Sample site built with the Reach template.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0C0E0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF0EB" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},5000)}</script>
+<link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/robotics.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/render.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="logo" href="index.html" aria-label="Corvid Robotics, home">
+      <svg class="logo__mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 22 L12 6 L16 13 L21 9 L25 22 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="21" cy="9" r="2.2" fill="var(--accent)"/></svg>
+      <span class="logo__name">Corvid</span><span class="logo__sub">Robotics</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html#sees"><span>01</span>Perception</a>
+      <a href="index.html#cell"><span>02</span>The cell</a>
+      <a href="index.html#night"><span>03</span>A night</a>
+      <a href="index.html#install"><span>04</span>Install</a>
+      <a href="index.html#price"><span>05</span>Pricing</a>
+      <a href="specs.html" aria-current="page"><span>06</span>Specs</a>
+    </nav>
+    <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="btn btn--small" href="index.html#visit">Book a visit</a>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="page-head" aria-labelledby="page-title">
+    <div class="wrap">
+      <p class="mono-label">Reach 7 / spec sheet (sample)</p>
+      <h1 class="page-title" id="page-title">Every number<br>on one page</h1>
+      <p class="page-lede">The arm, the gripper, what the cameras need and what your floor needs. All figures are sample values for this template; replace them with your own in js/content.js.</p>
+    </div>
+  </section>
+  <section class="wrap" aria-label="Specifications">
+    <div class="sheet" data-sheet></div>
+    <noscript><p class="page-lede">The spec sheet needs JavaScript to build from the content file.</p></noscript>
+  </section>
+  <section class="compare wrap" aria-labelledby="opt-title">
+    <p class="mono-label">Options</p>
+    <h2 id="opt-title">One aisle or two</h2>
+    <div class="compare__grid" data-options></div>
+  </section>
+  <section class="ready wrap" aria-labelledby="ready-title">
+    <p class="mono-label">Before the survey</p>
+    <h2 id="ready-title">Is your site ready?</h2>
+    <ul class="checks" data-checks>
+      <li><label><input type="checkbox"> A clear 2.4 by 2.4 m patch at the end of an aisle</label></li>
+      <li><label><input type="checkbox"> A 230 V, 16 A socket within 5 m</label></li>
+      <li><label><input type="checkbox"> A floor that is level within 5 mm over 2 m</label></li>
+      <li><label><input type="checkbox"> Most stock under 7 kg and bigger than a matchbox</label></li>
+      <li><label><input type="checkbox"> Wired network or good Wi-Fi in the aisle</label></li>
+      <li><label><input type="checkbox"> Someone on site at night to load trolleys</label></li>
+    </ul>
+    <p class="ready__state" data-ready aria-live="polite">0 of 6 ticked.</p>
+    <p style="margin-top:1.5rem"><a class="btn" href="index.html#visit">Book a site visit</a></p>
+  </section>
+</main>
+
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__word" aria-hidden="true">Reach 7</p>
+    <div class="foot__row">
+      <p class="small">Corvid Robotics and Reach 7 are a sample company and product. Every figure on this site is sample content for the Reach template.</p>
+      <nav class="foot__nav" aria-label="Footer"><a href="specs.html">Specs</a><a href="index.html#price">Pricing</a><a href="index.html#visit">Site visit</a></nav>
+      <p class="small mono">&copy; <span data-year>2026</span> Corvid Robotics (sample)</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

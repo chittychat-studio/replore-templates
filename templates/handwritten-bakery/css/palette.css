@@ -1,0 +1,71 @@
+/*
+  Palette: crumb (template-local). Day: kraft paper, brown-black ink, one tomato red for circles and prices,
+  a black-green chalkboard with chalk white. Night: the shop after closing, the whole page is the chalkboard.
+  Ink on kraft 11.9:1; chalk on board 13.2:1; tomato text on kraft (large hand only) 3.6:1, so body text never
+  uses it.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="crumb"] {
+  color-scheme: light;
+  --bg: #E6CFA6;
+  --surface: #EEDDBE;
+  --surface-2: #DCC293;
+  --paper: #FBF6EA;
+  --ink: #2A2420;
+  --muted: #5C4C3E;
+  --pencil: #4B4038;
+  --accent: #2A2420;
+  --accent-ink: #FBF6EA;
+  --accent-text: #A8321C;
+  --tomato: #D9472B;
+  --border: #2A2420;
+  --focus: #A8321C;
+  --rule: rgba(42,36,32,.35);
+  --slate: #23302A;
+  --chalk: #F4F0E6;
+  --chalk-dim: rgba(244,240,230,.62);
+  --frame: #8A5A34;
+  --grain: .22;
+}
+[data-palette="crumb"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1D2823;
+  --surface: #25332C;
+  --surface-2: #2E3E36;
+  --paper: #F1EADB;
+  --ink: #F1ECDF;
+  --muted: #C9C2B1;
+  --pencil: #D7D0BF;
+  --accent: #F1ECDF;
+  --accent-ink: #1D2823;
+  --accent-text: #F59A80;
+  --tomato: #F07A5C;
+  --border: #F1ECDF;
+  --focus: #F59A80;
+  --rule: rgba(241,236,223,.4);
+  --slate: #15201B;
+  --frame: #6E4627;
+  --grain: .12;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="crumb"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1D2823;
+    --surface: #25332C;
+    --surface-2: #2E3E36;
+    --paper: #F1EADB;
+    --ink: #F1ECDF;
+    --muted: #C9C2B1;
+    --pencil: #D7D0BF;
+    --accent: #F1ECDF;
+    --accent-ink: #1D2823;
+    --accent-text: #F59A80;
+    --tomato: #F07A5C;
+    --border: #F1ECDF;
+    --focus: #F59A80;
+    --rule: rgba(241,236,223,.4);
+    --slate: #15201B;
+    --frame: #6E4627;
+    --grain: .12;
+  }
+}

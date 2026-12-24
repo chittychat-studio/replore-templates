@@ -1,0 +1,82 @@
+---
+/*
+  Home. The argument, one claim per section:
+    hero        what Ward is and does, with the scene that pictures the job and the product
+                card over it
+    proof       it works at scale: the year's figures, the sectors, and customer quotes on the
+                card shuffle (sample, marked)
+    coverage    it watches every place an attack starts, and acts in each
+    console     the customer's own view: the dashboard that pairs with the site (night band)
+    playbook    the live thing: what the first hour of an attack looks like on the clock
+    onboarding  it is quick to start
+    pricing     what it costs, in the open
+    advisories  the team knows what is happening now
+    faq         the objections buyers raise first
+    closing     two ways forward, by urgency
+*/
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Proof from "../components/Proof.astro";
+import Coverage from "../components/Coverage.astro";
+import Console from "../components/Console.astro";
+import Playbook from "../components/Playbook.astro";
+import Onboarding from "../components/Onboarding.astro";
+import PlanTable from "../components/PlanTable.astro";
+import AdvisoryList from "../components/AdvisoryList.astro";
+import Faq from "../components/Faq.astro";
+import Closing from "../components/Closing.astro";
+import { advisories, home } from "../content";
+
+const latest = [...advisories].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+---
+<BaseLayout>
+  <Hero />
+  <Proof />
+  <Coverage />
+  <Console />
+  <Playbook />
+  <Onboarding />
+
+  <section class="band band--tone" aria-labelledby="pricing-title">
+    <div class="shell">
+      <div class="band-head">
+        <h2 id="pricing-title">{home.pricing.heading}</h2>
+        <div>
+          <p>{home.pricing.intro}</p>
+          <a class="text-link" href={home.pricing.link.href}>{home.pricing.link.label}</a>
+        </div>
+      </div>
+      <PlanTable short />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="advisories-title">
+    <div class="shell">
+      <div class="band-head">
+        <h2 id="advisories-title">{home.advisories.heading}</h2>
+        <div>
+          <p>{home.advisories.intro}</p>
+          <a class="text-link" href={home.advisories.link.href}>{home.advisories.link.label}</a>
+        </div>
+      </div>
+      <AdvisoryList items={latest} />
+    </div>
+  </section>
+
+  <section class="band band--flush faq-band" aria-labelledby="faq-title">
+    <div class="shell faq-grid">
+      <h2 id="faq-title">{home.faq.heading}</h2>
+      <Faq items={home.faq.items} />
+    </div>
+  </section>
+
+  <Closing />
+</BaseLayout>
+
+<style>
+  .faq-grid { display: grid; gap: var(--space-xl); }
+  .faq-grid h2 { max-width: 12ch; }
+  @media (min-width: 64em) {
+    .faq-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-2xl); align-items: start; }
+  }
+</style>

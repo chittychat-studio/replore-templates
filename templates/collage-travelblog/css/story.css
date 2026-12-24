@@ -1,0 +1,68 @@
+/* story.css: the trip story page. Original work for Cardzo. MIT licence. */
+.fm-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50; }
+.fm-progress span { display: block; height: 100%; background: var(--red); transform-origin: left; transform: scaleX(0); }
+.fm-story__head { padding-block: 2.5rem 3rem; }
+.fm-story__title { font-size: clamp(3rem, 1rem + 6vw, 6.5rem); line-height: .94; max-width: 16ch; margin: .35em 0 .4em; }
+.fm-story__title em { font-style: italic; color: var(--accent-text); }
+.fm-story__dek { font-size: var(--text-lead); line-height: 1.4; max-width: 44ch; }
+.fm-story__facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 2.5rem; border-top: 1.5px solid var(--ink); max-width: 56rem; }
+.fm-story__facts div { padding: .9rem 1rem .9rem 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+.fm-story__facts dt { font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.fm-story__facts dd { margin: .2rem 0 0; font-family: var(--font-display); font-size: clamp(1.4rem, 1rem + 1vw, 2rem); }
+.fm-story__lead { margin-bottom: 4rem; }
+.fm-story__lead img { width: 100%; aspect-ratio: 18 / 9; object-fit: cover; }
+.fm-story__lead figcaption, .fm-pair figcaption, .fm-side-photo figcaption { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .04em; color: var(--muted); margin-top: .7rem; }
+
+.fm-days { margin-bottom: 5rem; }
+.fm-days__list { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: .6rem; margin: 1.2rem 0 .8rem; counter-reset: d; }
+.fm-days__list li { --r: 4px; padding: .9rem .7rem 1rem; background: var(--paper); color: var(--paper-ink); display: grid; gap: .35rem; align-content: start; min-height: 9.5rem;
+  -webkit-mask: radial-gradient(var(--r) at var(--r) var(--r), #0000 97%, #000) calc(-1 * var(--r)) calc(-1 * var(--r)) / calc(2 * var(--r) + 4px) calc(2 * var(--r) + 4px) round, linear-gradient(#000 0 0) content-box;
+          mask: radial-gradient(var(--r) at var(--r) var(--r), #0000 97%, #000) calc(-1 * var(--r)) calc(-1 * var(--r)) / calc(2 * var(--r) + 4px) calc(2 * var(--r) + 4px) round, linear-gradient(#000 0 0) content-box; }
+.fm-days__list li:nth-child(odd) { rotate: -1deg; }
+.fm-days__list li:nth-child(even) { rotate: 1.2deg; }
+.fm-days__list li.is-rest { background: var(--kraft); }
+.fm-days__d { font-family: var(--font-display); font-size: 2rem; line-height: 1; color: var(--red-ink); }
+.fm-days__list strong { font-weight: 600; font-size: .875rem; line-height: 1.25; }
+.fm-days__list span:last-child { font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .06em; text-transform: uppercase; color: var(--paper-muted); }
+
+.fm-story__body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.fm-prose { font-size: 1.1875rem; line-height: 1.7; }
+.fm-prose p { max-width: 62ch; }
+.fm-prose h2 { font-size: clamp(1.8rem, 1.2rem + 1.6vw, 2.6rem); margin: 2.4rem 0 1rem; }
+.fm-dropcap::first-letter { float: left; font-family: var(--font-display); font-size: 5.2em; line-height: .8; padding: .06em .1em 0 0; color: var(--accent-text); }
+.fm-pull { position: relative; margin: 2.5rem 0; padding: 1.6rem 1.8rem; background: var(--paper); color: var(--paper-ink); rotate: -1deg; box-shadow: var(--lift); max-width: 34rem; }
+.fm-pull p { font-family: var(--font-display); font-style: italic; font-size: clamp(1.4rem, 1rem + 1.2vw, 2rem); line-height: 1.2; }
+.fm-tape--pull { top: -12px; left: 40%; transform: rotate(-4deg); width: 110px; }
+.fm-story__side { display: grid; gap: 2.5rem; position: sticky; top: 2rem; }
+.fm-side-photo { margin: 0; rotate: var(--r); }
+.fm-side-photo img, .fm-pair img { width: 100%; aspect-ratio: 9 / 6.4; object-fit: cover; padding: 7px; background: var(--paper); box-shadow: var(--lift); }
+.fm-receipt { background: #FBF8F1; color: var(--paper-ink); padding: 1.4rem 1.4rem 1.2rem; font-family: var(--font-mono); font-size: .8125rem; box-shadow: var(--lift);
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; padding-bottom: 2rem; }
+.fm-receipt__head { text-transform: uppercase; letter-spacing: .12em; border-bottom: 1.5px dashed var(--paper-ink); padding-bottom: .6rem; margin-bottom: .4rem; }
+.fm-receipt dl div { display: flex; justify-content: space-between; padding: .4rem 0; border-bottom: 1px dotted #B9AE98; }
+.fm-receipt dd { margin: 0; }
+.fm-receipt__total { font-weight: 500; border-bottom: 0 !important; border-top: 1.5px solid var(--paper-ink); margin-top: .3rem; }
+.fm-receipt .fm-small { color: var(--paper-muted); margin-top: .6rem; }
+
+.fm-pair { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); margin-block: 6rem 4rem; align-items: start; }
+.fm-pair figure { margin: 0; rotate: var(--r); }
+.fm-pair figure:nth-child(2) { margin-top: 5rem; }
+.fm-next { display: grid; grid-template-columns: 1fr 1fr; border-top: 1.5px solid var(--ink); }
+.fm-next a { display: grid; gap: .6rem; padding: 2rem 0; text-decoration: none; }
+.fm-next__b { text-align: right; justify-items: end; border-left: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); padding-left: 2rem !important; }
+.fm-next strong { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.4rem, 1rem + 1.2vw, 2.2rem); line-height: 1.05; }
+.fm-next a:hover strong { color: var(--accent-text); }
+
+@media (max-width: 1080px) {
+  .fm-days__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .fm-story__body, .fm-pair, .fm-next { grid-template-columns: 1fr; }
+  .fm-story__side { position: static; }
+  .fm-pair figure:nth-child(2) { margin-top: 0; }
+  .fm-next__b { text-align: left; justify-items: start; border-left: 0; padding-left: 0 !important; border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+  .fm-story__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .fm-days__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

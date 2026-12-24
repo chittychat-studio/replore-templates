@@ -1,0 +1,37 @@
+/* pages.css: the album page and the 404. Original work for Cardzo. MIT licence. */
+.alb { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 4vw, 4rem); align-items: start; padding-block: 3rem var(--space-2xl); }
+.alb__art { position: sticky; top: 6.5rem; }
+.alb__cover { position: relative; z-index: 1; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 22px; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .6); }
+.alb__main { padding: clamp(1.5rem, 3vw, 2.5rem); }
+.alb__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(3rem, 1rem + 5vw, 5.6rem); line-height: .95; margin-top: .6rem; }
+.alb__artist { font-size: var(--text-lead); color: var(--muted); margin-top: .4rem; }
+.alb__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.6rem; }
+.alb__pick { display: flex; gap: .5rem; }
+.alb__pick button { width: 2.8rem; height: 2.8rem; padding: 0; border-radius: 10px; border: 2px solid transparent; background: none; cursor: pointer; overflow: hidden; }
+.alb__pick button[aria-pressed="true"] { border-color: var(--ink); }
+.alb__pick img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tracks { list-style: none; padding: 0; margin: 1.6rem 0 0; border-top: 1px solid var(--line); }
+.tracks li { border-bottom: 1px solid var(--line); }
+.trk { width: 100%; display: grid; grid-template-columns: 2.2rem 1fr auto; gap: 1rem; align-items: center; padding: .85rem .4rem; background: none; border: 0; color: var(--ink); font: inherit; text-align: left; cursor: pointer; border-radius: 10px; transition: background-color var(--dur-hover) var(--ease-out); }
+.trk:hover { background: var(--surface); }
+.trk__n { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .9375rem; }
+.trk__t { font-size: 1.05rem; font-weight: 500; }
+.trk__d { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .9375rem; }
+.trk[aria-pressed="true"] .trk__t { font-weight: 700; }
+.trk[aria-pressed="true"] .trk__n { color: var(--ink); }
+.more { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+.more a { display: block; text-decoration: none; }
+.more img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; }
+.more p { font-family: var(--font-display); font-size: 1.3rem; margin-top: .6rem; }
+.more span { color: var(--muted); font-size: .875rem; }
+
+.lost { min-height: 75svh; display: grid; place-items: center; padding-block: 3rem; }
+.lost__card { max-width: 46rem; text-align: center; padding: clamp(2rem, 5vw, 4rem); }
+.lost__card .h2, .lost__card .lede { margin-inline: auto; }
+.lost__wave { width: 100%; height: 4rem; margin-bottom: 1.5rem; }
+.lost__wave rect { fill: var(--ink); opacity: .7; }
+@media (max-width: 1040px) {
+  .alb { grid-template-columns: 1fr; }
+  .alb__art { position: static; max-width: 26rem; }
+  .more { grid-template-columns: repeat(2, 1fr); }
+}

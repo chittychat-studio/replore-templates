@@ -1,0 +1,98 @@
+/*
+  Theme: glacier
+  Ice blue-white with glacial teal and deep fjord ink. Quiet, cold, exact.
+  Light and dark palettes as CSS custom properties. Flat colours only.
+  Contrast is checked by tokens/check_contrast.py (run: python tokens/check_contrast.py).
+
+  Use: <html data-palette="glacier">            light, or dark when the OS asks for it
+       <html data-palette="glacier" data-theme="dark">   always dark
+       <html data-palette="glacier" data-theme="light">  always light
+  Any element can carry data-palette / data-theme to set a section in another palette.
+
+  Roles
+    --bg            the ground, most of the surface
+    --surface       one tone step from the ground: panels, inputs, tiles
+    --surface-2     a second step, for hover on a surface or a nested well
+    --ink           body text and the strongest marks
+    --muted         secondary text (AA on bg and surface)
+    --accent        the one accent, as a fill (buttons, the live thing)
+    --accent-ink    text on the accent fill
+    --accent-text   the accent when it is text on the ground (links)
+    --field         a whole-section colour field
+    --field-ink     text on the field
+    --border        input and control outlines (3:1 against the ground)
+    --focus         focus ring (3:1 against the ground)
+  Original work for the Cardzo template engine. MIT licence.
+*/
+
+/* light */
+[data-palette="glacier"] {
+  color-scheme: light;
+  --bg: #F2F7FA;
+  --surface: #E3EEF4;
+  --surface-2: #D3E4EC;
+  --ink: #0C1F2B;
+  --muted: #475D69;
+  --accent: #226F96;
+  --accent-ink: #FFFFFF;
+  --accent-text: #1F6689;
+  --field: #CFE6F0;
+  --field-ink: #0C1F2B;
+  --border: #728C9A;
+  --focus: #1F6689;
+}
+
+/* dark, set explicitly */
+[data-palette="glacier"][data-theme="dark"],
+[data-theme="dark"] [data-palette="glacier"] {
+  color-scheme: dark;
+  --bg: #08131A;
+  --surface: #0F1D26;
+  --surface-2: #172833;
+  --ink: #E3F0F6;
+  --muted: #9BB4C1;
+  --accent: #7CC7E8;
+  --accent-ink: #06202C;
+  --accent-text: #8DD1EE;
+  --field: #16384A;
+  --field-ink: #E3F0F6;
+  --border: #54707F;
+  --focus: #8DD1EE;
+}
+
+/* dark, from the OS, unless light is set explicitly */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="glacier"],
+    :root:not([data-theme="light"]) [data-palette="glacier"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #08131A;
+    --surface: #0F1D26;
+    --surface-2: #172833;
+    --ink: #E3F0F6;
+    --muted: #9BB4C1;
+    --accent: #7CC7E8;
+    --accent-ink: #06202C;
+    --accent-text: #8DD1EE;
+    --field: #16384A;
+    --field-ink: #E3F0F6;
+    --border: #54707F;
+    --focus: #8DD1EE;
+  }
+}
+
+/* light, set explicitly inside a dark page */
+[data-palette="glacier"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #F2F7FA;
+  --surface: #E3EEF4;
+  --surface-2: #D3E4EC;
+  --ink: #0C1F2B;
+  --muted: #475D69;
+  --accent: #226F96;
+  --accent-ink: #FFFFFF;
+  --accent-text: #1F6689;
+  --field: #CFE6F0;
+  --field-ink: #0C1F2B;
+  --border: #728C9A;
+  --focus: #1F6689;
+}

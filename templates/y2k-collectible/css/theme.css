@@ -1,0 +1,57 @@
+/*
+  theme.css: Starcharm's inks and type on top of the engine tokens. Y2K print poster meets glossy Aero: pearl grey
+  paper with a fine grid, ink black, acid lime, signal orange, electric blue for the globe, mirror chrome for the
+  charms. Gloss lives on buttons and charms only. Pearl (light) and ink (dark) themes.
+*/
+@font-face { font-family: "Dela Gothic One"; src: url("../fonts/dela-gothic-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("../fonts/hanken-grotesk-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("../fonts/hanken-grotesk-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
+:root {
+  --font-display: "Dela Gothic One", "Arial Black", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --font-text: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 400;
+  --heading-weight: 400;
+  --display-tracking: -0.01em;
+  --heading-tracking: -0.01em;
+  --display-leading: 0.9;
+  --text-weight: 400;
+  --strong-weight: 600;
+  --text-body: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --text-heading: clamp(2.2rem, 1.4rem + 2.8vw, 4.2rem);
+
+  --lime: #D2FF3A;
+  --orange: #FF6A1A;
+  --blue: #2B4BFF;
+  --bg: #E8EBEE;
+  --grid: rgba(11, 12, 14, 0.07);
+  --card: #F6F7F8;
+  --surface: #DDE1E5;
+  --ink: #0B0C0E;
+  --muted: #4E545C;
+  --accent: #0B0C0E;
+  --accent-ink: #F6F7F8;
+  --accent-text: #2B4BFF;
+  --focus: #2B4BFF;
+  --bar: #0B0C0E;
+  --bar-ink: #F2F4F6;
+}
+
+[data-theme="dark"] {
+  --bg: #0B0C0E;
+  --grid: rgba(232, 235, 238, 0.07);
+  --card: #15171A;
+  --surface: #1B1E22;
+  --ink: #EEF0F2;
+  --muted: #A9AFB7;
+  --accent: #D2FF3A;
+  --accent-ink: #0B0C0E;
+  --accent-text: #8EA2FF;
+  --focus: #D2FF3A;
+  --blue: #6D84FF;
+  --bar: #1B1E22;
+  --bar-ink: #EEF0F2;
+}

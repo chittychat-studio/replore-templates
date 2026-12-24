@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-palette="fernbank" data-type="fernbank">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson five, the safety fund planner: Fernbank</title>
+<meta name="description" content="Plan a starter safety fund: how much, and how many months it takes at the amount you can spare. Sample page built with the Fernbank template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F3E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F2620" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/fund.js"></script>
+</head>
+<body data-page="fund">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+  <!-- EDIT: page head -->
+  <section class="page-head">
+    <div class="container page-head__grid">
+      <div>
+      <p class="crumbs"><a href="index.html#path">Lessons</a> / Lesson 05 of 10</p>
+      <h1 class="display fund__title">A safety fund, one boring step at a time</h1>
+      <p class="lead">This fund is for the flat tyre and the gap between jobs. Work out how big it should be, then how long it takes at what you can spare.</p>
+      </div>
+      <figure class="fund__jar" aria-label="The safety fund jar, filled to the share of the goal you have saved">
+        <svg viewBox="0 0 220 250" aria-hidden="true"><defs><clipPath id="fj"><rect x="20" y="52" width="180" height="186" rx="34"/></clipPath></defs>
+          <g clip-path="url(#fj)"><g class="fund__fill" style="transform:translateY(174px)"><rect x="20" y="52" width="180" height="190" class="f-mint"/><path class="o-thin" d="M20 90h180M20 128h180M20 166h180M20 204h180"/></g></g>
+          <rect x="20" y="52" width="180" height="186" rx="34" class="glass o"/><rect x="12" y="40" width="196" height="18" rx="7" class="f-paper o"/><path d="M44 92v100" class="shine"/>
+          <g><path d="M110 58v24" class="o-thin"/><rect x="62" y="80" width="96" height="34" rx="7" class="f-paper o-thin"/><text x="110" y="103" class="svg-tag" text-anchor="middle" id="jar-pct">7% there</text></g>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <div class="container fund">
+    <!-- EDIT: the planner -->
+    <section class="fund__panel card-pop" aria-labelledby="planner-h">
+      <h2 id="planner-h" class="fund__h">Your planner</h2>
+      <form class="fund__form" id="fund-form" novalidate>
+        <label class="fund__field">
+          <span>Essentials each month (rent, bills, food)</span>
+          <input id="f-ess" inputmode="numeric" value="1,500" autocomplete="off" aria-describedby="e-ess">
+          <p class="fund__err" id="e-ess" aria-live="polite"></p>
+        </label>
+        <div class="fund__field" role="group" aria-labelledby="months-l">
+          <span id="months-l">How many months of essentials</span>
+          <div class="patience__controls fund__months">
+            <button type="button" class="yr" data-m="1" aria-pressed="false">1 month</button>
+            <button type="button" class="yr" data-m="3" aria-pressed="true">3 months</button>
+            <button type="button" class="yr" data-m="6" aria-pressed="false">6 months</button>
+          </div>
+        </div>
+        <label class="fund__field">
+          <span>Already saved</span>
+          <input id="f-have" inputmode="numeric" value="300" autocomplete="off" aria-describedby="e-have">
+          <p class="fund__err" id="e-have" aria-live="polite"></p>
+        </label>
+        <label class="fund__field">
+          <span>You can put in each month</span>
+          <input id="f-put" inputmode="numeric" value="250" autocomplete="off" aria-describedby="e-put">
+          <p class="fund__err" id="e-put" aria-live="polite"></p>
+        </label>
+      </form>
+    </section>
+
+    <section class="fund__out" aria-labelledby="result-h" aria-live="polite">
+      <h2 id="result-h" class="sr-only">Your result</h2>
+      <p class="small muted">Your goal</p>
+      <p class="fund__big" id="r-goal">$4,500</p>
+      <p class="lead" id="r-line">At $250 a month you get there in 17 months.</p>
+      <div class="fund__track" id="r-track" aria-hidden="true"></div>
+      <p class="small muted" id="r-key">Each square is a month. Green months are saving; the yellow one is the month you reach the goal.</p>
+
+      <h2 class="fund__h">Make it happen</h2>
+      <ol class="fund__steps">
+        <li><strong>Open a separate account.</strong> Somewhere you can reach in a day but would not see when you buy coffee.</li>
+        <li><strong>Move the money on payday.</strong> Before rent, before fun. What you never see, you rarely miss.</li>
+        <li><strong>Start with one month.</strong> Hitting a small goal first makes the bigger one feel possible.</li>
+        <li><strong>Refill after you use it.</strong> Using it is the point. Pause the Later jar's investing until it is full again.</li>
+      </ol>
+      <p><a class="link-slide" href="index.html#path">Back to the lesson road</a></p>
+    </section>
+  </div>
+</main>
+
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

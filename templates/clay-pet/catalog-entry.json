@@ -1,0 +1,25 @@
+{
+  "slug": "clay-pet",
+  "title": "Crumb",
+  "category": "Pet brand",
+  "style": "Clay Style",
+  "family": "Crafted and organic",
+  "tags": [
+    "pet food",
+    "dog",
+    "cat",
+    "subscription",
+    "d2c",
+    "3d",
+    "three.js",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, three.js 0.186.1, Motion 14.6.0 (no build step)",
+  "pages": [
+    "Home",
+    "Build a plan",
+    "404"
+  ],
+  "signature": "A portion dial beside a matte clay bowl (three.js): pick dog or cat and slide the weight, and the grams a day, the two meals and how long a tin lasts update while bone, fish and ring biscuits pour into the bowl and squash as they land; lower the weight and the top pieces lift back out; recipes recolour the bowl"
+}

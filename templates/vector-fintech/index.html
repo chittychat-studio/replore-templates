@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" data-palette="fernbank" data-type="fernbank">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernbank: your first paycheck, finally explained</title>
+<meta name="description" content="Fernbank teaches people with their first job how to split a paycheck, build a safety fund and understand investing, in ten short lessons. Sample site built with the Fernbank template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F3E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F2620" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+
+  <!-- EDIT: hero -->
+  <section class="hero">
+    <div class="container hero__copy">
+      <h1 class="display hero__title">Your first paycheck, <span class="hero__mark">finally explained.</span></h1>
+      <p class="lead hero__lead">Ten short lessons and three jars. Learn where your money goes before it goes.</p>
+      <div class="hero__actions">
+        <a class="button" href="#path">Start lesson one</a>
+        <a class="button button--quiet" href="#split">Try the split</a>
+      </div>
+    </div>
+    <div class="container">
+      <figure class="pano" aria-label="Illustration: coins fly out of a pay envelope along three arcs into jars labelled Bills, Life and Later, and a sapling grows out of the Later jar">
+        <svg class="pano__svg" viewBox="0 0 1200 360" aria-hidden="true">
+          <defs>
+            <clipPath id="jarA"><rect x="490" y="196" width="150" height="132" rx="24"/></clipPath>
+            <clipPath id="jarB"><rect x="720" y="196" width="150" height="132" rx="24"/></clipPath>
+            <clipPath id="jarC"><rect x="950" y="196" width="150" height="132" rx="24"/></clipPath>
+          </defs>
+          <!-- sky things -->
+          <g class="pz pz-sun"><circle cx="1162" cy="118" r="30" class="f-butter o"/></g>
+          <g class="pz pz-cloud1"><path transform="translate(330 70)" class="f-paper o" d="M120 86h118a22 22 0 0 0 0-44 30 30 0 0 0-56-10 24 24 0 0 0-42 12 21 21 0 0 0-20 42Z"/></g>
+          <g class="pz pz-cloud2"><path transform="translate(80 40)" class="f-paper o" d="M770 60h86a17 17 0 0 0 0-34 23 23 0 0 0-42-8 18 18 0 0 0-32 9 16 16 0 0 0-12 33Z"/></g>
+          <!-- hills and ground -->
+          <path class="f-mint o" d="M-1400 300H-4C100 300 196 248 300 280s180 6 268-6 210-30 320-4 210 22 316 0H2600V372H-1400Z"/>
+          <path class="f-sky o" d="M-1400 334H-4c140-18 300-20 440-10s330 14 470 2 220-10 300-6H2600V372H-1400Z"/>
+          <g class="o-thin"><path d="M70 322l6-12 6 12M380 336l6-12 6 12M1150 318l6-12 6 12"/></g>
+          <!-- trajectory arcs -->
+          <path id="arcA" class="arc" d="M262 196C330 70 470 70 565 180"/>
+          <path id="arcB" class="arc" d="M262 196C380 18 660 22 795 180"/>
+          <path id="arcC" class="arc" d="M262 196C420 -24 860 -16 1025 180"/>
+          <!-- signpost -->
+          <g class="pz pz-sign">
+            <rect x="336" y="232" width="9" height="86" class="f-ink"/>
+            <path class="f-butter o" d="M300 222h86l18 18-18 18h-86Z"/>
+            <text x="314" y="246" class="svg-label">Payday</text>
+          </g>
+          <!-- envelope -->
+          <g class="pz pz-env">
+            <rect x="70" y="190" width="200" height="128" rx="10" class="f-paper o"/>
+            <g class="env-flap"><path d="M70 196l100 64 100-64" class="f-butter o" stroke-linejoin="round"/></g>
+            <path d="M70 318l78-58M270 318l-78-58" class="o"/>
+          </g>
+          <!-- shelf -->
+          <rect x="462" y="326" width="666" height="16" rx="4" class="f-ink"/>
+          <!-- jars -->
+          <g class="jar" data-jar="0">
+            <g clip-path="url(#jarA)"><g class="jar__fill" style="transform:translateY(34.3px)"><rect x="490" y="196" width="150" height="140" class="f-coral"/><path class="o-thin" d="M490 222h150M490 248h150M490 274h150M490 300h150"/></g></g>
+            <rect x="490" y="196" width="150" height="132" rx="24" class="glass o"/>
+            <rect x="496" y="186" width="138" height="16" rx="6" class="f-paper o"/>
+            <path d="M510 222v70" class="shine"/>
+            <g class="jar__tag"><path d="M565 200v18" class="o-thin"/><rect x="528" y="216" width="74" height="30" rx="6" class="f-paper o-thin"/><text x="565" y="236" class="svg-tag" text-anchor="middle">Bills</text></g>
+          </g>
+          <g class="jar" data-jar="1">
+            <g clip-path="url(#jarB)"><g class="jar__fill" style="transform:translateY(71.3px)"><rect x="720" y="196" width="150" height="140" class="f-butter"/><path class="o-thin" d="M720 222h150M720 248h150M720 274h150M720 300h150"/></g></g>
+            <rect x="720" y="196" width="150" height="132" rx="24" class="glass o"/>
+            <rect x="726" y="186" width="138" height="16" rx="6" class="f-paper o"/>
+            <path d="M740 222v70" class="shine"/>
+            <g class="jar__tag"><path d="M795 200v18" class="o-thin"/><rect x="760" y="216" width="70" height="30" rx="6" class="f-paper o-thin"/><text x="795" y="236" class="svg-tag" text-anchor="middle">Life</text></g>
+          </g>
+          <g class="jar" data-jar="2">
+            <g clip-path="url(#jarC)"><g class="jar__fill" style="transform:translateY(92.4px)"><rect x="950" y="196" width="150" height="140" class="f-leaf"/><path class="o-thin" d="M950 222h150M950 248h150M950 274h150M950 300h150"/></g></g>
+            <rect x="950" y="196" width="150" height="132" rx="24" class="glass o"/>
+            <rect x="956" y="186" width="138" height="16" rx="6" class="f-paper o"/>
+            <path d="M970 222v70" class="shine"/>
+            <g class="jar__tag"><path d="M1025 200v18" class="o-thin"/><rect x="988" y="216" width="74" height="30" rx="6" class="f-paper o-thin"/><text x="1025" y="236" class="svg-tag" text-anchor="middle">Later</text></g>
+          </g>
+          <!-- sapling out of the Later jar -->
+          <g class="sprout">
+            <path d="M1046 176c0-30 4-56 18-82" class="o" fill="none"/>
+            <path class="sprout__leaf f-leaf o" d="M1060 112c-26 2-42-12-46-34 26-2 42 12 46 34Z"/>
+            <path class="sprout__leaf f-mint o" d="M1064 96c6-24 24-36 48-32-6 24-24 36-48 32Z"/>
+            <path class="sprout__leaf f-leaf o" d="M1052 146c18-14 38-14 52 2-18 14-38 14-52-2Z"/>
+          </g>
+          <!-- coins (start hidden inside the envelope; js/home.js flies them) -->
+          <g class="coins">
+            <g class="coin" data-arc="A"><circle r="15" class="f-butter o"/><circle r="8" class="o-thin" fill="none"/></g>
+            <g class="coin" data-arc="B"><circle r="15" class="f-butter o"/><circle r="8" class="o-thin" fill="none"/></g>
+            <g class="coin" data-arc="C"><circle r="15" class="f-butter o"/><circle r="8" class="o-thin" fill="none"/></g>
+          </g>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <!-- EDIT: split tool -->
+  <section class="section split" id="split">
+    <div class="container split__grid">
+      <div class="split__copy">
+        <h2>Split this month's pay into three jars</h2>
+        <p class="lead">Type what actually lands in your account. Drag the lines until the jars look like a month you could live with.</p>
+        <form class="splitter" id="splitter" novalidate>
+          <label class="splitter__pay">
+            <span class="splitter__lab">Monthly net pay (sample)</span>
+            <span class="splitter__money"><span aria-hidden="true">$</span><input id="pay" name="pay" type="text" inputmode="numeric" value="2,400" autocomplete="off" aria-describedby="pay-help"></span>
+            <span class="small muted" id="pay-help">Numbers only. We never store it.</span>
+          </label>
+          <div class="splitter__row">
+            <label for="s-bills"><span>Bills</span><output id="o-bills" for="s-bills">50%</output></label>
+            <input id="s-bills" type="range" min="0" max="100" step="5" value="50" data-k="0">
+          </div>
+          <div class="splitter__row">
+            <label for="s-life"><span>Life</span><output id="o-life" for="s-life">30%</output></label>
+            <input id="s-life" type="range" min="0" max="100" step="5" value="30" data-k="1">
+          </div>
+          <div class="splitter__row">
+            <label for="s-later"><span>Later</span><output id="o-later" for="s-later">20%</output></label>
+            <input id="s-later" type="range" min="0" max="100" step="5" value="20" data-k="2">
+          </div>
+          <p class="splitter__note small" id="split-note" role="status" aria-live="polite">The three jars always add up to 100%. Moving one nudges the others.</p>
+          <button class="button button--ghost" type="button" id="split-reset">Back to 50, 30, 20</button>
+        </form>
+      </div>
+      <div class="shelf" aria-label="Your three jars">
+        <figure class="bigjar" data-k="0">
+          <svg viewBox="0 0 180 230" aria-hidden="true"><defs><clipPath id="bj0"><rect x="14" y="44" width="152" height="176" rx="30"/></clipPath></defs>
+            <g clip-path="url(#bj0)"><g class="bigjar__fill"><rect x="14" y="44" width="152" height="180" class="f-coral"/><path class="o-thin" d="M14 80h152M14 116h152M14 152h152M14 188h152"/></g></g>
+            <rect x="14" y="44" width="152" height="176" rx="30" class="glass o"/><rect x="28" y="16" width="124" height="32" rx="9" class="f-ink"/><path d="M36 80v90" class="shine"/></svg>
+          <figcaption><span class="bigjar__name">Bills</span><span class="bigjar__amt" data-amt>$1,200</span><span class="small">Rent, power, phone, the bus pass</span></figcaption>
+        </figure>
+        <figure class="bigjar" data-k="1">
+          <svg viewBox="0 0 180 230" aria-hidden="true"><defs><clipPath id="bj1"><rect x="14" y="44" width="152" height="176" rx="30"/></clipPath></defs>
+            <g clip-path="url(#bj1)"><g class="bigjar__fill"><rect x="14" y="44" width="152" height="180" class="f-butter"/><path class="o-thin" d="M14 80h152M14 116h152M14 152h152M14 188h152"/></g></g>
+            <rect x="14" y="44" width="152" height="176" rx="30" class="glass o"/><rect x="28" y="16" width="124" height="32" rx="9" class="f-ink"/><path d="M36 80v90" class="shine"/></svg>
+          <figcaption><span class="bigjar__name">Life</span><span class="bigjar__amt" data-amt>$720</span><span class="small">Food, friends, the odd concert</span></figcaption>
+        </figure>
+        <figure class="bigjar" data-k="2">
+          <svg viewBox="0 0 180 230" aria-hidden="true"><defs><clipPath id="bj2"><rect x="14" y="44" width="152" height="176" rx="30"/></clipPath></defs>
+            <g clip-path="url(#bj2)"><g class="bigjar__fill"><rect x="14" y="44" width="152" height="180" class="f-leaf"/><path class="o-thin" d="M14 80h152M14 116h152M14 152h152M14 188h152"/></g></g>
+            <rect x="14" y="44" width="152" height="176" rx="30" class="glass o"/><rect x="28" y="16" width="124" height="32" rx="9" class="f-ink"/><path d="M36 80v90" class="shine"/></svg>
+          <figcaption><span class="bigjar__name">Later</span><span class="bigjar__amt" data-amt>$480</span><span class="small">Safety fund first, then investing</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: lesson path (stops come from content.js "lessons") -->
+  <section class="section path" id="path">
+    <div class="container">
+      <div class="path__head">
+        <h2>Ten lessons, one road</h2>
+        <p class="lead">Each stop takes about as long as a bus ride. Do them in order; every lesson leans on the last.</p>
+      </div>
+      <div class="road" id="road">
+        <svg class="road__svg" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
+          <path class="road__bed" d="M40 70H900c173 0 173 260 0 260H300c-173 0-173 260 0 260h860"/>
+          <path class="road__line" d="M40 70H900c173 0 173 260 0 260H300c-173 0-173 260 0 260h860"/>
+        </svg>
+        <ol class="road__stops" id="road-stops"></ol>
+      </div>
+      <p class="path__more"><a class="link-slide" href="fund.html">Open lesson five: the safety fund planner</a></p>
+    </div>
+  </section>
+
+  <!-- EDIT: jargon (rows come from content.js "jargon") -->
+  <section class="section jargon" id="jargon">
+    <div class="container jargon__grid">
+      <div class="jargon__head">
+        <h2>Scary words, in plain English</h2>
+        <p class="lead">Money talk is full of short words that sound expensive. Most of them mean something simple.</p>
+        <svg class="jargon__art" viewBox="0 0 260 200" aria-hidden="true">
+          <rect x="24" y="30" width="170" height="130" rx="14" class="f-paper o"/>
+          <path d="M48 66h96M48 92h120M48 118h70" class="o" stroke-linecap="round"/>
+          <g class="lens"><circle cx="176" cy="120" r="44" class="f-sky o"/><path d="M207 151l34 34" class="o-fat" stroke-linecap="round"/><text x="176" y="128" class="svg-label" text-anchor="middle">APR</text></g>
+        </svg>
+      </div>
+      <dl class="terms" id="terms"></dl>
+    </div>
+  </section>
+
+  <!-- EDIT: patience chart (the numbers are computed in js/home.js from the inputs below) -->
+  <section class="section patience" id="patience">
+    <div class="container">
+      <div class="patience__head">
+        <h2>The boring part that works</h2>
+        <p class="lead">Put $100 a month in Later and leave it. The coins you add stay the same size. The growth on top does not.</p>
+      </div>
+      <div class="patience__board card-pop">
+        <div class="patience__controls" role="group" aria-label="How many years">
+          <button type="button" class="yr" data-years="5" aria-pressed="false">5 years</button>
+          <button type="button" class="yr" data-years="10" aria-pressed="false">10 years</button>
+          <button type="button" class="yr" data-years="20" aria-pressed="true">20 years</button>
+        </div>
+        <div class="stacks" id="stacks" aria-live="polite">
+          <div class="stack-col"><div class="stack-col__coins" data-part="in"></div><p class="stack-col__lab"><span>You put in</span><strong data-out="in">$24,000</strong></p></div>
+          <div class="stack-col"><div class="stack-col__coins stack-col__coins--grow" data-part="grow"></div><p class="stack-col__lab"><span>It grew by</span><strong data-out="grow">$17,103</strong></p></div>
+          <div class="stack-col stack-col--total"><div class="stack-col__coins stack-col__coins--total" data-part="total"></div><p class="stack-col__lab"><span>Total</span><strong data-out="total">$41,103</strong></p></div>
+        </div>
+        <p class="patience__note small">An example, not a promise: $100 a month at a steady 5% a year, compounded monthly, no fees. Real investments go down as well as up, and past growth does not predict future growth.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: plans (from content.js "plans") -->
+  <section class="section plans" id="plans">
+    <div class="container">
+      <div class="plans__head">
+        <h2>Free to learn. Plus to stick with it.</h2>
+      </div>
+      <div class="plans__grid" data-plans></div>
+    </div>
+  </section>
+
+  <!-- EDIT: questions (from content.js "faq") -->
+  <section class="section questions" id="questions">
+    <div class="container questions__grid">
+      <h2>Questions people ask before lesson one</h2>
+      <div class="faq" data-faq></div>
+    </div>
+  </section>
+
+  <!-- EDIT: closing band -->
+  <section class="closer">
+    <div class="container closer__grid">
+      <div>
+        <h2>Payday is coming. Have a plan for it.</h2>
+        <p class="lead">Lesson one takes six minutes. Your payslip will never look the same.</p>
+      </div>
+      <a class="button button--dark" href="#path">Start lesson one</a>
+      <svg class="closer__art" viewBox="0 0 220 160" aria-hidden="true">
+        <rect x="20" y="40" width="150" height="100" rx="10" class="f-paper o"/>
+        <path d="M20 46l75 48 75-48" class="f-butter o" stroke-linejoin="round"/>
+        <circle cx="178" cy="40" r="26" class="f-butter o"/><circle cx="178" cy="40" r="13" class="o-thin" fill="none"/>
+      </svg>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

@@ -1,0 +1,191 @@
+---
+/*
+  Header: a plain bar. Wordmark, five links, the light and dark switch, and the one primary
+  action. On phones the links fold into a menu panel (site.ts); without script they wrap into a
+  row under the bar, so every page stays reachable.
+*/
+import { event } from "../data/event";
+import Icon from "./Icon.astro";
+import Mark from "./Mark.astro";
+
+interface Props {
+  current?: string;
+}
+const { current } = Astro.props;
+const isCurrent = (href: string) => current && href.startsWith(`/${current}`);
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${event.fullName}, home`}>
+      <Mark />
+      <span class="brand__name">{event.name}</span>
+      <span class="brand__edition">{event.edition}</span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul role="list">
+        {event.nav.map((l) => (
+          <li>
+            <a href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <span class="sr-only">Dark theme</span>
+        <Icon name="moon" class="theme-toggle__moon" />
+        <Icon name="sun" class="theme-toggle__sun" />
+      </button>
+      <a class="button cta" href={event.primaryCta.href}>{event.primaryCta.label}</a>
+      <button
+        class="icon-button menu-toggle js-only"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        data-menu-toggle
+      >
+        <span class="sr-only">Menu</span>
+        <Icon name="menu" class="menu-toggle__open" />
+        <Icon name="close" class="menu-toggle__close" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+    min-height: var(--header-h);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    margin-right: auto;
+    min-height: 2.75rem;
+  }
+  .brand :global(.mark) { width: 1.9rem; height: 1.9rem; }
+  .brand__name,
+  .brand__edition {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 68%;
+    text-transform: uppercase;
+    font-size: 1.6rem;
+    line-height: 1;
+    letter-spacing: 0.005em;
+  }
+  .brand__edition { color: var(--accent-text); }
+
+  .nav ul {
+    display: flex;
+    gap: var(--space-2xs);
+    margin: 0;
+  }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    font-weight: 550;
+    transition: background-color var(--dur-hover) var(--ease-out);
+  }
+  .nav a[aria-current="page"] { background: var(--surface); }
+  @media (hover: hover) and (pointer: fine) {
+    .nav a:hover { background: var(--surface); }
+  }
+
+  .actions { display: flex; align-items: center; gap: var(--space-2xs); }
+
+  .icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    transition: background-color var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out);
+  }
+  .icon-button:active { transform: scale(0.94); }
+  @media (hover: hover) and (pointer: fine) {
+    .icon-button:hover { background: var(--surface); }
+  }
+  .icon-button > :global(.icon) { grid-area: 1 / 1; width: 1.35rem; height: 1.35rem; }
+
+  /* The switch shows the theme you would get. Icons swap with a short fade and turn. */
+  .theme-toggle :global(.icon) {
+    transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out);
+  }
+  .theme-toggle :global(.theme-toggle__sun) { opacity: 0; transform: rotate(calc(-40deg * var(--motion-travel))) scale(0.8); }
+  .theme-toggle[aria-pressed="true"] :global(.theme-toggle__moon) { opacity: 0; transform: rotate(calc(40deg * var(--motion-travel))) scale(0.8); }
+  .theme-toggle[aria-pressed="true"] :global(.theme-toggle__sun) { opacity: 1; transform: none; }
+
+  .menu-toggle :global(.menu-toggle__close) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] :global(.menu-toggle__open) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] :global(.menu-toggle__close) { opacity: 1; }
+
+  /* Phones and small tablets: the links move into a panel under the bar. */
+  @media (max-width: 63.99em) {
+    .menu-toggle { display: inline-grid; }
+    :global(.js) .nav {
+      position: absolute;
+      inset: 100% 0 auto 0;
+      background: var(--bg);
+      box-shadow: var(--shadow-float);
+      padding: var(--space-xs) var(--gutter) var(--space-l);
+      opacity: 0;
+      transform: translateY(calc(-8px * var(--motion-travel)));
+      visibility: hidden;
+      transition:
+        opacity 180ms var(--ease-out),
+        transform 180ms var(--ease-out),
+        visibility 0s linear 180ms;
+    }
+    :global(.js) .nav[data-open] {
+      opacity: 1;
+      transform: none;
+      visibility: visible;
+      transition:
+        opacity 220ms var(--ease-out),
+        transform 220ms var(--ease-out),
+        visibility 0s;
+    }
+    :global(.js) .nav ul { flex-direction: column; gap: 0; }
+    :global(.js) .nav a {
+      width: 100%;
+      min-height: 3.25rem;
+      padding-inline: 0;
+      border-radius: 0;
+      font-size: var(--text-lead);
+      font-weight: 650;
+    }
+    :global(.js) .nav a[aria-current="page"] { background: none; color: var(--accent-text); }
+    /* Without script: links wrap under the bar */
+    :global(html:not(.js)) .bar { flex-wrap: wrap; }
+    :global(html:not(.js)) .nav { order: 3; width: 100%; padding-bottom: var(--space-xs); }
+    :global(html:not(.js)) .nav ul { flex-wrap: wrap; }
+  }
+  @media (min-width: 64em) {
+    .menu-toggle { display: none; }
+  }
+  @media (max-width: 26em) {
+    .cta { padding-inline: 1rem; }
+    .brand__edition { display: none; }
+  }
+</style>

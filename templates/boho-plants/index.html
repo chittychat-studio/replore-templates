@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-palette="clay" data-type="clay">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fern and Clay: plants for the light you have</title>
+<meta name="description" content="Fern and Clay sells houseplants in handmade terracotta pots, chosen by the light in your room, with local delivery on Thursdays. Sample site built with the Fern and Clay template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3EADB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1A16" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+
+  <!-- EDIT: hero words in content.js (hero); the three shelf plants are the first three in content.js plants -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div class="hero__copy" data-rise="kids">
+        <p class="chip-label"><span class="dot" aria-hidden="true"></span><span data-text="hero.kicker"></span></p>
+        <h1 id="hero-title" class="hero__title" data-text="hero.title">Plants for the light you have</h1>
+        <p class="hero__body" data-text="hero.body"></p>
+        <div class="hero__ctas">
+          <a class="btn" href="#light" data-press data-text="hero.a">Shop by light</a>
+          <a class="btn btn--ghost" href="#care" data-press data-text="hero.b">Plant care</a>
+        </div>
+      </div>
+      <div class="shelf" data-shelf aria-label="Three plants on the shop shelf"></div>
+    </div>
+  </section>
+
+  <div class="rattan" aria-hidden="true"></div>
+
+  <!-- EDIT: light finder (content.js lights, plants). Drag the pot away from the window, or use the buttons. -->
+  <section class="light" id="light" aria-labelledby="light-title">
+    <div class="container">
+      <div class="sec-head" data-rise="kids">
+        <div>
+          <p class="label">Shop by light</p>
+          <h2 id="light-title" class="h2">How far from the window?</h2>
+        </div>
+        <p class="sec-head__p">Slide the pot away from the window until it sits where your plant will live. The shelf below changes to plants that are happy there.</p>
+      </div>
+      <div class="room" data-room>
+        <svg class="room__art" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+          <rect class="room__wall" x="0" y="0" width="1200" height="170"/>
+          <rect class="room__floor" x="0" y="170" width="1200" height="90"/>
+          <g class="room__window"><rect x="22" y="22" width="150" height="128" rx="2"/><path d="M97 22v128M22 86h150"/></g>
+          <polygon class="room__beam room__beam--1" data-beam points="172,22 172,150 520,260 260,260"/>
+          <polygon class="room__beam room__beam--2" data-beam points="172,22 172,150 820,260 520,260"/>
+          <g class="room__bands"><rect x="0" y="252" width="300" height="8" class="b1"/><rect x="300" y="252" width="300" height="8" class="b2"/><rect x="600" y="252" width="300" height="8" class="b3"/><rect x="900" y="252" width="300" height="8" class="b4"/></g>
+        </svg>
+        <div class="room__track">
+          <input class="room__range" type="range" min="0" max="300" value="40" step="1" aria-label="Distance from the window" data-range>
+          <span class="room__pot" data-pot aria-hidden="true"><svg viewBox="0 0 60 70"><path d="M30 34C30 20 22 10 10 8c0 12 8 22 20 26Zm0 0c0-12 7-21 19-24 0 12-8 21-19 24Z" fill="var(--olive)"/><path d="M12 36h36l-4 30H16Z" fill="var(--accent)"/><rect x="10" y="33" width="40" height="6" rx="1" fill="var(--accent-deep)"/></svg></span>
+        </div>
+        <div class="zones" role="radiogroup" aria-label="Light level" data-zones></div>
+      </div>
+      <p class="zone-note" data-zone-note aria-live="polite"></p>
+      <ol class="picks" data-picks></ol>
+    </div>
+  </section>
+
+  <!-- EDIT: featured plants (content.js plants) -->
+  <section class="featured" id="shop" aria-labelledby="featured-title">
+    <div class="container">
+      <div class="sec-head" data-rise="kids">
+        <div>
+          <p class="label">On the shelves this week</p>
+          <h2 id="featured-title" class="h2">Potted and ready</h2>
+        </div>
+        <a class="link" href="shop.html">All twelve plants</a>
+      </div>
+      <ol class="grid" data-grid></ol>
+    </div>
+  </section>
+
+  <div class="rattan" aria-hidden="true"></div>
+
+  <!-- EDIT: pots (content.js pots) -->
+  <section class="pots" id="pots" aria-labelledby="pots-title">
+    <div class="container pots__grid">
+      <div class="pots__copy" data-rise="kids">
+        <p class="label">From the wheel on Kiln Lane</p>
+        <h2 id="pots-title" class="h2">Pick a pot</h2>
+        <p class="muted" data-text="pots.note"></p>
+        <fieldset class="opt"><legend class="label">Size</legend><div class="opt__row" data-sizes></div></fieldset>
+        <fieldset class="opt"><legend class="label">Glaze</legend><div class="opt__row" data-glazes></div></fieldset>
+        <div class="pots__buy"><strong class="pots__price" data-pot-price></strong><button class="btn" type="button" data-pot-add data-press>Add the pot</button></div>
+      </div>
+      <figure class="potstage" aria-live="polite">
+        <svg class="potstage__svg" viewBox="0 0 400 360" role="img" aria-label="" data-potsvg>
+          <ellipse class="potstage__shadow" cx="200" cy="330" rx="150" ry="16"/>
+          <g data-pot-g>
+            <path data-pot-body d=""/>
+            <path data-pot-dip d=""/>
+            <rect data-pot-rim x="0" y="0" width="0" height="0" rx="4"/>
+          </g>
+          <path class="potstage__ruler" d="M40 330V60"/>
+          <text class="potstage__cm" x="52" y="70" data-pot-cm></text>
+        </svg>
+        <figcaption class="label" data-pot-caption></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- EDIT: care guide (content.js care lists plant ids) -->
+  <section class="care" id="care" aria-labelledby="care-title">
+    <div class="container">
+      <div class="sec-head" data-rise="kids">
+        <div>
+          <p class="label">Care guide</p>
+          <h2 id="care-title" class="h2">Water, light and air</h2>
+        </div>
+        <p class="sec-head__p">Three dots is often, one is rarely. Most houseplants die of kindness: when unsure, wait a week.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Care guide table"><table class="caretable" data-care></table></div>
+    </div>
+  </section>
+
+  <!-- EDIT: visit (content.js visit) -->
+  <section class="visit" id="visit" aria-labelledby="visit-title">
+    <div class="container visit__grid">
+      <div data-rise="kids">
+        <p class="label">Come and browse</p>
+        <h2 id="visit-title" class="h2">The shop on Kiln Lane</h2>
+        <p class="visit__addr"><span data-text="visit.address"></span><br><span class="muted" data-text="visit.town"></span></p>
+        <ul class="hours" data-hours></ul>
+        <p class="small muted" data-text="visit.delivery"></p>
+      </div>
+      <figure class="visit__photo" data-parallax>
+        <img src="assets/img/shop-shelf.webp" width="1600" height="900" alt="A rustic wooden plant stand crowded with small succulents and cacti in terracotta pots" loading="lazy">
+        <figcaption class="label">The back shelves, where the succulents live</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- EDIT: newsletter (content.js news). The form posts nowhere until you set its action (README). -->
+  <section class="news" aria-labelledby="news-title">
+    <div class="container">
+      <div class="news__card" data-rise="kids">
+        <div>
+          <p class="label">Seasonal letter</p>
+          <h2 id="news-title" class="news__title" data-text="news.title"></h2>
+          <p class="muted" data-text="news.body"></p>
+        </div>
+        <form class="news__form" id="news-form" novalidate>
+          <label class="sr-only" for="news-email">Email address</label>
+          <input id="news-email" class="news__in" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <button class="btn" type="submit" data-press><span data-send>Sign up</span></button>
+          <p class="news__status small" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot" id="footer"></footer>
+</body>
+</html>

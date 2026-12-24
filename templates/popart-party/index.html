@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-palette="bigdot" data-type="bigdot">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Dot: a pop art party, Saturday 13 March 2027</title>
+<meta name="description" content="Big Dot is a one-night pop art costume party in an old print works: a band, a portrait booth, a parade and a confetti drop at midnight. Sample event site made with the Kapow template by Cardzo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFD60A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="engine/fonts/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="logo" href="index.html" aria-label="Big Dot, home"><span class="logo__a">Big</span><span class="logo__b">Dot</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#night">The night</a><a href="#dress">Dress code</a><a href="#lineup">Line-up</a><a href="night.html">Venue</a>
+    </nav>
+    <div class="bar__end">
+      <button class="toggle" type="button" data-theme-toggle aria-label="Night theme" aria-pressed="false">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8z" fill="currentColor"/></svg>
+      </button>
+      <a class="btn btn--red" href="#tickets">Get tickets</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" aria-labelledby="hero-title">
+  <p class="hero__side" aria-hidden="true"><span data-date-long>Saturday 13 March 2027</span>&nbsp;&nbsp;/&nbsp;&nbsp;<span data-venue>The Old Print Works</span></p>
+  <span class="blob blob--pink" aria-hidden="true"></span>
+  <span class="blob blob--red" aria-hidden="true"></span>
+  <span class="blob blob--ring" aria-hidden="true"></span>
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      <p class="tag">a pop art party</p>
+      <h1 id="hero-title" class="hh"><span class="hh__w">Big</span> <span class="hh__w">Dot</span></h1>
+      <p class="hero__lead">One night in an old print works. Come dressed as a painting: dots, stripes, primaries. A band, a portrait booth, a parade, and forty kilos of confetti at midnight.</p>
+      <p class="hero__cta">
+        <a class="btn btn--red btn--big" href="#tickets">Tickets from £24</a>
+        <a class="btn btn--white btn--big" href="#night">See the night</a>
+      </p>
+      <p class="hero__note"><span data-date-long>Saturday 13 March 2027</span>, <span data-doors>Doors 20:00, carriages 02:00</span>. Sample event, sample prices.</p>
+    </div>
+
+    <div class="pop" data-pop-zone>
+      <button class="balloon" type="button" data-balloon aria-label="Pop the balloon to see the date">
+        <span class="balloon__float" data-balloon-float></span>
+      </button>
+      <p class="pop__hint" data-hint aria-hidden="true"><svg viewBox="0 0 200 200" data-burst="white"></svg><span>Tap to<br>pop it</span></p>
+      <div class="popped" data-popped hidden>
+        <p class="popped__word" data-popword aria-hidden="true"><svg viewBox="0 0 200 200" data-burst="yellow"></svg><span>Pop!</span></p>
+        <div class="popped__card" data-popcard>
+          <p class="popped__k">See you on</p>
+          <p class="popped__date" data-date-short>13.03.27</p>
+          <p class="popped__doors" data-doors>Doors 20:00, carriages 02:00</p>
+          <button class="btn btn--white" type="button" data-reinflate>Blow up another</button>
+        </div>
+      </div>
+      <div class="dots-fly" data-fly aria-hidden="true"></div>
+      <p class="sr-only" aria-live="polite" data-pop-say></p>
+    </div>
+  </div>
+</section>
+
+<section class="count" aria-labelledby="count-title">
+  <div class="wrap">
+    <div class="count__head">
+      <h2 id="count-title" class="h2">Until the <span class="hl hl--red">doors</span> open</h2>
+      <p class="sfx sfx--tilt" aria-hidden="true">Tick, tock!</p>
+    </div>
+    <ol class="count__row" role="list" data-count aria-live="off">
+      <li class="cp cp--red"><span class="cp__n" data-c="d">00</span><span class="cp__l">days</span></li>
+      <li class="cp cp--cobalt"><span class="cp__n" data-c="h">00</span><span class="cp__l">hours</span></li>
+      <li class="cp cp--yellow"><span class="cp__n" data-c="m">00</span><span class="cp__l">minutes</span></li>
+      <li class="cp cp--pink"><span class="cp__n" data-c="s">00</span><span class="cp__l">seconds</span></li>
+    </ol>
+    <p class="count__done" data-count-done hidden>That was the night. Thank you for coming in dots. The next date goes up here first.</p>
+  </div>
+</section>
+
+<section class="night" id="night" aria-labelledby="night-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="night-title" class="h2">The night, <span class="hl hl--yellow">panel</span> by panel</h2>
+      <p class="sec-head__note">Six things happen, in this order. Times are sample times; the full run sheet and the floor plan are on the <a href="night.html">venue page</a>.</p>
+    </div>
+    <ol class="comic" role="list" data-comic></ol>
+  </div>
+</section>
+
+<section class="dress" id="dress" aria-labelledby="dress-title">
+  <div class="wrap dress__in">
+    <div class="dress__stage" data-stage>
+      <div class="rays" aria-hidden="true"></div>
+      <div class="fig" data-fig></div>
+      <p class="dress__bubble" data-look-bubble aria-hidden="true">All the dots!</p>
+    </div>
+    <div class="dress__ctl">
+      <h2 id="dress-title" class="h2">Come as a <span class="hl hl--pink">painting</span></h2>
+      <p class="dress__lead">The dress code is the whole point. Pick a look and a colour to see how it reads across a room. Anything flat, bold and outlined counts.</p>
+      <fieldset class="pick">
+        <legend>Look</legend>
+        <div class="pick__row" data-looks></div>
+      </fieldset>
+      <fieldset class="pick">
+        <legend>Main colour</legend>
+        <div class="pick__row" data-colours></div>
+      </fieldset>
+      <p class="dress__out" aria-live="polite" data-look-out></p>
+      <p class="dress__note">No costume? The dot station by the door has stickers and face-safe paint until 23:00.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lineup" id="lineup" aria-labelledby="lineup-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="lineup-title" class="h2">On the <span class="hl hl--cobalt">bill</span></h2>
+      <p class="sec-head__note">Every act is a sample name. Set times are when they start.</p>
+    </div>
+    <ol class="bill" role="list" data-bill></ol>
+  </div>
+</section>
+
+<section class="tix" id="tickets" aria-labelledby="tix-title">
+  <div class="tix__photo" aria-hidden="true"><img src="assets/img/balloons.webp" width="1200" height="798" alt="" loading="lazy" decoding="async"></div>
+  <div class="wrap tix__in">
+    <h2 id="tix-title" class="h2 tix__h">Get in</h2>
+    <form class="ticket" data-ticket novalidate>
+      <div class="ticket__main">
+        <p class="ticket__k">Admit <span data-qty-word>one</span> / Big Dot / <span data-date-short>13.03.27</span></p>
+        <fieldset class="tiers">
+          <legend class="sr-only">Ticket type</legend>
+          <div class="tiers__row" data-tiers></div>
+        </fieldset>
+        <div class="ticket__row">
+          <div class="qty" role="group" aria-label="How many tickets">
+            <button type="button" class="qty__b" data-qty="-1" aria-label="One fewer">-</button>
+            <output class="qty__n" data-qty-n aria-live="polite">1</output>
+            <button type="button" class="qty__b" data-qty="1" aria-label="One more">+</button>
+          </div>
+          <p class="ticket__total"><span>Total</span> <strong data-total>£24</strong></p>
+        </div>
+        <div class="ticket__email">
+          <label for="t-email">Email for the tickets</label>
+          <input id="t-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+        <div class="ticket__end">
+          <button class="btn btn--red btn--big" type="submit" data-buy>Get 1 ticket, £24</button>
+          <p class="ticket__msg" data-ticket-msg aria-live="polite">Sample prices in pounds, no booking fee.</p>
+        </div>
+      </div>
+      <div class="ticket__stub" aria-hidden="true">
+        <span class="ticket__stubtxt"><span data-date-short>13.03.27</span> / 20:00</span>
+        <span class="ticket__stampw"><span class="ticket__stamp" data-stamp>Admit 1</span></span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq__in">
+    <div class="faq__side">
+      <h2 id="faq-title" class="h2">Know before you <span class="hl hl--yellow">go</span></h2>
+      <figure class="faq__ball"><img src="assets/img/mirrorball.webp" width="760" height="762" alt="A mirror ball printed in cobalt and black." loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="faq__list" data-faqs></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__word" aria-hidden="true"><span>Big</span><span>Dot</span></div>
+  <div class="wrap foot__row">
+    <p data-footnote></p>
+    <nav aria-label="Footer"><a href="night.html">Venue and run sheet</a><a href="#tickets">Tickets</a><a data-email href="mailto:hello@bigdot.example">Email</a></nav>
+  </div>
+</footer>
+</body>
+</html>

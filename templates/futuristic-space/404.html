@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal lost: page not found, Perigee Rideshare (sample site)</title>
+<meta name="description" content="The full Perigee ride manifest: orbits, windows, open ports and paperwork deadlines, filterable. Sample company built with the Perigee template.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#05070B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ECEEF1" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("pg-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok")}</script>
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="engine/three/scene.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script type="module" src="js/lost.js"></script>
+
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="logo" href="index.html" aria-label="Perigee Rideshare, home">
+      <svg viewBox="0 0 40 24" aria-hidden="true"><ellipse cx="20" cy="12" rx="18" ry="7" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="12" r="4.2" fill="currentColor"/><circle class="logo__sat" cx="36.6" cy="9.4" r="2.2"/></svg>
+      <span>Perigee</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="manifest.html">Manifest</a>
+      <a href="index.html#orbit">Pick an orbit</a>
+      <a href="index.html#timeline">Timeline</a>
+      <a href="index.html#dispenser">Dispenser</a>
+      <a href="index.html#pricing">Pricing</a>
+    </nav>
+    <div class="top__end">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to light theme">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn--gold btn--small" href="index.html#reserve">Reserve a port</a>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="tele" aria-label="Telemetry">
+    <div class="wrap tele__row mono">
+      <span><b class="dot" aria-hidden="true"></b> Ride <span data-next-ride>07</span> manifest open</span>
+      <span class="hide-s">UTC <time data-utc>--:--:--</time></span>
+      <span>Window opens in <span data-count-short>--</span></span>
+      <span class="hide-s">Sample company, sample data</span>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="lost" aria-labelledby="lost-title">
+    <div class="wrap lost__grid">
+      <div>
+        <p class="label mono">Error 404 &nbsp; Loss of signal</p>
+        <h1 class="h2 lost__title" id="lost-title">This page is below the horizon</h1>
+        <p class="sec__intro">The address you followed points at nothing on this site. It may have moved, or the link was mistyped.</p>
+        <div class="actions"><a class="btn btn--gold" href="index.html">Back to the home page</a><a class="btn btn--line btn--dark" href="manifest.html">See the manifest</a></div>
+      </div>
+      <svg class="lost__art" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="110" class="la-earth"/>
+        <ellipse cx="200" cy="200" rx="170" ry="62" transform="rotate(-24 200 200)" class="la-orbit"/>
+        <path d="M200 90 A110 110 0 0 1 310 200" class="la-arc"/>
+        <g class="la-sat" transform="translate(354 132)"><path d="M0 -9 L9 0 L0 9 L-9 0 Z"/></g>
+        <text x="200" y="372" text-anchor="middle" class="mono la-t">NEXT PASS: NOT SCHEDULED</text>
+      </svg>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <p class="foot__mark">Perigee</p>
+      <p class="foot__small">Perigee Rideshare is a sample company. Every ride, date, price and spec on this site is sample content for the Perigee template. Orbit numbers are computed and real.</p>
+    </div>
+    <nav class="foot__nav" aria-label="Footer">
+      <a href="manifest.html">Full manifest</a>
+      <a href="index.html#orbit">Pick an orbit</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#reserve">Reserve a port</a>
+    </nav>
+    <p class="foot__small mono">rides@perigee.example<br>Mission desk, weekdays 08:00 to 18:00 UTC</p>
+  </div>
+  <div class="wrap foot__base mono"><span>&copy; 2026 Perigee Rideshare (sample)</span><span>Built with the Perigee template by Cardzo</span></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+---
+/*
+  Base: every page. Sets the palette and type pairing on <html>, loads the engine CSS in order,
+  applies the remembered theme before first paint, and wraps the page in the header, the search
+  dialog and the footer.
+*/
+import "../engine/tokens/base.css";
+import "../engine/tokens/themes/glacier.css";
+import "../engine/tokens/type/nimbus.css";
+import "../engine/motion/motion.css";
+import "../engine/three/scene.css";
+import "../styles/global.css";
+import "../styles/code.css";
+import display from "../engine/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2?url";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import SearchDialog from "../components/SearchDialog.astro";
+import { site } from "../content";
+import { withBase } from "../lib/docs";
+
+interface Props {
+  /** Page title; the site name is appended. Leave out on the home page. */
+  title?: string;
+  description?: string;
+  /** Header link to mark as current, by href. */
+  current?: string;
+  /** Body class, for page-level layout (for example "is-docs"). */
+  bodyClass?: string;
+}
+
+const { title, description = site.description, current, bodyClass } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name} ${site.tag}` : `${site.name} ${site.tag}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+
+// Before first paint: mark that script runs, and apply a remembered light or dark choice.
+const boot = `document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}`;
+---
+<!doctype html>
+<html lang="en" data-palette="glacier" data-type="nimbus">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline set:html={boot} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+    <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#F2F7FA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#08131A" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header current={current} />
+    <slot name="before-main" />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <SearchDialog />
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>

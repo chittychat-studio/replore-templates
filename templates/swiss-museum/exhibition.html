@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-palette="formhaus" data-type="formhaus">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1957. Posters from one year: room guide, Formhaus Biel</title>
+<meta name="description" content="Room guide to 1957. Posters from one year at Formhaus, Biel: five rooms, what is in each, tours and access. Sample museum site made with the Raster template by Cardzo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F1EC">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="engine/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="exhibition">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="mark" href="index.html"><span data-name>Formhaus</span> <span data-place>Biel</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="exhibition.html" aria-current="page">Exhibition</a><a href="index.html#plan">Floor plan</a><a href="index.html#on">What's on</a><a href="index.html#collection">Collection</a><a href="index.html#visit">Visit</a>
+    </nav>
+    <button class="toggle lbl" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false"><span class="toggle__sq" aria-hidden="true"></span>Dark</button>
+    <a class="bar__tickets lbl" href="index.html#visit">Tickets <span data-from></span></a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <header class="wrap xh">
+    <p class="lbl sec">Now on floor 2 / <span data-cat></span></p>
+    <p class="year" aria-hidden="true" data-year></p>
+    <div class="xh__side">
+      <h1><span class="sr-only">1957. </span><span data-title></span></h1>
+      <p class="chip lbl" data-dates></p>
+      <p data-intro></p>
+    </div>
+  </header>
+  <section class="wrap guide" aria-label="Room guide">
+    <div class="guide__rail" aria-hidden="true">
+      <p class="lbl muted">Room</p>
+      <p class="guide__no" data-guide-no>01</p>
+      <span class="lbl" data-guide-name></span>
+      <div class="guide__track"><span data-guide-bar></span></div>
+      <p class="lbl muted">Five rooms, about 46 minutes</p>
+    </div>
+    <div class="guide__list" data-guide></div>
+  </section>
+  <section class="wrap xinfo" aria-label="Visiting this exhibition">
+    <div><h3 class="lbl">Tours</h3><ul class="tours" role="list" data-tours-x></ul></div>
+    <div><h3 class="lbl">Access</h3><p>Floor 2 by lift or stair from the entrance hall. Benches in every room; a printed large-type room guide at the desk.</p></div>
+    <div><h3 class="lbl">Tickets</h3><p>Timed entry keeps the rooms quiet. Book a time on the home page or buy at the desk.</p><p><a class="btn" href="index.html#visit">Book a timed entry</a></p></div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <p class="foot__mark"><span data-name>Formhaus</span> <span data-place>Biel</span></p>
+    <div><p class="lbl muted">Address</p><p data-address></p></div>
+    <div><p class="lbl muted">Today</p><p data-today-line></p><p><a data-email-link data-email href="index.html#"></a></p></div>
+    <form class="news" novalidate data-news>
+      <label class="lbl muted" for="news-mail">Monthly letter</label>
+      <div class="news__row"><input id="news-mail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn" type="submit">Sign up</button></div>
+      <p class="lbl news__msg" role="status" data-news-msg></p>
+    </form>
+    <nav class="foot__nav lbl" aria-label="Footer"><a href="exhibition.html">Room guide</a><a href="index.html#plan">Floor plan</a><a href="index.html#on">Exhibitions</a><a href="index.html#collection">Collection</a><a href="index.html#visit">Visit</a><a href="index.html#friends">Membership</a></nav>
+    <p class="small muted foot__note" data-footnote></p>
+  </div>
+</footer>
+</body>
+</html>

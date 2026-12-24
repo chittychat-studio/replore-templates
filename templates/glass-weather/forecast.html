@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cities: Fairweather (sample site)</title>
+<meta name="description" content="Hour by hour forecasts for three sample cities.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1F5FA8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1626" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok")}</script>
+<link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/glass.css">
+<script src="js/forecast.js"></script>
+<script defer src="js/site.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="sky" aria-hidden="true"><span class="sky__day"></span><span class="sky__night"></span></div>
+<header class="topbar">
+  <div class="wrap">
+    <div class="pill-nav glass">
+      <a class="logo" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="10" r="5"/><path d="M6 17h11a4 4 0 0 0 0-8 5 5 0 0 0-1 .1"/></svg>Fairweather</a>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="index.html#next-hour">Next hour</a>
+        <a href="index.html#ten-days">10 days</a>
+        <a href="index.html#radar">Radar</a>
+        <a href="forecast.html">Cities</a>
+        <a href="index.html#plans">Plans</a>
+      </nav>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn--white btn--small" href="index.html#get">Get the app</a>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="block block--first" aria-labelledby="ct-title">
+    <div class="wrap">
+      <header class="block__head"><p class="kick on-sky">Cities</p><h1 class="block__title on-sky" id="ct-title">Your places, hour by hour</h1><p class="on-sky block__lede">Three sample cities. In the app you save your own and the next hour follows you.</p></header>
+      <div class="panel glass">
+        <div class="tabs" role="tablist" aria-label="City"><button class="tab" role="tab" type="button" id="t-bergen" aria-controls="p-bergen" aria-selected="true" tabindex="0" data-tab>Bergen</button><button class="tab" role="tab" type="button" id="t-oslo" aria-controls="p-oslo" aria-selected="false" tabindex="-1" data-tab>Oslo</button><button class="tab" role="tab" type="button" id="t-tromso" aria-controls="p-tromso" aria-selected="false" tabindex="-1" data-tab>Tromso</button></div>
+        <div class="city-p" role="tabpanel" id="p-bergen" aria-labelledby="t-bergen">
+          <div class="city-p__now"><p class="big-deg big-deg--s">14<span aria-hidden="true">&deg;</span></p><div><p class="now__city">Bergen, passing drizzle</p><p class="city-p__line">Rain stops at 15:40. Walk after that.</p><p class="now__cond">Wind 18 km/h NW, humidity 88%</p></div></div>
+          <table class="hours-t"><caption class="sr-only">Hourly forecast, sample data</caption><thead><tr><th scope="col">Time</th><th scope="col">Sky</th><th scope="col">Temp</th><th scope="col">Rain</th><th scope="col">Wind</th></tr></thead><tbody><tr><th scope="row">14:00</th><td>Drizzle</td><td>14&deg;</td><td>0.4 mm</td><td>18 km/h</td></tr><tr><th scope="row">15:00</th><td>Drizzle</td><td>14&deg;</td><td>0.2 mm</td><td>17 km/h</td></tr><tr><th scope="row">16:00</th><td>Clearing</td><td>15&deg;</td><td>0.0 mm</td><td>15 km/h</td></tr><tr><th scope="row">17:00</th><td>Fair</td><td>15&deg;</td><td>0.0 mm</td><td>14 km/h</td></tr><tr><th scope="row">18:00</th><td>Fair</td><td>14&deg;</td><td>0.0 mm</td><td>12 km/h</td></tr><tr><th scope="row">19:00</th><td>Calm</td><td>13&deg;</td><td>0.0 mm</td><td>9 km/h</td></tr><tr><th scope="row">20:00</th><td>Clear</td><td>12&deg;</td><td>0.0 mm</td><td>8 km/h</td></tr><tr><th scope="row">21:00</th><td>Clear</td><td>11&deg;</td><td>0.0 mm</td><td>7 km/h</td></tr><tr><th scope="row">22:00</th><td>Clear</td><td>10&deg;</td><td>0.0 mm</td><td>6 km/h</td></tr><tr><th scope="row">23:00</th><td>Clear</td><td>10&deg;</td><td>0.0 mm</td><td>6 km/h</td></tr><tr><th scope="row">00:00</th><td>Clear</td><td>9&deg;</td><td>0.0 mm</td><td>5 km/h</td></tr><tr><th scope="row">01:00</th><td>Mist</td><td>9&deg;</td><td>0.0 mm</td><td>5 km/h</td></tr></tbody></table>
+        </div><div class="city-p" role="tabpanel" id="p-oslo" aria-labelledby="t-oslo" hidden>
+          <div class="city-p__now"><p class="big-deg big-deg--s">11<span aria-hidden="true">&deg;</span></p><div><p class="now__city">Oslo, bright, dry</p><p class="city-p__line">Dry all afternoon. Laundry out by 13:00.</p><p class="now__cond">Wind 9 km/h S, humidity 61%</p></div></div>
+          <table class="hours-t"><caption class="sr-only">Hourly forecast, sample data</caption><thead><tr><th scope="col">Time</th><th scope="col">Sky</th><th scope="col">Temp</th><th scope="col">Rain</th><th scope="col">Wind</th></tr></thead><tbody><tr><th scope="row">14:00</th><td>Bright</td><td>11&deg;</td><td>0.0 mm</td><td>12 km/h</td></tr><tr><th scope="row">15:00</th><td>Bright</td><td>11&deg;</td><td>0.0 mm</td><td>11 km/h</td></tr><tr><th scope="row">16:00</th><td>Bright</td><td>12&deg;</td><td>0.0 mm</td><td>9 km/h</td></tr><tr><th scope="row">17:00</th><td>Fair</td><td>12&deg;</td><td>0.0 mm</td><td>8 km/h</td></tr><tr><th scope="row">18:00</th><td>Fair</td><td>11&deg;</td><td>0.0 mm</td><td>6 km/h</td></tr><tr><th scope="row">19:00</th><td>Clear</td><td>10&deg;</td><td>0.0 mm</td><td>3 km/h</td></tr><tr><th scope="row">20:00</th><td>Clear</td><td>9&deg;</td><td>0.0 mm</td><td>2 km/h</td></tr><tr><th scope="row">21:00</th><td>Clear</td><td>8&deg;</td><td>0.0 mm</td><td>1 km/h</td></tr><tr><th scope="row">22:00</th><td>Clear</td><td>7&deg;</td><td>0.0 mm</td><td>0 km/h</td></tr><tr><th scope="row">23:00</th><td>Clear</td><td>7&deg;</td><td>0.0 mm</td><td>0 km/h</td></tr><tr><th scope="row">00:00</th><td>Clear</td><td>6&deg;</td><td>0.0 mm</td><td>-1 km/h</td></tr><tr><th scope="row">01:00</th><td>Mist</td><td>6&deg;</td><td>0.0 mm</td><td>-1 km/h</td></tr></tbody></table>
+        </div><div class="city-p" role="tabpanel" id="p-tromso" aria-labelledby="t-tromso" hidden>
+          <div class="city-p__now"><p class="big-deg big-deg--s">3<span aria-hidden="true">&deg;</span></p><div><p class="now__city">Tromso, light snow</p><p class="city-p__line">Snow eases at 17:20. Roads slick till dark.</p><p class="now__cond">Wind 22 km/h N, humidity 79%</p></div></div>
+          <table class="hours-t"><caption class="sr-only">Hourly forecast, sample data</caption><thead><tr><th scope="col">Time</th><th scope="col">Sky</th><th scope="col">Temp</th><th scope="col">Rain</th><th scope="col">Wind</th></tr></thead><tbody><tr><th scope="row">14:00</th><td>Light snow</td><td>3&deg;</td><td>0.3 mm</td><td>24 km/h</td></tr><tr><th scope="row">15:00</th><td>Light snow</td><td>3&deg;</td><td>0.3 mm</td><td>23 km/h</td></tr><tr><th scope="row">16:00</th><td>Snow easing</td><td>4&deg;</td><td>0.3 mm</td><td>21 km/h</td></tr><tr><th scope="row">17:00</th><td>Overcast</td><td>4&deg;</td><td>0.0 mm</td><td>20 km/h</td></tr><tr><th scope="row">18:00</th><td>Overcast</td><td>3&deg;</td><td>0.0 mm</td><td>18 km/h</td></tr><tr><th scope="row">19:00</th><td>Overcast</td><td>2&deg;</td><td>0.0 mm</td><td>15 km/h</td></tr><tr><th scope="row">20:00</th><td>Clear, icy</td><td>1&deg;</td><td>0.0 mm</td><td>14 km/h</td></tr><tr><th scope="row">21:00</th><td>Clear, icy</td><td>0&deg;</td><td>0.0 mm</td><td>13 km/h</td></tr><tr><th scope="row">22:00</th><td>Clear, icy</td><td>-1&deg;</td><td>0.0 mm</td><td>12 km/h</td></tr><tr><th scope="row">23:00</th><td>Clear, icy</td><td>-1&deg;</td><td>0.0 mm</td><td>12 km/h</td></tr><tr><th scope="row">00:00</th><td>Clear, icy</td><td>-2&deg;</td><td>0.0 mm</td><td>11 km/h</td></tr><tr><th scope="row">01:00</th><td>Freezing fog</td><td>-2&deg;</td><td>0.0 mm</td><td>11 km/h</td></tr></tbody></table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__bar glass">
+      <a class="logo" href="index.html">Fairweather</a>
+      <nav class="foot__nav" aria-label="Footer"><a href="index.html#next-hour">Next hour</a><a href="forecast.html">Cities</a><a href="index.html#radar">Radar</a><a href="index.html#plans">Plans</a></nav>
+      <p class="foot__fine">&copy; <span data-year>2026</span> Fairweather (sample app). Forecasts, prices and cities on this site are sample data. Built with the Fairweather template by Cardzo.</p>
+    </div>
+  </div>
+</footer>
+<p class="toast glass" data-toast role="status" hidden></p>
+</body>
+</html>

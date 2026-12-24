@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-palette="moss" data-type="moss">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Channel not found: Moss Club</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module">
+  import { creatureCanvas } from "./js/pixels.js";
+  const c = creatureCanvas("lost404"); document.querySelector("[data-lost]").replaceWith(c);
+</script>
+</head>
+<body data-page="404">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+<main id="main" tabindex="-1" class="lost">
+  <!-- EDIT: 404. An error window with a lost creature and a blinking cursor -->
+  <div class="container">
+    <div class="win" role="alertdialog" aria-labelledby="lost-title">
+      <div class="win__bar"><span class="win__title">error / 404</span><span class="win__btns" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="lost__body">
+        <span data-lost></span>
+        <div>
+          <h1 id="lost-title">#channel-not-found<span class="blink" aria-hidden="true">_</span></h1>
+          <p>This room was archived, renamed or never existed. Even the creature living here looks surprised.</p>
+          <a class="button" data-press href="index.html">Back to #campfire</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="site-foot" id="footer"></footer>
+</body>
+</html>

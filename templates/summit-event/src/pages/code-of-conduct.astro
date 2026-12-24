@@ -1,0 +1,122 @@
+---
+/*
+  Code of conduct: a reading page. Sample policy text written for this template; have your own
+  reviewed before you publish it. Contact details come from event.ts.
+*/
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { event } from "../data/event";
+
+const { safetyEmail, safetyPhone } = event.contact;
+const tel = `tel:${safetyPhone.replace(/\s/g, "")}`;
+---
+<BaseLayout title="Code of conduct" description="How everyone at Quorum 2027 is expected to behave, and how to report a problem.">
+  <div class="wrap page-head">
+    <h1>Code of conduct</h1>
+    <p class="lead">Quorum is for everyone who builds interfaces. This page says how we expect people to behave, and what we do when someone does not.</p>
+  </div>
+
+  <div class="wrap coc">
+    <aside class="coc__help" aria-labelledby="help-title">
+      <h2 id="help-title">Need help now?</h2>
+      <p>Find anyone in an orange lanyard, or:</p>
+      <p class="coc__contact"><a href={tel}>{safetyPhone}</a></p>
+      <p class="coc__contact"><a href={`mailto:${safetyEmail}`}>{safetyEmail}</a></p>
+      <p class="coc__small">The phone is answered by a person from 08:00 on Thursday until midnight on Friday.</p>
+    </aside>
+
+    <div class="prose">
+      <h2>The short version</h2>
+      <p>
+        Be kind, be curious and leave room for others. Harassment in any form is not welcome, at the
+        venue, at the drinks, online or anywhere else connected to Quorum. This applies to everyone:
+        attendees, speakers, sponsors, volunteers and the organisers.
+      </p>
+
+      <h2>What we expect</h2>
+      <ul>
+        <li>Treat people with respect, whatever their experience, role or background.</li>
+        <li>Ask before you photograph someone up close. Lanyards with a red clip mean no photos.</li>
+        <li>Let speakers finish. Questions are questions, not talks of your own.</li>
+        <li>Mind the space: leave the front rows for people who reserved them and keep aisles clear.</li>
+        <li>Respect the quiet room as quiet.</li>
+      </ul>
+
+      <h2>What is not acceptable</h2>
+      <ul>
+        <li>Offensive comments about gender, gender identity, sexual orientation, disability, appearance, body, age, race, ethnicity, religion or nationality.</li>
+        <li>Unwelcome attention, physical contact or following someone.</li>
+        <li>Sexual language or images in talks, on booths or in the conference chat.</li>
+        <li>Recording or photographing someone who asked you not to.</li>
+        <li>Disrupting talks, workshops or any part of the event.</li>
+      </ul>
+
+      <h2>Speakers and sponsors</h2>
+      <p>
+        Talks, slides, booths, giveaways and sponsor material are covered too. We review slides before
+        the event and will ask for changes if something breaks this code. Sponsors may not use
+        sexualised images, activities or costumes.
+      </p>
+
+      <h2>How to report</h2>
+      <p>
+        Tell anyone in an orange lanyard, call or message <a href={tel}>{safetyPhone}</a>, or write to
+        <a href={`mailto:${safetyEmail}`}>{safetyEmail}</a>. You can report something that happened to
+        you or something you saw. You do not need proof and you can stay anonymous.
+      </p>
+      <p>
+        If you are in danger, call 112 first. Staff can take you to a quiet room, call a taxi or a
+        friend, and contact the venue's security or the police if you want them to.
+      </p>
+
+      <h2>What happens next</h2>
+      <p>
+        A trained member of the team listens, writes down what you tell them and agrees the next step
+        with you. We act quickly: from a warning, to removing someone from a talk, to removing them
+        from the event without a refund and barring them from future ones. We tell you what we did.
+      </p>
+      <p>
+        Reports are kept confidential and seen only by the two people who handle them. After the event
+        we publish how many reports we received and what kind of action we took, with no names.
+      </p>
+
+      <h2>Online</h2>
+      <p>
+        The same code applies to the conference chat, our social media and anything posted about
+        Quorum. Report online problems to the same email address.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .coc {
+    display: grid;
+    gap: var(--space-xl);
+    padding-bottom: var(--space-3xl);
+  }
+  @media (min-width: 64em) {
+    .coc { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-2xl); align-items: start; }
+    .coc__help { order: 2; position: sticky; top: calc(var(--header-h) + var(--space-l)); }
+  }
+  .coc__help {
+    display: grid;
+    gap: var(--space-2xs);
+    padding: var(--space-l) var(--space-m);
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .coc__help h2 {
+    font-size: var(--text-lead);
+    font-family: var(--font-text);
+    text-transform: none;
+    font-stretch: 100%;
+    font-weight: 750;
+    margin-bottom: var(--space-2xs);
+  }
+  .coc__contact { font-weight: 700; font-size: var(--text-lead); overflow-wrap: anywhere; }
+  .coc__contact a { text-decoration-color: currentColor; }
+  .coc__small { font-size: var(--text-small); margin-top: var(--space-2xs); }
+  .coc__help ::selection { background: var(--accent-ink); color: var(--accent); }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose a { color: var(--accent-text); }
+</style>

@@ -1,0 +1,100 @@
+/*
+  Theme: obra
+  Print green on cool stone. A deep, flat emerald that owns whole fields (the hero plinth's object,
+  the services field, the call to action) over a cool grey-green ground; near-black ink. Made for
+  the Studio agency template; never cream, never violet.
+  Light and dark palettes as CSS custom properties. Flat colours only.
+  Contrast is checked by tokens/check_contrast.py (run: python src/engine/tokens/check_contrast.py).
+
+  Use: <html data-palette="obra">            light, or dark when the OS asks for it
+       <html data-palette="obra" data-theme="dark">   always dark
+       <html data-palette="obra" data-theme="light">  always light
+  Any element can carry data-palette / data-theme to set a section in another palette.
+
+  Roles
+    --bg            the ground, most of the surface
+    --surface       one tone step from the ground: panels, inputs, tiles
+    --surface-2     a second step, for hover on a surface or a nested well
+    --ink           body text and the strongest marks
+    --muted         secondary text (AA on bg and surface)
+    --accent        the one accent, as a fill (buttons, the live thing)
+    --accent-ink    text on the accent fill
+    --accent-text   the accent when it is text on the ground (links)
+    --field         a whole-section colour field
+    --field-ink     text on the field
+    --border        input and control outlines (3:1 against the ground)
+    --focus         focus ring (3:1 against the ground)
+  Original work for the Cardzo template engine (Studio agency template). MIT licence.
+*/
+
+/* light */
+[data-palette="obra"] {
+  color-scheme: light;
+  --bg: #EDEFEA;
+  --surface: #E1E5DE;
+  --surface-2: #D4DAD1;
+  --ink: #0E1510;
+  --muted: #47524A;
+  --accent: #0B7341;
+  --accent-ink: #FFFFFF;
+  --accent-text: #0A6639;
+  --field: #0B7341;
+  --field-ink: #FFFFFF;
+  --border: #7E877F;
+  --focus: #0A6639;
+}
+
+/* dark, set explicitly */
+[data-palette="obra"][data-theme="dark"],
+[data-theme="dark"] [data-palette="obra"] {
+  color-scheme: dark;
+  --bg: #0B100D;
+  --surface: #141B16;
+  --surface-2: #1E2720;
+  --ink: #E8EEE8;
+  --muted: #9FAAA1;
+  --accent: #3ACF7E;
+  --accent-ink: #05170C;
+  --accent-text: #4BD98A;
+  --field: #3ACF7E;
+  --field-ink: #05170C;
+  --border: #66716A;
+  --focus: #4BD98A;
+}
+
+/* dark, from the OS, unless light is set explicitly */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="obra"],
+    :root:not([data-theme="light"]) [data-palette="obra"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0B100D;
+    --surface: #141B16;
+    --surface-2: #1E2720;
+    --ink: #E8EEE8;
+    --muted: #9FAAA1;
+    --accent: #3ACF7E;
+    --accent-ink: #05170C;
+    --accent-text: #4BD98A;
+    --field: #3ACF7E;
+    --field-ink: #05170C;
+    --border: #66716A;
+    --focus: #4BD98A;
+  }
+}
+
+/* light, set explicitly inside a dark page */
+[data-palette="obra"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #EDEFEA;
+  --surface: #E1E5DE;
+  --surface-2: #D4DAD1;
+  --ink: #0E1510;
+  --muted: #47524A;
+  --accent: #0B7341;
+  --accent-ink: #FFFFFF;
+  --accent-text: #0A6639;
+  --field: #0B7341;
+  --field-ink: #FFFFFF;
+  --border: #7E877F;
+  --focus: #0A6639;
+}

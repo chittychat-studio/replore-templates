@@ -1,0 +1,23 @@
+{
+  "slug": "vector-fintech",
+  "title": "Fernbank",
+  "category": "Fintech for beginners",
+  "style": "Vector Art",
+  "family": "Crafted and organic",
+  "tags": [
+    "fintech",
+    "money app",
+    "landing",
+    "illustration",
+    "calculator",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Safety fund planner",
+    "404"
+  ],
+  "signature": "A pay envelope opens and coins fly along dotted arcs into Bills, Life and Later jars that fill to their share, then a sapling unfurls from Later; a working three-jar split tool and a compound-growth coin chart"
+}

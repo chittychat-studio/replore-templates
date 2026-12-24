@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-palette="mochi" data-type="mochi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Mochi</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module">
+  import { animate, stagger } from "./vendor/anime/anime.esm.min.js";
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    animate(".lost__pebbles .pb", { translateY: [0, -22, 0], scaleX: [1, 0.92, 1.12, 1], scaleY: [1, 1.08, 0.86, 1], duration: 1100, delay: stagger(140), loop: true, loopDelay: 900, ease: "inOutQuad" });
+  }
+</script>
+</head>
+<body data-page="404">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+<main id="main" tabindex="-1">
+  <section class="container lost">
+    <div class="lost__pebbles" aria-hidden="true"><span class="pb pb--peach pb--xl"></span><span class="pb pb--butter pb--xl is-rough"></span><span class="pb pb--mint pb--xl"></span></div>
+    <h1 class="display" style="font-size: clamp(2.5rem, 1.4rem + 3.5vw, 4.5rem)">This pebble rolled away</h1>
+    <p class="lead">The page you wanted is not here. Your shelf is safe.</p>
+    <p><a class="button" href="index.html">Back to Mochi</a></p>
+  </section>
+</main>
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

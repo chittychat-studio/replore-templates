@@ -1,0 +1,24 @@
+{
+  "slug": "popart-kidsapp",
+  "title": "Popsicle",
+  "category": "Kids' app",
+  "style": "Pop Art",
+  "family": "Bold and expressive",
+  "tags": [
+    "app",
+    "kids",
+    "education",
+    "landing",
+    "pricing",
+    "pop art",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "For grown-ups",
+    "404"
+  ],
+  "signature": "Letter blocks that talk back: tap one and it squashes, turns over to a drawn picture and a speech balloon pops out with its sound; the hero phone does it on its own"
+}

@@ -1,0 +1,90 @@
+/*
+  theme.css: the Ruth Calder palette and type, in the engine's role names.
+  Palette "salt": warm paper, ink, grey captions, hairline rules and one deep sea blue for the jacket and links.
+  Dark: a night-sea ground with a pale blue for links. The book jacket keeps its own colour in both.
+  Type pairing "salt": Fraunces (display, optical sizes), Newsreader (text, optical sizes), Hanken Grotesk
+  (kickers and meta in small caps). All SIL OFL 1.1, self-hosted from engine/fonts/.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face { font-family: "Fraunces"; src: url("../engine/fonts/fraunces-latin-opsz-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("../engine/fonts/newsreader-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("../engine/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+[data-type="salt"] {
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-text: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-meta: "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
+  --display-weight: 340;
+  --display-tracking: -0.035em;
+  --display-leading: 0.92;
+  --heading-weight: 380;
+  --heading-tracking: -0.025em;
+  --text-weight: 400;
+  --strong-weight: 600;
+  --display-settings: "SOFT" 50, "WONK" 0;
+}
+
+[data-palette="salt"] {
+  color-scheme: light;
+  --bg: #F7F4EE;
+  --surface: #EFEAE0;
+  --surface-2: #E5DED1;
+  --ink: #1A1A1A;
+  --muted: #6B6760;
+  --accent: #1E3A5C;
+  --accent-ink: #F7F4EE;
+  --accent-text: #1E3A5C;
+  --field: #1A1A1A;
+  --field-ink: #F7F4EE;
+  --border: #8F897E;
+  --rule: #D9D3C7;
+  --rule-strong: #1A1A1A;
+  --focus: #1E3A5C;
+  --jacket: #1E3A5C;
+  --jacket-ink: #F7F4EE;
+  --page: #FBF9F4;
+  --endpaper: #C9D3DC;
+}
+
+[data-palette="salt"][data-theme="dark"],
+[data-theme="dark"] [data-palette="salt"] {
+  color-scheme: dark;
+  --bg: #11161C;
+  --surface: #182029;
+  --surface-2: #212B36;
+  --ink: #ECE7DD;
+  --muted: #A29E95;
+  --accent: #A9C1DD;
+  --accent-ink: #11161C;
+  --accent-text: #A9C1DD;
+  --field: #ECE7DD;
+  --field-ink: #11161C;
+  --border: #6D7783;
+  --rule: #2A3440;
+  --rule-strong: #ECE7DD;
+  --focus: #A9C1DD;
+  --page: #EDE8DD;
+  --endpaper: #8FA3B8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="salt"] {
+    color-scheme: dark;
+    --bg: #11161C;
+    --surface: #182029;
+    --surface-2: #212B36;
+    --ink: #ECE7DD;
+    --muted: #A29E95;
+    --accent: #A9C1DD;
+    --accent-ink: #11161C;
+    --accent-text: #A9C1DD;
+    --field: #ECE7DD;
+    --field-ink: #11161C;
+    --border: #6D7783;
+    --rule: #2A3440;
+    --rule-strong: #ECE7DD;
+    --focus: #A9C1DD;
+    --page: #EDE8DD;
+    --endpaper: #8FA3B8;
+  }
+}

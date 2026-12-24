@@ -1,0 +1,45 @@
+/*
+  theme.css: the "Latch" palette and type. Loaded after engine/tokens/base.css.
+  One theme by design: a terminal in a dark city. Void black panels, one signal red neon, ice cyan for diffs and
+  hover only, bone text. Glow is used for the red accent alone (Cyberpunk allowance).
+  Type: Chakra Petch (squared techno display), JetBrains Mono (everything else). SIL Open Font License 1.1.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face { font-family: "Chakra Petch"; src: url("../assets/fonts/chakra-petch-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Chakra Petch"; src: url("../assets/fonts/chakra-petch-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --void: #06070A;
+  --panel: #0D1014;
+  --panel-2: #12161B;
+  --red: #FF2E48;
+  --red-text: #FF5468;
+  --cyan: #3CEBFF;
+  --bone: #E6E3DC;
+  --line: rgba(230, 227, 220, 0.14);
+  --line-2: rgba(230, 227, 220, 0.3);
+  --neon: 0 0 0 1px rgba(255, 46, 72, 0.9), 0 0 18px rgba(255, 46, 72, 0.35);
+  --neon-in: inset 0 0 0 1px rgba(255, 46, 72, 0.9), inset 0 0 28px rgba(255, 46, 72, 0.16);  /* for notched (clipped) panels */
+
+  --bg: #06070A;
+  --surface: #0D1014;
+  --surface-2: #12161B;
+  --ink: #E6E3DC;
+  --muted: #9C9A94;
+  --accent: #FF2E48;
+  --accent-ink: #06070A;
+  --accent-text: #FF5468;
+  --field: #E6E3DC;
+  --field-ink: #06070A;
+  --border: rgba(230, 227, 220, 0.14);
+  --focus: #3CEBFF;
+
+  --font-display: "Chakra Petch", "Arial Narrow", sans-serif;
+  --font-text: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 700;
+  --heading-weight: 700;
+  --strong-weight: 700;
+  --radius-control: 0;
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "y2k-social",
+  "title": "glintpal",
+  "category": "Social app",
+  "style": "Y2K",
+  "family": "Nostalgic",
+  "tags": [
+    "landing",
+    "app",
+    "social",
+    "y2k",
+    "three.js",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), three.js, Motion 14.6.0, anime.js 4.5.0",
+  "pages": [
+    "Home",
+    "Safety",
+    "404"
+  ],
+  "signature": "A mirror-chrome speech bubble (three.js) types with three glossy dots, then squashes and turns once each time a friend's away message finishes typing beside it; a working buddy list with auto-replies and a nudge that shakes the window"
+}

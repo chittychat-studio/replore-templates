@@ -1,0 +1,11 @@
+# Local and editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+# Captures and review screenshots made while checking the template
+.taste-skill/
+.impeccable/
+captures/
+node_modules/

@@ -1,0 +1,23 @@
+{
+  "slug": "surreal-album",
+  "title": "Salt Hours",
+  "category": "Music album",
+  "style": "Surreal design",
+  "family": "Crafted and organic",
+  "tags": [
+    "music",
+    "album",
+    "artist",
+    "vinyl",
+    "tour",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0, Canvas 2D (no build step)",
+  "pages": [
+    "Home",
+    "Liner notes",
+    "404"
+  ],
+  "signature": "A giant record stands in a real salt-flat photograph exactly where the sun sets, rim-lit like an eclipse and throwing a long shadow toward you; by night it stands half sunk in a lake under the Milky Way and the water completes its circle. It rises out of the horizon, turns, pours sand, and spins up to 33 1/3 rpm when the single plays"
+}

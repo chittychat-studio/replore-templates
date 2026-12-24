@@ -1,0 +1,246 @@
+/*
+  global.css: the Studio template's own layer on top of the engine tokens.
+  Every colour, face and size comes from the engine (src/engine/tokens); this file only decides
+  composition: the grid, the header, buttons, links, images and the shared section rhythm.
+  Component-specific styles live next to each component (scoped <style> blocks).
+
+  House rules this file keeps: square controls and media, no hairline dividers (tables and form
+  fields are the exception), no shadows at rest, no gradients, one accent spent on actions and
+  one field per page, motion on transform, opacity and clip-path only.
+*/
+
+/* 1. Site tokens ------------------------------------------------------------------------- */
+
+:root {
+  --header-h: 4.25rem;
+  --scroll-offset: calc(var(--header-h) + 1rem);
+  --radius-control: 0;
+  --radius-media: 0;
+  --grid-gap: var(--space-m);
+  --wrap: 96rem;
+}
+@media (min-width: 56em) {
+  :root { --header-h: 4.75rem; }
+}
+
+/* 2. Page frame -------------------------------------------------------------------------- */
+
+html { background: var(--bg); }
+body {
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+main { flex: 1 0 auto; }
+html.menu-open { overflow: hidden; }
+main:focus { outline: none; }
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+}
+
+/* One 12-column grid for the whole site. Phones get one column. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-l) var(--grid-gap);
+}
+@media (min-width: 56em) {
+  .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+
+.section { padding-block: var(--space-3xl); }
+.section--tight { padding-block: var(--space-2xl); }
+
+/* Section heads: the heading on the left, its one sentence on the right. */
+.section-head {
+  display: grid;
+  gap: var(--space-s) var(--grid-gap);
+  margin-bottom: var(--space-xl);
+  align-items: end;
+}
+.section-head > p { color: var(--ink); max-width: 40ch; }
+@media (min-width: 56em) {
+  .section-head { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .section-head > h2, .section-head > h1 { grid-column: 1 / span 7; }
+  .section-head > p { grid-column: 8 / span 5; }
+  .section-head > .section-head__end { grid-column: 8 / span 5; justify-self: start; }
+}
+
+/* 3. Type details ------------------------------------------------------------------------ */
+
+h1, h2 { overflow-wrap: break-word; }
+h3 { font-weight: 700; }
+.display { margin: 0; }
+.lead { color: var(--ink); }
+.muted { color: var(--muted); }
+.nowrap { white-space: nowrap; }
+
+/* Body links: underline offset and colour come from the engine; here they get the accent. */
+.prose a, .text-link {
+  color: var(--accent-text);
+  font-weight: var(--strong-weight);
+}
+
+/* The label link (class kept as .arrow-link for compatibility; there is no arrow): the
+   underline slides in under the label and the label nudges 2px on hover. */
+.arrow-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.75rem;
+  font-weight: var(--strong-weight);
+  text-decoration: none;
+  color: var(--ink);
+}
+.arrow-link > span {
+  position: relative;
+  display: inline-block;
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+.arrow-link > span::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -0.14em;
+  height: 0.08em;
+  min-height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  transition: transform var(--dur-ui) var(--ease-out), opacity var(--dur-hover) var(--ease-out);
+}
+.arrow-link:focus-visible > span::after { transform: scaleX(1); opacity: 1; }
+.arrow-link .icon { flex: none; }
+@media (hover: hover) and (pointer: fine) {
+  .arrow-link:hover > span { transform: translate3d(calc(2px * var(--motion-travel)), 0, 0); }
+  .arrow-link:hover > span::after { transform: scaleX(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrow-link > span::after { transform: scaleX(1); transition: opacity var(--dur-hover) var(--ease-out); }
+}
+
+/* 4. Icons ------------------------------------------------------------------------------- */
+
+.icon {
+  width: 1.125em;
+  height: 1.125em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+/* 5. Buttons ----------------------------------------------------------------------------- */
+
+.button {
+  gap: 0.6em;
+  min-height: 3rem;
+  padding-inline: 1.4em;
+  font-size: var(--text-body);
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+.button .icon { transition: transform var(--dur-hover) var(--ease-out); }
+.button[disabled], .button[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
+@media (hover: hover) and (pointer: fine) {
+  .button:hover .icon { transform: translateX(3px); }
+}
+.button--ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+@media (hover: hover) and (pointer: fine) {
+  .button--ghost:hover { background: var(--surface); }
+}
+
+/* 6. Media ------------------------------------------------------------------------------- */
+
+.media {
+  position: relative;
+  margin: 0;
+  overflow: clip;
+  background: var(--surface);
+}
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.media--4x3 { aspect-ratio: 4 / 3; }
+.media--16x9 { aspect-ratio: 16 / 9; }
+.media--4x5 { aspect-ratio: 4 / 5; }
+.media--3x2 { aspect-ratio: 3 / 2; }
+
+figcaption {
+  margin-top: var(--space-2xs);
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+/* An image link: the picture settles a touch larger under the pointer. */
+.zoom img { transition: transform var(--dur-open) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  a:hover > .zoom img, a:hover .zoom img { transform: scale(1.035); }
+}
+
+/* 7. Forms (shared) ---------------------------------------------------------------------- */
+
+.field-label {
+  display: block;
+  font-weight: var(--strong-weight);
+  margin-bottom: var(--space-3xs);
+}
+.field-hint { display: block; font-size: var(--text-small); color: var(--muted); margin-bottom: var(--space-2xs); }
+.input { background: var(--bg); transition: border-color var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out); }
+.input:hover { border-color: var(--ink); }
+.input:focus-visible { outline: none; border-color: var(--focus); box-shadow: 0 0 0 2px var(--focus); border-radius: 0; }
+.input[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+select.input {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: none;
+}
+
+/* A red for errors that holds AA on both grounds. */
+:root { --danger: #B3261E; }
+[data-theme="dark"] { --danger: #FF8A80; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --danger: #FF8A80; }
+}
+
+/* 8. Page transitions -------------------------------------------------------------------- */
+/* Cross-document view transitions (Chrome, Edge, Safari 18.2+). The project picture that was
+   clicked carries into the case study hero; everything else crossfades quickly. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-group(project-media) {
+  animation-duration: 300ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(project-media),
+::view-transition-new(project-media) {
+  animation-duration: 300ms;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 9. Utilities --------------------------------------------------------------------------- */
+
+.skip-link { font-weight: var(--strong-weight); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Never let a long word (an email, a Dutch compound) push the page sideways. */
+.wrap-anywhere { overflow-wrap: anywhere; }

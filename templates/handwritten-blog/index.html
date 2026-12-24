@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-palette="notebook" data-type="notebook">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Hours: short essays written before the day starts</title>
+<meta name="description" content="Small Hours is a personal blog of short essays about early walks, the kitchen, books and weather. Sample blog built with the Small Hours template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAF8F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B2130" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/kalam-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<!-- the pencil: a little roughness on every drawn line -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter>
+</svg>
+
+<main id="main" tabindex="-1">
+
+  <!-- EDIT: hero (the name, ringed in pencil, with notes around it) -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero__stage">
+      <svg class="hero__marks" viewBox="0 0 1000 560" aria-hidden="true">
+        <path class="mark mark--ring" d="M262 170C340 118 520 108 690 128 838 146 900 220 878 296 852 384 700 430 520 432 330 434 150 398 118 316 92 248 160 196 300 160 330 152 350 148 372 146"/>
+        <path class="mark" d="M180 96C150 108 128 136 132 172"/><path class="mark" d="M118 158l14 16 12-20"/>
+        <path class="mark mark--blue" d="M812 70C860 80 892 112 898 150"/><path class="mark mark--blue" d="M884 140l14 12 8-18"/>
+        <path class="mark" d="M150 470C190 500 240 506 282 488"/><path class="mark" d="M266 478l18 10-8 18"/>
+        <path class="mark" d="M944 300c12-20 40-18 42 2 2 18-22 22-22 40"/><circle class="mark mark--dot" cx="964" cy="366" r="3"/>
+        <path class="mark mark--under" d="M392 466C470 476 560 478 640 470"/>
+      </svg>
+      <h1 class="hero__title" id="hero-h"><span class="hero__word" data-write>Small</span> <span class="hero__word" data-write>Hours</span></h1>
+      <svg class="pencil" viewBox="0 0 120 24" aria-hidden="true"><path d="M8 12 26 4h80a6 6 0 0 1 6 6v4a6 6 0 0 1-6 6H26Z" class="pencil__body"/><path d="M8 12 26 4v16Z" class="pencil__wood"/><path d="M8 12l6-2.6v5.2Z" class="pencil__tip"/><rect x="100" y="4" width="12" height="16" rx="3" class="pencil__end"/></svg>
+      <a class="note note--tl" href="post.html">start here</a>
+      <a class="note note--tr note--blue" href="post.html">latest, 4 Nov</a>
+      <a class="note note--bl" href="#contents" data-topic-link="walks">the walks</a>
+      <a class="note note--r" href="#about">who writes this?</a>
+    </div>
+    <p class="hero__line">Short essays written between five and seven in the morning, about what I notice on the way to the bakery and back.</p>
+  </section>
+
+  <!-- EDIT: latest entry -->
+  <section class="page latest" aria-labelledby="latest-h">
+    <div class="sheet latest__grid">
+      <p class="mnote mnote--blue" style="top:4px">Tuesday, 5:40am<br>wind calm, 7 degrees</p>
+      <div class="latest__text">
+        <h2 id="latest-h"><a href="post.html">The bakery light comes on at ten to six</a></h2>
+        <p>Every morning the same window lights up before the rest of the street. I have started to time my walks by it, and to wonder who switches it on.</p>
+        <p class="latest__more"><a class="hand go" href="post.html">keep reading<svg viewBox="0 0 90 30" aria-hidden="true"><path class="mark" d="M4 18C30 8 56 8 82 16"/><path class="mark" d="M70 6l14 10-14 10"/></svg></a></p>
+      </div>
+      <figure class="taped taped--r">
+        <img src="assets/photos/fog-road.webp" width="1000" height="800" alt="A tree-lined road disappearing into morning fog">
+        <figcaption class="hand">the canal road, 5:48</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- EDIT: contents (posts and topics come from content.js) -->
+  <section class="page contents" id="contents" aria-labelledby="contents-h">
+    <div class="sheet">
+      <p class="mnote" style="top:18px">eight so far,<br>newest first</p>
+      <div class="contents__head">
+        <h2 id="contents-h">Contents</h2>
+        <p class="hand contents__hint">circle a topic to see only those</p>
+      </div>
+      <div class="topics" id="topics" role="group" aria-label="Filter essays by topic"></div>
+      <ol class="toc" id="toc" role="list"></ol>
+    </div>
+  </section>
+
+  <!-- EDIT: now + about -->
+  <section class="page duo" id="about">
+    <div class="sheet duo__grid">
+      <p class="mnote" style="top:22px">what I am doing<br>this month</p>
+      <div class="now">
+        <svg class="now__box" viewBox="0 0 520 300" preserveAspectRatio="none" aria-hidden="true"><path class="mark" d="M14 18C140 10 360 14 506 12 510 100 506 200 508 286 360 292 160 288 12 290 10 200 14 100 16 22"/></svg>
+        <h2 class="now__h">Now</h2>
+        <ul class="now__list" id="now" role="list"></ul>
+        <p class="hand now__when">updated last Sunday</p>
+      </div>
+      <div class="about">
+        <svg class="about__doodle" viewBox="0 0 260 180" role="img" aria-label="A pencil doodle of a pair of walking boots and a steaming mug">
+          <path class="mark" d="M30 150c0-30 4-60 8-90h34c2 24 4 44 18 58 10 10 30 10 34 26 2 8-4 12-14 12H36c-4 0-6-2-6-6Z"/>
+          <path class="mark" d="M40 80h30M42 100h32M46 150h80"/>
+          <path class="mark" d="M100 150c0-26 2-50 6-74h30c2 20 4 36 16 48 8 8 26 8 30 22 2 6-4 10-12 10h-66"/>
+          <path class="mark" d="M188 106h44v44c0 10-8 16-22 16s-22-6-22-16Z"/><path class="mark" d="M232 116c14 0 14 22 0 22"/>
+          <path class="mark mark--soft" d="M200 92c-6-10 6-14 0-24M214 92c-6-10 6-14 0-24"/>
+        </svg>
+        <h2>Who writes this</h2>
+        <p>I am a night-shift baker's neighbour, a slow reader and an early walker. I write here two or three times a month, mostly before seven, mostly about small things that turn out not to be.</p>
+        <p class="hand about__sign">J.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: the Sunday letter -->
+  <section class="page letter" id="letter" aria-labelledby="letter-h">
+    <div class="sheet letter__grid">
+      <p class="mnote mnote--blue" style="top:22px">no more than one a week, promise</p>
+      <div>
+        <h2 id="letter-h">The Sunday letter</h2>
+        <p>New essays and one thing I noticed that did not make it into one. Sent on Sunday mornings, quietly.</p>
+        <form class="signup" id="signup" novalidate>
+          <label class="sr-only" for="email">Email address</label>
+          <input id="email" type="email" autocomplete="email" placeholder="your email" aria-describedby="signup-msg">
+          <button class="button" type="submit">Send me the letter</button>
+          <svg class="signup__line" viewBox="0 0 600 14" preserveAspectRatio="none" aria-hidden="true"><path class="mark" d="M2 8C150 4 300 10 598 6"/></svg>
+          <p class="signup__msg hand" id="signup-msg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

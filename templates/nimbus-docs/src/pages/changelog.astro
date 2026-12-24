@@ -1,0 +1,184 @@
+---
+/*
+  Changelog: every release from `releases` in src/content.ts, newest first, each with an
+  anchor (#v2-4-0). Filter chips show only one kind of change; a release with nothing of that
+  kind folds away, and if no release has any, an empty state says so. Without script the
+  chips are hidden and everything shows.
+*/
+import Base from "../layouts/Base.astro";
+import { changelogIntro, releases } from "../content";
+import { formatDate, inline } from "../lib/docs";
+
+const kinds = ["Added", "Changed", "Fixed", "Deprecated"] as const;
+const counts = Object.fromEntries(kinds.map((k) => [k, releases.reduce((n, r) => n + r.changes.filter((c) => c.kind === k).length, 0)]));
+const anchor = (v: string) => `v${v.replace(/\./g, "-")}`;
+---
+<Base title={changelogIntro.title} description="Every release of Nimbus, newest first." current="/changelog/">
+  <div class="shell changelog">
+    <header class="cl-head">
+      <h1 class="cl-title">{changelogIntro.title}</h1>
+      <p class="cl-lead" set:html={inline(changelogIntro.lead)} />
+      <div class="chips js-only" role="group" aria-label="Show changes of one kind" data-cl-filter>
+        <button type="button" class="chip" aria-pressed="true" data-kind="all">All</button>
+        {kinds.map((k) => (
+          <button type="button" class="chip" aria-pressed="false" data-kind={k}>
+            {k} <span class="chip__n">{counts[k]}</span>
+          </button>
+        ))}
+      </div>
+      <p class="sr-only" aria-live="polite" data-cl-status></p>
+    </header>
+
+    <ol class="releases" role="list" data-cl-list>
+      {releases.map((r, i) => (
+        <li class="release" id={anchor(r.version)} data-release>
+          <div class="release__side">
+            <a class="release__version" href={`#${anchor(r.version)}`}>{r.version}</a>
+            <time datetime={r.date}>{formatDate(r.date)}</time>
+            {i === 0 && <span class="release__latest">Latest</span>}
+          </div>
+          <div class="release__body">
+            <h2 class="release__title">{r.title}</h2>
+            <p class="release__summary" set:html={inline(r.summary)} />
+            <ul class="changes" role="list">
+              {r.changes.map((c) => (
+                <li class="change" data-kind={c.kind}>
+                  <span class={`kind kind--${c.kind.toLowerCase()}`}>{c.kind}</span>
+                  <span class="change__text" set:html={inline(c.text)} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="cl-empty" hidden data-cl-empty>
+      <p class="cl-empty__title">No changes of this kind yet.</p>
+      <button type="button" class="button button--quiet" data-cl-reset>Show everything</button>
+    </div>
+  </div>
+
+  <script>
+    const filter = document.querySelector<HTMLElement>("[data-cl-filter]");
+    const empty = document.querySelector<HTMLElement>("[data-cl-empty]");
+    const status = document.querySelector<HTMLElement>("[data-cl-status]");
+    if (filter && empty && status) {
+      const chips = Array.from(filter.querySelectorAll<HTMLButtonElement>("[data-kind]"));
+      const releases = Array.from(document.querySelectorAll<HTMLElement>("[data-release]"));
+      const apply = (kind: string) => {
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.kind === kind)));
+        let shown = 0;
+        for (const r of releases) {
+          let any = false;
+          r.querySelectorAll<HTMLElement>("[data-kind]").forEach((ch) => {
+            const on = kind === "all" || ch.dataset.kind === kind;
+            ch.hidden = !on;
+            if (on) { any = true; shown++; }
+          });
+          r.hidden = !any;
+        }
+        empty.hidden = shown > 0;
+        status.textContent = kind === "all" ? "Showing every change." : `${shown} ${kind.toLowerCase()} ${shown === 1 ? "change" : "changes"}.`;
+        const url = new URL(location.href);
+        if (kind === "all") url.searchParams.delete("kind"); else url.searchParams.set("kind", kind);
+        history.replaceState(null, "", url);
+      };
+      filter.addEventListener("click", (e) => {
+        const chip = (e.target as Element).closest<HTMLButtonElement>("[data-kind]");
+        if (chip?.dataset.kind) apply(chip.dataset.kind);
+      });
+      document.querySelector("[data-cl-reset]")?.addEventListener("click", () => {
+        apply("all");
+        filter.querySelector<HTMLButtonElement>('[data-kind="all"]')?.focus();
+      });
+      const start = new URLSearchParams(location.search).get("kind");
+      if (start && chips.some((c) => c.dataset.kind === start)) apply(start);
+    }
+  </script>
+</Base>
+
+<style>
+  .changelog { max-width: 64rem; padding-top: var(--space-2xl); }
+  .cl-title { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.5rem); line-height: 1; letter-spacing: -0.025em; font-weight: 700; }
+  .cl-lead { margin-top: var(--space-s); font-size: var(--text-lead); color: var(--muted); max-width: 44ch; line-height: 1.4; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: var(--space-l); }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    transition: background-color var(--dur-hover) ease, transform var(--dur-press) var(--ease-out);
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip__n { color: var(--muted); font-weight: 500; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .chip[aria-pressed="true"] .chip__n { color: inherit; opacity: 0.75; }
+  @media (hover: hover) and (pointer: fine) {
+    .chip[aria-pressed="false"]:hover { background: var(--surface-2); }
+  }
+
+  .releases { margin: var(--space-2xl) 0 0; padding: 0; display: grid; gap: var(--space-2xl); }
+  .release { display: grid; gap: var(--space-s); scroll-margin-top: var(--scroll-offset); }
+  .release[hidden] { display: none; }
+  .release__side { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; color: var(--muted); font-size: var(--text-small); }
+  .release__version {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 650;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .release__version:hover { text-decoration: underline; }
+  }
+  .release__latest {
+    padding: 0.05rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .release__title { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; }
+  .release__summary { margin-top: var(--space-2xs); color: var(--muted); font-size: 1.0625rem; }
+  .release__summary :global(a), .change__text :global(a) { color: var(--accent-text); }
+
+  .changes { margin: var(--space-s) 0 0; padding: 0; display: grid; gap: 0.625rem; }
+  .change { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.75rem; align-items: baseline; }
+  .change[hidden] { display: none; }
+  .change__text { line-height: 1.55; }
+  .kind {
+    justify-self: start;
+    padding: 0.1rem 0.55rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.5;
+    background: color-mix(in srgb, var(--tone) 14%, var(--bg));
+    color: var(--tone);
+  }
+  .kind--added { --tone: var(--tone-tip); }
+  .kind--changed { --tone: var(--accent-text); }
+  .kind--fixed { --tone: var(--tone-warning); }
+  .kind--deprecated { --tone: var(--tone-danger); }
+
+  .cl-empty { margin-top: var(--space-xl); padding: var(--space-l); border-radius: var(--radius-l); background: var(--surface); }
+  .cl-empty__title { font-weight: 650; margin-bottom: var(--space-s); }
+
+  @media (min-width: 48em) {
+    .release { grid-template-columns: 12rem 1fr; gap: var(--space-l); }
+    .release__side { flex-direction: column; align-items: flex-start; padding-top: 0.4rem; }
+  }
+  @media (max-width: 30em) {
+    .change { grid-template-columns: 1fr; gap: 0.25rem; }
+  }
+</style>

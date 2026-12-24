@@ -1,0 +1,22 @@
+{
+  "slug": "vector-edtech",
+  "title": "Okapi",
+  "category": "Edtech platform",
+  "style": "Vector Art",
+  "family": "Crafted and organic",
+  "tags": [
+    "edtech",
+    "education",
+    "landing",
+    "illustration",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Sample lesson",
+    "404"
+  ],
+  "signature": "The classroom illustration assembles shape by shape, then drifts; a working fraction lesson cuts two bars into twelfths and adds the pieces"
+}

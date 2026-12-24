@@ -1,0 +1,23 @@
+{
+  "slug": "aurora-assistant",
+  "title": "Morrow",
+  "category": "AI assistant landing",
+  "style": "Aurora",
+  "family": "Tech and future",
+  "tags": [
+    "landing",
+    "app",
+    "ai",
+    "assistant",
+    "aurora",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), Motion 14.6.0, anime.js 4.5.0",
+  "pages": [
+    "Home",
+    "Privacy",
+    "404"
+  ],
+  "signature": "Aurora curtains hang over the hero and flare in a wave across the sky while the assistant's answer streams in word by word"
+}

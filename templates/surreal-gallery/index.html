@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-palette="hollow" data-type="hollow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hollow Moon Gallery: The Tide Keeps Its Doors</title>
+<meta name="description" content="Hollow Moon Gallery shows calm, uncanny painting by the water. Now showing: The Tide Keeps Its Doors. Sample site built with the Hollow Moon template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EDE6DA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16242A" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead masthead--over" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+  <!-- EDIT: hero. The photograph is assets/photos/hero-sea.webp (horizon on its middle line). -->
+  <section class="hero" aria-labelledby="hero-h">
+    <figure class="hero__scene" data-dream data-variant="door" data-place="7 0 -16" data-photo-sky aria-hidden="true">
+      <img class="hero__photo hero__photo--dusk" src="assets/photos/hero-sea-dusk.webp" width="1920" height="1200" alt="">
+      <img class="hero__photo hero__photo--night" src="assets/photos/hero-sea-night.webp" width="1920" height="1200" alt="" loading="lazy">
+      <img class="hero__still hero__still--dusk" src="assets/works/hero-door-dusk.webp" width="1600" height="1000" alt="">
+      <img class="hero__still hero__still--night" src="assets/works/hero-door-night.webp" width="1600" height="1000" alt="" loading="lazy">
+      <canvas class="hero__canvas"></canvas>
+    </figure>
+    <div class="hero__text container">
+      <p class="label">Now showing, 12 September to 30 November</p>
+      <h1 id="hero-h" class="display hero__title" data-letters>The tide keeps its doors</h1>
+      <p class="hero__sub">New paintings by Ines Varga</p>
+      <p class="hero__links"><a class="link-slide" href="#visit">Plan a visit</a><a class="link-slide" href="#works">See the works</a></p>
+    </div>
+  </section>
+
+  <!-- EDIT: statement -->
+  <section class="section statement" aria-label="About the exhibition">
+    <div class="container statement__grid">
+      <p class="statement__text" data-rise>Ines Varga paints ordinary things that have wandered into the wrong place: a door in the sea, a staircase that ends in a cloud, a chair on a ceiling. Nothing in these pictures is in a hurry. The strangeness arrives slowly, the way you notice a sound has stopped.</p>
+      <dl class="facts" data-rise="1">
+        <div><dt>Open</dt><dd>Wednesday to Sunday, 11:00 to 18:00</dd></div>
+        <div><dt>Late</dt><dd>Thursdays until 21:00</dd></div>
+        <div><dt>Where</dt><dd>The Boathouse, 4 Quay Lane</dd></div>
+        <div><dt>Entry</dt><dd>Free, timed tickets</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- EDIT: the works (from content.js works) -->
+  <section class="section works" id="works" aria-labelledby="works-h">
+    <div class="container">
+      <div class="works__head">
+        <h2 id="works-h">The works</h2>
+        <p class="label">Six paintings, room one and two</p>
+      </div>
+      <div class="hang" data-hang>
+        <noscript><p>Six paintings by Ines Varga. Turn on JavaScript to see them, or visit the gallery.</p></noscript>
+      </div>
+      <p class="works__more"><a class="link-slide" href="exhibition.html">Read about every work</a></p>
+    </div>
+  </section>
+
+  <!-- EDIT: full-bleed scene with a line from the artist -->
+  <section class="scene-band" aria-label="A line from the artist">
+    <img class="scene-band__img" src="assets/works/ladder-wide.webp" width="1920" height="900" alt="" loading="lazy">
+    <blockquote class="scene-band__quote container" data-rise>
+      <p>I paint the moment just before you realise something is wrong, and I try to make it last.</p>
+      <footer class="label">Ines Varga, sample artist</footer>
+    </blockquote>
+  </section>
+
+  <!-- EDIT: coming next -->
+  <section class="section next" id="next" aria-labelledby="next-h">
+    <div class="container">
+      <h2 id="next-h">Coming next</h2>
+      <ol class="nextlist" role="list">
+        <li data-rise="0"><span class="nextlist__date label">6 December to 22 February</span><a href="#next"><span class="nextlist__t">Rooms Without Walls</span><span class="nextlist__a">Theo Marsh, sculpture</span></a></li>
+        <li data-rise="1"><span class="nextlist__date label">8 March to 17 May</span><a href="#next"><span class="nextlist__t">A Field of Upturned Boats</span><span class="nextlist__a">Group show, five painters</span></a></li>
+        <li data-rise="2"><span class="nextlist__date label">June</span><a href="#next"><span class="nextlist__t">The Night Garden</span><span class="nextlist__a">Ada Lindqvist, prints and film</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- EDIT: visit -->
+  <section class="section visit" id="visit" aria-labelledby="visit-h">
+    <div class="container visit__grid">
+      <div>
+        <h2 id="visit-h">Visit</h2>
+        <p class="lead">Entry is free. Book a timed ticket so the rooms stay quiet.</p>
+        <table class="hours">
+          <caption class="sr-only">Opening hours</caption>
+          <tbody>
+            <tr><th scope="row">Monday, Tuesday</th><td>Closed</td></tr>
+            <tr><th scope="row">Wednesday</th><td>11:00 to 18:00</td></tr>
+            <tr><th scope="row">Thursday</th><td>11:00 to 21:00</td></tr>
+            <tr><th scope="row">Friday to Sunday</th><td>11:00 to 18:00</td></tr>
+          </tbody>
+        </table>
+        <p class="addr">The Boathouse, 4 Quay Lane, Harbourside (sample address)</p>
+        <button class="button" type="button" data-book>Book a free ticket</button>
+      </div>
+      <figure class="map" aria-label="Map: the gallery sits at the end of Quay Lane, by the water">
+        <svg viewBox="0 0 520 420" role="img" aria-hidden="true">
+          <rect width="520" height="420" fill="var(--surface)"/>
+          <path d="M0 300 C120 270 200 330 320 300 S470 250 520 270 V420 H0Z" fill="var(--surface-2)"/>
+          <path d="M60 0 V250 M60 140 H400 M260 140 V300 M400 0 V260" stroke="var(--border)" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <rect x="236" y="250" width="48" height="34" fill="var(--ink)"/>
+          <circle cx="260" cy="230" r="9" fill="var(--rose)"/>
+          <text x="300" y="232" fill="var(--ink)" font-family="Jost, sans-serif" font-size="15" letter-spacing="2">HOLLOW MOON</text>
+          <text x="70" y="128" fill="var(--muted)" font-family="Jost, sans-serif" font-size="13" letter-spacing="2">QUAY LANE</text>
+          <text x="30" y="380" fill="var(--muted)" font-family="Jost, sans-serif" font-size="13" letter-spacing="2">THE HARBOUR</text>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <!-- EDIT: membership -->
+  <section class="section members" id="members" aria-labelledby="members-h">
+    <div class="container members__grid">
+      <h2 id="members-h">Membership</h2>
+      <div class="tier" data-rise="0">
+        <h3>Friend</h3>
+        <p class="tier__price">£40 a year</p>
+        <p>Preview evenings for every exhibition, a printed catalogue each season, and ten percent off in the shop.</p>
+      </div>
+      <div class="tier" data-rise="1">
+        <h3>Patron</h3>
+        <p class="tier__price">£250 a year</p>
+        <p>Everything a Friend gets, plus studio visits with the artists and two guest places at every preview.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: newsletter -->
+  <section class="section letter" aria-labelledby="letter-h">
+    <div class="container container--text">
+      <h2 id="letter-h" class="letter__h">A letter, four times a year</h2>
+      <form class="letter__form" data-letter novalidate>
+        <label class="sr-only" for="email">Email address</label>
+        <input class="input" id="email" type="email" name="email" autocomplete="email" placeholder="Your email address" required>
+        <button class="button" type="submit">Subscribe</button>
+        <p class="letter__msg" role="status" aria-live="polite" data-letter-msg></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<dialog class="book" data-book-dialog aria-labelledby="book-h">
+  <form method="dialog" class="book__form" data-book-form>
+    <h2 id="book-h">Book a free ticket</h2>
+    <label>Day
+      <select class="input" name="day" required>
+        <option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+      </select>
+    </label>
+    <label>Time
+      <select class="input" name="time" required>
+        <option>11:00</option><option>12:30</option><option>14:00</option><option>15:30</option><option>17:00</option>
+      </select>
+    </label>
+    <label>Tickets
+      <select class="input" name="n"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+    </label>
+    <p class="book__msg" role="status" aria-live="polite" data-book-msg></p>
+    <div class="book__actions">
+      <button class="button" type="submit" value="ok" data-book-ok>Hold these tickets</button>
+      <button class="button button--quiet" type="submit" value="cancel">Close</button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

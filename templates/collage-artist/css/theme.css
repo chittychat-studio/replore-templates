@@ -1,0 +1,110 @@
+/*
+  theme.css: the "paste-up" palette and the collage type pairing for this template.
+  Loaded after engine/tokens/base.css, in place of an engine theme and type file.
+
+  Palette roles follow the engine (see engine/tokens/themes/ink.css for what each role means).
+  Light is the studio wall in daylight: warm paper, ink, tomato, cobalt, mustard.
+  Dark is the same wall at night: dark kraft board, the paper scraps keep their own colours.
+
+  Type pairing "paste-up": DM Serif Display (high-contrast editorial serif, headlines) and
+  Archivo (one variable family: wide and heavy for labels, normal width for text).
+  Fonts are self-hosted (SIL Open Font License 1.1, see NOTICE.md).
+  Original work for Cardzo. MIT licence.
+*/
+
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("../assets/fonts/dm-serif-display-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("../assets/fonts/dm-serif-display-latin-400-italic.woff2") format("woff2");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("../engine/fonts/archivo-latin-standard-normal.woff2") format("woff2");
+  font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #F3EEE4;          /* the scraps' paper, same in both themes */
+  --paper-2: #E9E1D2;
+  --paper-ink: #1B1A17;      /* ink on a scrap, same in both themes */
+  --tomato: #C83A1F;         /* tomato, darkened a step so it passes AA as text on paper */
+  --tomato-fill: #E0472B;
+  --cobalt: #2246A8;
+  --mustard: #E8B23A;
+  --tape: rgba(222, 206, 170, 0.78);
+  --grid-line: rgba(34, 70, 168, 0.075);
+
+  --bg: #F3EEE4;
+  --surface: #EAE3D6;
+  --surface-2: #DFD6C6;
+  --ink: #1B1A17;
+  --muted: #5A554B;
+  --accent: #1B1A17;
+  --accent-ink: #F3EEE4;
+  --accent-text: #2246A8;
+  --field: #1B1A17;
+  --field-ink: #F3EEE4;
+  --border: #8C8476;
+  --focus: #2246A8;
+
+  --wall-texture: url("../assets/img/paper.webp");
+  --scrap-shadow: 0 1px 1px rgba(40, 30, 10, 0.12), 3px 8px 18px -6px rgba(40, 30, 10, 0.32);
+
+  --font-display: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --font-text: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-leading: 0.94;
+  --heading-weight: 400;
+  --heading-tracking: -0.02em;
+  --text-weight: 400;
+  --strong-weight: 650;
+  --radius-control: var(--radius-pill);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1A1915;
+    --surface: #24221D;
+    --surface-2: #2F2C25;
+    --ink: #EEE8DC;
+    --muted: #B3AB9B;
+    --accent: #EEE8DC;
+    --accent-ink: #1A1915;
+    --accent-text: #9DB3F2;
+    --field: #0F0E0C;
+    --field-ink: #EEE8DC;
+    --border: #7D7668;
+    --focus: #E8B23A;
+    --grid-line: rgba(238, 232, 220, 0.05);
+    --wall-texture: url("../assets/img/paper-dark.webp");
+    --scrap-shadow: 0 1px 1px rgba(0, 0, 0, 0.4), 4px 10px 22px -6px rgba(0, 0, 0, 0.7);
+    --tape: rgba(214, 196, 156, 0.72);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1A1915;
+  --surface: #24221D;
+  --surface-2: #2F2C25;
+  --ink: #EEE8DC;
+  --muted: #B3AB9B;
+  --accent: #EEE8DC;
+  --accent-ink: #1A1915;
+  --accent-text: #9DB3F2;
+  --field: #0F0E0C;
+  --field-ink: #EEE8DC;
+  --border: #7D7668;
+  --focus: #E8B23A;
+  --grid-line: rgba(238, 232, 220, 0.05);
+  --wall-texture: url("../assets/img/paper-dark.webp");
+  --scrap-shadow: 0 1px 1px rgba(0, 0, 0, 0.4), 4px 10px 22px -6px rgba(0, 0, 0, 0.7);
+  --tape: rgba(214, 196, 156, 0.72);
+}

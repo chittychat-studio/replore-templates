@@ -1,0 +1,26 @@
+{
+  "slug": "kite-waitlist",
+  "title": "Kite",
+  "category": "Pre-launch waitlist",
+  "style": "Minimalism",
+  "family": "Clean and structured",
+  "tags": [
+    "waitlist",
+    "pre-launch",
+    "coming soon",
+    "referrals",
+    "startup",
+    "light",
+    "dark",
+    "three.js"
+  ],
+  "stack": "HTML, CSS, ES modules, three.js, Motion, anime.js (no build step)",
+  "pages": [
+    "Home",
+    "Your place in line",
+    "Build notes",
+    "Privacy",
+    "404"
+  ],
+  "signature": "The product's name made of thousands of points, one per place in line: it fills from the left as far as the first wave is taken, and the visitor's own point flies in, in colour, when they join"
+}

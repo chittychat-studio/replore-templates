@@ -1,0 +1,19 @@
+---
+import { Image, getImage } from "astro:assets";
+import { withBase } from "../lib/base.mjs";
+import { picture } from "../lib/pictures";
+const { t, eager = false } = Astro.props;
+// phones get the template's own phone picture
+const small = t.phone && await getImage({ src: picture(t.phone.key), width: 390, quality: 70 });
+---
+<li class="card" data-group={t.group} data-style={t.style} data-find={`${t.title} ${t.category} ${t.style} ${t.tags.join(" ")}`.toLowerCase()}>
+  <a href={withBase(`/t/${t.slug}/`)}>
+    <picture class="card-pic">
+      {small && <source media="(max-width:640px)" srcset={small.src} />}
+      {t.home
+        ? <Image src={picture(t.home.key)} alt="" widths={[400, 760]} sizes="(max-width:640px) 46vw, (max-width:980px) 46vw, 370px" quality={72} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} />
+        : <span class="card-none">{t.title}</span>}
+    </picture>
+    <b>{t.title}</b><span class="card-cat">{t.category}</span>
+  </a>
+</li>

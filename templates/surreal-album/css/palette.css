@@ -1,0 +1,74 @@
+/*
+  Palette: salthours (template-local). Day (dusk): salt-white page, ultramarine ink, terracotta for actions,
+  sand. Night: the same on deep ultramarine, and the hero photograph swaps to its night grade.
+  Button text on --accent: salt on terracotta 4.7:1 (light), ultramarine on coral 6.4:1 (dark).
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="salthours"] {
+  color-scheme: light;
+  --bg: #F3EDE4;
+  --surface: #EAE1D3;
+  --surface-2: #DED2BF;
+  --ink: #1C2350;
+  --muted: #4E5577;
+  --accent: #B65A42;
+  --accent-ink: #FFF6EC;
+  --accent-text: #9E4631;
+  --field: #1C2350;
+  --field-ink: #F3EDE4;
+  --border: #1C2350;
+  --focus: #1C2350;
+  --rule: rgba(28,35,80,.22);
+  --sand: #E2C79F;
+  --dusk: #C9715A;
+  --night: #1C2350;
+  --sky: #E7B79A;
+  --foot: #1C2350;
+  --foot-ink: #F3EDE4;
+}
+[data-palette="salthours"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12173A;
+  --surface: #1A2049;
+  --surface-2: #242B5A;
+  --ink: #F3EDE4;
+  --muted: #B9BCD3;
+  --accent: #E08A6E;
+  --accent-ink: #12173A;
+  --accent-text: #F0A68C;
+  --field: #F2B544;
+  --field-ink: #12173A;
+  --border: #F3EDE4;
+  --focus: #F2B544;
+  --rule: rgba(243,237,228,.2);
+  --sand: #B99C74;
+  --dusk: #E08A6E;
+  --night: #0B0F2A;
+  --sky: #2A2F5E;
+  --foot: #0B0F2A;
+  --foot-ink: #F3EDE4;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="salthours"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #12173A;
+    --surface: #1A2049;
+    --surface-2: #242B5A;
+    --ink: #F3EDE4;
+    --muted: #B9BCD3;
+    --accent: #E08A6E;
+    --accent-ink: #12173A;
+    --accent-text: #F0A68C;
+    --field: #F2B544;
+    --field-ink: #12173A;
+    --border: #F3EDE4;
+    --focus: #F2B544;
+    --rule: rgba(243,237,228,.2);
+    --sand: #B99C74;
+    --dusk: #E08A6E;
+    --night: #0B0F2A;
+    --sky: #2A2F5E;
+    --foot: #0B0F2A;
+    --foot-ink: #F3EDE4;
+  }
+}

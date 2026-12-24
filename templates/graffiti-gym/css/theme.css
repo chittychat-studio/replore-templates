@@ -1,0 +1,96 @@
+/*
+  theme.css: the "Arch 9 Barbell" palette and type. Loaded after engine/tokens/base.css, in place of an engine
+  theme and type file.
+
+  Light is the whitewashed arch at six in the morning; dark is the same wall at ten at night under one sodium lamp.
+  Stickers, posters and plates keep their own colours in both themes.
+
+  Type: Big Shoulders Stencil Display for headlines (condensed, cut like a stencil), Rubik Spray Paint only for the
+  ARCH 9 tag and the big numbers, Barlow for text. All SIL Open Font License 1.1 (NOTICE.md).
+  Original work for Cardzo. MIT licence.
+*/
+@font-face { font-family: "Big Shoulders Stencil"; src: url("../assets/fonts/big-shoulders-stencil-display-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Rubik Spray Paint"; src: url("../assets/fonts/rubik-spray-paint-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../assets/fonts/barlow-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../assets/fonts/barlow-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../assets/fonts/barlow-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  /* paint and paper: the same in both themes */
+  --whitewash: #EFEDE8;
+  --rubber: #121212;
+  --cobalt: #2741FF;
+  --cobalt-deep: #1A2FD6;
+  --pink: #FF3E8E;
+  --chalk: #B9B6AE;
+  --sticker: #F7F5F0;
+  --tape: rgba(40, 40, 38, 0.82);
+
+  /* page roles */
+  --bg: #EFEDE8;
+  --surface: #E4E1DA;
+  --surface-2: #D6D2C9;
+  --ink: #121212;
+  --muted: #47453F;
+  --accent: #2741FF;
+  --accent-ink: #FFFFFF;
+  --accent-text: #1A2FD6;
+  --field: #FFFFFF;
+  --field-ink: #121212;
+  --border: #121212;
+  --focus: #1A2FD6;
+  --rule: rgba(18, 18, 18, 0.18);
+  --wall: url("../assets/img/wall-light.webp");
+  --wall-wash: rgba(239, 237, 232, 0.55);
+
+  --font-display: "Big Shoulders Stencil", "Arial Narrow", Impact, sans-serif;
+  --font-text: "Barlow", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-tag: "Rubik Spray Paint", "Big Shoulders Stencil", Impact, sans-serif;
+  --display-weight: 900;
+  --display-tracking: 0;
+  --heading-weight: 900;
+  --heading-tracking: 0.005em;
+  --strong-weight: 600;
+  --leading-body: 1.5;
+  --radius-control: 0;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141414;
+  --surface: #1D1D1C;
+  --surface-2: #282826;
+  --ink: #EFEDE8;
+  --muted: #B6B3AB;
+  --accent: #4A60FF;
+  --accent-ink: #FFFFFF;
+  --accent-text: #8C9BFF;
+  --field: #1D1D1C;
+  --field-ink: #EFEDE8;
+  --border: #EFEDE8;
+  --focus: #8C9BFF;
+  --rule: rgba(239, 237, 232, 0.2);
+  --wall: url("../assets/img/wall-dark.webp");
+  --wall-wash: rgba(20, 20, 20, 0.35);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #141414;
+    --surface: #1D1D1C;
+    --surface-2: #282826;
+    --ink: #EFEDE8;
+    --muted: #B6B3AB;
+    --accent: #4A60FF;
+    --accent-ink: #FFFFFF;
+    --accent-text: #8C9BFF;
+    --field: #1D1D1C;
+    --field-ink: #EFEDE8;
+    --border: #EFEDE8;
+    --focus: #8C9BFF;
+    --rule: rgba(239, 237, 232, 0.2);
+    --wall: url("../assets/img/wall-dark.webp");
+    --wall-wash: rgba(20, 20, 20, 0.35);
+  }
+}

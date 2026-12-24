@@ -1,0 +1,88 @@
+/*
+  theme.css: the Margin palette and type, in the engine's role names.
+  Palette "margin": paper white, ink, one vermilion accent. Dark: warm black, the vermilion lifted.
+  Type "margin": Host Grotesk for everything (400 and 600), Martian Mono at small sizes for labels,
+  years and stack tags. Both OFL 1.1, self-hosted from engine/fonts/.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face {
+  font-family: "Host Grotesk";
+  src: url("../engine/fonts/host-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Martian Mono";
+  src: url("../engine/fonts/martian-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-type="margin"] {
+  --font-display: "Host Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-text: "Host Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.055em;
+  --display-leading: 0.9;
+  --heading-weight: 500;
+  --heading-tracking: -0.035em;
+  --text-weight: 400;
+  --strong-weight: 600;
+}
+
+[data-palette="margin"] {
+  color-scheme: light;
+  --bg: #F7F7F5;
+  --surface: #ECECE8;
+  --surface-2: #E1E1DC;
+  --ink: #111111;
+  --muted: #5E5E59;
+  --accent: #D9481F;
+  --accent-ink: #FFFFFF;
+  --accent-text: #B53A16;
+  --field: #111111;
+  --field-ink: #F7F7F5;
+  --field-muted: #A9A9A3;
+  --border: #8C8C86;
+  --focus: #B53A16;
+}
+
+[data-palette="margin"][data-theme="dark"],
+[data-theme="dark"] [data-palette="margin"] {
+  color-scheme: dark;
+  --bg: #0E0E0D;
+  --surface: #1A1A18;
+  --surface-2: #252522;
+  --ink: #EDEDE8;
+  --muted: #A3A39D;
+  --accent: #FF6A3D;
+  --accent-ink: #0E0E0D;
+  --accent-text: #FF845E;
+  --field: #EDEDE8;
+  --field-ink: #0E0E0D;
+  --field-muted: #55554F;
+  --border: #66665F;
+  --focus: #FF845E;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="margin"] {
+    color-scheme: dark;
+    --bg: #0E0E0D;
+    --surface: #1A1A18;
+    --surface-2: #252522;
+    --ink: #EDEDE8;
+    --muted: #A3A39D;
+    --accent: #FF6A3D;
+    --accent-ink: #0E0E0D;
+    --accent-text: #FF845E;
+    --field: #EDEDE8;
+    --field-ink: #0E0E0D;
+    --field-muted: #55554F;
+    --border: #66665F;
+    --focus: #FF845E;
+  }
+}

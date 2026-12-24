@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configure your Arc: Halden (sample site)</title>
+<meta name="description" content="Pick a version, paint, wheels and interior for the Halden Arc. Sample prices.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ECEEF0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok")}</script>
+<link rel="preload" href="assets/fonts/michroma-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="engine/three/scene.css">
+<link rel="stylesheet" href="css/arc.css">
+<script defer src="js/site.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="logo" href="index.html" aria-label="Halden, home">Halden<span aria-hidden="true">/</span><small>Arc</small></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html#range">Range</a>
+      <a href="index.html#design">Design</a>
+      <a href="index.html#charging">Charging</a>
+      <a href="index.html#cabin">Cabin</a>
+      <a href="index.html#models">Models</a>
+    </nav>
+    <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="btn btn--ghost btn--small hide-s" href="configure.html">Build yours</a>
+    <a class="btn btn--small" href="index.html#reserve">Reserve</a>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <form class="cfg" data-config>
+    <div class="cfg__stage">
+      <div class="cfg__name">
+        <p class="kicker"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 L11.6 8.4 L20 10 L11.6 11.6 L10 20 L8.4 11.6 L0 10 L8.4 8.4 Z"/></svg>Configure</p>
+        <h1 data-model-name>Arc Long Range</h1>
+      </div>
+      <p class="wordmark" aria-hidden="true">ARC</p>
+      <figure class="scene cfg__car" data-car data-paint="#ECEEF0" data-angle="-0.4" data-turn="0.08">
+        <img class="scene__fallback" src="assets/img/arc-still.webp" alt="The Halden Arc in the colour you pick, on a studio turntable" width="1280" height="388">
+      </figure>
+      <dl class="specs specs--cfg" aria-live="polite">
+        <div><dt>Range</dt><dd data-spec="range">610 <small>km</small></dd></div>
+        <div><dt>0 to 100</dt><dd data-spec="accel">4.6 <small>s</small></dd></div>
+        <div><dt>Battery</dt><dd data-spec="battery">100 <small>kWh</small></dd></div>
+        <div><dt>Drive</dt><dd data-spec="drive">Dual</dd></div>
+      </dl>
+    </div>
+    <div class="cfg__panel">
+      <fieldset class="opt"><legend>01 / Version</legend><div class="opt__list">
+        <label class="choice"><input type="radio" name="model" value="arc" data-price="54000" data-label="Arc" data-specs="520|5.9|82|Rear"><span><b>Arc</b><small>Rear motor, 82 kWh, 520 km</small></span><span>54,000 EUR</span></label>
+        <label class="choice"><input type="radio" name="model" value="long" data-price="62500" data-label="Arc Long Range" checked data-specs="610|4.6|100|Dual"><span><b>Arc Long Range</b><small>Dual motor, 100 kWh, 610 km</small></span><span>62,500 EUR</span></label>
+        <label class="choice"><input type="radio" name="model" value="perf" data-price="71000" data-label="Arc Performance" data-specs="560|3.4|100|Dual+"><span><b>Arc Performance</b><small>Tuned dual motor, 100 kWh, 560 km</small></span><span>71,000 EUR</span></label>
+      </div></fieldset>
+      <fieldset class="opt"><legend>02 / Paint: <span data-paint-name>Chalk</span></legend><div class="paints paints--cfg"><label class="paint"><input type="radio" name="paint" value="#ECEEF0" data-name="Chalk" data-label="Chalk paint" data-price="0" checked><span class="paint__dot" style="--c:#ECEEF0"></span><span class="sr-only">Chalk, included</span></label><label class="paint"><input type="radio" name="paint" value="#8B9097" data-name="Basalt" data-label="Basalt paint" data-price="0"><span class="paint__dot" style="--c:#8B9097"></span><span class="sr-only">Basalt, included</span></label><label class="paint"><input type="radio" name="paint" value="#2E4A5C" data-name="Fjord" data-label="Fjord paint" data-price="1200"><span class="paint__dot" style="--c:#2E4A5C"></span><span class="sr-only">Fjord, plus 1,200 EUR</span></label><label class="paint"><input type="radio" name="paint" value="#1A1C1F" data-name="Graphite" data-label="Graphite paint" data-price="1200"><span class="paint__dot" style="--c:#1A1C1F"></span><span class="sr-only">Graphite, plus 1,200 EUR</span></label><label class="paint"><input type="radio" name="paint" value="#C9532C" data-name="Ember" data-label="Ember paint" data-price="2400"><span class="paint__dot" style="--c:#C9532C"></span><span class="sr-only">Ember, plus 2,400 EUR</span></label></div></fieldset>
+      <fieldset class="opt"><legend>03 / Wheels</legend><div class="opt__list">
+        <label class="choice"><input type="radio" name="wheels" value="spoke" data-price="0" data-label="20 in five-blade" checked><span><b>20 in five-blade</b><small>Forged, silver and graphite</small></span><span>Included</span></label>
+        <label class="choice"><input type="radio" name="wheels" value="aero" data-price="1800" data-label="20 in aero discs"><span><b>20 in aero discs</b><small>Flat faces, about 2 percent more range</small></span><span>+ 1,800 EUR</span></label>
+      </div></fieldset>
+      <fieldset class="opt"><legend>04 / Interior</legend><div class="opt__list">
+        <label class="choice"><input type="radio" name="interior" value="stone" data-price="0" data-label="Stone wool" checked><span><b>Stone wool</b><small>Recycled wool, light grey</small></span><span>Included</span></label>
+        <label class="choice"><input type="radio" name="interior" value="coal" data-price="0" data-label="Coal wool"><span><b>Coal wool</b><small>Recycled wool, near black</small></span><span>Included</span></label>
+        <label class="choice"><input type="radio" name="interior" value="sand" data-price="900" data-label="Sand microfibre"><span><b>Sand microfibre</b><small>No animal leather, warm beige</small></span><span>+ 900 EUR</span></label>
+      </div></fieldset>
+      <div class="sum">
+        <div data-lines></div>
+        <p class="sum__total"><span>Total, sample price</span><output data-total>62,500 EUR</output></p>
+        <p class="sum__note">Includes VAT in Germany. Deposit today: 200 EUR, refundable.</p>
+        <a class="btn btn--accent" href="index.html#reserve" data-reserve>Reserve this build</a>
+      </div>
+    </div>
+  </form>
+</main>
+<script src="js/configure.js" defer></script>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__mark" aria-hidden="true">HALDEN</p>
+    <div class="foot__row">
+      <nav class="foot__nav" aria-label="Footer">
+        <a href="configure.html">Configure</a><a href="index.html#range">Range</a><a href="index.html#charging">Charging</a><a href="index.html#models">Models</a><a href="index.html#reserve">Reserve</a>
+      </nav>
+      <p class="foot__fine">&copy; <span data-year>2026</span> Halden Motors (sample brand). Every figure on this site is sample content. Built with the Arc template by Cardzo.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

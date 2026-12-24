@@ -1,0 +1,22 @@
+{
+  "slug": "graffiti-gym",
+  "title": "Arch",
+  "category": "Gym / strength club",
+  "style": "Graffiti",
+  "family": "Bold and expressive",
+  "tags": [
+    "gym",
+    "fitness",
+    "timetable",
+    "graffiti",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Classes",
+    "404"
+  ],
+  "signature": "The spray pass: a paste-up poster and stickers go on, then ARCH 9 is sprayed across the whitewashed wall in three rough-edged passes and the drips run; plus Load the bar, where plates spring onto both sleeves and the sprayed total counts up"
+}

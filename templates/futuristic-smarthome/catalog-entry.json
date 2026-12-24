@@ -1,0 +1,23 @@
+{
+  "slug": "futuristic-smarthome",
+  "title": "Aubade",
+  "category": "Smart home app landing",
+  "style": "Futuristic",
+  "family": "Tech and future",
+  "tags": [
+    "smart home",
+    "iot",
+    "app",
+    "landing",
+    "three.js",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, three.js 0.186.1, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "The app (rooms)",
+    "404"
+  ],
+  "signature": "Scroll through one day of a house: the hero pins and the page scroll runs the clock from 06:00 to 23:00 while a three.js exploded axonometric house follows it, the sun crossing east to west with real shadows, rooms lighting amber at the levels the schedule sets, blinds rolling and windows glowing after sunset"
+}

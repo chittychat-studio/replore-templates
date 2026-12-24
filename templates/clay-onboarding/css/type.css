@@ -1,0 +1,20 @@
+/*
+  Type pairing: hearth (template-local). Rubik at its heaviest for display (soft corners, a fat clay-like
+  silhouette), Figtree for reading and the interface. Both SIL Open Font License 1.1 (fonts/LICENSE-*.txt).
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+@font-face { font-family: "Rubik"; src: url("../fonts/rubik-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("../fonts/figtree-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-style: normal; font-display: swap; }
+[data-type="hearth"] {
+  --font-display: "Rubik", ui-rounded, system-ui, sans-serif;
+  --font-text: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 800;
+  --display-tracking: -0.035em;
+  --display-leading: 0.95;
+  --heading-weight: 800;
+  --heading-tracking: -0.03em;
+  --text-weight: 450;
+  --strong-weight: 700;
+  --text-display: clamp(3rem, 1.2rem + 6vw, 6.25rem);
+  --text-heading: clamp(2.125rem, 1.3rem + 2.8vw, 3.75rem);
+}

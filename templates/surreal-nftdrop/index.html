@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-palette="elsewhere" data-type="elsewhere">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elsewhere: sixty-four windows by Mara Ilves</title>
+<meta name="description" content="Elsewhere is a digital edition of sixty-four painted windows, each onto a different sky. See the works, read plainly what you get, and set one reminder. Sample site built with the Elsewhere template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E7E9E4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+
+  <!-- EDIT: hero copy in content.js (hero, drop). The window's place is set by --px --py --pw --ph in css/site.css. -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__stage" data-stage>
+      <div class="elsewhere" aria-hidden="true"><img src="assets/img/elsewhere-milkyway.webp" width="2000" height="1125" alt=""></div>
+      <div class="zoom" data-zoom>
+        <div class="here" aria-hidden="true">
+          <img class="here__ground" src="assets/img/ground-haze.webp" width="2000" height="1332" alt="" fetchpriority="high">
+          <span class="here__shadow"></span>
+        </div>
+        <div class="frame" aria-hidden="true">
+          <span class="shutter shutter--l" data-shutter="l"></span>
+          <span class="shutter shutter--r" data-shutter="r"></span>
+          <span class="frame__sill"></span>
+        </div>
+      </div>
+      <figure class="sr-only"><figcaption>A white wooden window frame stands alone on a hazy pale dune. Its shutters swing open onto a night sky full of stars, though it is morning all around it. Scrolling walks you through the window into the night.</figcaption></figure>
+      <div class="hero__copy" data-hero-copy>
+        <p class="kicker mono" data-text="hero.kicker">A digital edition</p>
+        <h1 id="hero-title" class="hero__title" data-text="hero.title">Sixty-four windows onto somewhere else.</h1>
+        <div class="hero__meta">
+          <p class="mono hero__date"><span class="muted" data-text="hero.dateLabel">The drop</span><br><span data-drop-date>Opens 14 November, 18:00 UTC</span><span class="sample">sample date</span></p>
+          <a class="btn" href="#remind" data-press>Remind me</a>
+          <a class="go mono" href="#works">See the works</a>
+        </div>
+      </div>
+      <p class="hero__cap mono" data-text="hero.caption">No. 01 of 64</p>
+      <p class="hero__cue mono" data-text="hero.scroll">Scroll to step through</p>
+    </div>
+  </section>
+
+  <!-- EDIT: the painter's statement (content.js statement) -->
+  <section class="night statement" aria-labelledby="statement-title">
+    <div class="container statement__grid">
+      <div>
+        <p class="kicker mono" data-text="statement.label">From the painter</p>
+        <h2 id="statement-title" class="statement__h">Through the window, <em>it is already night.</em></h2>
+      </div>
+      <div class="statement__body" data-statement data-rise="kids"></div>
+    </div>
+  </section>
+
+  <!-- EDIT: the works (content.js works); each opens piece.html?n=<number> -->
+  <section class="works" id="works" aria-labelledby="works-title">
+    <div class="container">
+      <div class="sec-head" data-rise="kids">
+        <div>
+          <p class="kicker mono">Twelve of sixty-four, previewed</p>
+          <h2 id="works-title" class="h2">The windows</h2>
+        </div>
+        <div class="chips" role="group" aria-label="Filter by sky" data-skies></div>
+      </div>
+      <ol class="wall" data-wall></ol>
+      <p class="wall__empty mono" data-wall-empty hidden>No windows with this sky in the preview.</p>
+      <p class="wall__foot mono" data-wall-count></p>
+    </div>
+  </section>
+
+  <!-- EDIT: what you get (content.js get, getNote) -->
+  <section class="get" id="get" aria-labelledby="get-title">
+    <div class="container get__grid">
+      <div class="get__intro" data-rise="kids">
+        <p class="kicker mono">What you get</p>
+        <h2 id="get-title" class="h2">A picture, a licence, <em>a record.</em></h2>
+        <p class="get__note" data-text="getNote"></p>
+      </div>
+      <ol class="getlist" data-get></ol>
+    </div>
+  </section>
+
+  <!-- EDIT: the drop (content.js drop). Stages and countdown follow the visitor's clock. -->
+  <section class="drop" id="drop" aria-labelledby="drop-title">
+    <div class="container">
+      <div class="sec-head" data-rise="kids">
+        <div>
+          <p class="kicker mono">The drop <span class="sample">sample dates</span></p>
+          <h2 id="drop-title" class="h2">One day, <em>forty-eight hours.</em></h2>
+        </div>
+      </div>
+      <ol class="stages" data-stages></ol>
+      <div class="buy">
+        <div class="buy__count">
+          <p class="mono muted" data-count-label>Opens in</p>
+          <p class="clock" data-clock aria-live="off"><span data-u="d">00</span><small>d</small><span data-u="h">00</span><small>h</small><span data-u="m">00</span><small>m</small><span data-u="s">00</span><small>s</small></p>
+          <div class="track" aria-hidden="true"><span data-track></span></div>
+          <p class="small muted" data-count-note></p>
+        </div>
+        <div class="buy__panel">
+          <div class="buy__row">
+            <span class="mono">Editions</span>
+            <div class="stepper" role="group" aria-label="Number of editions">
+              <button type="button" data-step="-1" aria-label="One fewer">-</button>
+              <output data-qty aria-live="polite">1</output>
+              <button type="button" data-step="1" aria-label="One more">+</button>
+            </div>
+          </div>
+          <div class="buy__row">
+            <span class="mono">Total <span class="sample">sample price</span></span>
+            <strong class="buy__total" data-total>40 USD</strong>
+          </div>
+          <p class="small muted" data-buy-note>Plus the network fee, shown before you confirm.</p>
+          <a class="btn btn--wide" href="#remind" data-buy data-press>Remind me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: edition map. Before the drop it shows the previews; the "after" view is SAMPLE DATA. -->
+  <section class="map" id="map" aria-labelledby="map-title">
+    <div class="container">
+      <div class="sec-head" data-rise="kids">
+        <div>
+          <p class="kicker mono">Edition map</p>
+          <h2 id="map-title" class="h2">All sixty-four</h2>
+        </div>
+        <div class="chips" role="group" aria-label="Map view">
+          <button class="chip" type="button" data-view="before" aria-pressed="true">Before the drop</button>
+          <button class="chip" type="button" data-view="after" aria-pressed="false">After the drop (sample)</button>
+        </div>
+      </div>
+      <div class="grid64" data-grid64></div>
+      <div class="legend mono" data-legend></div>
+    </div>
+  </section>
+
+  <!-- EDIT: questions (content.js faq) -->
+  <section class="faq" id="questions" aria-labelledby="faq-title">
+    <div class="container faq__grid">
+      <div data-rise="kids">
+        <p class="kicker mono">Questions</p>
+        <h2 id="faq-title" class="h2">Asked <em>plainly</em></h2>
+      </div>
+      <div class="faq__list" data-faq></div>
+    </div>
+  </section>
+
+  <!-- EDIT: reminder (content.js remind). The form posts nowhere until you set its action (README). -->
+  <section class="night remind" id="remind" aria-labelledby="remind-title">
+    <div class="container remind__inner" data-rise="kids">
+      <p class="kicker mono" data-text="remind.label">One email</p>
+      <h2 id="remind-title" class="h2" data-text="remind.title">Remind me when it opens</h2>
+      <p class="remind__body" data-text="remind.body"></p>
+      <form class="remind__form" id="remind-form" novalidate>
+        <label class="sr-only" for="remind-email">Email address</label>
+        <input id="remind-email" class="remind__input" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <button class="btn" type="submit" data-press><span data-send>Set the reminder</span></button>
+      </form>
+      <p class="remind__status small" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot" id="footer"></footer>
+</body>
+</html>

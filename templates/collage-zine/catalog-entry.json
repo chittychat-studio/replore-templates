@@ -1,0 +1,22 @@
+{
+  "slug": "collage-zine",
+  "title": "Foldover",
+  "category": "Zine / small press",
+  "style": "Collage Art",
+  "family": "Bold and expressive",
+  "tags": [
+    "zine",
+    "magazine",
+    "collage",
+    "riso",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Back issues",
+    "404"
+  ],
+  "signature": "Cut-and-stamp masthead: a crosswalk scrap and a bus ticket slide under the cover, the eight ransom letters drop on one by one, then the riso pink issue stamp thumps down"
+}

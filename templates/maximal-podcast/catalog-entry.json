@@ -1,0 +1,24 @@
+{
+  "slug": "maximal-podcast",
+  "title": "Sidetrack",
+  "category": "Podcast",
+  "style": "Maximalism",
+  "family": "Bold and expressive",
+  "tags": [
+    "podcast",
+    "show",
+    "audio",
+    "maximal",
+    "colour",
+    "interactive",
+    "dark",
+    "light"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0 (no build step)",
+  "pages": [
+    "Home",
+    "Episode",
+    "404"
+  ],
+  "signature": "The route map: press play and the episode runs at sixty times speed, a coloured line draws itself from topic sticker to topic sticker while a speech bubble shows what was said at each turn; scrub, click a sticker or a chapter to jump"
+}

@@ -1,0 +1,62 @@
+---
+/*
+  Clients: the client list set as type, not a logo strip. Names with a case study are links in
+  full ink; the rest sit back in the muted colour.
+*/
+import { clients, projects } from "../data/content";
+import { url } from "../data/paths";
+
+const slugs = new Set(projects.map((p) => p.slug));
+---
+<section class="clients section" aria-labelledby="clients-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="clients-title" data-split="lines">{clients.heading}</h2>
+      <p>{clients.intro}</p>
+    </div>
+    <ul class="clients__list" role="list" data-reveal="fade">
+      {clients.names.map((c) => (
+        <li>
+          {c.project && slugs.has(c.project)
+            ? <a href={url(`/work/${c.project}`)}>{c.name}</a>
+            : <span>{c.name}</span>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .clients__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1em 0.55em;
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-stretch: var(--display-stretch);
+    text-transform: uppercase;
+    font-size: var(--text-heading);
+    line-height: 1.08;
+  }
+  .clients__list li { min-width: 0; overflow-wrap: anywhere; }
+  .clients__list span { color: var(--muted); }
+  .clients__list a {
+    color: var(--ink);
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.1em;
+    text-decoration-color: var(--accent);
+    transition: color var(--dur-hover) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .clients__list a:hover { color: var(--accent-text); }
+  }
+  /* Slashes between names, drawn so they are never read aloud. */
+  .clients__list li:not(:last-child)::after {
+    content: "/";
+    content: "/" / "";
+    margin-left: 0.55em;
+    color: var(--muted);
+    font-weight: 400;
+  }
+</style>

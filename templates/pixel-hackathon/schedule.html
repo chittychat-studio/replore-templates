@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule: Shipyard 48</title>
+<meta name="description" content="The full Shipyard 48 schedule from Friday 18:00 to Sunday 18:00, with a floor plan of Shed 4. Sample event.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#8FD3FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11152E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();</script>
+<link rel="preload" href="fonts/jersey-10-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/schedule.js"></script>
+</head>
+<body data-page="schedule">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead" id="masthead">
+  <div class="masthead__inner shell">
+    <a class="wordmark" href="index.html" aria-label="Shipyard 48, home"><span data-sprite="crane"></span>Shipyard 48</a>
+    <nav class="nav" aria-label="Main">
+      <ul role="list">
+        <li><a href="index.html#brief">Brief</a></li>
+        <li><a href="index.html#hours">48 hours</a></li>
+        <li><a href="index.html#tracks">Tracks</a></li>
+        <li><a href="index.html#kit">Kit</a></li>
+        <li><a href="schedule.html">Schedule</a></li>
+        <li><a href="index.html#faq">Questions</a></li>
+      </ul>
+    </nav>
+    <div class="masthead__tools">
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="Switch between day and night">
+        <svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path class="i-sun" d="M3 0h2v1H3zM3 7h2v1H3zM0 3h1v2H0zM7 3h1v2H7zM2 2h4v4H2z" fill="currentColor"/><path class="i-moon" d="M3 0h3v1H3zM2 1h2v1H2zM1 2h2v4H1zM2 6h2v1H2zM3 7h3v-1H3zM4 5h3v1H4z" fill="currentColor"/></svg>
+      </button>
+      <a class="btn btn--sun btn--small" href="index.html#register">Register</a>
+      <button class="iconbtn menu-btn" type="button" data-menu aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 1h8v1H0zM0 3.5h8v1H0zM0 6h8v1H0z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head" aria-labelledby="page-title">
+    <div class="shell">
+      <p class="stage mono">Schedule</p>
+      <h1 id="page-title">Every hour, every room</h1>
+      <p>Friday 18:00 to Sunday 18:00 in Shed 4. Pick a day, filter by meals, talks or deadlines, and choose a row to see where it happens on the floor plan. Times are sample times.</p>
+    </div>
+  </section>
+  <section class="sched" aria-label="Schedule and floor plan">
+    <div class="shell sched__grid">
+      <div>
+        <div class="controls">
+          <div class="tabs" role="tablist" aria-label="Day" data-days>
+            <button type="button" role="tab" aria-selected="true" data-day="Fri">Fri</button>
+            <button type="button" role="tab" aria-selected="false" data-day="Sat">Sat</button>
+            <button type="button" role="tab" aria-selected="false" data-day="Sun">Sun</button>
+          </div>
+          <div class="chips" aria-label="Filter" data-kinds>
+            <button type="button" aria-pressed="true" data-kind="all">All</button>
+            <button type="button" aria-pressed="false" data-kind="meal">Meals</button>
+            <button type="button" aria-pressed="false" data-kind="talk">Talks</button>
+            <button type="button" aria-pressed="false" data-kind="deadline">Deadlines</button>
+          </div>
+        </div>
+        <ol class="slist" role="list" data-slist aria-live="polite"></ol>
+      </div>
+      <figure class="plan">
+        <div class="plan__map" data-plan></div>
+        <figcaption class="plan__legend small">Shed 4 floor plan, drawn to fit, not to scale. The quiet loft is upstairs, reached by the stairs or the lift beside the galley.</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer__grid">
+    <div class="footer__name"><span data-sprite="crane"></span><p>Shipyard 48</p></div>
+    <div class="footer__col">
+      <p class="mono">Where</p>
+      <p>Shed 4, North Quay<br>Harlow Bay</p>
+      <p class="small">Ten minutes' walk from the station, follow the cranes.</p>
+    </div>
+    <div class="footer__col">
+      <p class="mono">When</p>
+      <p>Fri 12 March 2027, 18:00<br>to Sun 14 March, 18:00</p>
+    </div>
+    <div class="footer__col">
+      <p class="mono">Pages</p>
+      <ul role="list"><li><a href="schedule.html">Full schedule and floor plan</a></li><li><a href="index.html#register">Register</a></li><li><a href="mailto:crew@shipyard48.example">crew@shipyard48.example</a></li></ul>
+    </div>
+  </div>
+  <div class="shell footer__base"><p class="small">Sample content. Shipyard 48, Harlow Bay and every name, prize and address here are invented. Every pixel drawn in code.</p></div>
+</footer>
+<div class="toast mono" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>

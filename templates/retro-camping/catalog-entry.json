@@ -1,0 +1,24 @@
+{
+  "slug": "retro-camping",
+  "title": "Trailhead",
+  "category": "Camping brand",
+  "style": "Retro",
+  "family": "Nostalgic",
+  "tags": [
+    "camping",
+    "outdoors",
+    "shop",
+    "gear",
+    "70s",
+    "retro",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "All gear",
+    "404"
+  ],
+  "signature": "Golden hour: the 1970s park poster prints itself on load (sun rises, four mountain bands come up from the back, the rust, mustard and pine stripes swoop across, the stamp turns into place), then as you scroll the sun sinks behind the peaks, the bands part at different depths, dusk comes down and the stars come out"
+}

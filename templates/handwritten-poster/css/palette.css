@@ -1,0 +1,23 @@
+/*
+  Palette: paper (template-local). Cream paper, graphite ink, one marker red, one highlighter yellow.
+  One theme by design: the poster is paper. The engine roles are set so every helper still works.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="paper"] {
+  color-scheme: light;
+  --bg: #FBF7EE;
+  --surface: #F3ECDD;
+  --surface-2: #EAE1CD;
+  --ink: #2B2B2B;
+  --muted: #55524C;
+  --accent: #2B2B2B;
+  --accent-ink: #FBF7EE;
+  --accent-text: #B8391B;
+  --field: #2B2B2B;
+  --field-ink: #FBF7EE;
+  --border: #2B2B2B;
+  --focus: #B8391B;
+  --red: #D9472A;
+  --pencil: #4A4844;
+  --marker: #FFE45C;
+}

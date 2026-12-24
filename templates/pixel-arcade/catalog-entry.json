@@ -1,0 +1,23 @@
+{
+  "slug": "pixel-arcade",
+  "title": "The Token Room",
+  "category": "Arcade bar",
+  "style": "Pixel Art",
+  "family": "Nostalgic",
+  "tags": [
+    "landing",
+    "bar",
+    "venue",
+    "booking",
+    "pixel",
+    "dark",
+    "one theme"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), Motion 14.6.0, anime.js 4.5.0",
+  "pages": [
+    "Home",
+    "Floor map",
+    "404"
+  ],
+  "signature": "The hero is one arcade cabinet: its screen runs an attract demo; insert a coin and it drops into the slot, credit goes up and the screen becomes a menu you drive with the joystick to every section"
+}

@@ -1,0 +1,89 @@
+/*
+  Palette: littlelump (template-local). Day: warm paper page, mint hero, plum ink, clay tomato, butter, sky, mint
+  and pink. Night: the same clay on deep plum. --press and --lift tint the soft clay shadows on tiles.
+  Button text on --accent is plum at 5.1:1 (AA).
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="littlelump"] {
+  color-scheme: light;
+  --bg: #FFF9EF;
+  --surface: #FBEEDB;
+  --surface-2: #F4E0C4;
+  --ink: #3A2346;
+  --muted: #6A5878;
+  --accent: #F2674A;
+  --accent-ink: #2A1534;
+  --accent-text: #B53E25;
+  --field: #3A2346;
+  --field-ink: #FFF9EF;
+  --border: #3A2346;
+  --focus: #3A2346;
+  --mint-bg: #D7F0E3;
+  --tomato: #F2674A;
+  --butter: #FFC94A;
+  --sky: #7CC4F2;
+  --mint: #7FD3A8;
+  --pink: #F59AB0;
+  --plum: #3A2346;
+  --tile: #FFFFFF;
+  --press: rgba(58,35,70,.16);
+  --lift: rgba(58,35,70,.22);
+  --foot: #3A2346;
+  --foot-ink: #FFF4E2;
+}
+[data-palette="littlelump"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #22152B;
+  --surface: #2E1D3A;
+  --surface-2: #3B2849;
+  --ink: #FFF2E0;
+  --muted: #CDBBD6;
+  --accent: #F2674A;
+  --accent-ink: #22152B;
+  --accent-text: #FF9A82;
+  --field: #FFC94A;
+  --field-ink: #22152B;
+  --border: #FFF2E0;
+  --focus: #FFC94A;
+  --mint-bg: #1C3A33;
+  --tomato: #F2674A;
+  --butter: #FFC94A;
+  --sky: #7CC4F2;
+  --mint: #7FD3A8;
+  --pink: #F59AB0;
+  --plum: #140B1A;
+  --tile: #34223F;
+  --press: rgba(0,0,0,.35);
+  --lift: rgba(0,0,0,.45);
+  --foot: #140B1A;
+  --foot-ink: #FFF2E0;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="littlelump"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #22152B;
+    --surface: #2E1D3A;
+    --surface-2: #3B2849;
+    --ink: #FFF2E0;
+    --muted: #CDBBD6;
+    --accent: #F2674A;
+    --accent-ink: #22152B;
+    --accent-text: #FF9A82;
+    --field: #FFC94A;
+    --field-ink: #22152B;
+    --border: #FFF2E0;
+    --focus: #FFC94A;
+    --mint-bg: #1C3A33;
+    --tomato: #F2674A;
+    --butter: #FFC94A;
+    --sky: #7CC4F2;
+    --mint: #7FD3A8;
+    --pink: #F59AB0;
+    --plum: #140B1A;
+    --tile: #34223F;
+    --press: rgba(0,0,0,.35);
+    --lift: rgba(0,0,0,.45);
+    --foot: #140B1A;
+    --foot-ink: #FFF2E0;
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "atrium-architecture",
+  "title": "Atrium",
+  "category": "Architecture studio / real estate developer",
+  "style": "Minimalism",
+  "family": "Clean and structured",
+  "tags": [
+    "architecture",
+    "real estate",
+    "portfolio",
+    "property listings",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, three.js (no build step)",
+  "pages": [
+    "Home",
+    "Projects",
+    "Project",
+    "Residences",
+    "Studio",
+    "Contact",
+    "404"
+  ],
+  "signature": "A massing model of the city: the project's building rises out of its block, and the hero switches between three projects on the same plot"
+}

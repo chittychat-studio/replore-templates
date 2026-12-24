@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missed connection / Far Margins (sample)</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("fm-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/scroll-story.js"></script>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/edges.css">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  .fm-lost { min-height: calc(100svh - 5rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: center; padding-block: 2rem 4rem; }
+  .fm-lost h1 { font-size: clamp(3.2rem, 1rem + 6vw, 6.5rem); line-height: .94; margin: .4em 0 .4em; }
+  .fm-lost h1 em { font-style: italic; color: var(--accent-text); }
+  .fm-lost > div > p:not(.fm-label) { font-size: var(--text-lead); line-height: 1.4; max-width: 30ch; margin-bottom: 2rem; }
+  .fm-board { position: relative; background: #1F2A2E; color: #F2C14E; padding: 1.6rem 1.8rem; font-family: var(--font-mono); rotate: 1.5deg; box-shadow: var(--lift); }
+  .fm-board__row { display: grid; grid-template-columns: 4.5rem 1fr 7rem; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid #39474C; font-size: .9375rem; letter-spacing: .06em; text-transform: uppercase; }
+  .fm-board__row:first-child { color: #9AA6A2; font-size: .6875rem; letter-spacing: .14em; }
+  .fm-board__row .gone { color: #F08A6E; }
+  .fm-lost .fm-ticket { position: absolute; left: -10%; bottom: -34%; top: auto; width: 40%; rotate: -6deg; transform: none; }
+  @media (max-width: 860px) { .fm-lost { grid-template-columns: 1fr; } .fm-lost .fm-ticket { display: none; } }
+</style>
+</head>
+<body>
+<header class="fm-top"><div class="fm-wrap fm-top__row"><a class="fm-brand" href="index.html" aria-label="Far Margins, home">Far <em>Margins</em></a></div></header>
+<main id="main" class="fm-wrap fm-lost">
+  <div>
+    <p class="fm-label"><span class="fm-num">404</span> Page not found</p>
+    <h1>This page missed its <em>connection</em></h1>
+    <p>The link may be old, or the post moved when we renamed a trip. The departures board has the rest.</p>
+    <div class="fm-actions"><a class="fm-btn" href="index.html">Back to the front page</a><a class="fm-btn fm-btn--line" href="index.html#journal">Read the journal</a></div>
+  </div>
+  <div class="fm-board" role="img" aria-label="A departures board where this page is shown as departed">
+    <div class="fm-board__row"><span>Time</span><span>To</span><span>Status</span></div>
+    <div class="fm-board__row"><span>09:12</span><span>The journal</span><span>On time</span></div>
+    <div class="fm-board__row"><span>09:30</span><span>All trips</span><span>On time</span></div>
+    <div class="fm-board__row"><span>09:41</span><span>This page</span><span class="gone">Departed</span></div>
+    <div class="fm-board__row"><span>10:05</span><span>Postcard club</span><span>Boarding</span></div>
+    <div class="fm-ticket" aria-hidden="true">
+      <p class="fm-ticket__top"><span>Single</span><span>No. 000404</span></p>
+      <p class="fm-ticket__route">Here <span>to</span> Nowhere</p>
+      <p class="fm-ticket__meta"><span>Valid today</span><span>Seat 4</span></p>
+    </div>
+  </div>
+</main>
+</body>
+</html>

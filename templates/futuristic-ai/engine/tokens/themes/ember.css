@@ -1,0 +1,98 @@
+/*
+  Theme: ember
+  Charcoal and live-coal red-orange. Built dark first; the light mode is ash white.
+  Light and dark palettes as CSS custom properties. Flat colours only.
+  Contrast is checked by tokens/check_contrast.py (run: python tokens/check_contrast.py).
+
+  Use: <html data-palette="ember">            light, or dark when the OS asks for it
+       <html data-palette="ember" data-theme="dark">   always dark
+       <html data-palette="ember" data-theme="light">  always light
+  Any element can carry data-palette / data-theme to set a section in another palette.
+
+  Roles
+    --bg            the ground, most of the surface
+    --surface       one tone step from the ground: panels, inputs, tiles
+    --surface-2     a second step, for hover on a surface or a nested well
+    --ink           body text and the strongest marks
+    --muted         secondary text (AA on bg and surface)
+    --accent        the one accent, as a fill (buttons, the live thing)
+    --accent-ink    text on the accent fill
+    --accent-text   the accent when it is text on the ground (links)
+    --field         a whole-section colour field
+    --field-ink     text on the field
+    --border        input and control outlines (3:1 against the ground)
+    --focus         focus ring (3:1 against the ground)
+  Original work for the Cardzo template engine. MIT licence.
+*/
+
+/* light */
+[data-palette="ember"] {
+  color-scheme: light;
+  --bg: #F5F3F2;
+  --surface: #EAE6E4;
+  --surface-2: #DED8D5;
+  --ink: #1C0F0A;
+  --muted: #5E4F49;
+  --accent: #C8341A;
+  --accent-ink: #FFFFFF;
+  --accent-text: #B02E16;
+  --field: #1C0F0A;
+  --field-ink: #F5F3F2;
+  --border: #968780;
+  --focus: #B02E16;
+}
+
+/* dark, set explicitly */
+[data-palette="ember"][data-theme="dark"],
+[data-theme="dark"] [data-palette="ember"] {
+  color-scheme: dark;
+  --bg: #120C0A;
+  --surface: #1D1411;
+  --surface-2: #291C18;
+  --ink: #F4E8E3;
+  --muted: #B8A39A;
+  --accent: #FF6A3D;
+  --accent-ink: #1C0F0A;
+  --accent-text: #FF7E57;
+  --field: #C8341A;
+  --field-ink: #FFFFFF;
+  --border: #735F57;
+  --focus: #FF7E57;
+}
+
+/* dark, from the OS, unless light is set explicitly */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="ember"],
+    :root:not([data-theme="light"]) [data-palette="ember"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #120C0A;
+    --surface: #1D1411;
+    --surface-2: #291C18;
+    --ink: #F4E8E3;
+    --muted: #B8A39A;
+    --accent: #FF6A3D;
+    --accent-ink: #1C0F0A;
+    --accent-text: #FF7E57;
+    --field: #C8341A;
+    --field-ink: #FFFFFF;
+    --border: #735F57;
+    --focus: #FF7E57;
+  }
+}
+
+/* light, set explicitly inside a dark page */
+[data-palette="ember"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #F5F3F2;
+  --surface: #EAE6E4;
+  --surface-2: #DED8D5;
+  --ink: #1C0F0A;
+  --muted: #5E4F49;
+  --accent: #C8341A;
+  --accent-ink: #FFFFFF;
+  --accent-text: #B02E16;
+  --field: #1C0F0A;
+  --field-ink: #F5F3F2;
+  --border: #968780;
+  --focus: #B02E16;
+}

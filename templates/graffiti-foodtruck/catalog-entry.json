@@ -1,0 +1,23 @@
+{
+  "slug": "graffiti-foodtruck",
+  "title": "Noodle Riot",
+  "category": "Street-food truck",
+  "style": "Graffiti",
+  "family": "Bold and expressive",
+  "tags": [
+    "food",
+    "truck",
+    "restaurant",
+    "graffiti",
+    "map",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, anime.js 4.5.0, Motion 14.6.0 (no build step)",
+  "pages": [
+    "Home",
+    "Full menu",
+    "404"
+  ],
+  "signature": "The truck drives to the pitch: pick a day and the truck marker drives along the drawn streets to that day's spot, after a hero where the painted truck rolls in, settles and opens its hatch"
+}

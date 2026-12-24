@@ -1,0 +1,24 @@
+{
+  "slug": "victorian-distillery",
+  "title": "Kell & Daughters",
+  "category": "Gin distillery",
+  "style": "Victorian Style",
+  "family": "Nostalgic",
+  "tags": [
+    "distillery",
+    "gin",
+    "shop",
+    "tours",
+    "booking",
+    "victorian",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), Motion 14.6.0, anime.js 4.5.0",
+  "pages": [
+    "Home",
+    "Tours",
+    "404"
+  ],
+  "signature": "The run: pinned while you scroll, the engraved still in section is lit; the fire grows, the wash bubbles, the thermometer climbs from 20 to 96 degrees, copper vapour travels up the swan neck and down the worm, and the heads, hearts and tails fill three receivers as each cut is made"
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-palette="salthours" data-type="salthours">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not on the record: Salt Hours</title>
+<meta name="description" content="This page is not on the record. Sample site built with the Salt Hours template.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="404">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+<main id="main" tabindex="-1" class="container lost">
+  <div>
+    <!-- a record that has set below the horizon, leaving only its rim -->
+    <div class="lost__art" aria-hidden="true">
+      <svg viewBox="0 0 420 150">
+        <path d="M60 120a150 150 0 0 1 300 0Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 6" opacity=".55"/>
+        <path d="M150 120a60 60 0 0 1 120 0Z" fill="var(--accent)"/>
+        <path d="M0 120h420" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M120 136h180M170 146h80" stroke="currentColor" stroke-width="1" opacity=".35"/>
+      </svg>
+    </div>
+    <p class="mono kicker">404, side C</p>
+    <h1>This hour is not on the record</h1>
+    <p>The page you were looking for has set below the horizon, or it was never pressed.</p>
+    <div class="lost__go">
+      <a class="button" href="index.html" data-press>Back to the album</a>
+      <a class="button button--quiet" href="notes.html" data-press>Read the liner notes</a>
+    </div>
+  </div>
+</main>
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signed off: glintpal</title>
+<meta name="description" content="This page has signed off. Sample 404 page for the glintpal template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EDF0F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0E22" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("gp-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var d=document.documentElement;d.setAttribute("data-theme",t);d.classList.add("js");setTimeout(function(){if(!d.classList.contains("ready"))d.classList.remove("js")},2500)})();</script>
+<link rel="preload" href="engine/fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="engine/fonts/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/shell.js"></script>
+</head>
+<body data-page="404">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Header: wordmark, five links, the day/night switch and the one glossy action. -->
+<header class="gp-head">
+  <div class="gp-shell gp-head__in">
+    <a class="gp-logo" href="index.html" aria-label="glintpal, home"><svg class="gp-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg>glintpal</a>
+    <nav aria-label="Main">
+      <ul role="list" class="gp-nav" id="gp-nav">
+        <li><a href="index.html#buddies">Buddy list</a></li>
+        <li><a href="index.html#compose">Away messages</a></li>
+        <li><a href="index.html#rooms">Rooms</a></li>
+        <li><a href="index.html#plans">Plans</a></li>
+        <li><a href="safety.html">Safety</a></li>
+      </ul>
+    </nav>
+    <div class="gp-head__end">
+      <button class="gp-theme" type="button" data-theme-toggle aria-label="Switch to night mode">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g class="gp-theme__sun" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g><path class="gp-theme__moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="gp-gloss gp-gloss--small" href="index.html#beta">Join the beta</a>
+      <button class="gp-burger" type="button" aria-expanded="false" aria-controls="gp-nav" data-menu><span class="sr-only">Menu</span><span aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- 404: the page has signed off and left an auto-reply. -->
+  <section class="gp-404" aria-labelledby="nf-title">
+    <div>
+      <p class="gp-label">[404] <span class="gp-dot gp-dot--off"></span> signed off</p>
+      <h1 id="nf-title">This page has signed off.</h1>
+      <div class="gp-chromebubble"><p>Auto-reply: not here, maybe never was. Try the buddy list.</p></div>
+      <div class="gp-404__act">
+        <a class="gp-gloss" href="index.html">Back to the buddy list</a>
+        <a class="gp-chrome" href="safety.html">Safety and privacy</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="gp-foot">
+  <div class="gp-shell">
+    <p class="gp-foot__word" aria-hidden="true">glintpal</p>
+    <dl class="gp-cells gp-cells--foot">
+      <div><dt>Beta</dt><dd>iOS and Android</dd></div>
+      <div><dt>Age</dt><dd>16 and over</dd></div>
+      <div><dt>Write to us</dt><dd><a href="mailto:hello@glintpal.example">hello@glintpal.example</a></dd></div>
+      <div><dt>Read</dt><dd><a href="safety.html">Safety and privacy</a></dd></div>
+    </dl>
+    <p class="gp-foot__base">glintpal is a sample brand. Names, messages, songs and prices are sample content.</p>
+  </div>
+</footer>
+</body>
+</html>

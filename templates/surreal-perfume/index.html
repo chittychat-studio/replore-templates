@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-palette="oneiro" data-type="oneiro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Cloud by Oneiro: the smell of rain that has not fallen yet</title>
+<meta name="description" content="Low Cloud, the first eau de parfum from Oneiro: rain on warm stone, fig leaf in fog, cedar smoke. Sample launch page built with the Oneiro template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E3DACC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120F0E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+
+  <!-- EDIT: hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <!-- The photo is set in css/site.css (.hero__photo): one file per theme, a landscape frame for desktop and
+         tablet and a portrait crop for phones, so only the one in use is downloaded. AI-generated demo image
+         (Google Flow); replace before launch (IMAGES.md). The wisps are drawn here and animated in js/home.js. -->
+    <figure class="hero__stage" id="stage" role="img" aria-label="A clear glass perfume bottle floating above its own shadow, a small white cloud resting on the amber perfume inside, its stopper a pale stone moon hanging above the open neck">
+      <div class="hero__frame" id="hero-frame">
+        <div class="hero__photo" id="hero-photo">
+          <div class="hero__wisps" aria-hidden="true">
+            <svg class="wisp" viewBox="0 0 120 90"><defs><filter id="wisp-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs><g filter="url(#wisp-soft)"><ellipse class="wisp__shade" cx="60" cy="62" rx="30" ry="9"/><ellipse cx="46" cy="54" rx="20" ry="13"/><ellipse cx="64" cy="46" rx="22" ry="17"/><ellipse cx="78" cy="56" rx="16" ry="10"/><ellipse cx="58" cy="60" rx="32" ry="8"/></g></svg>
+            <svg class="wisp" viewBox="0 0 120 90"><g filter="url(#wisp-soft)"><ellipse class="wisp__shade" cx="60" cy="62" rx="26" ry="8"/><ellipse cx="52" cy="50" rx="24" ry="14"/><ellipse cx="72" cy="54" rx="16" ry="11"/><ellipse cx="60" cy="60" rx="28" ry="7"/></g></svg>
+            <svg class="wisp" viewBox="0 0 120 90"><g filter="url(#wisp-soft)"><ellipse class="wisp__shade" cx="60" cy="62" rx="28" ry="8"/><ellipse cx="42" cy="56" rx="15" ry="10"/><ellipse cx="60" cy="48" rx="19" ry="15"/><ellipse cx="78" cy="54" rx="14" ry="10"/></g></svg>
+          </div>
+        </div>
+      </div>
+    </figure>
+    <div class="hero__copy" id="hero-copy">
+      <h1 class="hero__title" id="hero-title"><span class="hero__word">Low</span> <span class="hero__word">Cloud</span></h1>
+      <p class="hero__line">The smell of rain that has not fallen yet.</p>
+      <p class="mono hero__meta">Eau de parfum, 50 ml. Launching <span data-launch-label>12 March</span>.</p>
+      <a class="btn" href="#launch">Join the launch list</a>
+    </div>
+  </section>
+
+  <!-- EDIT: the scent -->
+  <section class="statement" id="scent">
+    <div class="container statement__grid">
+      <p class="mono statement__label">01, The scent</p>
+      <p class="statement__text">Low Cloud is the minute before a summer storm: warm stone, wet green leaves, a fire somewhere far off. It sits close to the skin and stays there, the way weather does when it cannot decide.</p>
+    </div>
+  </section>
+
+  <!-- EDIT: notes (from content.js "notes") -->
+  <section class="notes" aria-labelledby="notes-h">
+    <div class="container">
+      <div class="notes__head">
+        <p class="mono">02, The notes</p>
+        <h2 id="notes-h">Three rooms in one cloud</h2>
+      </div>
+      <ol class="note-list" id="note-list" role="list"></ol>
+      <p class="notes__more"><a class="link-slide" href="notes.html">Read the long version of each note</a></p>
+    </div>
+  </section>
+
+  <!-- EDIT: film band -->
+  <section class="film" aria-label="Clouds moving over hills at dusk">
+    <video class="film__video" muted playsinline loop preload="none" poster="assets/video/clouds-poster.webp" width="1280" height="720" aria-hidden="true">
+      <source src="assets/video/clouds.mp4" type="video/mp4">
+    </video>
+    <div class="film__veil"></div>
+    <p class="film__line">We bottled it at the height of a low cloud, then waited for it to rain.</p>
+    <span class="moon moon--film" aria-hidden="true"></span>
+  </section>
+
+  <!-- EDIT: sizes (from content.js "sizes") -->
+  <section class="sizes" id="sizes" aria-labelledby="sizes-h">
+    <div class="container">
+      <div class="sizes__head">
+        <p class="mono">03, Sizes</p>
+        <h2 id="sizes-h">Choose how much sky</h2>
+      </div>
+      <fieldset class="shelf">
+        <legend class="sr-only">Bottle size</legend>
+        <div class="shelf__row" id="size-row"></div>
+      </fieldset>
+      <p class="sizes__note mono" id="size-note" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- EDIT: launch -->
+  <section class="launch" id="launch" aria-labelledby="launch-h">
+    <div class="container launch__grid">
+      <div>
+        <p class="mono">04, Launch</p>
+        <h2 id="launch-h">Low Cloud arrives in</h2>
+        <div class="count" id="count" role="timer" aria-live="off">
+          <div><span class="count__n" data-u="d">00</span><span class="mono">days</span></div>
+          <div><span class="count__n" data-u="h">00</span><span class="mono">hours</span></div>
+          <div><span class="count__n" data-u="m">00</span><span class="mono">minutes</span></div>
+          <div><span class="count__n" data-u="s">00</span><span class="mono">seconds</span></div>
+        </div>
+      </div>
+      <form class="list" id="list" novalidate>
+        <p>One letter on launch morning, with first access to the 50 ml. Nothing else.</p>
+        <label class="mono" for="list-email">Email address</label>
+        <div class="list__row">
+          <input id="list-email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="list-msg">
+          <button class="btn btn--solid" type="submit">Join the list</button>
+        </div>
+        <p class="list__msg mono" id="list-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

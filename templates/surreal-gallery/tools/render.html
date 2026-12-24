@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0}figure{margin:0;width:900px;height:1125px;position:relative}canvas{width:100%;height:100%}</style>
+<!-- Render helper for the paintings: serve the template over http, open tools/render.html and call renderVariant("door", "", 900, 1125) in the console; it returns a WebP data URL of the object on a clear sky, ready to lay over a graded photograph. -->
+<figure id="f"><canvas></canvas></figure>
+<script type="module">
+import { mountDream } from "../js/dream-scene.js";
+window.renderVariant = (v, sky, w, h, place) => { const f = document.getElementById("f"); f.style.width = w + "px"; f.style.height = h + "px"; const c = document.createElement("canvas"); f.replaceChildren(c); const d = mountDream(f, { variant: v, transparentSky: true, place }); d.pause(); const url = f.snapshot(30); d.dispose(); return url; };
+</script>

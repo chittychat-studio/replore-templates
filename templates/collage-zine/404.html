@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found: Foldover (sample site)</title>
+<meta name="description" content="This page is missing from the zine.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E7E3DA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},4000)}</script>
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/courier-prime-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/edges.css">
+<link rel="stylesheet" href="css/zine.css">
+<script defer src="js/site.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="brandmark" href="index.html" aria-label="Foldover, home">
+      <span class="rl rl--a" style="--r:-3deg" aria-hidden="true">F</span><span class="rl rl--b" style="--r:2deg" aria-hidden="true">O</span><span class="brandmark__rest" aria-hidden="true">LDOVER</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html#inside">Inside</a>
+      <a href="index.html#contents">Contents</a>
+      <a href="archive.html">Back issues</a>
+      <a href="index.html#submit">Submit</a>
+      <a href="index.html#stockists">Stockists</a>
+    </nav>
+    <a class="btn btn--small" href="index.html#subscribe">Subscribe</a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="wrap lost" aria-labelledby="lost-title">
+    <div class="lost__page" aria-hidden="true">
+      <div class="lost__holes"><span></span><span></span></div>
+      <p class="ransom"><span class="rl rl--a" style="--r:-6deg">4</span><span class="rl rl--c" style="--r:4deg">0</span><span class="rl rl--d" style="--r:-3deg">4</span></p>
+      <p class="caption" style="color:#4A4741">This page fell out of the stack.</p>
+    </div>
+    <div>
+      <p class="folio">p.404 / Missing page</p>
+      <h1 id="lost-title">This page came loose from the staples</h1>
+      <p style="margin-top:1rem">The link may be old, or the page was never printed. Start again from the cover, or look through the back issues.</p>
+      <div class="hero__actions">
+        <a class="btn" href="index.html">Back to the cover</a>
+        <a class="btn btn--line" href="archive.html">Back issues</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__mast" aria-hidden="true">FOLDOVER</p>
+    <div class="foot__cols">
+      <p class="foot__colophon">Foldover is written, photocopied and stapled by a small group of walkers. Sample zine, sample content: every name, shop and price on this site is invented for the template.</p>
+      <nav class="foot__nav" aria-label="Footer">
+        <a href="index.html#inside">Inside issue 07</a>
+        <a href="archive.html">Back issues</a>
+        <a href="index.html#submit">Send us pages</a>
+        <a href="index.html#subscribe">Subscribe</a>
+      </nav>
+      <p class="foot__fine">&copy; <span data-year>2026</span> Foldover (sample).<br>Built with the Foldover template by Cardzo.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

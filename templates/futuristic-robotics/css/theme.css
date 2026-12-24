@@ -1,0 +1,85 @@
+/*
+  theme.css: the "Corvid Robotics" palette and type. Loaded after engine/tokens/base.css, in place of an engine
+  theme and type file.
+
+  Dark is the warehouse at night: graphite panels, hairlines and one signal lime. Light is the clean room: chalk
+  white panels and the same lime, used as a fill under dark ink. The camera panels stay dark in both, like a monitor.
+
+  Type: Saira on its width axis (extended for headlines, normal for text) and IBM Plex Mono for readouts.
+  Both SIL Open Font License 1.1 (NOTICE.md). Original work for Cardzo. MIT licence.
+*/
+@font-face { font-family: "Saira"; src: url("../assets/fonts/saira-latin-standard-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 125%; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../assets/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --lime: #C8FF2E;
+  --lime-ink: #0C0E0D;
+  --monitor: #07080A;
+  --monitor-line: rgba(238, 241, 236, 0.16);
+
+  --bg: #0C0E0D;
+  --surface: #131614;
+  --surface-2: #1A1E1B;
+  --line: #2A2F2B;
+  --ink: #EEF1EC;
+  --muted: #A3ABA4;
+  --accent: #C8FF2E;
+  --accent-ink: #0C0E0D;
+  --accent-text: #C8FF2E;
+  --field: #131614;
+  --field-ink: #EEF1EC;
+  --border: #3A413C;
+  --focus: #C8FF2E;
+  --dots: rgba(238, 241, 236, 0.07);
+
+  --font-display: "Saira", "Arial", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Saira", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --display-weight: 620;
+  --display-tracking: 0.01em;
+  --display-stretch: 125%;
+  --heading-weight: 620;
+  --heading-tracking: 0.01em;
+  --strong-weight: 600;
+  --leading-body: 1.55;
+  --radius-control: 0;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #EEF0EB;
+  --surface: #FFFFFF;
+  --surface-2: #E3E6E0;
+  --line: #CDD2CB;
+  --ink: #0E110F;
+  --muted: #4F5751;
+  --accent: #C8FF2E;
+  --accent-ink: #0C0E0D;
+  --accent-text: #456100;
+  --field: #FFFFFF;
+  --field-ink: #0E110F;
+  --border: #9AA29B;
+  --focus: #456100;
+  --dots: rgba(14, 17, 15, 0.08);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #EEF0EB;
+    --surface: #FFFFFF;
+    --surface-2: #E3E6E0;
+    --line: #CDD2CB;
+    --ink: #0E110F;
+    --muted: #4F5751;
+    --accent: #C8FF2E;
+    --accent-ink: #0C0E0D;
+    --accent-text: #456100;
+    --field: #FFFFFF;
+    --field-ink: #0E110F;
+    --border: #9AA29B;
+    --focus: #456100;
+    --dots: rgba(14, 17, 15, 0.08);
+  }
+}

@@ -1,0 +1,86 @@
+/*
+  Palette: linen (template-local). Day: oat and sand linen, deep brown ink, dried rose for actions, sage, with the
+  cut-paper stems in sage, sand and rose. Evening: the same table by candlelight, deep brown with warm cloth.
+  Contrast: ink on oat 12.4:1; muted on oat 6.2:1; oat on rose button 5.0:1.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="linen"] {
+  color-scheme: light;
+  --bg: #F5EEE4;
+  --surface: #EFE4D4;
+  --surface-2: #E5D7C3;
+  --ink: #3A2A26;
+  --muted: #6B5750;
+  --accent: #9E5A4C;
+  --accent-ink: #FBF5EC;
+  --accent-text: #94513F;
+  --field: #3A2A26;
+  --field-ink: #F5EEE4;
+  --border: #3A2A26;
+  --focus: #94513F;
+  --rule: rgba(58,42,38,.16);
+  --sage: #8E9A7B;
+  --rose: #C08374;
+  --b-sage: #8E9A7B;
+  --b-sage2: #A9B394;
+  --b-sand: #D7BF9C;
+  --b-sand2: #C8A983;
+  --b-rose: #C08374;
+  --b-stem: #6E6A4F;
+  --foot: #3A2A26;
+  --foot-ink: #F5EEE4;
+}
+[data-palette="linen"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1F1814;
+  --surface: #29201B;
+  --surface-2: #342922;
+  --ink: #F2E9DD;
+  --muted: #C3B3A5;
+  --accent: #D9988A;
+  --accent-ink: #1F1814;
+  --accent-text: #E3A698;
+  --field: #F2E9DD;
+  --field-ink: #1F1814;
+  --border: #F2E9DD;
+  --focus: #E3A698;
+  --rule: rgba(242,233,221,.15);
+  --sage: #7F8C6C;
+  --rose: #B97D6F;
+  --b-sage: #7F8C6C;
+  --b-sage2: #97A383;
+  --b-sand: #B79E7C;
+  --b-sand2: #A68B68;
+  --b-rose: #B97D6F;
+  --b-stem: #A9A27F;
+  --foot: #15100D;
+  --foot-ink: #F2E9DD;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="linen"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1F1814;
+    --surface: #29201B;
+    --surface-2: #342922;
+    --ink: #F2E9DD;
+    --muted: #C3B3A5;
+    --accent: #D9988A;
+    --accent-ink: #1F1814;
+    --accent-text: #E3A698;
+    --field: #F2E9DD;
+    --field-ink: #1F1814;
+    --border: #F2E9DD;
+    --focus: #E3A698;
+    --rule: rgba(242,233,221,.15);
+    --sage: #7F8C6C;
+    --rose: #B97D6F;
+    --b-sage: #7F8C6C;
+    --b-sage2: #97A383;
+    --b-sand: #B79E7C;
+    --b-sand2: #A68B68;
+    --b-rose: #B97D6F;
+    --b-stem: #A9A27F;
+    --foot: #15100D;
+    --foot-ink: #F2E9DD;
+  }
+}

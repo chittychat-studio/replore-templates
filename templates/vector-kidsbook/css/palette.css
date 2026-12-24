@@ -1,0 +1,74 @@
+/*
+  Palette: lantern (template-local). Day: warm paper, deep ink outlines, kite red as the one action colour, sea
+  teal, sun yellow and pale sky as flat fills for the drawings. Night ("bedtime"): the same book read by lamplight,
+  on a deep blue-ink ground; the pages stay paper so the art reads the same.
+  Contrast: white on button red #C73A27 5.2:1; ink on sun 11.9:1; ink on paper 14.9:1; night text on
+  night ground 13.6:1.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="lantern"] {
+  color-scheme: light;
+  --bg: #FFF7E8;
+  --surface: #FFFDF7;
+  --surface-2: #F6EBD5;
+  --band: #DDEFF6;
+  --ink: #26243A;
+  --muted: #55536A;
+  --line: #26243A;
+  --accent: #C73A27;
+  --accent-ink: #FFFFFF;
+  --accent-text: #B83524;
+  --border: #26243A;
+  --focus: #2E8C86;
+  --rule: rgba(38,36,58,.16);
+  --kite: #E4513F;
+  --teal: #2E8C86;
+  --sun: #FFC845;
+  --sky: #CDE8F2;
+  --page: #FFFDF7;
+  --hill: #8CCB9B;
+  --hill-2: #5FAE85;
+  --sea: #2E8C86;
+  --night: #2D3561;
+  --star: #FFE7A0;
+  --fur: #B9B2C9;
+  --shadow: #26243A;
+}
+[data-palette="lantern"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1B1E35;
+  --surface: #252946;
+  --surface-2: #2E3354;
+  --band: #20243F;
+  --ink: #F5EEDD;
+  --muted: #C4BED3;
+  --line: #14162A;
+  --accent: #FF7A63;
+  --accent-ink: #1B1E35;
+  --accent-text: #FF9C8A;
+  --border: #F5EEDD;
+  --focus: #7FD3CB;
+  --rule: rgba(245,238,221,.18);
+  --page: #FFF7E8;
+  --shadow: #090A16;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="lantern"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1B1E35;
+    --surface: #252946;
+    --surface-2: #2E3354;
+    --band: #20243F;
+    --ink: #F5EEDD;
+    --muted: #C4BED3;
+    --line: #14162A;
+    --accent: #FF7A63;
+    --accent-ink: #1B1E35;
+    --accent-text: #FF9C8A;
+    --border: #F5EEDD;
+    --focus: #7FD3CB;
+    --rule: rgba(245,238,221,.18);
+    --page: #FFF7E8;
+    --shadow: #090A16;
+  }
+}

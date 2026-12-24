@@ -1,0 +1,85 @@
+/*
+  marquee.css: one edge-to-edge band of moving words or logos per page, pure CSS.
+
+  Markup (the second track is a copy for a seamless loop, hidden from screen readers):
+
+    <div class="marquee-wrap">
+      <div class="marquee" style="--marquee-duration: 40s">
+        <ul class="marquee__track" role="list">
+          <li>Kyoto</li><li>Lisbon</li><li>Oaxaca</li><li>Tbilisi</li>
+        </ul>
+        <ul class="marquee__track" aria-hidden="true" role="list">
+          <li>Kyoto</li><li>Lisbon</li><li>Oaxaca</li><li>Tbilisi</li>
+        </ul>
+      </div>
+      <label class="marquee__control">
+        <input type="checkbox" class="marquee__pause"> Pause the moving band
+      </label>
+    </div>
+
+  - Moves with transform only, linear (constant travel), never eased.
+  - Pauses on hover, on keyboard focus inside it, and with the checkbox (WCAG 2.2.2: anything
+    that moves for more than five seconds needs a way to stop it, and this works without script).
+  - Reduced motion: no movement; the first track wraps as a plain list and the copy is removed.
+  - Modifiers: .marquee--reverse, and --marquee-gap / --marquee-duration custom properties.
+  Original work for the Cardzo template engine. MIT licence.
+*/
+
+.marquee {
+  --marquee-gap: var(--space-l, 2rem);
+  --marquee-duration: 40s;
+  display: flex;
+  gap: var(--marquee-gap);
+  overflow: clip;
+  user-select: none;
+}
+
+.marquee__track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--marquee-gap);
+  min-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: marquee-scroll var(--marquee-duration) linear infinite;
+}
+
+.marquee--reverse .marquee__track { animation-direction: reverse; }
+
+@keyframes marquee-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(calc(-100% - var(--marquee-gap)), 0, 0); }
+}
+
+.marquee:hover .marquee__track,
+.marquee:focus-within .marquee__track,
+.marquee-wrap:has(.marquee__pause:checked) .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: var(--space-xs, 0.75rem);
+  font-size: var(--text-small, 0.875rem);
+  color: var(--muted, currentColor);
+  cursor: pointer;
+}
+.marquee__control input { width: 1.05em; height: 1.05em; margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow: visible; }
+  .marquee__track {
+    animation: none;
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    justify-content: flex-start;
+    row-gap: var(--space-2xs, 0.5rem);
+  }
+  .marquee__track[aria-hidden="true"],
+  .marquee__control { display: none; }
+}

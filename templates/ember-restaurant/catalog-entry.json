@@ -1,0 +1,27 @@
+{
+  "slug": "ember-restaurant",
+  "title": "Alder",
+  "category": "Restaurant",
+  "style": "Editorial",
+  "family": "Clean and structured",
+  "tags": [
+    "restaurant",
+    "fine dining",
+    "cafe",
+    "reservations",
+    "menu",
+    "dark",
+    "light"
+  ],
+  "stack": "Astro 5, TypeScript, plain CSS, three.js",
+  "pages": [
+    "Home",
+    "Menu",
+    "Reservations",
+    "Chef",
+    "Private dining",
+    "Gift cards",
+    "404"
+  ],
+  "signature": "A wood-fired oven mouth in flat brand colour: a slow fire bed, embers that cool from orange to ash as they rise, and heat shimmer over the dome"
+}

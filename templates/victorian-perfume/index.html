@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pellow &amp; Thorne: night-blooming perfumes</title>
+<meta name="description" content="Pellow &amp; Thorne makes three eaux de parfum in small batches on Lantern Row, Bath, for people who buy one scent and wear it for years. Sample site built with the Pellow &amp; Thorne template.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#1E0E13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3EBDD" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();</script>
+<link rel="preload" href="fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead" id="masthead">
+  <div class="masthead__inner shell">
+    <a class="wordmark" href="index.html" aria-label="Pellow and Thorne, home"><span>Pellow</span><span class="wordmark__amp">&amp;</span><span>Thorne</span></a>
+    <nav class="nav" aria-label="Main">
+      <ul role="list">
+        <li><a href="index.html#scents"><span class="nav__n">I.</span> Scents</a></li>
+        <li><a href="index.html#notes"><span class="nav__n">II.</span> The notes</a></li>
+        <li><a href="index.html#workroom"><span class="nav__n">III.</span> Workroom</a></li>
+        <li><a href="index.html#case"><span class="nav__n">IV.</span> Discovery case</a></li>
+        <li><a href="scent.html"><span class="nav__n">V.</span> Night Rose</a></li>
+      </ul>
+    </nav>
+    <div class="masthead__tools">
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="Switch between lamplight and daylight">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-sun" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM12 1v3M12 20v3M1 12h3M20 12h3" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="i-moon" d="M12 3c-1 4 0 9 6 11-1 4-5 7-9 6.5A9 9 0 0 1 12 3Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <button class="bagbtn" type="button" data-bag-open aria-haspopup="dialog">Bag <span class="bagbtn__n" data-bag-count>0</span></button>
+      <a class="btn btn--solid btn--small masthead__cta" href="index.html#visit">Book a sitting</a>
+      <button class="iconbtn menu-btn" type="button" data-menu aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero: a framed trade card. Masthead left, the atomiser in its cartouche centre, the house scent's label right. -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__frame shell">
+      <span class="cf cf--tl"></span><span class="cf cf--tr"></span><span class="cf cf--bl"></span><span class="cf cf--br"></span>
+      <div class="hero__mast">
+        <p class="label" data-rise>A sample perfume house, Bath</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line" data-rise>Night</span>
+          <span class="hero__script" data-rise>blooming</span>
+          <span class="hero__line" data-rise>perfumes</span>
+        </h1>
+        <p class="hero__lead" data-rise>Three eaux de parfum, mixed and rested in a back room on Lantern Row, for people who buy one scent and wear it for years.</p>
+        <div class="hero__cta" data-rise>
+          <a class="btn btn--solid" href="#scents">Choose a scent</a>
+          <a class="btn btn--line" href="#case">Try all three first</a>
+        </div>
+      </div>
+      <figure class="hero__art">
+        <div class="hero__bottle" data-atomiser></div>
+        <figcaption class="hero__press"><button class="linkbtn" type="button" data-puff>Press the bulb</button> <span class="caption">and the house scent opens, note by note.</span></figcaption>
+      </figure>
+      <aside class="labelcard" aria-labelledby="lc-title">
+        <span class="cf cf--tl"></span><span class="cf cf--tr"></span><span class="cf cf--bl"></span><span class="cf cf--br"></span>
+        <p class="label labelcard__kicker">The house scent</p>
+        <p class="labelcard__n">No. II</p>
+        <h2 class="labelcard__name" id="lc-title">Night Rose</h2>
+        <p class="labelcard__kind">Eau de parfum, 50 ml</p>
+        <div data-rule-slot class="labelcard__rule"></div>
+        <dl class="labelcard__notes" data-label-notes>
+          <div data-note><dt>Top</dt><span class="dots" aria-hidden="true"></span><dd>Bergamot, pink pepper</dd></div>
+          <div data-note><dt>Heart</dt><span class="dots" aria-hidden="true"></span><dd>Damask rose, orris</dd></div>
+          <div data-note><dt>Base</dt><span class="dots" aria-hidden="true"></span><dd>Sandalwood, benzoin</dd></div>
+        </dl>
+        <p class="labelcard__price"><span class="sc">Fifty millilitres</span> <span data-price-house>£92</span></p>
+        <a class="labelcard__link" href="scent.html">Read the formula</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- I. The three scents, standing on one shelf with hanging tags. -->
+  <section class="scents" id="scents" aria-labelledby="scents-title">
+    <header class="sechead shell" data-reveal>
+      <p class="label">Catalogue of the house</p>
+      <h2 id="scents-title"><span class="roman">I.</span> The three scents</h2>
+      <div data-rule-slot></div>
+      <p class="sechead__lead">No collections, no seasons. Three bottles, made again whenever they run out.</p>
+    </header>
+    <div class="shelf shell" data-shelf></div>
+    <p class="caption shell scents__note">Sample prices. Every bottle is refillable at the shop for the price of the scent alone.</p>
+  </section>
+
+  <!-- II. The pyramid: pinned while the three tiers draw themselves in as you scroll. -->
+  <section class="pyramid" id="notes" aria-labelledby="notes-title">
+    <div class="pyramid__pin">
+      <div class="pyramid__inner shell">
+        <header class="pyramid__head">
+          <p class="label">How Night Rose opens</p>
+          <h2 id="notes-title"><span class="roman">II.</span> Top, heart and base</h2>
+          <p class="pyramid__hint caption">Keep scrolling: the hours pass on the dial.</p>
+        </header>
+        <div class="pyramid__art" data-pyr-art aria-hidden="true"></div>
+        <ol class="tiers" data-tiers></ol>
+        <div class="pyramid__clock">
+          <div data-dial></div>
+          <p class="pyramid__when" data-when aria-live="polite">The first quarter hour</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- III. The workroom: a framed photograph plate and a short account. -->
+  <section class="workroom" id="workroom" aria-labelledby="work-title">
+    <header class="sechead shell" data-reveal>
+      <p class="label">Behind the shop</p>
+      <h2 id="work-title"><span class="roman">III.</span> The workroom</h2>
+      <div data-rule-slot></div>
+    </header>
+    <figure class="plate shell" data-reveal>
+      <div class="plate__frame"><img src="assets/workroom-shelves.webp" width="1280" height="773" alt="Old wooden shelves crowded with stoppered glass jars and bottles" loading="lazy"></div>
+      <figcaption class="caption"><span class="sc">Plate III.</span> The back room's shelves: tinctures resting in the dark, labelled by hand. Sample photograph.</figcaption>
+    </figure>
+    <div class="workroom__text shell">
+      <p class="dropcap" data-reveal>Everything is weighed by hand on a brass balance and left to rest for ten weeks in brown glass before it is bottled. We make about four hundred bottles of each scent at a time, which is why one of them is sometimes out for a fortnight.</p>
+      <p data-reveal>There are no synthetic fixatives to make a scent last on a shop card. What you smell on paper here is what you will smell on your wrist at home. Bring your old bottle back and we refill it while you wait.</p>
+      <figure class="workroom__aside" data-reveal>
+        <img src="assets/vessels-petals.webp" width="854" height="1280" alt="Clear glass vessels and essence bottles with dried petals on a dark table" loading="lazy">
+        <figcaption class="caption">Rested in glass, ten weeks.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- IV. Discovery case: pick three of six vials and watch the case fill. -->
+  <section class="case" id="case" aria-labelledby="case-title">
+    <header class="sechead shell" data-reveal>
+      <p class="label">Before you choose</p>
+      <h2 id="case-title"><span class="roman">IV.</span> The discovery case</h2>
+      <div data-rule-slot></div>
+      <p class="sechead__lead">Choose three of six ten-millilitre vials. The price comes off a full bottle if you order one within a month.</p>
+    </header>
+    <div class="case__grid shell">
+      <fieldset class="rack" data-reveal>
+        <legend class="label">Choose three</legend>
+        <div class="rack__vials" data-vials></div>
+        <p class="rack__msg caption" data-vial-msg aria-live="polite">None chosen yet.</p>
+      </fieldset>
+      <div class="casebox" data-reveal>
+        <div class="casebox__lid" aria-hidden="true"><span>Pellow &amp; Thorne</span><span class="casebox__lidsub">Discovery case</span></div>
+        <div class="casebox__tray" data-slots></div>
+        <div class="casebox__foot">
+          <p class="casebox__sum" data-case-sum>0 of 3 chosen</p>
+          <p class="casebox__price"><span class="sc">Three vials</span> £26</p>
+          <button class="btn btn--solid" type="button" data-case-add disabled>Add the case to your bag</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- V. From the ledger. -->
+  <section class="ledger" id="ledger" aria-labelledby="ledger-title">
+    <div class="ledger__grid shell">
+      <header class="ledger__head" data-reveal>
+        <p class="label">From the perfumer's ledger</p>
+        <h2 id="ledger-title"><span class="roman">V.</span> Notes from the bench</h2>
+        <figure class="oval" data-reveal>
+          <div class="oval__mat"><img src="assets/stoppered-bottle.webp" width="1280" height="853" alt="An old stoppered glass bottle with a paper label on a dark wooden bench" loading="lazy"></div>
+          <figcaption class="caption">The tincture of the week. Sample photograph.</figcaption>
+        </figure>
+      </header>
+      <ol class="book" data-ledger></ol>
+    </div>
+  </section>
+
+  <!-- VI. Visit: an appointment card. -->
+  <section class="visit" id="visit" aria-labelledby="visit-title">
+    <header class="sechead shell" data-reveal>
+      <p class="label">At the shop</p>
+      <h2 id="visit-title"><span class="roman">VI.</span> Book a sitting</h2>
+      <div data-rule-slot></div>
+      <p class="sechead__lead">Forty minutes at the counter with the perfumer: smell all six on skin, not paper, and leave with nothing if nothing suits.</p>
+    </header>
+    <div class="apptcard shell" data-appt-wrap>
+      <span class="cf cf--tl"></span><span class="cf cf--tr"></span><span class="cf cf--bl"></span><span class="cf cf--br"></span>
+      <div class="apptcard__head">
+        <p class="label">Pellow &amp; Thorne, perfumers</p>
+        <h3 class="apptcard__title">Appointment card</h3>
+        <p class="apptcard__addr" data-address></p>
+      </div>
+      <form class="appt" data-appt novalidate>
+        <fieldset class="appt__days"><legend class="sc">The day</legend><div class="chips" data-days></div></fieldset>
+        <fieldset class="appt__times"><legend class="sc">The hour</legend><div class="chips" data-times></div></fieldset>
+        <label class="fld"><span class="sc">Your name</span><input name="name" autocomplete="name" required></label>
+        <label class="fld"><span class="sc">Email, for the reminder</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="fld fld--wide"><span class="sc">What do you wear now? (optional)</span><input name="now" placeholder="A scent you love, or one you have stopped loving"></label>
+        <div class="appt__foot">
+          <button class="btn btn--solid" type="submit">Enter it in the book</button>
+          <p class="appt__msg" data-appt-msg role="status"></p>
+        </div>
+      </form>
+      <div class="appt__done" data-appt-done hidden>
+        <p class="stamp" aria-hidden="true">Entered</p>
+        <p class="appt__doneline" data-appt-summary></p>
+        <button class="linkbtn" type="button" data-appt-again>Change the appointment</button>
+      </div>
+    </div>
+    <p class="caption shell visit__note">A sample form: it sends nothing. Connect it in <code>js/site.js</code>.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer__inner">
+    <div data-rule-slot></div>
+    <p class="footer__mark">Pellow <span class="wordmark__amp">&amp;</span> Thorne</p>
+    <p class="footer__addr" data-footer-addr></p>
+    <ul class="footer__links" role="list">
+      <li><a href="index.html#scents">The scents</a></li>
+      <li><a href="scent.html">Night Rose</a></li>
+      <li><a href="index.html#case">Discovery case</a></li>
+      <li><a href="index.html#visit">Visit</a></li>
+    </ul>
+    <p class="footer__small">Pellow &amp; Thorne is an invented sample house; every scent, price and date is sample content. Photographs from Pixabay.</p>
+  </div>
+</footer>
+
+<dialog class="bag" data-bag aria-labelledby="bag-title">
+  <div class="bag__inner">
+    <header class="bag__head"><h2 id="bag-title">Your bag</h2><button class="iconbtn" type="button" data-bag-close aria-label="Close the bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5"/></svg></button></header>
+    <ul class="bag__list" role="list" data-bag-list></ul>
+    <p class="bag__empty caption" data-bag-empty>Nothing in it yet.</p>
+    <p class="bag__total"><span class="sc">Total</span> <span data-bag-total>£0</span></p>
+    <p class="caption">This is a sample shop: checkout is not connected.</p>
+  </div>
+</dialog>
+<p class="toast" data-toast role="status" aria-live="polite"></p>
+</body>
+</html>

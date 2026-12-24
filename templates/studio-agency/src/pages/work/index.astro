@@ -1,0 +1,183 @@
+---
+/*
+  Work index: every project, filterable by discipline. Filters are real buttons (aria-pressed),
+  the choice is kept in the address (?discipline=packaging) so it can be shared, and the grid
+  rearranges inside a view transition where the browser has one. Without script, every
+  project shows and the filters are hidden.
+*/
+import Base from "../../layouts/Base.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { disciplines, projects, work } from "../../data/content";
+
+const sorted = [...projects].sort((a, b) => b.year - a.year);
+const counts = new Map(disciplines.map((d) => [d, sorted.filter((p) => p.disciplines.includes(d)).length]));
+const slug = (d: string) => d.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const plural = (n: number) => (n === 1 ? "1 project" : `${n} projects`);
+---
+<Base title={work.heading} description={work.intro}>
+  <section class="work section--tight" aria-labelledby="work-heading">
+    <div class="wrap">
+      <div class="section-head work__head">
+        <h1 id="work-heading" class="display" data-split="lines">{work.heading}</h1>
+        <p class="lead">{work.intro}</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter projects by discipline" data-filters>
+        <button class="filter" type="button" data-filter="all" data-label={work.allLabel} aria-pressed="true">
+          {work.allLabel} <span class="filter__count">{sorted.length}</span>
+        </button>
+        {disciplines.map((d) => (
+          <button
+            class="filter"
+            type="button"
+            data-filter={slug(d)}
+            data-label={d}
+            aria-pressed="false"
+            disabled={counts.get(d) === 0}
+          >
+            {d} <span class="filter__count">{counts.get(d)}</span>
+          </button>
+        ))}
+      </div>
+      <p class="work__status" role="status" aria-live="polite" data-status>{plural(sorted.length)}</p>
+
+      <ul class="work__grid" role="list" data-grid>
+        {sorted.map((p, i) => (
+          <li class="work__item" data-tags={p.disciplines.map(slug).join(" ")} data-slug={p.slug}>
+            <ProjectCard project={p} eager={i < 2} />
+          </li>
+        ))}
+      </ul>
+
+      <div class="work__empty" data-empty hidden>
+        <h2 class="work__empty-title">{work.emptyHeading}</h2>
+        <p>{work.emptyText}</p>
+        <button class="button" type="button" data-filter-reset>{work.emptyAction}</button>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .work { padding-bottom: var(--space-3xl); }
+  .work__head { margin-bottom: var(--space-l); }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+  }
+  .filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    min-height: 2.75rem;
+    padding: 0.5em 1em;
+    border: 0;
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: var(--strong-weight);
+    transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out);
+  }
+  .filter:active:not(:disabled) { transform: scale(0.97); }
+  .filter__count { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 400; transition: color var(--dur-hover) var(--ease-out); }
+  .filter[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .filter[aria-pressed="true"] .filter__count { color: color-mix(in srgb, var(--bg) 75%, var(--ink)); }
+  .filter:disabled { opacity: 0.5; cursor: not-allowed; }
+  @media (hover: hover) and (pointer: fine) {
+    .filter:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--surface-2); }
+  }
+
+  .work__status { margin-top: var(--space-s); color: var(--muted); font-size: var(--text-small); }
+  :global(html:not(.js)) .work__status, :global(html:not(.js)) .filters { display: none; }
+
+  .work__grid {
+    display: grid;
+    gap: var(--space-2xl) var(--grid-gap);
+    margin-top: var(--space-xl);
+  }
+  .work__item[hidden] { display: none; }
+  .work__item { min-width: 0; }
+
+  /* An offset rhythm on wide screens: a large card, then a smaller one set lower. */
+  @media (min-width: 40em) {
+    .work__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 56em) {
+    .work__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+    .work__item:nth-child(4n + 1) { grid-column: 1 / span 7; }
+    .work__item:nth-child(4n + 2) { grid-column: 9 / span 4; margin-top: var(--space-3xl); }
+    .work__item:nth-child(4n + 3) { grid-column: 1 / span 5; }
+    .work__item:nth-child(4n + 4) { grid-column: 7 / span 6; margin-top: var(--space-2xl); }
+    /* While filtered, a plain two-up grid keeps the order easy to read. */
+    .work__grid[data-filtered] .work__item { grid-column: span 6; margin-top: 0; }
+  }
+
+  .work__empty {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-s);
+    margin-top: var(--space-xl);
+    padding: var(--space-xl);
+    background: var(--surface);
+  }
+  .work__empty-title { font-size: var(--text-heading); }
+</style>
+
+<script>
+  import { transition } from "../../engine/motion/view-transitions.js";
+
+  const group = document.querySelector<HTMLElement>("[data-filters]");
+  const grid = document.querySelector<HTMLElement>("[data-grid]");
+  const empty = document.querySelector<HTMLElement>("[data-empty]");
+  const status = document.querySelector<HTMLElement>("[data-status]");
+  const reset = document.querySelector<HTMLButtonElement>("[data-filter-reset]");
+
+  if (group && grid && empty && status) {
+    const buttons = Array.from(group.querySelectorAll<HTMLButtonElement>("[data-filter]"));
+    const items = Array.from(grid.querySelectorAll<HTMLElement>(".work__item"));
+    const label = (n: number) => (n === 1 ? "1 project" : `${n} projects`);
+
+    const apply = (key: string) => {
+      // A discipline with no projects can still be opened from a link: it shows the empty state.
+      const known = buttons.some((b) => b.dataset.filter === key);
+      const active = known ? key : "all";
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === active)));
+      let shown = 0;
+      for (const item of items) {
+        const match = active === "all" || (item.dataset.tags || "").split(" ").includes(active);
+        item.hidden = !match;
+        if (match) shown++;
+      }
+      grid.toggleAttribute("data-filtered", active !== "all");
+      empty.hidden = shown > 0;
+      const name = buttons.find((b) => b.dataset.filter === active)?.dataset.label || "";
+      status.textContent = active === "all" ? label(shown) : `${label(shown)} in ${name}`;
+
+      const params = new URL(window.location.href);
+      if (active === "all") params.searchParams.delete("discipline");
+      else params.searchParams.set("discipline", active);
+      history.replaceState(history.state, "", params);
+    };
+
+    // Cards get a shared name only for the length of a filter change, so they glide to their new
+    // places; at any other time (page hand-offs included) nothing on this page is named.
+    const run = async (key: string) => {
+      items.forEach((i) => i.style.setProperty("view-transition-name", `card-${i.dataset.slug}`));
+      await transition(() => apply(key));
+      items.forEach((i) => i.style.removeProperty("view-transition-name"));
+    };
+
+    group.addEventListener("click", (e) => {
+      const button = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-filter]");
+      if (!button || button.disabled || button.getAttribute("aria-pressed") === "true") return;
+      run(button.dataset.filter || "all");
+    });
+    reset?.addEventListener("click", () => {
+      run("all");
+      buttons[0]?.focus();
+    });
+
+    apply(new URL(window.location.href).searchParams.get("discipline") || "all");
+  }
+</script>

@@ -1,0 +1,24 @@
+{
+  "slug": "victorian-tearoom",
+  "title": "The Gilded Kettle",
+  "category": "Tea room and tea shop",
+  "style": "Victorian Style",
+  "family": "Nostalgic",
+  "tags": [
+    "tea room",
+    "cafe",
+    "restaurant",
+    "shop",
+    "booking",
+    "victorian",
+    "vintage",
+    "light"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), Motion 14.6.0, anime.js 4.5.0",
+  "pages": [
+    "Home",
+    "Teas",
+    "404"
+  ],
+  "signature": "An engraver's plate: the hero's corner flourishes, tea branches and teapot draw themselves line by line, then steam curls from the spout"
+}

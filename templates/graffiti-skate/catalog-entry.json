@@ -1,0 +1,21 @@
+{
+  "slug": "graffiti-skate",
+  "title": "Kerb",
+  "category": "Skate brand shop",
+  "style": "Graffiti",
+  "family": "Bold and expressive",
+  "tags": [
+    "shop",
+    "streetwear",
+    "skate",
+    "brand",
+    "dark"
+  ],
+  "stack": "HTML, CSS, JavaScript, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Shop",
+    "404"
+  ],
+  "signature": "The spray-up: the deck slides in and leans on a lime halftone disc, stickers pop on, then a lime spray stroke is painted under the headline and drips run down; plus a wall visitors can spray on"
+}

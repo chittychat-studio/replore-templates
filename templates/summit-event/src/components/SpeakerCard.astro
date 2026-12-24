@@ -1,0 +1,76 @@
+---
+/*
+  SpeakerCard: portrait, name, role and company, and the first session's title. The whole card
+  is one link (the name's link stretched over it), so it is one tab stop with a clear name.
+*/
+import type { Speaker } from "../data/types";
+import { formatLabel, sessionsFor } from "../lib/content";
+import Portrait from "./Portrait.astro";
+
+interface Props {
+  speaker: Speaker;
+  large?: boolean;
+  headingLevel?: "h2" | "h3";
+  eager?: boolean;
+}
+const { speaker, large = false, headingLevel = "h3", eager = false } = Astro.props;
+const first = sessionsFor(speaker.slug)[0];
+const Heading = headingLevel;
+---
+<article class:list={["speaker-card", { "speaker-card--large": large }]}>
+  <Portrait speaker={speaker} transition eager={eager} />
+  <div class="speaker-card__text">
+    <Heading class="speaker-card__name">
+      <a href={`/speakers/${speaker.slug}/`}>{speaker.name}</a>
+    </Heading>
+    <p class="speaker-card__role">{speaker.role}, {speaker.company}</p>
+    {first && (
+      <p class="speaker-card__talk">
+        <span class="sr-only">{formatLabel(first.format)}: </span>{first.title}
+      </p>
+    )}
+  </div>
+</article>
+
+<style>
+  .speaker-card {
+    position: relative;
+    display: grid;
+    gap: var(--space-xs);
+    align-content: start;
+  }
+  .speaker-card :global(.portrait) { transition: transform var(--dur-ui) var(--ease-out); }
+  .speaker-card__name {
+    font-size: var(--text-lead);
+    font-family: var(--font-text);
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    font-stretch: 100%;
+  }
+  .speaker-card__name a { text-decoration: none; }
+  .speaker-card__name a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .speaker-card__role { color: var(--muted); font-size: var(--text-small); line-height: 1.4; }
+  .speaker-card__talk { font-size: var(--text-small); line-height: 1.4; font-weight: 550; max-width: 30ch; }
+  .speaker-card__text { display: grid; gap: 0.3rem; }
+
+  .speaker-card--large .speaker-card__name { font-size: var(--text-heading); font-family: var(--font-display); font-stretch: 68%; text-transform: uppercase; font-weight: 800; line-height: 0.95; }
+  .speaker-card--large .speaker-card__role,
+  .speaker-card--large .speaker-card__talk { font-size: var(--text-body); }
+
+  .speaker-card:has(a:focus-visible) { outline: 2px solid var(--focus); outline-offset: 6px; }
+  .speaker-card :global(a:focus-visible) { outline: none; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .speaker-card:hover :global(.portrait) { transform: scale(0.985); }
+    .speaker-card:hover .speaker-card__name a { text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.18em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .speaker-card :global(.portrait) { transition: none; }
+  }
+</style>

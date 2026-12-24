@@ -1,0 +1,23 @@
+{
+  "slug": "surreal-studio",
+  "title": "Oblique",
+  "category": "Creative studio",
+  "style": "Surreal design",
+  "family": "Crafted and organic",
+  "tags": [
+    "studio",
+    "agency",
+    "portfolio",
+    "design",
+    "motion",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, three.js 0.186.1, Motion 14.6.0 (no build step)",
+  "pages": [
+    "Home",
+    "Case study",
+    "404"
+  ],
+  "signature": "An impossible staircase of plaster blocks (three.js, orthographic) whose four flights climb forever while a clay ball hops up them; scroll and the camera turns away from the one angle where it works, and the gap in the loop opens"
+}

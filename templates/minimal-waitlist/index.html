@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-palette="morrow" data-type="morrow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morrow: wake up to light, not to your phone</title>
+<meta name="description" content="Morrow is a bedside light that wakes you with a thirty minute sunrise, so the phone can sleep in another room. Join the waitlist for the first batch. Sample site made with the Dawn template by Cardzo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="engine/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="engine/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar" data-bar>
+  <div class="wrap bar__in">
+    <a class="mark" href="index.html" aria-label="Morrow, home">
+      <svg class="mark__glyph" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 14h16" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 14a5.5 5.5 0 0 1 11 0z" fill="var(--accent)"/></svg>
+      <span>Morrow</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="link-slide" href="#light">The light</a>
+      <a class="link-slide" href="#morning">A morning</a>
+      <a class="link-slide" href="#questions">Questions</a>
+    </nav>
+    <div class="bar__end">
+      <a class="bar__join" href="#join-final">Join</a>
+      <button class="toggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__text">
+    <h1 class="hero__title" id="hero-title" data-split="lines">Wake up to <em>light,</em> not to your phone.</h1>
+    <p class="hero__lead">Morrow is a bedside light that brings a thirty minute sunrise into your room, so the phone can sleep on the other side of the door.</p>
+    <form class="join" id="join" data-join novalidate>
+      <label class="sr-only" for="email-top">Email address</label>
+      <div class="join__row">
+        <input class="join__input" id="email-top" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" required aria-describedby="join-top-msg">
+        <button class="join__btn" type="submit"><span data-label>Join the waitlist</span></button>
+      </div>
+      <p class="join__msg" id="join-top-msg" data-msg aria-live="polite" data-batch></p>
+    </form>
+  </div>
+
+  <div class="horizon" data-horizon>
+    <div class="horizon__sky">
+      <div class="sun" data-sun aria-hidden="true">
+        <span class="sun__ring" data-ring></span>
+        <span class="sun__ring" data-ring></span>
+        <span class="sun__ring" data-ring></span>
+        <span class="sun__disc sun__disc--1"></span>
+        <span class="sun__disc sun__disc--2" data-tone="2"></span>
+        <span class="sun__disc sun__disc--3" data-tone="3"></span>
+      </div>
+    </div>
+    <div class="horizon__line" aria-hidden="true"><span class="horizon__progress" data-progress></span></div>
+    <div class="wrap horizon__clock">
+      <span class="clock__end" aria-hidden="true">06:30</span>
+      <label class="clock__scrub">
+        <span class="clock__now"><time data-now>06:30</time><span class="clock__state" data-state>A red ember</span></span>
+        <input type="range" min="0" max="30" step="1" value="0" data-scrub aria-label="Drag to see the sample morning, 06:30 to 07:00" title="Drag to see a morning" aria-valuetext="06:30, a red ember">
+      </label>
+      <span class="clock__end" aria-hidden="true">07:00</span>
+    </div>
+  </div>
+</section>
+
+<section class="section morning" id="morning" aria-labelledby="morning-title">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">01 / A morning</p>
+      <h2 id="morning-title" data-reveal>Thirty minutes, from ember to daylight.</h2>
+    </div>
+    <div class="timeline" data-timeline>
+      <ol class="timeline__list" role="list" data-morning data-reveal-group></ol>
+    </div>
+  </div>
+</section>
+
+<section class="section object" id="light" aria-labelledby="object-title">
+  <div class="wrap object__grid">
+    <figure class="object__fig" data-object>
+      <svg viewBox="0 0 560 520" role="img" aria-labelledby="fig-title">
+        <title id="fig-title">Line drawing of Morrow from the front and the side: a 14 centimetre disc on a short stand, 4 centimetres deep.</title>
+        <g class="draw" fill="none" stroke="currentColor" stroke-width="1.25">
+          <circle cx="190" cy="220" r="140" data-draw/>
+          <circle cx="190" cy="220" r="112" data-draw class="faint"/>
+          <path d="M175 360v58h30v-58" data-draw/>
+          <path d="M120 418h140" data-draw/>
+          <path d="M440 80v280" data-draw/>
+          <path d="M440 80h28a8 8 0 0 1 8 8v264a8 8 0 0 1-8 8h-28" data-draw/>
+          <path d="M452 360v58M420 418h80" data-draw/>
+        </g>
+        <g class="dims" stroke="currentColor" stroke-width="1" fill="none">
+          <path d="M50 470h280M50 462v16M330 462v16" data-draw/>
+          <path d="M440 470h36M440 462v16M476 462v16" data-draw/>
+          <path d="M530 360v58M522 360h16M522 418h16" data-draw/>
+        </g>
+        <circle class="fig__sun" cx="190" cy="220" r="112" data-fig-sun/>
+        <g class="fig__labels" fill="currentColor">
+          <text x="190" y="500" text-anchor="middle">140</text>
+          <text x="458" y="500" text-anchor="middle">40</text>
+          <text x="548" y="394">90</text>
+          <text x="190" y="30" text-anchor="middle">Front</text>
+          <text x="458" y="30" text-anchor="middle">Side</text>
+        </g>
+      </svg>
+      <figcaption>Fig. 1. Morrow from the front and the side, in millimetres. Sample drawing.</figcaption>
+    </figure>
+    <div class="object__text">
+      <p class="label">02 / The light</p>
+      <h2 id="object-title" data-reveal>A small disc of light, and nothing else.</h2>
+      <p class="object__lead" data-reveal>It sits where the phone used to. One dial sets the time you want to be up, one button turns it into a reading light. That is the whole interface.</p>
+      <dl class="specs" data-specs data-reveal-group></dl>
+      <p class="small muted">Sample specification. Final numbers come with the first batch.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="out-title">
+  <div class="wrap">
+    <figure class="band__photo" data-reveal="scale">
+      <img src="assets/img/bedside.webp" width="1280" height="640" alt="A linen lamp glows on a dark bedside table at night, a phone lit up beside it." loading="lazy" decoding="async">
+      <figcaption>23:40, the night before. Sample photo.</figcaption>
+    </figure>
+    <div class="band__grid">
+      <div>
+        <p class="label">03 / What it leaves out</p>
+        <h2 id="out-title" data-reveal>The phone sleeps in the kitchen now.</h2>
+        <p class="band__lead" data-reveal>Morrow was built by taking things away until only the morning was left. It has no radio of any kind, so it cannot listen, watch or ping.</p>
+      </div>
+      <ul class="out" role="list" data-out></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section steps" aria-labelledby="steps-title">
+  <div class="wrap steps__grid">
+    <figure class="steps__photo" data-reveal="scale">
+      <img src="assets/img/curtain.webp" width="682" height="853" alt="Morning light through linen curtains, a bed soft in the foreground." loading="lazy" decoding="async">
+      <figcaption>06:52. Sample photo.</figcaption>
+    </figure>
+    <div class="steps__text">
+      <p class="label">04 / The waitlist</p>
+      <h2 id="steps-title" data-reveal>How the list works.</h2>
+      <ol class="steps__list" role="list" data-steps data-reveal-group></ol>
+      <p class="steps__price" data-price></p>
+    </div>
+  </div>
+</section>
+
+<section class="section faq" id="questions" aria-labelledby="faq-title">
+  <div class="wrap faq__grid">
+    <div class="faq__head">
+      <p class="label">05 / Questions</p>
+      <h2 id="faq-title" data-reveal>Questions.</h2>
+      <p class="muted small">Anything else: <a data-contact href="mailto:hello@morrow.example">hello@morrow.example</a></p>
+    </div>
+    <div class="faq__list" data-faq></div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="final-title">
+  <div class="wrap final__in">
+    <h2 class="final__title" id="final-title" data-reveal>Be up before the alarm would have gone.</h2>
+    <form class="join join--final" id="join-final" data-join novalidate>
+      <label class="sr-only" for="email-final">Email address</label>
+      <div class="join__row">
+        <input class="join__input" id="email-final" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" required aria-describedby="join-final-msg">
+        <button class="join__btn" type="submit"><span data-label>Join the waitlist</span></button>
+      </div>
+      <p class="join__msg" id="join-final-msg" data-msg aria-live="polite" data-batch></p>
+    </form>
+  </div>
+  <div class="setting" aria-hidden="true"><span class="setting__sun"></span></div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <a class="mark" href="index.html"><span>Morrow</span></a>
+    <p class="foot__note" data-footnote></p>
+    <nav class="foot__nav" aria-label="Footer">
+      <a href="joined.html">Your place</a>
+      <a href="#questions">Questions</a>
+      <a href="#main">Back to top</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

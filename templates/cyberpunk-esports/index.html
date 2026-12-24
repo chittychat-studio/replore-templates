@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Null Vector: esports team, next match, roster and jersey (sample site)</title>
+<meta name="description" content="Null Vector, a five-player team in an invented tactical shooter league: the next match, a playable replay of a clutch round, the roster with crosshairs, the bracket and the jersey. Sample team built with the Null Vector template.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04070A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok")}</script>
+<link rel="preload" href="assets/fonts/tektur-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="logo" href="index.html" aria-label="Null Vector, home">
+      <svg viewBox="0 0 36 28" aria-hidden="true"><path d="M2 26 L12 2 H18 L8 26 Z"/><path class="logo__b" d="M16 26 L26 2 H34 L24 26 Z"/></svg>
+      <span>Null<b>/</b>Vector</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#replay">Replay</a>
+      <a href="#roster">Roster</a>
+      <a href="#bracket">Bracket</a>
+      <a href="#jersey">Jersey</a>
+      <a href="schedule.html">Schedule</a>
+    </nav>
+    <a class="btn btn--cyan btn--small hide-s" href="#watch">Watch live</a>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+  <div class="ticker" aria-label="Recent results">
+    <div class="ticker__track mono" data-ticker></div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: the wordmark on a lit stage floor, the next-match card -->
+  <section class="hero" aria-labelledby="hero-title">
+    <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/img/stage-poster.webp" aria-hidden="true" data-video>
+      <source src="assets/video/stage.mp4" type="video/mp4">
+    </video>
+    <div class="hero__scan" aria-hidden="true"></div>
+    <div class="wrap hero__top">
+      <div class="hero__intro">
+        <p class="label mono"><span class="tick" aria-hidden="true"></span>Season 4 &nbsp;//&nbsp; Upper bracket &nbsp;//&nbsp; Sample team</p>
+        <p class="hero__lede">Five players, one rule: never give up a round you can still win. Saturday we play for the final.</p>
+        <div class="actions">
+          <a class="btn btn--cyan" href="#watch" id="watch">Watch Saturday live</a>
+          <a class="btn btn--line" href="#jersey">Get the jersey</a>
+        </div>
+      </div>
+      <aside class="match notch" aria-label="Next match">
+        <p class="label mono match__top"><span><b class="live-dot" aria-hidden="true"></b><span data-match-state>Next match</span></span><span data-next-format>Best of 3</span></p>
+        <div class="match__vs">
+          <div class="side side--nv"><span class="side__tag">NV</span><span class="side__name">Null Vector</span></div>
+          <span class="vs mono" aria-hidden="true">VS</span>
+          <div class="side side--ks"><span class="side__tag" data-opp-tag>KS</span><span class="side__name" data-opp>Kite Seven</span></div>
+        </div>
+        <p class="match__when mono"><span data-next-stage>Upper bracket semifinal</span><span data-next-label>Sat 31 Oct, 19:00 CET</span></p>
+        <div class="count mono" role="timer" aria-label="Time until the match starts">
+          <div><b data-c="d">--</b><span>Days</span></div>
+          <div><b data-c="h">--</b><span>Hrs</span></div>
+          <div><b data-c="m">--</b><span>Min</span></div>
+          <div><b data-c="s">--</b><span>Sec</span></div>
+        </div>
+      </aside>
+    </div>
+    <h1 class="mark" id="hero-title" aria-label="Null Vector">
+      <span class="mark__base" aria-hidden="true">Null Vector</span>
+      <span class="mark__strips" aria-hidden="true" data-strips></span>
+    </h1>
+    <div class="wrap hero__foot mono" aria-hidden="true"><span>Stage feed // loop</span><span>R13 / 24 &nbsp; Clutch below</span></div>
+  </section>
+
+  <!-- 01 Replay the clutch: the signature -->
+  <section class="sec" id="replay" aria-labelledby="replay-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="label mono">01 // Replay</p>
+        <h2 class="h2" id="replay-title">One against three, <span class="cy">eighty-six seconds</span> in</h2>
+        <p class="head__intro">Round 13 of the quarterfinal, on Foundry. Press play to watch it from above, or drag the round clock. Sample round, drawn from our own notes.</p>
+      </div>
+      <div class="replay notch">
+        <div class="replay__map">
+          <svg class="map" viewBox="0 0 800 560" role="img" aria-label="Top-down map of Foundry with both teams moving through round 13" data-map>
+            <g class="map__grid" aria-hidden="true" data-grid></g>
+            <g class="map__walls">
+              <rect x="20" y="20" width="760" height="520"/>
+              <path d="M20 250 H120 V300 M200 300 V250 H300 V120 M300 330 V420 H180 V540"/>
+              <path d="M340 150 V460 M460 150 V460"/>
+              <path d="M500 300 V250 H600 V300 M680 250 H780 M500 120 V200 M620 420 V540 M500 420 H620"/>
+              <path d="M150 20 V80 M650 20 V80 M340 80 H460"/>
+            </g>
+            <g class="map__sites">
+              <rect x="80" y="95" width="180" height="130" class="site"/>
+              <text x="92" y="122" class="site__t">A</text>
+              <rect x="540" y="95" width="180" height="130" class="site site--b"/>
+              <text x="552" y="122" class="site__t">B</text>
+              <text x="400" y="535" text-anchor="middle" class="spawn__t">ATTACK SPAWN</text>
+              <text x="400" y="42" text-anchor="middle" class="spawn__t">DEFENCE SPAWN</text>
+              <text x="400" y="300" text-anchor="middle" class="spawn__t spawn__t--mid">MID</text>
+            </g>
+            <g class="map__plant" data-plant><circle r="10"/><circle r="22" class="ring"/></g>
+            <g data-players></g>
+          </svg>
+        </div>
+        <div class="replay__side">
+          <div class="clock mono"><span class="label">Round clock</span><b data-clock>1:40</b></div>
+          <div class="score mono"><span class="nv">NV <b data-alive-nv>5</b></span><span class="sep">alive</span><span class="ks"><b data-alive-ks>5</b> HS</span></div>
+          <ol class="feed mono" data-feed aria-live="polite"></ol>
+          <div class="replay__ctl">
+            <button class="btn btn--cyan" type="button" data-play aria-pressed="false">Play the round</button>
+            <label class="sr-only" for="scrub">Round time</label>
+            <input id="scrub" type="range" min="0" max="100" step="0.5" value="0" data-scrub>
+          </div>
+        </div>
+        <i class="notch__c" aria-hidden="true"></i>
+      </div>
+      <p class="note mono" data-round-label>R13 / 24, Foundry, vs Harbor Static (sample)</p>
+    </div>
+  </section>
+
+  <!-- 02 Roster with crosshairs -->
+  <section class="sec sec--roster" id="roster" aria-labelledby="roster-title">
+    <div class="wrap">
+      <div class="head head--split">
+        <div>
+          <p class="label mono">02 // Roster</p>
+          <h2 class="h2" id="roster-title">Five on the server</h2>
+        </div>
+        <p class="head__intro">Every player's crosshair, drawn at its in-game size and blown up, with the mouse settings they actually play on. Settings are sample.</p>
+      </div>
+      <ol class="roster" data-roster></ol>
+    </div>
+  </section>
+
+  <!-- 03 Bracket -->
+  <section class="sec" id="bracket" aria-labelledby="bracket-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="label mono">03 // Bracket</p>
+        <h2 class="h2" id="bracket-title">Two wins from <span class="cy">the trophy</span></h2>
+      </div>
+      <div class="bracket notch">
+        <svg class="br" viewBox="0 0 1200 420" role="img" aria-label="Playoff bracket: Null Vector beat Harbor Static and play Kite Seven in the semifinal; the final is on 7 November" data-bracket>
+          <g class="br__lines">
+            <path d="M260 60 H300 V110 H340 M260 160 H300 V110"/>
+            <path d="M260 260 H300 V310 H340 M260 360 H300 V310"/>
+            <path d="M600 110 H640 V210 H680 M600 310 H640 V210"/>
+          </g>
+          <g class="br__path">
+            <path d="M260 60 H300 V110 H340" data-path/>
+            <path d="M600 110 H640 V210 H680" data-path/>
+          </g>
+          <g class="br__slots mono">
+            <g class="slot slot--nv"><rect x="20" y="40" width="240" height="40"/><text x="36" y="66">NULL VECTOR</text><text x="244" y="66" text-anchor="end">2</text></g>
+            <g class="slot slot--out"><rect x="20" y="140" width="240" height="40"/><text x="36" y="166">HARBOR STATIC</text><text x="244" y="166" text-anchor="end">0</text></g>
+            <g class="slot"><rect x="20" y="240" width="240" height="40"/><text x="36" y="266">KITE SEVEN</text><text x="244" y="266" text-anchor="end">2</text></g>
+            <g class="slot slot--out"><rect x="20" y="340" width="240" height="40"/><text x="36" y="366">GLASS CHOIR</text><text x="244" y="366" text-anchor="end">1</text></g>
+            <g class="slot slot--nv slot--next"><rect x="340" y="90" width="260" height="40"/><text x="356" y="116">NULL VECTOR</text><text x="584" y="116" text-anchor="end">SAT</text></g>
+            <g class="slot slot--next"><rect x="340" y="290" width="260" height="40"/><text x="356" y="316">KITE SEVEN</text><text x="584" y="316" text-anchor="end">SAT</text></g>
+            <g class="slot slot--final"><rect x="680" y="180" width="300" height="60"/><text x="700" y="207">GRAND FINAL</text><text x="700" y="228" class="sub">7 NOV, BEST OF 5</text></g>
+            <text x="20" y="22" class="col">QUARTERFINAL</text><text x="340" y="22" class="col">SEMIFINAL</text><text x="680" y="22" class="col">FINAL</text>
+            <text x="1180" y="400" text-anchor="end" class="col">UPPER BRACKET, SAMPLE</text>
+          </g>
+        </svg>
+        <i class="notch__c" aria-hidden="true"></i>
+      </div>
+      <table class="fixtures">
+        <caption class="sr-only">Next matches</caption>
+        <thead><tr><th scope="col">Date</th><th scope="col">Opponent</th><th scope="col">Stage</th><th scope="col">Format</th><th scope="col"><span class="sr-only">Status</span></th></tr></thead>
+        <tbody data-fixtures></tbody>
+      </table>
+      <p class="note mono"><a href="schedule.html">Full season schedule and results</a></p>
+    </div>
+  </section>
+
+  <!-- 04 Jersey -->
+  <section class="sec sec--jersey" id="jersey" aria-labelledby="jersey-title">
+    <div class="wrap jersey">
+      <div class="jersey__art notch">
+        <svg class="jsy" viewBox="0 0 520 560" role="img" aria-label="The Season 4 jersey, back view, with your name and number" data-jsy>
+          <defs>
+            <clipPath id="jsy-body"><path d="M150 40 L210 20 Q260 48 310 20 L370 40 L500 120 L450 230 L400 205 L400 540 L120 540 L120 205 L70 230 L20 120 Z"/></clipPath>
+          </defs>
+          <path class="jsy__body" d="M150 40 L210 20 Q260 48 310 20 L370 40 L500 120 L450 230 L400 205 L400 540 L120 540 L120 205 L70 230 L20 120 Z"/>
+          <g clip-path="url(#jsy-body)">
+            <path class="jsy__slash" d="M-20 470 L560 210 L560 250 L-20 510 Z"/>
+            <path class="jsy__slash jsy__slash--b" d="M-20 520 L560 260 L560 276 L-20 536 Z"/>
+            <path class="jsy__panel" d="M20 120 L150 40 L170 60 L60 140 Z M500 120 L370 40 L350 60 L460 140 Z"/>
+          </g>
+          <path class="jsy__collar" d="M210 20 Q260 48 310 20"/>
+          <text class="jsy__name" x="260" y="150" text-anchor="middle" data-jsy-name>KESTREL</text>
+          <text class="jsy__num" x="260" y="330" text-anchor="middle" data-jsy-num>07</text>
+          <text class="jsy__tag" x="260" y="395" text-anchor="middle">NULL / VECTOR // S4</text>
+        </svg>
+        <p class="jersey__view mono">Back view &nbsp;//&nbsp; Season 4 home</p>
+        <i class="notch__c" aria-hidden="true"></i>
+      </div>
+      <div class="jersey__ctl">
+        <p class="label mono">04 // Jersey drop</p>
+        <h2 class="h2" id="jersey-title">Your name on <span class="cy">the back</span></h2>
+        <p class="head__intro">The Season 4 jersey in sublimated mesh. Type a name and a number and the back is printed as you see it.</p>
+        <form class="jform" data-jform novalidate>
+          <div class="jform__row">
+            <div class="fld"><label for="j-name">Name on back</label><input id="j-name" name="name" maxlength="10" autocomplete="off" value="KESTREL" data-j-name><p class="err" data-j-err>Letters, numbers and spaces only, up to 10.</p></div>
+            <div class="fld fld--num"><label for="j-num">Number</label><input id="j-num" name="num" inputmode="numeric" maxlength="2" value="07" data-j-num></div>
+          </div>
+          <fieldset class="sizes">
+            <legend class="flabel">Size</legend>
+            <div class="sizes__row" data-sizes></div>
+          </fieldset>
+          <div class="jform__buy">
+            <p class="price"><b data-j-price>69</b> <span class="mono">EUR, name and number included (sample)</span></p>
+            <button class="btn btn--cyan" type="submit">Add to bag</button>
+          </div>
+          <p class="done mono" data-j-done role="status" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Fan club -->
+  <section class="sec sec--fans" id="fans" aria-labelledby="fans-title">
+    <div class="wrap fans notch">
+      <div>
+        <p class="label mono">05 // Watch parties</p>
+        <h2 class="h2" id="fans-title">Watch the final with the <span class="cy">loudest room</span> in town</h2>
+        <p class="head__intro">Fan club members get a seat at the screening nearest to them, first dibs on jerseys and the team's notes after each match. Free.</p>
+      </div>
+      <form class="fform" data-fform novalidate>
+        <div class="fld"><label for="f-city">Nearest city</label>
+          <select id="f-city" name="city" required><option value="">Choose a city</option><option>Amsterdam</option><option>Berlin</option><option>Lisbon</option><option>London</option><option>Stockholm</option><option>Warsaw</option></select>
+          <p class="err">Pick a city.</p></div>
+        <div class="fld"><label for="f-mail">Email</label>
+          <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <p class="err">Enter an email we can write to.</p></div>
+        <button class="btn btn--cyan" type="submit">Join the fan club</button>
+        <p class="done mono" data-f-done role="status" hidden></p>
+        <p class="note mono">Sample form: nothing is sent.</p>
+      </form>
+      <i class="notch__c" aria-hidden="true"></i>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__mark" aria-hidden="true">NULL/VECTOR</p>
+    <div class="foot__grid">
+      <p class="foot__small">Null Vector is a sample team in an invented league. Every player, score, setting, date and price on this site is sample content for the Null Vector template.</p>
+      <nav class="foot__nav" aria-label="Footer"><a href="#replay">Replay</a><a href="#roster">Roster</a><a href="schedule.html">Schedule</a><a href="#jersey">Jersey</a></nav>
+      <p class="foot__small mono">crew@nullvector.example<br>Press and partners: press@nullvector.example</p>
+    </div>
+    <div class="foot__base mono"><span>&copy; 2026 Null Vector (sample)</span><span>Built with the Null Vector template by Cardzo</span></div>
+  </div>
+</footer>
+</body>
+</html>

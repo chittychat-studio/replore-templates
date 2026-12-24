@@ -1,0 +1,70 @@
+/*
+  theme.css: the Side B palette (light "cream sleeve" and dark "booth at night") and the type.
+  Template-local, on the engine's colour roles. Retro style: flat colour only, no glows.
+*/
+@font-face { font-family: "Righteous"; src: url("../fonts/righteous-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Monoton"; src: url("../fonts/monoton-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Work Sans"; src: url("../fonts/work-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --font-display: "Righteous", "Arial Rounded MT Bold", ui-rounded, sans-serif;
+  --font-inline: "Monoton", "Righteous", sans-serif;
+  --font-text: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-leading: 0.92;
+  --heading-weight: 400;
+  --heading-tracking: -0.005em;
+  --text-weight: 420;
+  --strong-weight: 620;
+  --radius-control: 999px;
+  --radius-card: 14px;
+  --radius-media: 10px;
+
+  /* light: cream sleeve */
+  color-scheme: light;
+  --bg: #F1E6CF;
+  --surface: #E8D9BA;
+  --surface-2: #DFCDA8;
+  --ink: #1C1A17;
+  --muted: #5A5045;
+  --accent: #D9472B;
+  --accent-ink: #FFF6E6;
+  --accent-text: #A8361F;
+  --field: #1C1A17;
+  --field-ink: #F1E6CF;
+  --border: #1C1A17;
+  --focus: #1F5E5B;
+  --teal: #1F5E5B;
+  --teal-ink: #F1E6CF;
+  --tomato: #D9472B;
+  --mustard: #E8A93A;
+  --black: #1C1A17;
+  --cream: #F1E6CF;
+  --card: #FBF3E2;
+  --shadow-hard: 5px 5px 0 var(--ink);
+  --grain-opacity: 0.09;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11201F;
+  --surface: #182C2A;
+  --surface-2: #203836;
+  --ink: #F1E6CF;
+  --muted: #BDB19A;
+  --accent: #E5583A;
+  --accent-ink: #1C1A17;
+  --accent-text: #F08A6E;
+  --field: #F1E6CF;
+  --field-ink: #11201F;
+  --border: #F1E6CF;
+  --focus: #E8A93A;
+  --teal: #173F3C;
+  --teal-ink: #F1E6CF;
+  --tomato: #C9432A;
+  --mustard: #E8A93A;
+  --card: #1A2F2D;
+  --shadow-hard: 5px 5px 0 #050C0B;
+  --grain-opacity: 0.12;
+}

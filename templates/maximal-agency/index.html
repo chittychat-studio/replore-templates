@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-palette="racket" data-type="racket">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hullabaloo: brands too loud to scroll past</title>
+<meta name="description" content="Hullabaloo is a twelve-person studio making loud brands, packaging and campaigns for food, drink and music. Sample site made with the Racket template by Cardzo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFF6E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17123A" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="engine/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="logo" href="index.html" aria-label="Hullabaloo, home"><span>Hullabaloo</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#said">Clients said</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="toggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+    </button>
+    <a class="btn btn--mint" href="#contact">Start a project</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" aria-labelledby="hero-title" data-hero>
+  <div class="wrap hero__in">
+    <h1 class="hero__title" id="hero-title" aria-label="We make brands too loud to scroll past">
+      <span class="ln"><span class="w w--sans">We make</span> <span class="w w--serif c-butter">brands</span></span>
+      <span class="ln"><span class="w w--sans c-tomato">too loud</span> <span class="w w--serif c-mint">to</span></span>
+      <span class="ln"><span class="w w--sans c-sky">scroll</span> <span class="w w--sans c-gum">past.</span></span>
+    </h1>
+    <div class="hero__foot">
+      <p class="hero__lead">A twelve-person studio for food, drink and music brands that would rather be remembered than liked. Sample studio.</p>
+      <div class="hero__cta">
+        <a class="btn btn--tomato btn--big" href="#contact">Start a project</a>
+        <button class="textbtn" type="button" data-shuffle>Shuffle the stickers</button>
+        <button class="textbtn" type="button" data-tidy>Tidy up</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stickers" data-stickers aria-label="Stickers. Drag them, or focus one and use the arrow keys.">
+    <div class="st st--star" style="--x:77%;--y:3%;--r:12deg" tabindex="0" role="img" aria-label="Sticker: established 2014">
+      <div class="st__body"><svg viewBox="0 0 200 200" aria-hidden="true"><polygon points="100,6 121,61 179,49 141,94 182,137 123,138 100,194 77,138 18,137 59,94 21,49 79,61" /><text x="100" y="96">Est.</text><text x="100" y="128">2014</text></svg></div>
+    </div>
+    <div class="st st--scallop" style="--x:87%;--y:23%;--r:-8deg" tabindex="0" role="img" aria-label="Sticker: brand">
+      <div class="st__body"><span>Brand</span></div>
+    </div>
+    <div class="st st--photo" style="--x:73%;--y:38%;--r:-4deg" tabindex="0" role="img" aria-label="Sticker: a photo of sweets">
+      <div class="st__body"><img src="assets/img/sticker-candy.webp" width="420" height="420" alt="" draggable="false"></div>
+    </div>
+    <div class="st st--pill" style="--x:27%;--y:58%;--r:-10deg" tabindex="0" role="img" aria-label="Sticker: motion">
+      <div class="st__body"><span>Motion</span></div>
+    </div>
+    <div class="st st--ticket" style="--x:82%;--y:68%;--r:9deg" tabindex="0" role="img" aria-label="Sticker: packaging">
+      <div class="st__body"><span>Packaging</span></div>
+    </div>
+    <div class="st st--bubble" style="--x:60%;--y:60%;--r:-6deg" tabindex="0" role="img" aria-label="Sticker: speech bubble saying hullo">
+      <div class="st__body"><span>Hullo.</span></div>
+    </div>
+    <div class="st st--photo st--photo-sm" style="--x:92%;--y:49%;--r:14deg" tabindex="0" role="img" aria-label="Sticker: a photo of paint">
+      <div class="st__body"><img src="assets/img/sticker-paint.webp" width="420" height="420" alt="" draggable="false"></div>
+    </div>
+    <div class="st st--stamp" style="--x:46%;--y:66%;--r:-10deg" tabindex="0" role="img" aria-label="Sticker: sample studio stamp">
+      <div class="st__body"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60 m-42 0 a42 42 0 1 1 84 0 a42 42 0 1 1 -84 0"/></defs><circle cx="60" cy="60" r="56"/><text><textPath href="#ring" textLength="252" lengthAdjust="spacing">sample studio, sample work,</textPath></text><circle class="dotc" cx="60" cy="60" r="12"/></svg></div>
+    </div>
+  </div>
+  <p class="hero__hint" aria-hidden="true">Everything sticky can be dragged.</p>
+</section>
+
+<section class="work" id="work" aria-labelledby="work-title" data-work>
+  <div class="flood" aria-hidden="true"><i data-c="tomato"></i><i data-c="mint"></i><i data-c="butter"></i><i data-c="sky"></i><i data-c="gum"></i></div>
+  <div class="wrap work__in">
+    <header class="work__head">
+      <h2 id="work-title"><span class="w--sans">Selected</span> <span class="w--serif">work</span></h2>
+      <p>Six of the loud ones. Every client here is a sample.</p>
+    </header>
+    <ol class="windex" role="list" data-windex></ol>
+    <figure class="peek" aria-hidden="true" data-peek><img src="assets/img/work-pops.webp" width="720" height="900" alt=""></figure>
+  </div>
+</section>
+
+<section class="services" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <h2 id="services-title" class="services__title"><span class="w--sans">What we</span> <span class="w--serif c-tomato">make</span></h2>
+    <div class="panels" data-services></div>
+  </div>
+</section>
+
+<section class="said" id="said" aria-labelledby="said-title">
+  <div class="wrap">
+    <h2 id="said-title" class="said__title"><span class="w--serif">Clients</span> <span class="w--sans c-gum">said</span></h2>
+    <div class="bubbles" data-quotes></div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact__in">
+    <h2 class="contact__title" id="contact-title"><span class="w--sans">Say</span> <span class="w--serif c-butter">hullo.</span></h2>
+    <form class="pitch" data-pitch novalidate>
+      <fieldset><legend>What is it?</legend><div class="chips" data-types></div></fieldset>
+      <fieldset><legend>Roughly what budget?</legend><div class="chips" data-budgets></div></fieldset>
+      <label class="field-l"><span>Your email</span><input class="inp" type="email" name="email" autocomplete="email" placeholder="you@yourbrand.example" required></label>
+      <label class="field-l"><span>Tell us the loud bit</span><textarea class="inp" name="msg" rows="3" placeholder="What should people never forget about you?"></textarea></label>
+      <p class="pitch__msg" data-pitch-msg role="status"></p>
+      <button class="btn btn--tomato btn--big" type="submit">Send it</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="checker" aria-hidden="true"></div>
+  <p class="foot__word" aria-hidden="true">Hullabaloo</p>
+  <div class="wrap foot__in">
+    <p data-sample>Hullabaloo is an invented studio. Every client, project and quote here is sample content for the Racket template by Cardzo. Photos are Pixabay demo images.</p>
+    <p class="foot__links"><a href="#work">Work</a><a href="case.html">A case study</a><a href="mailto:hullo@hullabaloo.example">hullo@hullabaloo.example</a></p>
+  </div>
+</footer>
+</body>
+</html>

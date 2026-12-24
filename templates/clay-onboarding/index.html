@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" data-palette="hearth" data-type="hearth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth: chores, groceries and bills for shared homes</title>
+<meta name="description" content="Hearth sets up a shared home in five small steps: name it, add housemates, count the rooms, pick the chores, move in. Then a fair rota, one grocery list and an even bill split.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF3E4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#241629" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+  <!-- EDIT: hero. The setup card is the real flow (js/flow.js); every answer builds the clay house (js/house.js) -->
+  <section class="hero" aria-labelledby="hero-title" data-own-motion>
+    <div class="container">
+      <div class="hero__head">
+        <h1 id="hero-title" class="display">Move in. Together.</h1>
+        <p class="hero__line">Five small steps and everyone knows whose turn it is.</p>
+      </div>
+      <div class="stage">
+        <figure class="stage__house" data-house aria-label="A clay house that builds itself as you answer the setup steps: walls and a name sign, a pebble for each housemate, the roof and a window per room, the door and garden, then smoke from the chimney.">
+          <canvas aria-hidden="true"></canvas>
+          <img class="stage__still" src="assets/house-still.png" alt="" width="900" height="700">
+        </figure>
+        <div class="stage__card card" data-flow aria-labelledby="flow-title"></div>
+        <span class="blob blob--ring" aria-hidden="true"></span>
+        <span class="blob blob--pill" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: how setup works (content.js: steps). The groove fills and the pebbles press in as you scroll -->
+  <section class="section how" id="how" aria-labelledby="how-title">
+    <div class="container">
+      <div class="sec-head">
+        <p class="pill pill--butter">The five-step setup</p>
+        <h2 id="how-title">From empty fridge to a fair rota</h2>
+      </div>
+      <div class="how__wrap">
+        <div class="groove" aria-hidden="true"><span></span></div>
+        <ol class="how__list" data-steps></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: chores. A clay spinner picks who takes the bonus job; the rota list ticks (content.js: house, rota, bonus) -->
+  <section class="section chores" id="chores" aria-labelledby="chores-title">
+    <div class="container">
+      <div class="sec-head sec-head--left">
+        <p class="pill pill--mint">Fair turns</p>
+        <h2 id="chores-title">No more notes on the fridge</h2>
+      </div>
+      <div class="chores__grid">
+        <div class="card wheel-card">
+          <p class="caps muted">Bonus job this week</p>
+          <p class="wheel-card__job" data-bonus>Clean out the fridge</p>
+          <div class="wheel">
+            <span class="wheel__pin" aria-hidden="true"></span>
+            <svg class="wheel__disc" viewBox="-110 -110 220 220" aria-hidden="true" data-wheel></svg>
+            <button type="button" class="wheel__spin" data-spin>Spin</button>
+          </div>
+          <p class="wheel-card__out" aria-live="polite" data-spin-out>Spin to pick who does it.</p>
+        </div>
+        <div class="card rota">
+          <div class="rota__head"><h3>This week's rota</h3><span class="pill pill--quiet">Week 47</span></div>
+          <ul class="rota__list" data-rota></ul>
+          <p class="small muted">Turns move one person along every Monday. Swaps need both people to agree.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: groceries (content.js: groceries) -->
+  <section class="section groceries" id="groceries" aria-labelledby="gro-title">
+    <div class="container groceries__grid">
+      <div class="sec-head sec-head--left">
+        <p class="pill pill--blue">One list</p>
+        <h2 id="gro-title">Never buy the third olive oil</h2>
+        <p class="lead muted">Add it when it runs out, tick it when it is in the bag. Everyone sees the same list, with who asked for what.</p>
+      </div>
+      <div class="card list">
+        <div class="list__head"><h3>Kitchen list</h3><span class="small muted" data-gro-count></span></div>
+        <ul class="list__items" data-gro></ul>
+        <p class="list__empty muted" data-gro-empty hidden>All bought. The fridge is full for once.</p>
+        <form class="add-row" data-gro-add novalidate>
+          <label class="sr-only" for="gro-in">Add an item</label>
+          <input id="gro-in" maxlength="40" autocomplete="off" placeholder="Add something to the list" aria-describedby="gro-err">
+          <button class="pill-btn" type="submit">Add</button>
+        </form>
+        <p class="flow__err" id="gro-err" aria-live="polite" data-gro-err></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: bills (content.js: bills). Equal or by room size; shares are worked out in js/home.js -->
+  <section class="bills" id="bills" aria-labelledby="bills-title">
+    <div class="container">
+      <div class="bills__card">
+        <span class="blob blob--coin" aria-hidden="true"></span>
+        <div class="bills__top">
+          <div>
+            <p class="pill pill--peach">Shared bills</p>
+            <h2 id="bills-title">Bills without the group chat</h2>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="How to split" data-split>
+            <button type="button" role="radio" aria-checked="true" data-mode="equal">Split equally</button>
+            <button type="button" role="radio" aria-checked="false" data-mode="room">By room size</button>
+          </div>
+        </div>
+        <div class="bills__body">
+          <div class="bills__total">
+            <label for="bill-total" class="caps">Shared this month</label>
+            <div class="money-in"><span aria-hidden="true">&pound;</span><input id="bill-total" type="number" inputmode="decimal" min="0" max="20000" step="1" value="1840" data-bill></div>
+            <ul class="bills__lines small" data-lines></ul>
+          </div>
+          <ul class="shares" data-shares></ul>
+        </div>
+        <div class="bills__bar" aria-hidden="true" data-bar></div>
+        <p class="small bills__note" data-bill-note>Each person pays the same. Due on the 1st; Hearth reminds whoever has not paid by the 3rd.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: pricing (content.js: plans) -->
+  <section class="section pricing" id="pricing" aria-labelledby="price-title">
+    <div class="container">
+      <div class="sec-head">
+        <p class="pill pill--butter">Simple plans</p>
+        <h2 id="price-title">Free for most homes</h2>
+      </div>
+      <div class="plans" data-plans></div>
+    </div>
+  </section>
+
+  <!-- EDIT: questions (content.js: faq) -->
+  <section class="section faq" aria-labelledby="faq-title">
+    <div class="container faq__grid">
+      <div class="sec-head sec-head--left">
+        <p class="pill pill--mint">Questions</p>
+        <h2 id="faq-title">Before you move in</h2>
+      </div>
+      <div data-faq></div>
+    </div>
+  </section>
+
+  <!-- EDIT: closing band -->
+  <section class="close" aria-labelledby="close-title">
+    <div class="container">
+      <div class="close__card">
+        <div class="close__copy">
+          <h2 id="close-title">Ready when the keys are.</h2>
+          <p class="lead">Set up in five minutes. Free for homes of up to four.</p>
+          <a class="button button--plum" href="setup.html" data-press>Set up your home</a>
+        </div>
+        <img class="close__house" src="assets/house-still.png" alt="The finished clay house with its chimney, door, garden and housemates" width="900" height="700" loading="lazy">
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot" id="footer"></footer>
+</body>
+</html>

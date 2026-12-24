@@ -1,0 +1,31 @@
+/* menu.css: the full menu page. Original work for Cardzo. MIT licence. */
+.nr-mpage { padding-bottom: 6rem; background: linear-gradient(var(--wall-fade), var(--wall-fade)), var(--wall-img) center top / cover; }
+.nr-mhead { padding-block: 3rem 2.5rem; }
+.nr-mhead .nr-h2 { font-size: clamp(3.4rem, 1.4rem + 7vw, 8rem); }
+.nr-mhead__lede { font-size: var(--text-lead); line-height: 1.4; font-weight: 500; max-width: 46ch; }
+.nr-mfilters { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 2rem; }
+.nr-mfilters button { min-height: 2.9rem; padding: .5em 1.1em; background: var(--paper); color: #141414; border: 2.5px solid #141414; font-family: var(--font-menu); font-weight: 800; transition: transform var(--dur-press) var(--ease-out); }
+.nr-mfilters button:active { transform: scale(.97); }
+.nr-mfilters button[aria-pressed="true"] { background: #141414; color: var(--paper); }
+.nr-mtable-wrap { background: var(--paper); color: #141414; border: 4px solid #141414; box-shadow: 10px 10px 0 var(--chilli); overflow-x: auto; }
+.nr-mtable { width: 100%; font-size: 1rem; font-variant-numeric: normal; }
+.nr-mtable .num { font-variant-numeric: tabular-nums; }
+.nr-mtable th { text-align: left; font-family: var(--font-menu); font-weight: 800; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; padding: 1rem 1.2rem; border-bottom: 4px solid #141414; }
+.nr-mtable td { padding: 1.1rem 1.2rem; border-bottom: 2px solid #D6D0C3; vertical-align: top; }
+.nr-mtable tr:last-child td { border-bottom: 0; }
+.nr-mtable .num { text-align: right; font-family: var(--font-menu); font-weight: 900; font-size: 1.25rem; white-space: nowrap; }
+.nr-mtable .nr-mname { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: 1.9rem; line-height: .9; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.nr-mtable .nr-mdesc { margin-top: .35rem; color: #4E4B46; max-width: 52ch; }
+.nr-mtag { font-family: var(--font-menu); font-size: .75rem; font-weight: 900; padding: .1rem .45rem; border: 2px solid #141414; letter-spacing: .04em; }
+.nr-mtag--veg { background: #1FA45B; color: #fff; }
+.nr-mtag--out { background: #141414; color: #fff; }
+.nr-mtable .nr-heat { margin-top: 0; }
+.nr-mtable .nr-heat i.on { background: var(--chilli); border-color: #141414; }
+.nr-mempty { font-family: var(--font-display); font-weight: 900; font-size: 2rem; text-transform: uppercase; padding-block: 2rem; }
+@media (max-width: 700px) {
+  .nr-mtable thead { display: none; }
+  .nr-mtable tr { display: grid; grid-template-columns: 1fr auto; padding: 1rem; border-bottom: 2px solid #D6D0C3; }
+  .nr-mtable td { border: 0; padding: .2rem 0; }
+  .nr-mtable td:first-child { grid-column: 1 / -1; }
+  .nr-mtable td:nth-child(3) { grid-column: 1 / -1; font-size: .875rem; color: #4E4B46; }
+}

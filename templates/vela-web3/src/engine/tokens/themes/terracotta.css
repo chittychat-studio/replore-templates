@@ -1,0 +1,98 @@
+/*
+  Theme: terracotta
+  Fired clay on cool stone grey, never cream. The clay is a whole field, not a sprinkle of accent.
+  Light and dark palettes as CSS custom properties. Flat colours only.
+  Contrast is checked by tokens/check_contrast.py (run: python tokens/check_contrast.py).
+
+  Use: <html data-palette="terracotta">            light, or dark when the OS asks for it
+       <html data-palette="terracotta" data-theme="dark">   always dark
+       <html data-palette="terracotta" data-theme="light">  always light
+  Any element can carry data-palette / data-theme to set a section in another palette.
+
+  Roles
+    --bg            the ground, most of the surface
+    --surface       one tone step from the ground: panels, inputs, tiles
+    --surface-2     a second step, for hover on a surface or a nested well
+    --ink           body text and the strongest marks
+    --muted         secondary text (AA on bg and surface)
+    --accent        the one accent, as a fill (buttons, the live thing)
+    --accent-ink    text on the accent fill
+    --accent-text   the accent when it is text on the ground (links)
+    --field         a whole-section colour field
+    --field-ink     text on the field
+    --border        input and control outlines (3:1 against the ground)
+    --focus         focus ring (3:1 against the ground)
+  Original work for the Cardzo template engine. MIT licence.
+*/
+
+/* light */
+[data-palette="terracotta"] {
+  color-scheme: light;
+  --bg: #F1F1EF;
+  --surface: #E6E5E2;
+  --surface-2: #DAD9D5;
+  --ink: #1E1A18;
+  --muted: #5A534F;
+  --accent: #B5482C;
+  --accent-ink: #FFFFFF;
+  --accent-text: #9E3B22;
+  --field: #B5482C;
+  --field-ink: #FFFFFF;
+  --border: #8C8580;
+  --focus: #9E3B22;
+}
+
+/* dark, set explicitly */
+[data-palette="terracotta"][data-theme="dark"],
+[data-theme="dark"] [data-palette="terracotta"] {
+  color-scheme: dark;
+  --bg: #171312;
+  --surface: #221C1A;
+  --surface-2: #2E2623;
+  --ink: #F0EAE6;
+  --muted: #B8ACA6;
+  --accent: #E2775A;
+  --accent-ink: #1E1210;
+  --accent-text: #EC8A6F;
+  --field: #8F3820;
+  --field-ink: #FBEDE8;
+  --border: #75655F;
+  --focus: #EC8A6F;
+}
+
+/* dark, from the OS, unless light is set explicitly */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="terracotta"],
+    :root:not([data-theme="light"]) [data-palette="terracotta"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #171312;
+    --surface: #221C1A;
+    --surface-2: #2E2623;
+    --ink: #F0EAE6;
+    --muted: #B8ACA6;
+    --accent: #E2775A;
+    --accent-ink: #1E1210;
+    --accent-text: #EC8A6F;
+    --field: #8F3820;
+    --field-ink: #FBEDE8;
+    --border: #75655F;
+    --focus: #EC8A6F;
+  }
+}
+
+/* light, set explicitly inside a dark page */
+[data-palette="terracotta"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #F1F1EF;
+  --surface: #E6E5E2;
+  --surface-2: #DAD9D5;
+  --ink: #1E1A18;
+  --muted: #5A534F;
+  --accent: #B5482C;
+  --accent-ink: #FFFFFF;
+  --accent-text: #9E3B22;
+  --field: #B5482C;
+  --field-ink: #FFFFFF;
+  --border: #8C8580;
+  --focus: #9E3B22;
+}

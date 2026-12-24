@@ -1,0 +1,64 @@
+/*
+  theme.css: the Lantern Hollow palette and type. Pixel Art is one theme by design (night), so
+  there is no light/dark switch. A limited, console-like palette; flat fills and dithering only.
+*/
+
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("../fonts/press-start-2p-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("../fonts/pixelify-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --font-display: "Press Start 2P", ui-monospace, monospace;
+  --font-text: "Pixelify Sans", ui-monospace, monospace;
+  --display-weight: 400;
+  --display-tracking: 0;
+  --display-leading: 1.25;
+  --heading-weight: 400;
+  --heading-tracking: 0;
+  --text-weight: 400;
+  --strong-weight: 700;
+  --radius-control: 0;
+
+  /* the palette (16 colours, like a console) */
+  --c-ink: #0E1022;
+  --c-night: #1B1F3B;
+  --c-night-2: #252A4E;
+  --c-stone: #3B4170;
+  --c-teal: #2E5E6E;
+  --c-teal-2: #3F7F8C;
+  --c-gold: #F2C14E;
+  --c-gold-2: #FFE29A;
+  --c-ember: #E07A3F;
+  --c-moss: #7BA05B;
+  --c-moss-2: #4E7340;
+  --c-parch: #F4E9D0;
+  --c-rust: #9E3B2E;
+  --c-wood: #6B4A35;
+  --c-sky: #9FC4D6;
+
+  --bg: var(--c-night);
+  --surface: var(--c-night-2);
+  --surface-2: var(--c-stone);
+  --ink: var(--c-parch);
+  --muted: #C2BBA6;
+  --accent: var(--c-gold);
+  --accent-ink: var(--c-ink);
+  --accent-text: var(--c-gold);
+  --field: var(--c-teal);
+  --field-ink: var(--c-parch);
+  --border: #8A86A8;
+  --focus: var(--c-gold-2);
+  --px: 4px; /* one "pixel" on screen */
+}

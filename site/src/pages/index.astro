@@ -1,0 +1,36 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Card from "../components/Card.astro";
+import leo from "../assets/packing.webp";
+import { getTemplates, mixed } from "../lib/catalog.mjs";
+import { USE_GROUPS } from "../lib/use-groups.mjs";
+import { FAMILIES } from "../lib/styles.mjs";
+const all = mixed(getTemplates()), styles = FAMILIES.flatMap((f) => f.styles.map((s) => s.name)).filter((s) => all.some((t) => t.style === s));
+---
+<Base title="Free website templates with all the code | Replore" description={`${all.length} finished website designs, free and open source. Try one live, download it, and let your AI put your words in.`}>
+  <section class="hero">
+    <div>
+      <h1>Start from a finished website</h1>
+      <p>{all.length} designs, free with all their code. Pick one, put your words in, and it is yours.</p>
+      <form class="find" role="search" data-find-form>
+        <label class="sr-only" for="find">What are you making?</label>
+        <input id="find" type="search" placeholder="Bakery, portfolio, SaaS, wedding" autocomplete="off" enterkeyhint="search" />
+      </form>
+    </div>
+    <Image src={leo} alt="" class="hero-leo" width={260} loading="eager" />
+  </section>
+  <section class="wrap" aria-label="Templates">
+    <div class="bar" data-bar hidden>
+      <div class="chips" role="group" aria-label="What it is for">
+        <button type="button" class="chip" data-group="" aria-pressed="true">All</button>
+        {USE_GROUPS.map((g) => <button type="button" class="chip" data-group={g.slug} aria-pressed="false">{g.short}</button>)}
+      </div>
+      <label class="pick"><span class="sr-only">Style</span><select data-style-pick><option value="">Any style</option>{styles.map((s) => <option>{s}</option>)}</select></label>
+    </div>
+    <p class="count" role="status" data-count></p>
+    <ul class="grid" data-grid>{all.map((t, i) => <Card t={t} eager={i < 3} />)}</ul>
+    <div class="more"><button type="button" class="btn" data-more hidden>Show more</button></div>
+  </section>
+  <script>import "../scripts/gallery";</script>
+</Base>

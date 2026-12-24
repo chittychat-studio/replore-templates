@@ -1,0 +1,21 @@
+/*
+  Type pairing: littlelump (template-local). Grandstander, a round, bouncy display face drawn for children's
+  books, for headings and the clay letters; Atkinson Hyperlegible Next, made for easy reading, for text.
+  Both SIL Open Font License 1.1 (fonts/LICENSE-*.txt).
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+@font-face { font-family: "Grandstander"; src: url("../fonts/grandstander-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+[data-type="littlelump"] {
+  --font-display: "Grandstander", ui-rounded, system-ui, sans-serif;
+  --font-text: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display-weight: 850;
+  --display-tracking: -0.025em;
+  --display-leading: 0.98;
+  --heading-weight: 800;
+  --heading-tracking: -0.02em;
+  --text-weight: 420;
+  --strong-weight: 700;
+  --text-display: clamp(2.7rem, 1rem + 5.6vw, 6rem);
+  --text-heading: clamp(2rem, 1.2rem + 2.6vw, 3.5rem);
+}

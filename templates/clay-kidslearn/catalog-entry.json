@@ -1,0 +1,24 @@
+{
+  "slug": "clay-kidslearn",
+  "title": "Little Lump",
+  "category": "Kids' learning app",
+  "style": "Clay Style",
+  "family": "Crafted and organic",
+  "tags": [
+    "kids",
+    "education",
+    "app landing",
+    "3d",
+    "clay",
+    "three.js",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, three.js 0.186.1, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Try a lesson",
+    "404"
+  ],
+  "signature": "Five matte clay letters and numbers lie flat on a long clay shelf, stand up one after another and squash like dough when pressed, saying their sound; a working count-to-five lesson with beads that drop into a clay pot"
+}

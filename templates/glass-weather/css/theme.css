@@ -1,0 +1,86 @@
+/*
+  theme.css: the "Fairweather" palette and type. Loaded after engine/tokens/base.css.
+  Light is a day sky: bright frosted glass with slate ink. Dark is the same sky at night: smoked glass with
+  cloud-white text. Apricot is the one warm accent (the dry window, the Plus plan). No violet, no pink.
+  Type: Outfit (one variable family: hairline weights for the big numbers, medium for headings).
+  SIL Open Font License 1.1, see NOTICE.md. Original work for Cardzo. MIT licence.
+*/
+@font-face { font-family: "Outfit"; src: url("../assets/fonts/outfit-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --apricot: #FFB57E;
+  --apricot-ink: #A4531A;
+  --sky-blue: #8CC8FF;
+  --cloud: #F5F8FC;
+  --slate: #0E1A26;
+
+  --sky-day-op: 1;
+  --glass: rgba(245, 248, 252, 0.56);
+  --glass-strong: rgba(245, 248, 252, 0.72);
+  --glass-edge: rgba(255, 255, 255, 0.75);
+  --glass-line: rgba(14, 26, 38, 0.12);
+  --glass-ink: #0E1A26;
+  --glass-muted: #34465A;
+  --bar: #2F7BC9;
+  --bar-dry: rgba(14, 26, 38, 0.16);
+  --shade: rgba(9, 34, 66, 0.28);
+
+  --bg: #1F5FA8;
+  --surface: #F5F8FC;
+  --surface-2: #E4ECF5;
+  --ink: #0E1A26;
+  --muted: #34465A;
+  --accent: #FFB57E;
+  --accent-ink: #0E1A26;
+  --accent-text: #A4531A;
+  --field: #0E1A26;
+  --field-ink: #F5F8FC;
+  --border: rgba(14, 26, 38, 0.18);
+  --focus: #0E1A26;
+
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --display-weight: 200;
+  --heading-weight: 500;
+  --strong-weight: 600;
+  --radius-control: 999px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --sky-day-op: 0;
+  --glass: rgba(18, 34, 56, 0.42);
+  --glass-strong: rgba(18, 34, 56, 0.66);
+  --glass-edge: rgba(255, 255, 255, 0.22);
+  --glass-line: rgba(245, 248, 252, 0.12);
+  --glass-ink: #F5F8FC;
+  --glass-muted: #B9C7D6;
+  --bar: #8CC8FF;
+  --bar-dry: rgba(245, 248, 252, 0.16);
+  --shade: rgba(4, 10, 20, 0.35);
+  --bg: #0B1626;
+  --ink: #F5F8FC;
+  --muted: #B9C7D6;
+  --accent-text: #FFB57E;
+  --focus: #8CC8FF;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --sky-day-op: 0;
+    --glass: rgba(18, 34, 56, 0.42);
+    --glass-strong: rgba(18, 34, 56, 0.66);
+    --glass-edge: rgba(255, 255, 255, 0.22);
+    --glass-line: rgba(245, 248, 252, 0.12);
+    --glass-ink: #F5F8FC;
+    --glass-muted: #B9C7D6;
+    --bar: #8CC8FF;
+    --bar-dry: rgba(245, 248, 252, 0.16);
+    --shade: rgba(4, 10, 20, 0.35);
+    --bg: #0B1626;
+    --ink: #F5F8FC;
+    --muted: #B9C7D6;
+    --accent-text: #FFB57E;
+    --focus: #8CC8FF;
+  }
+}

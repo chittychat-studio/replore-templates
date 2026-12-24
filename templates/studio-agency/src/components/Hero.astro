@@ -1,0 +1,151 @@
+---
+/*
+  Hero: one composed first screen. The headline runs across the top in two lines; below it the
+  introduction and the primary action sit on the left, and the studio's name stands on the
+  right as a solid object (engine scene "extruded-type"), directly on the page ground: no
+  panel, no box edge, its soft contact shadow on the same ground as the text.
+  Wide screens: the hero is exactly one screen tall, so headline, intro, action and object all
+  show at 1280x720 and 1440x900. Phones: headline, object, intro, action, in that order.
+  The stills under the canvas are drawn on the same ground; they show before the scene loads,
+  without WebGL, from disk, and if the scene fails.
+*/
+import { hero, site } from "../data/content";
+import { src, url } from "../data/paths";
+
+const word = (hero.sceneWord || site.name).toUpperCase();
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <h1 id="hero-title" class="display hero__title" data-split="lines">{hero.headline}</h1>
+
+    <figure class="scene hero__stage" data-hero-scene data-word={word}>
+      <img
+        class="scene__fallback hero__fallback hero__fallback--light"
+        src={src(hero.fallbackLight)}
+        alt=""
+        width={hero.fallbackLight.width}
+        height={hero.fallbackLight.height}
+        fetchpriority="high"
+        decoding="async"
+      />
+      <img
+        class="scene__fallback hero__fallback hero__fallback--dark"
+        src={src(hero.fallbackDark)}
+        alt=""
+        width={hero.fallbackDark.width}
+        height={hero.fallbackDark.height}
+        decoding="async"
+      />
+    </figure>
+
+    <div class="hero__aside">
+      <p class="hero__lead">{hero.lead}</p>
+      <div class="hero__actions">
+        <a class="button" href={url(hero.primary.href)} data-magnetic>
+          {hero.primary.label}
+        </a>
+        <a class="arrow-link" href={url(hero.secondary.href)}><span>{hero.secondary.label}</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: var(--space-s) var(--space-xl); }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-m) var(--grid-gap);
+  }
+  .hero__title {
+    max-width: none;
+    /* Two lines at every width: the size follows the screen before a third line could appear. */
+    font-size: min(var(--text-display), 10.6vw);
+  }
+  .hero__lead { max-width: 44ch; }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-m);
+    margin-top: var(--space-m);
+  }
+
+  /* The object stands on the page itself: transparent canvas, no ground colour, no frame, and
+     stills drawn on the same ground, so there is never an edge to see. It runs to the screen
+     edge so the drift never looks cropped by a box. */
+  .hero__stage {
+    --scene-ground: transparent;
+    --scene-ratio: 5 / 4;
+    background: transparent;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+  @media (min-width: 40em) {
+    .hero__stage { --scene-ratio: 16 / 9; }
+  }
+
+  /* Wide screens: one screen tall. Headline across the top; intro and action bottom left; the
+     object fills the rest of the screen to their right. */
+  @media (min-width: 56em) {
+    .hero { padding-bottom: var(--space-m); }
+    .hero__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: auto minmax(0, 1fr);
+      height: calc(100svh - var(--header-h) - var(--space-s) - var(--space-m));
+      min-height: 34rem;
+      max-height: 62rem;
+      row-gap: var(--space-s);
+    }
+    .hero__title {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      font-size: min(var(--text-display), 7.6vw);
+    }
+    .hero__aside {
+      grid-column: 1 / span 4;
+      grid-row: 2;
+      align-self: end;
+      padding-bottom: var(--space-s);
+    }
+    .hero__stage {
+      grid-column: 5 / -1;
+      grid-row: 2;
+      aspect-ratio: auto;
+      height: 100%;
+      min-height: 0;
+      margin-inline: 0 calc(-1 * var(--gutter));
+    }
+  }
+
+  /* Only the still that matches the theme shows. */
+  .hero__fallback--dark { display: none; }
+  :global([data-theme="dark"]) .hero__fallback--light { display: none; }
+  :global([data-theme="dark"]) .hero__fallback--dark { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :global(html:not([data-theme="light"])) .hero__fallback--light { display: none; }
+    :global(html:not([data-theme="light"])) .hero__fallback--dark { display: block; }
+  }
+</style>
+
+<script>
+  import { mountScene } from "../engine/three/runner.js";
+
+  const figure = document.querySelector<HTMLElement>("[data-hero-scene]");
+  if (figure) {
+    mountScene(figure, {
+      scene: "extruded-type",
+      options: {
+        text: figure.dataset.word || "OBRA",
+        face: "accent",
+        finish: "satin",
+        // The front face renders at the flat brand accent (see the note in extruded-type.js).
+        brandMatch: true,
+        quality: "auto",
+      },
+      // The hero is on screen at load: start loading straight away.
+      rootMargin: "200px 0px",
+      reducedMotion: "still",
+    });
+  }
+</script>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not found: Wirelatch (sample site)</title>
+<meta name="description" content="This page does not exist.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06070A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},5200)}</script>
+<link rel="preload" href="assets/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/latch.css">
+<script defer src="js/site.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="cells" aria-label="Release facts">
+  <div class="wrap cells__row">
+    <span><i class="sq" aria-hidden="true"></i>Wirelatch v2.4 (sample)</span>
+    <span>Licence: MIT</span>
+    <span class="hide-s">Linux / macOS / Windows via WSL</span>
+    <span class="cells__end hide-s">HTTP/1.1 / HTTP/2 / gRPC</span>
+  </div>
+</div>
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="logo" href="index.html">Wirelatch<i class="sq" aria-hidden="true"></i></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html#workflow">Workflow</a>
+      <a href="index.html#diff">Diff</a>
+      <a href="index.html#commands">Commands</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="docs.html">Docs</a>
+    </nav>
+    <a class="btn btn--red btn--small" href="docs.html#install">Install</a>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="wrap lost" aria-labelledby="lost-title">
+    <p class="label"><span>Error // 404</span><span class="hatch" aria-hidden="true"></span></p>
+    <h1 id="lost-title">No route <span class="red">matches</span> this path</h1>
+    <div class="term notch" aria-label="What the server said">
+      <div class="term__bar"><span><i class="sq" aria-hidden="true"></i>Terminal // replay</span><span class="term__status">Exit 1</span></div>
+      <div class="term__out"><span class="echo">wirelatch&gt; replay this-page</span>
+<span class="err">404  GET  this page  not found in any trace</span>
+hint: the link is old, or the page never existed.</div>
+    </div>
+    <div class="hero__ctas">
+      <a class="btn btn--red" href="index.html">Back to the overview</a>
+      <a class="btn btn--line" href="docs.html">Open the docs</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__mark" aria-hidden="true">WIRELATCH</p>
+    <div class="foot__row">
+      <nav class="foot__nav" aria-label="Footer"><a href="docs.html">Docs</a><a href="docs.html#install">Install</a><a href="index.html#commands">Commands</a><a href="index.html#pricing">Pricing</a><a href="index.html#log">Changelog</a></nav>
+      <p class="foot__fine">&copy; <span data-year>2026</span> Wirelatch (sample product). Names, versions, prices and terminal output are sample content. Built with the Latch template by Cardzo.</p>
+    </div>
+  </div>
+</footer>
+<p class="toast" data-toast role="status" hidden></p>
+</body>
+</html>

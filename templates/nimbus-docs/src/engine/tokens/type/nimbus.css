@@ -1,0 +1,58 @@
+/*
+  Type pairing: nimbus
+  Display: Atkinson Hyperlegible Next. Text: Atkinson Hyperlegible Next. Code: Atkinson Hyperlegible Mono.
+  A family drawn for legibility, with letters that cannot be confused (I l 1, O 0), and its matching
+  monospace for code. Long reading stays comfortable. Documentation, guides, knowledge bases.
+  Fonts are self-hosted from engine/fonts/ (SIL Open Font License 1.1, see NOTICE.md).
+  Use: <html data-type="nimbus">, or set data-type on any section.
+  Preload the display face in <head> so the first line renders in it:
+    <link rel="preload" href="engine/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  Original work for the Cardzo template engine. MIT licence.
+*/
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("../../fonts/atkinson-hyperlegible-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+[data-type="nimbus"] {
+  --font-display: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-text: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+  --display-weight: 700;
+  --display-tracking: -0.025em;
+  --display-leading: 1.04;
+  --display-settings: normal;
+  --display-stretch: normal;
+  --heading-weight: 700;
+  --heading-tracking: -0.012em;
+  --text-weight: 400;
+  --strong-weight: 700;
+}
+
+/* Reading comfort: more line height for prose; code in the matching mono with a slashed zero. */
+[data-type="nimbus"] p,
+[data-type="nimbus"] li { line-height: 1.65; }
+[data-type="nimbus"] code,
+[data-type="nimbus"] kbd,
+[data-type="nimbus"] samp,
+[data-type="nimbus"] pre {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  font-weight: 400;
+  font-feature-settings: "zero" 1;
+  letter-spacing: 0;
+}

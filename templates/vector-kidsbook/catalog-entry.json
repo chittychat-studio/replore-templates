@@ -1,0 +1,24 @@
+{
+  "slug": "vector-kidsbook",
+  "title": "Little Lantern",
+  "category": "Children's book",
+  "style": "Vector Art",
+  "family": "Crafted and organic",
+  "tags": [
+    "children's book",
+    "picture book",
+    "publisher",
+    "author",
+    "book launch",
+    "illustration",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Colouring page",
+    "404"
+  ],
+  "signature": "The title sits over an open picture book: the stars come out one by one and the red kite lifts off from Pip's paw into the night page while the string pays out, then bobs on the wind and rises out of the book as you scroll; Look inside turns real 3D pages through four drawn spreads"
+}

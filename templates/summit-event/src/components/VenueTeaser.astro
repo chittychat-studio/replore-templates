@@ -1,0 +1,77 @@
+---
+/*
+  VenueTeaser: home page venue section. The drawn map large on one side; on the other, the
+  place in one paragraph, three facts and the way to the travel page.
+*/
+import { home } from "../data/event";
+import { venue } from "../data/venue";
+import Icon from "./Icon.astro";
+import VenueMap from "./VenueMap.astro";
+---
+<section class="section venue-teaser" aria-labelledby="venue-title">
+  <div class="wrap venue-teaser__grid">
+    <div class="venue-teaser__map" data-reveal="mask">
+      <VenueMap />
+    </div>
+    <div class="venue-teaser__text">
+      <h2 id="venue-title">{home.venueHeading}</h2>
+      <p class="venue-teaser__about">{venue.about[0]}</p>
+      <dl class="venue-teaser__facts">
+        {venue.facts.map((f) => (
+          <div>
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <address class="venue-teaser__address">
+        <Icon name="pin" />
+        <span>{venue.name}, {venue.address.slice(0, 2).join(", ")}</span>
+      </address>
+      <a class="text-link" href="/venue/">Venue, hotels and travel</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .venue-teaser__grid {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+  @media (min-width: 64em) {
+    .venue-teaser__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); }
+  }
+  .venue-teaser__text { display: grid; gap: var(--space-m); justify-items: start; }
+  .venue-teaser__about { max-width: 46ch; }
+  .venue-teaser__facts {
+    display: grid;
+    gap: var(--space-s);
+    margin: 0;
+    width: 100%;
+  }
+  .venue-teaser__facts div {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--space-s);
+  }
+  .venue-teaser__facts dd {
+    order: -1;
+    margin: 0;
+    font-family: var(--font-display);
+    font-stretch: 68%;
+    font-weight: 850;
+    font-size: var(--text-lead);
+    text-transform: uppercase;
+  }
+  .venue-teaser__facts dt { color: var(--muted); }
+  .venue-teaser__address {
+    display: flex;
+    gap: 0.5rem;
+    align-items: start;
+    font-style: normal;
+    font-weight: 600;
+  }
+  .venue-teaser__address :global(.icon) { margin-top: 0.15em; color: var(--accent-text); }
+</style>

@@ -1,0 +1,172 @@
+---
+/*
+  Search: the full results page (/search/?q=offline). Where the dialog's Enter goes when no
+  result is highlighted, and where every search link leads with script off. States: no query,
+  loading, results, no results, error. Below the results, every page by section, so the page
+  is useful even with script off.
+  Preview: /search/?q=sync&simulate=loading or &simulate=error.
+*/
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { search } from "../content";
+import { docUrl, navTree, withBase } from "../lib/docs";
+
+const tree = navTree();
+---
+<Base title="Search" description="Search the Nimbus docs." current="/search/">
+  <div class="shell search-page">
+    <h1 class="sp-title">Search the docs</h1>
+    <form class="sp-form" action={withBase("/search/")} method="get" role="search" data-sp-form>
+      <label class="sr-only" for="sp-input">Search the docs</label>
+      <Icon name="search" />
+      <input id="sp-input" class="sp-input" type="search" name="q" placeholder={search.placeholder} autocomplete="off" spellcheck="false" data-sp-input />
+      <button class="button" type="submit">Search</button>
+    </form>
+
+    <div class="sp-body js-only" data-sp-body data-state="idle">
+      <p class="sp-state sp-state--idle sp-hint">Type a word or two, for example <a href="?q=offline">offline</a>, <a href="?q=presence">presence</a> or <a href="?q=createClient">createClient</a>.</p>
+      <div class="sp-state sp-state--loading" aria-hidden="true">
+        <p class="sp-hint">{search.loading}</p>
+        <div class="sp-skeleton"><span></span><span></span><span></span></div>
+      </div>
+      <div class="sp-state sp-state--empty">
+        <p class="sp-big" data-sp-empty></p>
+        <p class="sp-hint">{search.emptyHint}</p>
+      </div>
+      <div class="sp-state sp-state--error">
+        <p class="sp-big">{search.error}</p>
+        <button class="button button--quiet" type="button" data-sp-retry>{search.retry}</button>
+      </div>
+      <div class="sp-state sp-state--results">
+        <p class="sp-count" data-sp-count></p>
+        <ol class="sp-results" role="list" data-sp-results></ol>
+      </div>
+    </div>
+    <p class="sr-only" aria-live="polite" data-sp-status></p>
+
+    <section class="sp-browse" aria-labelledby="browse-title">
+      <h2 id="browse-title" class="sp-browse__title">Browse every page</h2>
+      <div class="sp-browse__grid">
+        {tree.map((s) => (
+          <div>
+            <h3 class="sp-browse__section">{s.title}</h3>
+            <ul role="list">
+              {s.pages.map((p) => (
+                <li><a href={docUrl(p.slug)}><span>{p.title}</span><span class="sp-browse__desc">{p.description}</span></a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import { hitHtml, loadIndex, query, terms } from "../scripts/search-engine";
+
+    const input = document.querySelector<HTMLInputElement>("[data-sp-input]");
+    const body = document.querySelector<HTMLElement>("[data-sp-body]");
+    const list = document.querySelector<HTMLElement>("[data-sp-results]");
+    const count = document.querySelector<HTMLElement>("[data-sp-count]");
+    const emptyEl = document.querySelector<HTMLElement>("[data-sp-empty]");
+    const status = document.querySelector<HTMLElement>("[data-sp-status]");
+    const form = document.querySelector<HTMLFormElement>("[data-sp-form]");
+
+    if (input && body && list && count && emptyEl && status && form) {
+      const setState = (s: string) => { body.dataset.state = s; };
+      let seq = 0;
+      const run = async (push = false) => {
+        const q = input.value.trim();
+        const mine = ++seq;
+        const url = new URL(location.href);
+        if (q) url.searchParams.set("q", q); else url.searchParams.delete("q");
+        history[push ? "pushState" : "replaceState"](null, "", url);
+        if (!q) { setState("idle"); status.textContent = ""; return; }
+        setState("loading");
+        let pages: Awaited<ReturnType<typeof loadIndex>>;
+        try { pages = await loadIndex(); }
+        catch { if (mine === seq) { setState("error"); status.textContent = "Search could not load."; } return; }
+        if (mine !== seq) return;
+        const hits = query(pages, q, 30);
+        if (!hits.length) {
+          emptyEl.textContent = `Nothing matches "${q}".`;
+          setState("empty");
+          status.textContent = "No results.";
+          return;
+        }
+        const words = terms(q);
+        list.innerHTML = hits.map((h, i) => hitHtml(h, words, `sp-${i}`, false)).join("");
+        count.textContent = `${hits.length} ${hits.length === 1 ? "result" : "results"} for "${q}"`;
+        setState("results");
+        status.textContent = count.textContent;
+      };
+
+      input.value = new URLSearchParams(location.search).get("q") ?? "";
+      let timer = 0;
+      input.addEventListener("input", () => { window.clearTimeout(timer); timer = window.setTimeout(() => run(), 120); });
+      form.addEventListener("submit", (e) => { e.preventDefault(); run(true); });
+      document.querySelector("[data-sp-retry]")?.addEventListener("click", () => run());
+      window.addEventListener("popstate", () => { input.value = new URLSearchParams(location.search).get("q") ?? ""; run(); });
+      run();
+      if (!input.value) input.focus();
+    }
+  </script>
+</Base>
+
+<style>
+  .search-page { max-width: 52rem; padding-top: var(--space-2xl); }
+  .sp-title { font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem); line-height: 1.02; letter-spacing: -0.025em; font-weight: 700; }
+  .sp-form {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: var(--space-l);
+    padding: 0.375rem 0.375rem 0.375rem 1.125rem;
+    border-radius: var(--radius-l);
+    background: var(--surface);
+  }
+  .sp-form:focus-within { box-shadow: 0 0 0 2px var(--focus); }
+  .sp-form > :global(.icon) { width: 1.35rem; height: 1.35rem; color: var(--muted); flex: none; }
+  .sp-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 3rem;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: var(--text-lead);
+    outline: none;
+  }
+  .sp-input::placeholder { color: var(--muted); opacity: 1; }
+
+  .sp-body { margin-top: var(--space-l); min-height: 10rem; }
+  .sp-state { display: none; }
+  [data-state="idle"] > .sp-state--idle,
+  [data-state="loading"] > .sp-state--loading,
+  [data-state="empty"] > .sp-state--empty,
+  [data-state="error"] > .sp-state--error,
+  [data-state="results"] > .sp-state--results { display: block; }
+  .sp-hint { color: var(--muted); }
+  .sp-hint a { color: var(--accent-text); }
+  .sp-big { font-size: 1.25rem; font-weight: 650; margin-bottom: 0.5rem; }
+  .sp-state--error .button { margin-top: var(--space-s); }
+  .sp-count { color: var(--muted); font-size: var(--text-small); margin-bottom: 0.5rem; }
+  .sp-results { margin: 0 -0.875rem; padding: 0; }
+  .sp-skeleton { display: grid; gap: 0.75rem; margin-top: var(--space-s); }
+  .sp-skeleton span { height: 4.5rem; border-radius: var(--radius-l); background: var(--surface); animation: sp-breathe 1.4s ease-in-out infinite alternate; }
+  .sp-skeleton span:nth-child(2) { width: 88%; animation-delay: 120ms; }
+  .sp-skeleton span:nth-child(3) { width: 74%; animation-delay: 240ms; }
+  @keyframes sp-breathe { from { opacity: 1; } to { opacity: 0.5; } }
+
+  .sp-browse { margin-top: var(--space-2xl); }
+  .sp-browse__title { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); letter-spacing: -0.02em; }
+  .sp-browse__grid { display: grid; gap: var(--space-l); margin-top: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+  .sp-browse__section { font-family: var(--font-text); font-size: var(--text-small); font-weight: 650; letter-spacing: 0; color: var(--muted); margin-bottom: 0.25rem; }
+  .sp-browse ul { margin: 0; padding: 0; }
+  .sp-browse a { display: grid; gap: 0.1rem; padding: 0.6rem 0; text-decoration: none; }
+  .sp-browse a > span:first-child { font-weight: 600; }
+  .sp-browse__desc { color: var(--muted); font-size: 0.875rem; line-height: 1.45; }
+  @media (hover: hover) and (pointer: fine) {
+    .sp-browse a:hover > span:first-child { text-decoration: underline; }
+  }
+</style>

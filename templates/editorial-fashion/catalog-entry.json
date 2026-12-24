@@ -1,0 +1,24 @@
+{
+  "slug": "editorial-fashion",
+  "title": "Issue",
+  "category": "Fashion brand",
+  "style": "Editorial",
+  "family": "Clean and structured",
+  "tags": [
+    "fashion",
+    "lookbook",
+    "brand",
+    "magazine",
+    "shop",
+    "serif",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Look",
+    "404"
+  ],
+  "signature": "A pinned lookbook: as you scroll, each look's photograph lays down over the last like a turned page while the one beneath settles back, the giant red look number rolls to the next digit and the details change; above it a Didone masthead runs edge to edge and rises letter by letter, and a lacquer red thread stitches itself across the cloth swatches"
+}

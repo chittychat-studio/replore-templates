@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Inkwell and Ivy: booksellers, binders and finders of lost books</title>
+<meta name="description" content="The Inkwell and Ivy sells new, used and antiquarian books, keeps a reading room and finds lost books. Sample site built with the Inkwell and Ivy template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F1E8D6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14201B" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();</script>
+<link rel="preload" href="fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Ornaments, drawn once: a corner piece and a rule with a centre fleuron. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="corner" viewBox="0 0 60 60"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 56V18C4 10 10 4 18 4h38"/><path d="M10 56V22c0-6 6-12 12-12h34"/><path d="M18 20c6-6 16-4 16 4s-10 10-14 4 2-10 6-8"/><path d="M34 12c4-4 10-4 12 0"/><path d="M12 34c-4 4-4 10 0 12"/></g><circle cx="4" cy="4" r="2.2" fill="currentColor"/></symbol>
+  <symbol id="fleuron" viewBox="0 0 120 20"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M2 10h40M78 10h40"/><path d="M46 10c4-6 10-6 14 0 4-6 10-6 14 0"/><path d="M46 10c4 6 10 6 14 0 4 6 10 6 14 0"/></g><path d="M60 4l3 6-3 6-3-6z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="masthead" id="masthead">
+  <div class="masthead__inner shell">
+    <a class="wordmark" href="index.html" aria-label="The Inkwell and Ivy, home">The Inkwell <i>&amp;</i> Ivy</a>
+    <nav class="nav" aria-label="Main">
+      <ul role="list" class="nav__list" id="nav-list">
+        <li><a class="nav__link" href="index.html#shelf">The Shelf</a></li>
+        <li><a class="nav__link" href="index.html#rare">Rare Books</a></li>
+        <li><a class="nav__link" href="index.html#room">Reading Room</a></li>
+        <li><a class="nav__link" href="catalogue.html">Catalogue</a></li>
+        <li><a class="nav__link" href="index.html#find">Find a Book</a></li>
+      </ul>
+    </nav>
+    <div class="masthead__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Lamplit theme">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g class="theme-toggle__sun" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g><path class="theme-toggle__moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-list" data-menu><span class="sr-only">Menu</span><span class="menu-button__bars" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: an open book on the desk. The pages turn (signature). -->
+  <section class="desk" aria-labelledby="title">
+    <div class="book" data-book tabindex="0" aria-roledescription="book" aria-label="The shop's book of three spreads. Use the Turn the page buttons or the arrow keys.">
+      <div class="page page--left" data-rise>
+        <figure class="frontis">
+          <svg class="engraving" viewBox="0 0 400 480" role="img" aria-label="Line engraving of the shop front: an arched window full of shelved books, a hanging lamp, ivy climbing the left side, the sign above">
+            <defs>
+              <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4" stroke="#221B16" stroke-width="0.7"/></pattern>
+              <pattern id="hatch2" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 0V3" stroke="#221B16" stroke-width="0.6"/></pattern>
+            </defs>
+            <g fill="none" stroke="#221B16" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M30 460V48h340v412"/>
+              <path d="M22 48h356M26 40h348M34 56h332"/>
+              <rect x="64" y="72" width="272" height="44" fill="#221B16"/>
+              <path d="M58 128h284M58 134h284"/>
+              <path d="M88 440V236a112 112 0 0 1 224 0v204z"/>
+              <path d="M100 440V240a100 100 0 0 1 200 0v200z" stroke-width="1"/>
+              <path d="M200 140v100M140 172l26 64M260 172l-26 64M108 210l52 34M292 210l-52 34" stroke-width="0.9"/>
+              <path d="M100 300h200M100 372h200M166 240v200M234 240v200" stroke-width="1"/>
+              <rect x="100" y="240" width="66" height="60" fill="url(#hatch2)" stroke="none"/>
+              <g stroke-width="1"><path d="M106 296v-34h8v34M116 296v-40h7v40M125 296v-30h9v30M136 296v-38h6v38M144 296v-26h12v26"/><path d="M240 296v-36h9v36M251 296v-28h7v28M260 296v-40h8v40M270 296v-33h7v33M279 296v-25h14v25"/>
+                <path d="M106 368v-40h8v40M116 368v-34h10v34M128 368v-44h7v44M137 368v-30h8v30M147 368v-38h8v38M157 368v-28h7v28"/>
+                <path d="M172 368v-36h8v36M182 368v-42h7v42M191 368v-30h10v30M203 368v-40h7v40M212 368v-34h9v34M223 368v-26h8v26"/>
+                <path d="M240 368v-38h7v38M249 368v-30h10v30M261 368v-42h7v42M270 368v-34h8v34M280 368v-28h14v28"/>
+                <path d="M108 436l30-18 4 6-30 18zM146 436v-40h9v40M157 436v-32h8v32M172 436h46v-10h-46zM176 426h38v-9h-38zM180 417h30v-8h-30zM240 436v-44h8v44M250 436v-36h9v36M261 436v-40h7v40M270 436v-30h12v30"/></g>
+              <path d="M200 150v52M190 202h20l-4 18h-12z"/><path d="M186 226l-8 8M214 226l8 8M200 228v12" stroke-width="0.9"/>
+              <path d="M78 460V240M322 460V240" stroke-width="0.8"/>
+              <rect x="30" y="140" width="48" height="300" fill="url(#hatch)" stroke="none" opacity="0.6"/>
+              <rect x="322" y="140" width="48" height="300" fill="url(#hatch)" stroke="none" opacity="0.6"/>
+              <path d="M18 460h364M12 470h376"/>
+              <path d="M44 460c10-40-6-80 6-120s-4-80 8-118 18-56 34-74" stroke-width="1.2"/>
+              <g fill="#F7F0E1"><path d="M48 420c-10-4-14-12-10-18 8 2 12 10 10 18z"/><path d="M52 380c10-4 18 0 18 6-8 4-14 0-18-6z"/><path d="M46 340c-10-6-12-14-6-18 8 4 10 12 6 18z"/><path d="M54 300c10-2 16 4 14 10-8 2-14-4-14-10z"/><path d="M52 262c-8-6-8-14-2-16 6 4 6 12 2 16z"/><path d="M64 228c10 0 14 8 10 12-8 0-12-6-10-12z"/><path d="M78 196c-6-8-4-16 2-16 4 6 2 14-2 16z"/><path d="M94 170c8-4 16 0 14 6-6 2-12-2-14-6z"/></g>
+            </g>
+            <text x="200" y="101" text-anchor="middle" font-family="Cormorant SC, Georgia, serif" font-weight="700" font-size="22" letter-spacing="5" fill="#F7F0E1">INKWELL &amp; IVY</text>
+          </svg>
+          <figcaption>The shop window on Candle Row. Drawn for this sample.</figcaption>
+        </figure>
+        <p class="folio">ii</p>
+      </div>
+
+      <div class="page page--base" aria-hidden="true" data-spread="3r">
+        <div class="page__inner page__inner--centre">
+          <p class="runhead">Colophon</p>
+          <svg class="fleuron" aria-hidden="true"><use href="#fleuron"/></svg>
+          <p class="colophon">This book is set in Playfair Display, Cormorant and Caslon, printed on laid paper, and bound in the shop's back room. It is a sample, and so is the shop.</p>
+          <button type="button" class="btn btn--line" data-turn-home tabindex="-1">Back to the title page</button>
+        </div>
+        <p class="folio">vii</p>
+      </div>
+
+      <div class="leaf" data-leaf="0">
+        <div class="leaf__face leaf__front">
+          <div class="page__inner page__inner--title">
+            <svg class="corner corner--tl" aria-hidden="true"><use href="#corner"/></svg>
+            <svg class="corner corner--tr" aria-hidden="true"><use href="#corner"/></svg>
+            <p class="sc-line" data-rise>Booksellers, binders and finders of lost books</p>
+            <h1 class="title" id="title" data-rise>The Inkwell<span><i>&amp;</i> Ivy</span></h1>
+            <svg class="fleuron" aria-hidden="true"><use href="#fleuron"/></svg>
+            <p class="title__italic" data-rise>New, used and antiquarian books in three rooms and a cellar, with a reading room upstairs.</p>
+            <div class="title__actions" data-rise>
+              <a class="btn btn--solid" href="#shelf">See the new shelf</a>
+              <a class="btn btn--line" href="#find">Find me a book</a>
+            </div>
+            <p class="imprint">No. 9 Candle Row<br>Open every day from ten</p>
+          </div>
+          <p class="folio">iii</p>
+        </div>
+        <div class="leaf__face leaf__back">
+          <div class="page__inner">
+            <p class="runhead">Contents</p>
+            <h2 class="page__h">In this number</h2>
+            <ol class="contents" role="list">
+              <li><a href="#shelf" tabindex="-1">The new shelf</a><span>eleven books, freshly in</span><b>I</b></li>
+              <li><a href="#rare" tabindex="-1">From the locked case</a><span>three plates</span><b>II</b></li>
+              <li><a href="#room" tabindex="-1">The reading room</a><span>evenings this month</span><b>III</b></li>
+              <li><a href="#find" tabindex="-1">Find me a book</a><span>a letter to the shop</span><b>IV</b></li>
+              <li><a href="#visit" tabindex="-1">Hours and directions</a><span>Candle Row</span><b>V</b></li>
+            </ol>
+          </div>
+          <p class="folio">iv</p>
+        </div>
+      </div>
+
+      <div class="leaf" data-leaf="1">
+        <div class="leaf__face leaf__front">
+          <div class="page__inner">
+            <p class="runhead">A note from the shop</p>
+            <p class="note"><span class="dropcap">W</span>e buy books one shelf at a time, from house clearances, auctions and readers who are moving house. Every one is cleaned, collated and priced by hand, and the ones that need it go to the bench in the back room to be mended before they go out.</p>
+            <p class="note">If you are looking for something particular, write to us. We keep a list, and we are patient.</p>
+            <p class="signed">The booksellers</p>
+          </div>
+          <p class="folio">v</p>
+        </div>
+        <div class="leaf__face leaf__back">
+          <div class="page__inner">
+            <p class="runhead">This month, upstairs</p>
+            <ul class="mini-events" role="list">
+              <li><i>Thursday the 13th, seven o'clock.</i> Reading aloud: ghost stories by lamplight.</li>
+              <li><i>Saturday the 22nd, two o'clock.</i> A morning with the bookbinder: mending a spine.</li>
+              <li><i>Wednesday the 26th, half past six.</i> The slow book club: the second half.</li>
+            </ul>
+            <a class="page__link" href="#room" tabindex="-1">The full programme</a>
+          </div>
+          <p class="folio">vi</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="book__controls">
+      <button type="button" class="btn btn--line btn--small" data-turn="-1" aria-label="Turn back a page" disabled>Back</button>
+      <p class="book__count" aria-live="polite"><span class="sc">Spread</span> <b data-spread-n>1</b> of 3</p>
+      <button type="button" class="btn btn--line btn--small" data-turn="1">Turn the page</button>
+    </div>
+  </section>
+
+  <!-- I. The new shelf: pull a spine to read its card. -->
+  <section class="shelf-sec" id="shelf" aria-labelledby="shelf-title">
+    <div class="shell">
+      <header class="sec-head">
+        <p class="runhead">I</p>
+        <h2 id="shelf-title" data-reveal>The new shelf</h2>
+        <svg class="fleuron" aria-hidden="true"><use href="#fleuron"/></svg>
+        <p class="sec-head__sub"><i>Eleven books in this week. Take one down to read its card.</i></p>
+      </header>
+      <div class="shelf-wrap">
+        <div class="shelf" role="listbox" aria-label="Books on the new shelf" data-shelf tabindex="0"></div>
+        <article class="card" data-card aria-live="polite">
+          <p class="card__sub sc" data-c-subject>Fiction</p>
+          <h3 class="card__title" data-c-title>The Lamplighter's Daughter</h3>
+          <p class="card__by"><i data-c-author>Harriet Vane-Ellis</i>, <span data-c-year>1888</span></p>
+          <dl class="card__dl">
+            <div><dt>Kind</dt><dd data-c-kind>Used</dd></div>
+            <div><dt>Condition</dt><dd data-c-grade>Very good</dd></div>
+            <div><dt>Price</dt><dd data-c-price>&pound;18</dd></div>
+          </dl>
+          <button type="button" class="btn btn--solid" data-reserve>Put it aside for me</button>
+          <p class="card__msg" data-c-msg role="status"></p>
+        </article>
+      </div>
+      <p class="shelf-sec__more"><a class="link-slide" href="catalogue.html">The whole catalogue</a></p>
+    </div>
+  </section>
+
+  <!-- II. From the locked case: three plates -->
+  <section class="rare" id="rare" aria-labelledby="rare-title">
+    <div class="shell">
+      <header class="sec-head">
+        <p class="runhead">II</p>
+        <h2 id="rare-title" data-reveal>From the locked case</h2>
+        <svg class="fleuron" aria-hidden="true"><use href="#fleuron"/></svg>
+        <p class="sec-head__sub"><i>Ask at the counter and we will bring the key.</i></p>
+      </header>
+      <ol class="plates" role="list">
+        <li class="plate" data-reveal>
+          <figure><div class="plate__frame"><img src="assets/plate-bound.webp" alt="Two leather-bound volumes with worn, tooled spines, stacked" width="900" height="1100" loading="lazy"></div>
+          <figcaption><span class="sc">Plate I</span><b>The Northern Line</b><i>Clement Hask, 1911. Full calf, two volumes, gilt bright.</i><span class="plate__price">&pound;88</span></figcaption></figure>
+        </li>
+        <li class="plate plate--mid" data-reveal>
+          <figure><div class="plate__frame"><img src="assets/plate-pages.webp" alt="Old printed pages with engraved illustrations, laid overlapping" width="900" height="1100" loading="lazy"></div>
+          <figcaption><span class="sc">Plate II</span><b>Notes from the Salt Marsh</b><i>Edwin Pell, 1902. Forty engraved plates, rebacked.</i><span class="plate__price">&pound;64</span></figcaption></figure>
+        </li>
+        <li class="plate" data-reveal>
+          <figure><div class="plate__frame"><img src="assets/plate-cloth.webp" alt="A row of cloth-bound antique books seen close along their spines" width="900" height="1100" loading="lazy"></div>
+          <figcaption><span class="sc">Plate III</span><b>Letters from the High Passes</b><i>Julian Marsh, 1898. Folding map present.</i><span class="plate__price">&pound;120</span></figcaption></figure>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- III. The reading room: a printed programme -->
+  <section class="room" id="room" aria-labelledby="room-title">
+    <div class="shell room__inner">
+      <div class="programme">
+        <svg class="corner corner--tl" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="corner corner--tr" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="corner corner--bl" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="corner corner--br" aria-hidden="true"><use href="#corner"/></svg>
+        <p class="runhead">III</p>
+        <h2 id="room-title" data-reveal>The Reading Room</h2>
+        <p class="programme__sub"><i>Evenings upstairs. Free, twenty chairs, tea from the urn.</i></p>
+        <svg class="fleuron" aria-hidden="true"><use href="#fleuron"/></svg>
+        <ol class="evenings" role="list">
+          <li data-reveal><p class="when"><i>Thursday the thirteenth of November, at seven</i></p><h3>Ghost Stories by Lamplight</h3><p>Three short tales read aloud, with the main lights off. Hosted by the shop.</p><button type="button" class="btn btn--line btn--small" data-seat>Keep me a chair</button></li>
+          <li data-reveal><p class="when"><i>Saturday the twenty-second, at two</i></p><h3>A Morning with the Bookbinder</h3><p>Bring a tired paperback; leave with a mended spine and the knack of it.</p><button type="button" class="btn btn--line btn--small" data-seat>Keep me a chair</button></li>
+          <li data-reveal><p class="when"><i>Wednesday the twenty-sixth, at half past six</i></p><h3>The Slow Book Club</h3><p>One long novel over three months. This evening: the second half, and cake.</p><button type="button" class="btn btn--line btn--small" data-seat>Keep me a chair</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- IV. Find me a book: a letter -->
+  <section class="find" id="find" aria-labelledby="find-title">
+    <div class="shell find__grid">
+      <header class="sec-head sec-head--left">
+        <p class="runhead">IV</p>
+        <h2 id="find-title" data-reveal>Find me a book</h2>
+        <p><i>Out of print, half remembered, a copy like the one you lost. We search the trade and the auctions and write when we find it. No charge to look.</i></p>
+      </header>
+      <form class="letter" data-letter novalidate>
+        <p class="letter__date" data-today>Candle Row</p>
+        <p class="letter__salute"><i>Dear booksellers,</i></p>
+        <p class="letter__line">I am looking for
+          <label class="sr-only" for="l-title">Title</label><input id="l-title" name="title" type="text" placeholder="the title, or what you remember of it" required>
+          by <label class="sr-only" for="l-author">Author</label><input id="l-author" name="author" type="text" placeholder="the author, if known">.</p>
+        <label class="letter__label" for="l-note">Anything else we should know</label>
+        <textarea id="l-note" name="note" rows="3" placeholder="An edition, a cover, a price you would pay"></textarea>
+        <p class="letter__line">Please write to me at <label class="sr-only" for="l-email">Email</label><input id="l-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>.</p>
+        <p class="letter__sign"><i>With thanks,</i> <label class="sr-only" for="l-name">Your name</label><input id="l-name" name="name" type="text" placeholder="your name" autocomplete="name" required></p>
+        <div class="letter__foot"><button class="btn btn--solid" type="submit">Post the letter</button><p class="letter__msg" data-letter-msg role="status" aria-live="polite"></p></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- V. Visit -->
+  <section class="visit" id="visit" aria-labelledby="visit-title">
+    <div class="shell visit__grid">
+      <figure class="visit__photo" data-reveal>
+        <img src="assets/shelves.webp" alt="Floor-to-ceiling shelves of leather-bound books with gilt lettering" width="1400" height="1000" loading="lazy">
+        <figcaption><i>The back room, where the old books live. Sample photograph.</i></figcaption>
+      </figure>
+      <div>
+        <p class="runhead">V</p>
+        <h2 id="visit-title" data-reveal>Hours and directions</h2>
+        <p class="visit__addr">No. 9 Candle Row, two doors from the clock tower. The step is shallow and there is a ramp at the side door.</p>
+        <dl class="hours">
+          <div><dt>Monday to Friday</dt><dd>ten until seven</dd></div>
+          <div><dt>Saturday</dt><dd>nine until seven</dd></div>
+          <div><dt>Sunday</dt><dd>eleven until five</dd></div>
+          <div><dt>Reading room</dt><dd>on programme evenings</dd></div>
+        </dl>
+        <p class="visit__mail"><a href="mailto:shop@inkwellandivy.example">shop@inkwellandivy.example</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer__inner">
+    <div class="bookplate" aria-hidden="true">
+      <svg class="corner corner--tl"><use href="#corner"/></svg><svg class="corner corner--br"><use href="#corner"/></svg>
+      <p class="sc">Ex libris</p><p class="bookplate__name">The Inkwell <i>&amp;</i> Ivy</p><p class="sc">Candle Row</p>
+    </div>
+    <ul role="list" class="footer__links"><li><a href="index.html#shelf">The Shelf</a></li><li><a href="catalogue.html">Catalogue</a></li><li><a href="index.html#rare">Rare Books</a></li><li><a href="index.html#room">Reading Room</a></li><li><a href="index.html#find">Find a Book</a></li><li><a href="mailto:shop@inkwellandivy.example">Write to us</a></li></ul>
+    <p class="footer__note">Sample content: the Inkwell and Ivy, its books, authors and prices are fictional.</p>
+  </div>
+</footer>
+</body>
+</html>

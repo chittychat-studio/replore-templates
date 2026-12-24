@@ -1,0 +1,101 @@
+/*
+  Palette: tumble (template-local). Cream page, deep teal hero card, five clay colours (tomato, sunflower,
+  pistachio, sky, pink) with a pale tile tint of each for product tiles, ink text. Light and dark use the
+  engine roles plus --card, the clay colours, the tile tints and --shade / --lit for the clay surfaces.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="tumble"] {
+  color-scheme: light;
+  --bg: #FBF1E4;
+  --surface: #F6E6D2;
+  --surface-2: #EFD9BF;
+  --ink: #1E2A2A;
+  --muted: #5A6462;
+  --accent: #EE6C4D;
+  --accent-ink: #1E2A2A;
+  --accent-text: #B4432A;
+  --field: #134E4A;
+  --field-ink: #FBF1E4;
+  --border: #D9C1A6;
+  --focus: #134E4A;
+  --card: #134E4A;
+  --card-ink: #FBF1E4;
+  --sun: #F7B538;
+  --tomato: #EE6C4D;
+  --pist: #9ED9A0;
+  --sky: #7FC8F8;
+  --pink: #F6A6B2;
+  --t-sun: #FCE3A6;
+  --t-sky: #D3ECFB;
+  --t-pist: #D8F0D6;
+  --t-pink: #FBDADF;
+  --t-tomato: #F9CFC2;
+  --shade: rgba(120,72,40,.18);
+  --lit: rgba(255,255,255,.55);
+  --foot: #134E4A;
+  --foot-ink: #FBF1E4;
+}
+[data-palette="tumble"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #151F1E;
+  --surface: #1E2B2A;
+  --surface-2: #283938;
+  --ink: #F6EADB;
+  --muted: #BFC8C4;
+  --accent: #F07B5E;
+  --accent-ink: #151F1E;
+  --accent-text: #F59A80;
+  --field: #F7B538;
+  --field-ink: #151F1E;
+  --border: #3A4C4A;
+  --focus: #F7B538;
+  --card: #0D3A37;
+  --card-ink: #FBF1E4;
+  --sun: #F7B538;
+  --tomato: #EE6C4D;
+  --pist: #9ED9A0;
+  --sky: #7FC8F8;
+  --pink: #F6A6B2;
+  --t-sun: #E9CB85;
+  --t-sky: #AFD6EE;
+  --t-pist: #B9DDB6;
+  --t-pink: #EDBDC5;
+  --t-tomato: #EDB3A2;
+  --shade: rgba(0,0,0,.35);
+  --lit: rgba(255,255,255,.35);
+  --foot: #0D2523;
+  --foot-ink: #F6EADB;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="tumble"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #151F1E;
+    --surface: #1E2B2A;
+    --surface-2: #283938;
+    --ink: #F6EADB;
+    --muted: #BFC8C4;
+    --accent: #F07B5E;
+    --accent-ink: #151F1E;
+    --accent-text: #F59A80;
+    --field: #F7B538;
+    --field-ink: #151F1E;
+    --border: #3A4C4A;
+    --focus: #F7B538;
+    --card: #0D3A37;
+    --card-ink: #FBF1E4;
+    --sun: #F7B538;
+    --tomato: #EE6C4D;
+    --pist: #9ED9A0;
+    --sky: #7FC8F8;
+    --pink: #F6A6B2;
+    --t-sun: #E9CB85;
+    --t-sky: #AFD6EE;
+    --t-pist: #B9DDB6;
+    --t-pink: #EDBDC5;
+    --t-tomato: #EDB3A2;
+    --shade: rgba(0,0,0,.35);
+    --lit: rgba(255,255,255,.35);
+    --foot: #0D2523;
+    --foot-ink: #F6EADB;
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "aurora-ai",
+  "title": "Aurora",
+  "category": "AI startup",
+  "style": "Minimalism",
+  "family": "Clean and structured",
+  "tags": [
+    "landing",
+    "saas",
+    "ai",
+    "dark",
+    "light",
+    "three.js"
+  ],
+  "stack": "Next.js 16, TypeScript, Tailwind CSS 4, three.js",
+  "pages": [
+    "Home",
+    "Pricing",
+    "Changelog",
+    "Blog",
+    "Blog post",
+    "Sign in",
+    "Sign up",
+    "404"
+  ],
+  "signature": "A cloud of points sweeps into the product mark as a crisp two-tone halftone, with a cited answer pinned to it; it loosens as you scroll"
+}

@@ -1,0 +1,85 @@
+---
+/*
+  Sidebar: every docs page by section, the current one marked. On wide screens it sticks
+  beside the article; below 64em it becomes a panel opened from the docs bar (docs.ts).
+  Without script it simply shows above the article.
+*/
+import { docUrl, navTree, withBase } from "../lib/docs";
+
+interface Props { current: string }
+const { current } = Astro.props;
+const tree = navTree();
+---
+<nav class="docs-sidebar" id="docs-sidebar" aria-label="Docs" data-docs-sidebar>
+  <div class="docs-sidebar__inner">
+    {tree.map((s) => (
+      <div class="docs-sidebar__group">
+        <h2 class="docs-sidebar__title" id={`nav-${s.id}`}>{s.title}</h2>
+        <ul role="list" aria-labelledby={`nav-${s.id}`}>
+          {s.pages.map((p) => (
+            <li>
+              <a href={docUrl(p.slug)} aria-current={p.slug === current ? "page" : undefined}>
+                <span>{p.title}</span>
+                {p.badge && <span class="docs-sidebar__badge">{p.badge}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    <div class="docs-sidebar__group">
+      <h2 class="docs-sidebar__title">Project</h2>
+      <ul role="list">
+        <li><a href={withBase("/changelog/")}>Changelog</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .docs-sidebar__inner { padding-block: var(--space-l) var(--space-xl); }
+  .docs-sidebar__group + .docs-sidebar__group { margin-top: var(--space-m); }
+  .docs-sidebar__title {
+    margin-bottom: 0.375rem;
+    padding-left: 0.75rem;
+    font-family: var(--font-text);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    letter-spacing: 0;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .docs-sidebar ul { margin: 0; padding: 0; }
+  .docs-sidebar a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 2.375rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-m);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: background-color var(--dur-hover) ease;
+  }
+  .docs-sidebar a[aria-current="page"] {
+    background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+    color: var(--accent-text);
+    font-weight: 650;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .docs-sidebar a:not([aria-current]):hover { background: var(--surface); }
+  }
+  .docs-sidebar__badge {
+    flex: none;
+    padding: 0.05rem 0.45rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+</style>

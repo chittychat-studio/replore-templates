@@ -1,0 +1,287 @@
+/*
+  global.css: Ward's layer on top of the engine (tokens/base.css, themes/signal.css,
+  type/signal.css). Shared pieces only; each component keeps its own scoped styles.
+
+  Decisions, made once:
+    - palette signal (guard green on a cool mineral ground; the night control room in dark),
+      type pairing signal (Public Sans heavy for headings, Instrument Sans for text)
+    - controls and media are square: precise, like an instrument panel
+    - structure from space and tone steps, never hairlines or outlined boxes (tables and form
+      fields keep their own conventions)
+    - the one motif is the dot of the hero field: list bullets, severity, the live marker
+    - one accent: the primary action, the protected zone, "contained", and one colour field
+  Class names never reuse the engine's (.container, .field, .stack, .surface, .display ...).
+  Original work for Cardzo. MIT licence.
+*/
+
+:root {
+  --radius-control: var(--radius-0);
+  --radius-media: var(--radius-0);
+  --header-h: 4.5rem;
+  --scroll-offset: calc(var(--header-h) + 1rem);
+  --page: var(--container-xl);
+}
+
+/* Cross-document view transitions between pages. Off under reduced motion. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 200ms; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+main { flex: 1 0 auto; }
+main:focus { outline: none; }
+
+p, li, dd, dt, h1, h2, h3, a, td, th { overflow-wrap: break-word; }
+
+/* Layout ------------------------------------------------------------------------------------ */
+
+.shell {
+  width: min(100% - 2 * var(--gutter), var(--page));
+  margin-inline: auto;
+}
+
+.band { padding-block: var(--space-3xl); }
+.band--tight { padding-block: var(--space-2xl); }
+.band--tone { background: var(--surface); }
+.band + .band--flush { padding-top: 0; }
+
+/* A section opening: heading left, a short line or link right on wide screens. */
+.band-head {
+  display: grid;
+  gap: var(--space-s) var(--space-xl);
+  align-items: end;
+  margin-bottom: var(--space-xl);
+}
+.band-head h2 { max-width: 18ch; }
+.band-head p { color: var(--muted); max-width: 42ch; }
+@media (min-width: 56em) {
+  .band-head { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .band-head > :last-child:not(:first-child) { justify-self: end; }
+}
+
+/* Inner page title block */
+.page-head { padding-block: var(--space-2xl) var(--space-xl); }
+.page-head h1 {
+  font-size: var(--text-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: var(--display-leading);
+  max-width: 15ch;
+}
+.page-head .page-intro {
+  margin-top: var(--space-m);
+  font-size: var(--text-lead);
+  line-height: 1.38;
+  max-width: 46ch;
+}
+
+/* Buttons beyond the engine's .button and .button--quiet --------------------------------- */
+
+.button { white-space: nowrap; }
+.button--large { min-height: 3.5rem; padding: 0.95em 1.6em; font-size: var(--text-lead); }
+.button--ink { background: var(--ink); color: var(--bg); }
+.button[aria-disabled="true"],
+.button:disabled { background: var(--surface-2); color: var(--muted); cursor: not-allowed; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .button--ink:hover { background: color-mix(in srgb, var(--ink) 84%, var(--bg)); }
+  .button:disabled:hover { background: var(--surface-2); }
+}
+
+/* A plain text link with its action in the words */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 2.75rem;
+  font-weight: var(--strong-weight);
+  color: var(--accent-text);
+}
+/* The underline draws in from the left on hover: transform only, no icon. */
+.text-link { position: relative; text-decoration: none; }
+.text-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.55em;
+  height: 2px;
+  background: currentColor;
+  transform-origin: 0 50%;
+  transform: scaleX(0.28);
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .text-link:hover::after { transform: scaleX(1); }
+}
+.text-link:focus-visible::after { transform: scaleX(1); }
+
+/* The dot: the motif from the hero field --------------------------------------------------- */
+
+.dot-list { list-style: none; padding: 0; display: grid; gap: 0.6em; }
+.dot-list li { position: relative; padding-left: 1.35em; }
+.dot-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.1em;
+  top: 0.62em;
+  width: 0.42em;
+  height: 0.42em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Severity as signal strength: three dots, filled by level, always with the word. */
+.severity {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  font-size: var(--text-small);
+  font-weight: var(--strong-weight);
+  white-space: nowrap;
+}
+.severity__dots { display: inline-flex; gap: 0.22em; }
+.severity__dots i {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 22%, var(--bg));
+}
+.severity--critical .severity__dots i,
+.severity--high .severity__dots i:nth-child(-n + 2),
+.severity--medium .severity__dots i:first-child { background: var(--ink); }
+.severity--critical .severity__dots i { background: var(--accent-text); }
+.severity--critical { color: var(--accent-text); }
+
+/* A sample marker for invented content */
+.sample-note { font-size: var(--text-small); color: var(--muted); }
+
+/* Big figures: a value over a short label */
+.figure-value {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  font-size: var(--text-heading);
+}
+.figure-label { display: block; margin-top: 0.45em; color: var(--muted); max-width: 24ch; }
+
+/* Questions and answers (details/summary) ------------------------------------------------- */
+
+.qa { display: grid; gap: var(--space-3xs); }
+.qa details { background: var(--surface); }
+.qa summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  min-height: 3.5rem;
+  padding: var(--space-s) var(--space-m);
+  font-weight: var(--strong-weight);
+  font-size: var(--text-body);
+  cursor: pointer;
+  list-style: none;
+  transition: background-color var(--dur-hover) ease;
+}
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary .icon { transition: transform var(--dur-ui) var(--ease-out); }
+.qa details[open] summary .icon { transform: rotate(45deg); }
+.qa .qa__answer { padding: 0 var(--space-m) var(--space-m); max-width: 64ch; }
+@media (hover: hover) and (pointer: fine) {
+  .qa summary:hover { background: var(--surface-2); }
+}
+
+/* Forms -------------------------------------------------------------------------------------- */
+
+.form { display: grid; gap: var(--space-m); }
+.form-row { display: grid; gap: var(--space-m); }
+@media (min-width: 40em) { .form-row--two { grid-template-columns: 1fr 1fr; } }
+.form-item { display: grid; gap: 0.45rem; align-content: start; }
+.form-item label, .form-item .form-label { font-weight: var(--strong-weight); }
+.form-item .hint { font-size: var(--text-small); color: var(--muted); }
+.form-item select.input { appearance: none; background-image: none; padding-right: 2.5em; }
+.select-wrap { position: relative; }
+.select-wrap .icon { position: absolute; right: 0.8em; top: 50%; translate: 0 -50%; pointer-events: none; }
+.input[aria-invalid="true"] { border-color: var(--ink); border-width: 2px; }
+.form-error {
+  display: flex;
+  gap: 0.4em;
+  align-items: flex-start;
+  font-size: var(--text-small);
+  font-weight: var(--strong-weight);
+  color: var(--ink);
+}
+.form-error::before {
+  content: "!";
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.3em;
+  height: 1.3em;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.8em;
+  margin-top: 0.1em;
+}
+.form-status { padding: var(--space-s) var(--space-m); background: var(--surface); font-weight: var(--strong-weight); }
+.form-status[data-kind="ok"] { background: var(--accent); color: var(--accent-ink); }
+.form-status[data-kind="error"] { background: var(--ink); color: var(--bg); }
+.form-note { font-size: var(--text-small); color: var(--muted); }
+.form button[aria-busy="true"] { cursor: progress; }
+.spinner {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 700ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Control glyphs for essential controls only (components/Icon.astro): menu, close, theme,
+   disclosure and select. Never decorative. */
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+/* Script-only and no-script-only pieces */
+.js .no-js-only { display: none !important; }
+html:not(.js) .js-only { display: none !important; }
+
+/* Reading pages (advisories) */
+.prose { max-width: var(--measure); }
+.prose h2 {
+  font-size: var(--text-lead);
+  letter-spacing: -0.015em;
+  line-height: var(--leading-snug);
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-xs);
+}
+.prose p + p { margin-top: 0.9em; }
+
+/* The scene's still picture leaves once the live canvas is up: fade, then out of the way. */
+.scene > .scene__canvas { z-index: 1; }
+.scene[data-scene-state="live"] > .scene__fallback {
+  visibility: hidden;
+  transition: opacity 600ms var(--ease-out) 120ms, visibility 0s linear 720ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-link::after, .qa summary .icon { transition: none; }
+  .spinner { animation-duration: 1.6s !important; animation-iteration-count: infinite !important; }
+}

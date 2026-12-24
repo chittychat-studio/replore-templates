@@ -1,0 +1,51 @@
+---
+/*
+  RingsFallback: the hero scene's static image, drawn as SVG at build time from the same seat
+  plan the live scene uses (src/scenes/seats.js). It shows when WebGL is missing, before the
+  scene loads, if it fails, and when the page is opened without script. Same frame (1:1) as the
+  canvas, colours from the theme roles, seats lit to the level of the build date.
+
+  Rebuild the site now and then before the event (a daily scheduled build is ideal) so the
+  fallback's lit seats keep up with the countdown.
+*/
+import { event } from "../data/event";
+import { hallProgress, litShare, projectPlan, seatPlan } from "../scenes/seats.js";
+
+const size = 1000;
+const plan = seatPlan(2027);
+const lit = litShare(hallProgress(event.onSale, event.doors, Date.now())) * plan.total;
+const dots = projectPlan(plan, size);
+// Same sizes as the shader: about 8.8 px diameter at this frame, lit seats 1.7 times larger.
+const f = 1 / Math.tan((15 * Math.PI) / 180);
+const r = (d: number, on: boolean) => ((0.045 * (size / 2) * f) / d / 2) * (on ? 1.7 : 1);
+const stageR = (0.7 * 0.87 * (size / 2) * f) / 9.5;
+const rimR = (0.77 * 0.87 * (size / 2) * f) / 9.5;
+const rimW = (0.06 * 0.87 * (size / 2) * f) / 9.5;
+// Seats behind the stage are drawn first, then the stage, then the seats in front of it.
+const back = dots.filter((p) => p.dist > 9.5);
+const front = dots.filter((p) => p.dist <= 9.5);
+const seat = (p: (typeof dots)[number]) => {
+  const on = p.rank < lit;
+  return {
+    cx: p.x.toFixed(1),
+    cy: p.y.toFixed(1),
+    r: r(p.dist, on).toFixed(2),
+    class: on ? "seat seat--lit" : "seat",
+    style: on ? undefined : `opacity:${(0.35 + 0.65 * p.depth).toFixed(2)}`,
+  };
+};
+---
+<svg class="scene__fallback rings-fallback" viewBox={`0 0 ${size} ${size}`} aria-hidden="true" focusable="false">
+  {back.map((p) => <circle {...seat(p)} />)}
+  <circle cx={size / 2} cy={size / 2} r={stageR.toFixed(1)} class="stage" />
+  <circle cx={size / 2} cy={size / 2} r={rimR.toFixed(1)} class="rim" stroke-width={rimW.toFixed(1)} />
+  {front.map((p) => <circle {...seat(p)} />)}
+</svg>
+
+<style>
+  .rings-fallback { overflow: visible; }
+  .seat { fill: var(--ink); }
+  .seat--lit { fill: var(--accent); }
+  .stage { fill: var(--ink); }
+  .rim { fill: none; stroke: var(--accent); }
+</style>

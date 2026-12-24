@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-palette="lantern" data-type="lantern">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pip and the Night Kite: a picture book from Little Lantern</title>
+<meta name="description" content="Pip and the Night Kite, a picture book for ages 3 to 6: look inside four spreads, meet the characters, print the colouring page, find a story-time reading and order a copy.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFF7E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1E35" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+  <!-- EDIT: hero. The stars come out, the string draws from Pip's paw and the kite climbs into its place (js/home.js);
+       scrolling on lets the kite rise out of the book -->
+  <section class="hero" id="book" aria-labelledby="hero-title">
+    <div class="container hero__head">
+      <p class="tag tag--sun">Picture book for ages 3 to 6</p>
+      <h1 id="hero-title" class="display hero__title">Pip and the Night Kite</h1>
+      <p class="hero__line">A small mouse, a big wind, and the kite that would not come down.</p>
+      <p class="hero__by small">Words by Hana Ellery <span aria-hidden="true">/</span> Pictures by Tomas Reyne</p>
+      <div class="hero__ctas">
+        <a class="button" href="#order" data-press>Order the hardback</a>
+        <a class="button button--quiet" href="#inside" data-press>Look inside</a>
+      </div>
+    </div>
+
+    <div class="container">
+      <figure class="openbook" aria-label="The opening spread: on the left page Pip stands on Bramble Hill holding a kite string; on the right page the red kite flies in the night sky.">
+        <div class="openbook__ribbon" aria-hidden="true"></div>
+        <div class="openbook__inner">
+          <svg class="openbook__art" viewBox="0 0 1200 600" aria-hidden="true" data-hero-art>
+            <rect x="0" y="0" width="600" height="600" fill="var(--page)"/>
+            <path d="M0 470c120-50 260-60 420-30 70 14 130 22 180 20v140H0z" fill="var(--hill)" stroke="var(--line)" stroke-width="3"/>
+            <path d="M0 540c160-26 360-30 600-14v74H0z" fill="var(--hill-2)" stroke="var(--line)" stroke-width="3"/>
+            <path d="M60 520l10-22 10 22M500 500l8-18 8 18" fill="none" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+            <g data-pip transform="translate(262 246)"></g>
+            <rect x="600" y="0" width="600" height="600" fill="var(--night)"/>
+            <g data-stars></g>
+            <path d="M1086 96a34 34 0 1 0 26 56 28 28 0 1 1-26-56z" fill="var(--star)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M600 470c90 20 170 18 260-6 110-30 220-30 340 4v132H600z" fill="#3E4A7A" stroke="var(--line)" stroke-width="3"/>
+            <path d="M640 548c180-24 380-26 560-6v58H640z" fill="#2F3963" stroke="var(--line)" stroke-width="3"/>
+            <path class="openbook__string" data-string d="M419 349C560 300 760 280 926 185" fill="none" stroke="var(--line)" stroke-width="2.5" stroke-linecap="round"/>
+            <g data-kite-wrap><g data-kite transform="translate(930 170) rotate(16) scale(.8)"></g></g>
+            <path d="M600 0v600" stroke="var(--line)" stroke-width="3"/>
+            <rect x="584" y="0" width="32" height="600" fill="rgba(38,36,58,.08)"/>
+            <text x="60" y="572" class="pg-num">04</text><text x="1140" y="572" class="pg-num pg-num--night" text-anchor="end">05</text>
+          </svg>
+          <div class="openbook__text">
+            <p class="caps openbook__k">Opening spread</p>
+            <p class="openbook__story">Pip lived at the top of Bramble Hill, where the wind was always busy.</p>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- EDIT: book facts, printed like a spine label (content.js: book.facts) -->
+  <section class="facts" aria-label="About the book">
+    <div class="container">
+      <dl class="spine" data-facts></dl>
+    </div>
+  </section>
+
+  <!-- EDIT: look inside. Four spreads from content.js (spreads); the right page turns over (js/home.js) -->
+  <section class="section band inside" id="inside" aria-labelledby="inside-title">
+    <div class="container">
+      <div class="sec-head" data-r>
+        <p class="tag">Preview spreads</p>
+        <h2 id="inside-title">Look inside</h2>
+        <p class="caps muted">Four spreads, from the first gust to bedtime</p>
+      </div>
+      <div class="reader" data-r>
+        <div class="spread" data-spread aria-live="polite"></div>
+        <div class="reader__nav">
+          <button class="round" type="button" data-prev aria-label="Previous spread"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="reader__tabs" role="group" aria-label="Choose a spread" data-tabs></div>
+          <button class="round" type="button" data-next aria-label="Next spread"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: characters. Tap a character to hear their line (content.js: characters) -->
+  <section class="section chars" id="characters" aria-labelledby="chars-title">
+    <div class="container">
+      <div class="sec-head" data-r>
+        <p class="tag tag--sun">Meet the village</p>
+        <h2 id="chars-title">The characters</h2>
+      </div>
+      <div class="chars__grid" data-chars></div>
+    </div>
+  </section>
+
+  <!-- EDIT: colour-in teaser. Crayons recolour the kite; the full page is colour.html -->
+  <section class="section band colour" aria-labelledby="colour-title">
+    <div class="container colour__grid">
+      <div class="colour__sheet card" data-r>
+        <p class="caps colour__k">Little Lantern activity sheet <span>No. 1</span></p>
+        <svg viewBox="0 0 520 380" role="img" aria-label="Line drawing of Pip on a hill flying the kite, ready to colour in" data-mini>
+          <rect x="1.5" y="1.5" width="517" height="377" fill="#FFFFFF"/>
+          <path d="M0 300c120-40 260-44 520-8v88H0z" fill="#FFFFFF" stroke="var(--line)" stroke-width="3"/>
+          <g transform="translate(110 162) scale(.62)" data-mini-pip></g>
+          <path d="M207 226C280 180 340 140 380 110" fill="none" stroke="var(--line)" stroke-width="2.5"/>
+          <g transform="translate(396 92) rotate(14) scale(.52)" data-mini-kite></g>
+          <path d="M40 350h120M360 350h120" stroke="var(--line)" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+          <text x="40" y="372" class="svg-small">Name</text><text x="360" y="372" class="svg-small">Age</text>
+        </svg>
+      </div>
+      <div class="colour__copy" data-r>
+        <p class="tag">For little hands</p>
+        <h2 id="colour-title">Colour in Pip's kite</h2>
+        <p class="lead muted">Pick a crayon and the kite on the sheet changes colour. The full page has fourteen shapes to fill, an undo and a print button.</p>
+        <div class="crayons" role="radiogroup" aria-label="Crayon colour for the kite" data-crayons></div>
+        <a class="button" href="colour.html" data-press>Open the colouring page</a>
+        <p class="small muted">Free to print for home, school and library use.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: story time. Readings from content.js (readings); the kite string draws down the list as you scroll -->
+  <section class="section readings" id="readings" aria-labelledby="read-title">
+    <div class="container readings__grid">
+      <div class="sec-head sec-head--left" data-r>
+        <p class="tag tag--sun">Spring reading tour</p>
+        <h2 id="read-title">Story time near you</h2>
+        <p class="muted">Readings with kite-making and colouring, in bookshops and libraries. Save a seat so the shop knows how many cushions to put out.</p>
+      </div>
+      <div class="readings__list">
+        <div class="readings__string" aria-hidden="true"><span></span></div>
+        <ol class="events" data-events></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: order. Formats and prices from content.js (formats, shipping); the total is worked out in js/home.js -->
+  <section class="section band order" id="order" aria-labelledby="order-title">
+    <div class="container">
+      <div class="sec-head" data-r>
+        <p class="tag">Pre-order</p>
+        <h2 id="order-title">Order a copy</h2>
+        <p class="muted">Printed on recycled paper. Ships on publication day, 5 March 2027.</p>
+      </div>
+      <form class="order__grid" data-order novalidate>
+        <fieldset class="formats" data-r>
+          <legend class="sr-only">Choose a format</legend>
+          <div data-formats></div>
+        </fieldset>
+        <div class="summary card" data-r>
+          <div class="summary__row">
+            <span class="caps">Copies</span>
+            <div class="stepper" role="group" aria-label="Number of copies">
+              <button type="button" class="stepper__b" data-qty="-1" aria-label="One fewer">&minus;</button>
+              <output data-qty-out aria-live="polite">1</output>
+              <button type="button" class="stepper__b" data-qty="1" aria-label="One more">+</button>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" data-gift> <span class="tick" aria-hidden="true"></span> Wrap it as a gift with a note (&pound;1.50)</label>
+          <dl class="summary__lines">
+            <div><dt>Books</dt><dd data-sub>&pound;12.99</dd></div>
+            <div data-gift-line hidden><dt>Gift wrap</dt><dd>&pound;1.50</dd></div>
+            <div><dt>Delivery</dt><dd data-ship>&pound;2.95</dd></div>
+          </dl>
+          <p class="small muted" data-ship-note>Free delivery from &pound;20.</p>
+          <div class="summary__total"><span>Total</span><strong data-total>&pound;15.94</strong></div>
+          <button class="button summary__go" type="submit" data-press>Pre-order now</button>
+          <p class="summary__done" data-done aria-live="polite" hidden></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- EDIT: questions (content.js: faq) -->
+  <section class="section faq" aria-labelledby="faq-title">
+    <div class="container faq__grid">
+      <div class="sec-head sec-head--left">
+        <p class="tag tag--sun">Grown-up questions</p>
+        <h2 id="faq-title">Before bedtime</h2>
+      </div>
+      <div data-faq></div>
+    </div>
+  </section>
+
+  <!-- EDIT: closing band. Stars drift at different speeds as you scroll (Motion scroll) -->
+  <section class="night" aria-labelledby="night-title">
+    <svg class="night__sky" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-night></svg>
+    <div class="container night__copy">
+      <h2 id="night-title">Lights out. Kite in.</h2>
+      <p class="lead">Thirty-two pages for the last ten minutes of the day.</p>
+      <a class="button" href="#order" data-press>Order the hardback</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot" id="footer"></footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+/*
+  theme.css: The Gilded Kettle's palette and type. Victorian Style is one theme by design: aged
+  cream paper printed in ink, bottle green, oxblood and antique gold, like a 19th-century tea label.
+  Flat colour only; no gradients, no glows.
+*/
+
+@font-face {
+  font-family: "IM Fell English";
+  src: url("../fonts/im-fell-english-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "IM Fell English";
+  src: url("../fonts/im-fell-english-latin-400-italic.woff2") format("woff2");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "IM Fell English SC";
+  src: url("../fonts/im-fell-english-sc-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Abril Fatface";
+  src: url("../fonts/abril-fatface-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/eb-garamond-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/eb-garamond-latin-wght-italic.woff2") format("woff2");
+  font-weight: 400 800; font-style: italic; font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --font-display: "IM Fell English", "Iowan Old Style", Georgia, serif;
+  --font-fat: "Abril Fatface", "Didot", "Bodoni 72", Georgia, serif;
+  --font-sc: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  --font-text: "EB Garamond", Garamond, Georgia, serif;
+  --display-weight: 400;
+  --display-tracking: 0;
+  --display-leading: 1.02;
+  --heading-weight: 400;
+  --heading-tracking: 0;
+  --text-weight: 400;
+  --strong-weight: 600;
+  --radius-control: 0;
+
+  --paper: #F3EAD7;
+  --paper-2: #EADDC2;
+  --paper-3: #E0CFAF;
+  --green: #1F3A2E;
+  --green-2: #2C5140;
+  --oxblood: #6E1F1F;
+  --gold: #B08D57;
+  --gold-text: #7E5F2E;
+
+  --bg: var(--paper);
+  --surface: var(--paper-2);
+  --surface-2: var(--paper-3);
+  --ink: #1A1714;
+  --muted: #5A4E40;
+  --accent: var(--green);
+  --accent-ink: #F3EAD7;
+  --accent-text: var(--oxblood);
+  --field: var(--green);
+  --field-ink: #F3EAD7;
+  --border: #8C7A60;
+  --focus: var(--oxblood);
+  --rule: #8C7A60;
+}

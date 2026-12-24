@@ -1,0 +1,272 @@
+---
+/*
+  Hero: the poster. It follows the theme: in light mode a pale graphite ground with ink seats,
+  in dark mode the night version with seats like lights in a hall. The switch in the header
+  changes it, and the scene recolours live. Name, then the dates and city at the second size, one supporting line,
+  one primary action. Beside it the signature scene: the hall's seats light as the countdown
+  to the doors runs down (src/scenes/quorum-rings.js), with a drawn fallback underneath.
+*/
+import { event, home } from "../data/event";
+import { venue } from "../data/venue";
+import { dateRangeShort, dayLabel } from "../lib/content";
+import RingsFallback from "./RingsFallback.astro";
+
+const doors = new Date(event.doors);
+const doorsTime = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: event.timezone }).format(doors);
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div class="hero__words">
+      <h1 id="hero-title" class="hero__title">
+        <span class="hero__name">{event.fullName}</span>
+        <span class="hero__when">{dateRangeShort()} {event.days[0]?.date.slice(0, 4)}, {event.city}</span>
+      </h1>
+      <p class="hero__line">{home.heroLine}</p>
+      <div class="hero__actions">
+        <a class="button button--large" href={event.primaryCta.href}>
+          {event.primaryCta.label}
+        </a>
+        <a class="text-link" href="/schedule/">See the schedule</a>
+      </div>
+    </div>
+
+    <div class="hero__stage">
+      <figure class="scene hero__scene" style="--scene-ratio: 1 / 1" data-hero-scene>
+        <RingsFallback />
+      </figure>
+
+      <div
+        class="countdown"
+        data-countdown
+        data-doors={event.doors}
+        data-ends={event.ends}
+        data-on-sale={event.onSale}
+        data-offset={event.utcOffset}
+        data-timezone={event.timezone}
+        data-days={JSON.stringify(event.days.map((d) => d.date))}
+      >
+        <p class="countdown__label" data-countdown-label>Doors open in</p>
+        <p class="countdown__static no-js-only">
+          <time datetime={event.doors}>{dayLabel(1, { year: true })}, {doorsTime}</time>
+        </p>
+        <dl class="countdown__cells js-only" data-countdown-cells aria-hidden="true">
+          <div><dt>days</dt><dd data-unit="days">--</dd></div>
+          <div><dt>hours</dt><dd data-unit="hours">--</dd></div>
+          <div><dt>minutes</dt><dd data-unit="minutes">--</dd></div>
+        </dl>
+        <p class="countdown__live js-only" data-countdown-live hidden>
+          <a class="text-link" href="/schedule/#now">See what is on now</a>
+        </p>
+        <p class="sr-only" data-countdown-sr aria-live="polite"></p>
+        <p class="countdown__note">{home.hallLine}</p>
+      </div>
+    </div>
+
+    <dl class="hero__facts">
+      <div><dt>Where</dt><dd>{venue.name}, {event.city}</dd></div>
+      <div><dt>Doors</dt><dd><time datetime={event.doors}>{doorsTime}, {dayLabel(1, { short: true })}</time></dd></div>
+      <div><dt>Format</dt><dd>In person, talks recorded</dd></div>
+    </dl>
+  </div>
+</section>
+
+<script>
+  import { mountScene } from "../engine/three/runner.js";
+  import { hallProgress } from "../scenes/seats.js";
+  import { clock } from "../scripts/now";
+
+  const box = document.querySelector<HTMLElement>("[data-countdown]");
+  const figure = document.querySelector<HTMLElement>("[data-hero-scene]");
+
+  if (box && figure) {
+    const ds = box.dataset;
+    const offset = ds.offset ?? "+02:00";
+    const nowFn = clock(offset);
+    const doors = Date.parse(ds.doors ?? "");
+    const ends = Date.parse(ds.ends ?? "");
+    const onSale = ds.onSale ?? "";
+    const days: string[] = JSON.parse(ds.days ?? "[]");
+
+    const label = box.querySelector<HTMLElement>("[data-countdown-label]")!;
+    const cells = box.querySelector<HTMLElement>("[data-countdown-cells]")!;
+    const live = box.querySelector<HTMLElement>("[data-countdown-live]")!;
+    const sr = box.querySelector<HTMLElement>("[data-countdown-sr]")!;
+    const unit = (u: string) => box.querySelector<HTMLElement>(`[data-unit="${u}"]`)!;
+    const pad = (n: number) => String(n).padStart(2, "0");
+    const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+    const handle = mountScene(figure, {
+      scene: () => import("../scenes/quorum-rings.js"),
+      options: { progress: hallProgress(onSale, ds.doors ?? "", nowFn()) },
+    }) as { setProgress?: (p: number) => void };
+
+    let lastSr = "";
+    const tick = () => {
+      const t = nowFn();
+      handle.setProgress?.(hallProgress(onSale, ds.doors ?? "", t));
+
+      if (t < doors) {
+        const left = Math.max(0, doors - t);
+        const d = Math.floor(left / 86400000);
+        const h = Math.floor((left % 86400000) / 3600000);
+        const m = Math.floor((left % 3600000) / 60000);
+        unit("days").textContent = String(d);
+        unit("hours").textContent = pad(h);
+        unit("minutes").textContent = pad(m);
+        label.textContent = "Doors open in";
+        cells.hidden = false;
+        live.hidden = true;
+        // Screen readers hear the countdown once per hour change, not every tick.
+        const msg = `Doors open in ${plural(d, "day", "days")} and ${plural(h, "hour", "hours")}.`;
+        if (msg !== lastSr) { sr.textContent = msg; lastSr = msg; }
+      } else if (t < ends) {
+        // During the event: which day, and a way to the schedule's "on now" marker.
+        const date = new Intl.DateTimeFormat("en-CA", { timeZone: ds.timezone || "Europe/Amsterdam" }).format(new Date(t));
+        const idx = days.indexOf(date);
+        label.textContent = idx >= 0 ? `Happening now: day ${idx + 1} of ${days.length}` : "Happening now";
+        cells.hidden = true;
+        live.hidden = false;
+        const link = live.querySelector("a");
+        if (link && idx >= 0) link.href = `/schedule/?day=${idx + 1}#now`;
+        if (lastSr !== "live") { sr.textContent = label.textContent; lastSr = "live"; }
+      } else {
+        label.textContent = "That was this year's Quorum. Thank you for coming.";
+        cells.hidden = true;
+        live.hidden = true;
+      }
+    };
+
+    tick();
+    // Minutes are the smallest unit shown, so a quiet 15-second check is enough.
+    let timer = window.setInterval(tick, 15000);
+    document.addEventListener("visibilitychange", () => {
+      window.clearInterval(timer);
+      if (!document.hidden) { tick(); timer = window.setInterval(tick, 15000); }
+    });
+  }
+</script>
+
+<style>
+  .hero {
+    background: var(--bg);
+    color: var(--ink);
+    padding-block: var(--space-xl) var(--space-l);
+    overflow: clip;
+  }
+  .hero__grid {
+    display: grid;
+    gap: var(--space-l);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "words" "stage" "facts";
+  }
+  .hero__words { grid-area: words; align-self: center; }
+  .hero__stage { grid-area: stage; }
+  .hero__facts { grid-area: facts; }
+
+  .hero__title { display: grid; gap: var(--space-s); }
+  .hero__name {
+    display: block;
+    font-size: min(clamp(4rem, 1rem + 12.6vw, 12.5rem), 20svh);
+    line-height: 0.84;
+    letter-spacing: -0.005em;
+    font-weight: 850;
+  }
+  .hero__when {
+    display: block;
+    font-size: var(--text-heading);
+    line-height: 0.98;
+    font-weight: 750;
+    max-width: 16ch;
+  }
+  .hero__line {
+    margin-top: var(--space-l);
+    font-size: var(--text-lead);
+    line-height: 1.38;
+    max-width: 34ch;
+    color: var(--ink);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-l);
+    margin-top: var(--space-l);
+  }
+  .hero__actions .text-link { color: var(--ink); }
+
+  .hero__scene {
+    --scene-ground: var(--bg);
+    width: min(100%, 36rem);
+    margin-inline: auto;
+  }
+
+  .countdown {
+    display: grid;
+    gap: var(--space-2xs);
+    margin-top: var(--space-s);
+    padding: var(--space-m);
+    background: var(--surface);
+  }
+  .countdown__label { font-weight: 600; }
+  .countdown__static { font-size: var(--text-lead); font-weight: 600; }
+  .countdown__cells {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: var(--space-l);
+    margin: 0;
+  }
+  .countdown__cells div { display: flex; flex-direction: column-reverse; }
+  .countdown__cells dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-stretch: 68%;
+    font-weight: 800;
+    font-size: var(--text-heading);
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums;
+    min-width: 2ch;
+  }
+  .countdown__cells dt { color: var(--muted); font-size: var(--text-small); }
+  .countdown__note { color: var(--muted); font-size: var(--text-small); max-width: 38ch; }
+  .countdown__live .text-link { color: var(--accent-text); }
+
+  .hero__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--space-s) var(--space-l);
+    margin: 0;
+    padding-top: var(--space-l);
+  }
+  .hero__facts dt { color: var(--muted); font-size: var(--text-small); }
+  .hero__facts dd { margin: 0.2em 0 0; font-weight: 600; }
+
+  @media (min-width: 64em) {
+    .hero { padding-block: var(--space-l) var(--space-xl); }
+    .hero__grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      grid-template-areas: "words stage" "facts facts";
+      column-gap: var(--space-2xl);
+      row-gap: var(--space-xl);
+    }
+    /* Scene and countdown card together stay inside a 900px-tall first screen. */
+    .hero__scene { width: min(100%, 44svh, 34rem); margin-inline: auto 0; }
+    .hero__stage { display: grid; justify-items: end; align-content: center; }
+    .countdown { width: min(100%, 34rem); }
+    .hero__line { margin-top: var(--space-m); }
+    .hero__actions { margin-top: var(--space-m); }
+  }
+
+  /* Entrance: the title lines rise once on load; the scene does the rest. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__name, .hero__when, .hero__line, .hero__actions {
+      animation: hero-rise 280ms var(--ease-out) both;
+    }
+    .hero__when { animation-delay: 50ms; }
+    .hero__line { animation-delay: 100ms; }
+    .hero__actions { animation-delay: 150ms; }
+  }
+  @keyframes hero-rise {
+    from { opacity: 0; transform: translate3d(0, 28px, 0); }
+  }
+</style>

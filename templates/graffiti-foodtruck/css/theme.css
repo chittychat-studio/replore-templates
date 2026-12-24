@@ -1,0 +1,77 @@
+/*
+  theme.css: Noodle Riot colours and faces.
+  Light is the whitewashed wall at lunchtime; dark is the same street at the Friday night market (tarmac, sodium
+  light). Posters and stickers stay paper in both.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face { font-family: "Big Shoulders Stencil Display"; src: url("../engine/fonts/big-shoulders-stencil-display-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Rubik"; src: url("../engine/fonts/rubik-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("../engine/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Sedgwick Ave Display"; src: url("../engine/fonts/sedgwick-ave-display-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --font-display: "Big Shoulders Stencil Display", Impact, sans-serif;
+  --font-menu: "Rubik", system-ui, sans-serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-tag: "Sedgwick Ave Display", "Rubik", sans-serif;
+  --display-weight: 900;
+  --heading-weight: 900;
+  --display-tracking: 0;
+  --heading-tracking: 0.005em;
+  --display-leading: 0.84;
+
+  --bg: #EEEAE2;
+  --surface: #E2DDD2;
+  --surface-2: #D6D0C3;
+  --ink: #141414;
+  --muted: #4E4B46;
+  --border: #8E897F;
+  --accent: #141414;
+  --accent-ink: #F6F3EC;
+  --accent-text: #C8320C;   /* chilli for text on the wall: 4.8:1 */
+  --focus: #2747FF;
+
+  --chilli: #FF4A1C;
+  --cobalt: #2747FF;
+  --pink: #FF5FA2;
+  --paper: #F6F3EC;
+  --paper-ink: #141414;
+  --tarmac: #151515;
+  --tarmac-ink: #F2EFE8;
+  --wall-img: url("../assets/img/wall.webp");
+  --wall-fade: rgba(238, 234, 226, .55);
+  --poster-shadow: 0 1px 0 rgba(0,0,0,.06), 0 12px 18px -12px rgba(20,20,20,.45);
+}
+
+[data-theme="dark"] {
+  --bg: #1A1918;
+  --surface: #232220;
+  --surface-2: #2E2C29;
+  --ink: #F2EFE8;
+  --muted: #B3AEA5;
+  --border: #5E5A54;
+  --accent: #F2EFE8;
+  --accent-ink: #141414;
+  --accent-text: #FF7A52;
+  --focus: #8DA0FF;
+  --tarmac: #0C0C0C;
+  --wall-fade: rgba(26, 25, 24, .86);
+  --poster-shadow: 0 1px 0 rgba(0,0,0,.4), 0 14px 22px -12px rgba(0,0,0,.9);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1A1918;
+    --surface: #232220;
+    --surface-2: #2E2C29;
+    --ink: #F2EFE8;
+    --muted: #B3AEA5;
+    --border: #5E5A54;
+    --accent: #F2EFE8;
+    --accent-ink: #141414;
+    --accent-text: #FF7A52;
+    --focus: #8DA0FF;
+    --tarmac: #0C0C0C;
+    --wall-fade: rgba(26, 25, 24, .86);
+    --poster-shadow: 0 1px 0 rgba(0,0,0,.4), 0 14px 22px -12px rgba(0,0,0,.9);
+  }
+}

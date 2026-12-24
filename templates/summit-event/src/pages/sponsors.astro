@@ -1,0 +1,89 @@
+---
+/*
+  Sponsors: everyone by tier with a line each, then the packages and the prospectus call to
+  action. Content from sponsors.ts.
+*/
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SponsorWall from "../components/SponsorWall.astro";
+import Icon from "../components/Icon.astro";
+import { event } from "../data/event";
+import { prospectus } from "../data/sponsors";
+import { formatPrice } from "../lib/content";
+
+const mail = `mailto:${prospectus.email}?subject=${encodeURIComponent(`Sponsoring ${event.fullName}`)}`;
+---
+<BaseLayout title="Sponsors" current="sponsors" description="The companies that make Quorum 2027 possible, and how to join them.">
+  <div class="wrap page-head">
+    <h1>Sponsors</h1>
+    <p class="lead">Quorum is paid for by tickets and by the companies below. They keep the student rate low, the captions on and the drinks free.</p>
+  </div>
+
+  <section class="wrap section--tight" aria-label="Sponsors by tier">
+    <SponsorWall details headingLevel="h2" />
+  </section>
+
+  <section class="section prospectus" aria-labelledby="prospectus-title">
+    <div class="wrap">
+      <div class="prospectus__head">
+        <h2 id="prospectus-title">{prospectus.heading}</h2>
+        <p class="prospectus__text">{prospectus.text}</p>
+        <div class="prospectus__actions">
+          <a class="button button--large" href={mail}><Icon name="mail" /> Ask for the prospectus</a>
+          {prospectus.pdf && (
+            <a class="text-link" href={prospectus.pdf} download><Icon name="download" /> Download the PDF</a>
+          )}
+        </div>
+      </div>
+
+      <ul class="packages" role="list">
+        {prospectus.packages.map((p) => (
+          <li class:list={["package", "ticket", `package--${p.tier}`]}>
+            <div class="package__head">
+              <h3>{p.name}</h3>
+              <p class="package__price tnum">{formatPrice(p.price, "EUR")}</p>
+              <p class="package__avail">{p.availability}</p>
+            </div>
+            <ul class="seat-list package__list" role="list">
+              {p.includes.map((i) => <li>{i}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ul>
+      <p class="prospectus__fine">Prices exclude VAT. Every sponsor, booth and talk follows the <a href="/code-of-conduct/">code of conduct</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .prospectus { background: var(--surface); }
+  .prospectus__head { display: grid; gap: var(--space-m); justify-items: start; margin-bottom: var(--space-xl); }
+  .prospectus__text { font-size: var(--text-lead); line-height: 1.4; max-width: 44ch; }
+  .prospectus__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-l); }
+
+  .packages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-s);
+    margin: 0;
+  }
+  .package {
+    --notch-at: 9.5rem;
+    display: grid;
+    grid-template-rows: var(--notch-at) auto;
+    background: var(--bg);
+  }
+  .package--lead { background: var(--ink); color: var(--bg); }
+  .package--lead .package__avail { color: color-mix(in srgb, var(--bg) 78%, var(--ink)); }
+  .package__head { display: grid; align-content: start; gap: 0.3rem; padding: var(--space-m); }
+  .package__head h3 { font-size: var(--text-lead); }
+  .package__price {
+    font-family: var(--font-display);
+    font-stretch: 68%;
+    font-weight: 850;
+    font-size: var(--text-heading);
+    line-height: 0.95;
+  }
+  .package__avail { color: var(--muted); font-size: var(--text-small); }
+  .package__list { padding: var(--space-m); font-size: var(--text-small); }
+  .prospectus__fine { margin-top: var(--space-m); font-size: var(--text-small); color: var(--muted); }
+</style>

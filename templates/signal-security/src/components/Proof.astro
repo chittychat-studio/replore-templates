@@ -1,0 +1,270 @@
+---
+/*
+  Proof: straight after the hero, the evidence. Left: the year in four figures and the sectors
+  we watch, in plain type (no customer logos). Right: what customers said after their first
+  incident, as a deck of cards on the card shuffle (the deck fans, closes, then the top card
+  slides off and tucks under, on a calm loop).
+
+  Card shuffle, ported from the frontend-stack pattern to Motion (`animate`, independent
+  transforms). Pauses when the tab is hidden, the deck is off screen, hovered or focused, and
+  with the Pause button. Previous and Next always work. Reduced motion: no loop and no fan;
+  Next and Previous swap the top card at once. Without script the quotes show as a list.
+  Everything here is sample content while site.sample is true.
+*/
+import { home, site } from "../content";
+const { stats, quotes } = home;
+---
+<section class="band band--tone proof" aria-labelledby="stats-title">
+  <div class="shell proof__grid">
+    <div class="proof__facts">
+      <h2 id="stats-title" class="proof__title">{stats.heading}</h2>
+      <dl class="proof__stats" data-reveal-group>
+        {stats.items.map((s) => (
+          <div data-reveal>
+            <dt class="figure-label">{s.label}</dt>
+            <dd class="figure-value">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="proof__sectors">
+        <span>{stats.sectorsLabel}</span>
+        {stats.sectors.map((x, i) => <span class="proof__sector">{x}{i < stats.sectors.length - 1 ? "," : ""}</span>)}
+      </p>
+      {site.sample && <p class="sample-note proof__note">{stats.note}</p>}
+    </div>
+
+    <section class="shuffle" aria-roledescription="carousel" aria-label={quotes.label} data-shuffle>
+      <h3 class="shuffle__label">{quotes.label}</h3>
+      <div class="deck" data-deck aria-live="polite">
+        {quotes.items.map((q, i) => (
+          <figure class="quote" aria-roledescription="slide" aria-label={`${i + 1} of ${quotes.items.length}`}>
+            <blockquote class="quote__text"><p>{q.quote}</p></blockquote>
+            <figcaption class="quote__foot">
+              <p class="quote__figure"><span class="quote__value">{q.figure}</span><span class="quote__unit">{q.figureLabel}</span></p>
+              <p class="quote__who"><strong>{q.who}</strong><span>{q.org}</span></p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="shuffle__controls js-only">
+        <button class="shuffle__button" type="button" data-prev>Previous</button>
+        <button class="shuffle__button" type="button" data-toggle aria-pressed="false">Pause</button>
+        <button class="shuffle__button" type="button" data-next>Next</button>
+      </div>
+    </section>
+  </div>
+</section>
+
+<script>
+  import { animate } from "motion";
+
+  const section = document.querySelector<HTMLElement>("[data-shuffle]");
+  const deck = section?.querySelector<HTMLElement>("[data-deck]");
+  if (section && deck) {
+    let order = Array.from(deck.children) as HTMLElement[]; // order[0] is the top card
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Wall clock, in seconds (Motion's unit). Same sequence as the pattern's reference.
+    const T = { fan: 0.7, hold: 0.9, close: 0.55, slide: 0.42, tuck: 0.48, gap: 0.65 };
+    const ease = [0.22, 1, 0.36, 1] as const;
+    const TUCKS_PER_CYCLE = 3;
+
+    type Pose = { x: string; y: number; scale: number; rotate: number };
+    // Resting: each card one step lower and smaller than the one above it.
+    const rest = (d: number): Pose => ({ x: "0%", y: d * 8, scale: 1 - d * 0.035, rotate: 0 });
+    // Fanned: spread around a pivot below the deck (transform-origin in the CSS).
+    const fan = (d: number, n: number): Pose => {
+      const spread = Math.min(44, 11 * (n - 1));
+      const angle = -spread / 2 + (spread / Math.max(1, n - 1)) * (n - 1 - d);
+      return { x: "0%", y: d * 4, scale: 1 - d * 0.02, rotate: angle };
+    };
+    const off = (dir: number): Pose => ({ x: `${dir * 110}%`, y: -deck.offsetHeight * 0.04, scale: 1, rotate: dir * 6 });
+
+    const layer = () =>
+      order.forEach((c, i) => {
+        c.style.zIndex = String(order.length - i);
+        c.setAttribute("aria-hidden", i ? "true" : "false");
+      });
+    const to = (el: HTMLElement, pose: Pose, duration: number) => animate(el, pose, { duration, ease }).finished;
+    const settle = () => {
+      layer();
+      order.forEach((c, i) => animate(c, rest(i), { duration: 0 }));
+    };
+    const wait = (s: number) => new Promise((r) => setTimeout(r, s * 1000));
+
+    async function fanOutAndClose() {
+      const n = order.length;
+      await Promise.all(order.map((c, i) => to(c, fan(i, n), T.fan)));
+      await wait(T.hold);
+      await Promise.all(order.map((c, i) => to(c, rest(i), T.close)));
+    }
+
+    // Next: the top card slides off and tucks under. Previous: the bottom card slides out the
+    // other side and comes back on top. The z-index change is a step, not an animation.
+    async function tuck(dir: 1 | -1) {
+      if (dir < 0) {
+        const c = order.pop()!;
+        await to(c, off(-1), T.slide);
+        order.unshift(c);
+        layer();
+        await Promise.all(order.map((card, i) => to(card, rest(i), T.tuck)));
+        return;
+      }
+      const top = order[0]!;
+      await to(top, off(1), T.slide);
+      order.push(order.shift()!);
+      layer();
+      await Promise.all(order.map((c, i) => to(c, rest(i), T.tuck)));
+    }
+
+    let paused = false, hover = false, focus = false, visible = false, busy = false;
+    const canRun = () => !reduce && !paused && !hover && !focus && visible && !document.hidden;
+    section.addEventListener("pointerenter", () => (hover = true));
+    section.addEventListener("pointerleave", () => (hover = false));
+    section.addEventListener("focusin", () => (focus = true));
+    section.addEventListener("focusout", (e) => {
+      if (!section.contains(e.relatedTarget as Node | null)) focus = false;
+    });
+    new IntersectionObserver(([e]) => (visible = !!e?.isIntersecting), { threshold: 0.3 }).observe(deck);
+
+    const step = async (fn: () => Promise<void> | void) => {
+      if (busy) return;
+      busy = true;
+      try { await fn(); } finally { busy = false; }
+    };
+    const swap = (dir: 1 | -1) => {
+      if (dir > 0) order.push(order.shift()!);
+      else order.unshift(order.pop()!);
+      settle();
+    };
+    section.querySelector("[data-next]")?.addEventListener("click", () => step(() => (reduce ? swap(1) : tuck(1))));
+    section.querySelector("[data-prev]")?.addEventListener("click", () => step(() => (reduce ? swap(-1) : tuck(-1))));
+    const toggle = section.querySelector<HTMLButtonElement>("[data-toggle]");
+    if (toggle) {
+      if (reduce) toggle.hidden = true;
+      toggle.addEventListener("click", () => {
+        paused = !paused;
+        toggle.textContent = paused ? "Play" : "Pause";
+        toggle.setAttribute("aria-pressed", String(paused));
+      });
+    }
+
+    settle();
+    if (!reduce) {
+      (async function loop() {
+        for (;;) {
+          if (!canRun() || busy) { await wait(0.25); continue; }
+          await step(fanOutAndClose);
+          for (let i = 0; i < TUCKS_PER_CYCLE; i++) {
+            await wait(T.gap);
+            if (!canRun()) break;
+            await step(() => tuck(1));
+          }
+          await wait(T.gap);
+        }
+      })();
+    }
+  }
+</script>
+
+<style>
+  .proof { overflow: clip; }
+  .proof__grid { display: grid; gap: var(--space-2xl); }
+  .proof__title { font-size: var(--text-lead); letter-spacing: -0.015em; max-width: 30ch; }
+  .proof__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-l) var(--space-xl);
+    margin-top: var(--space-l);
+  }
+  .proof__stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  .proof__stats dd { margin: 0; }
+  .proof__sectors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15em 0.4em;
+    margin-top: var(--space-xl);
+    max-width: 44ch;
+    font-size: var(--text-lead);
+    line-height: 1.3;
+    color: var(--muted);
+  }
+  .proof__sector { color: var(--ink); font-weight: var(--strong-weight); }
+  .proof__note { margin-top: var(--space-l); }
+
+  .shuffle { display: grid; justify-items: center; align-content: start; }
+  .shuffle__label {
+    justify-self: start;
+    font-family: var(--font-text);
+    font-size: var(--text-body);
+    font-weight: var(--strong-weight);
+    letter-spacing: 0;
+    margin-bottom: var(--space-m);
+  }
+  /* Without script: the quotes are a plain list. */
+  .deck { display: grid; gap: var(--space-3xs); width: 100%; }
+  .quote {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-m);
+    padding: var(--space-m);
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .quote__text { margin: 0; }
+  .quote__text p { font-size: var(--text-lead); line-height: 1.32; letter-spacing: -0.01em; max-width: 30ch; }
+  .quote__foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-s); }
+  .quote__figure { display: grid; }
+  .quote__value {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--text-heading);
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    color: var(--accent-text);
+  }
+  .quote__unit { font-size: var(--text-small); color: var(--muted); }
+  .quote__who { display: grid; text-align: right; font-size: var(--text-small); }
+  .quote__who span { color: var(--muted); }
+
+  /* With script (html.js is set before first paint, so no shift): a stacked deck. The gap below
+     leaves room for the depth offset and the fan. */
+  :global(.js) .deck {
+    display: block;
+    position: relative;
+    width: min(100%, 27rem);
+    height: 23rem;
+  }
+  :global(.js) .quote {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 120%;
+    box-shadow: var(--shadow-float);
+    will-change: transform;
+  }
+  .shuffle__controls { display: flex; gap: var(--space-3xs); margin-top: calc(var(--space-2xl) + 1rem); }
+  .shuffle__button {
+    min-height: 2.75rem;
+    padding: 0.55em 1.1em;
+    border: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-weight: var(--strong-weight);
+    transition: background-color var(--dur-hover) ease, transform var(--dur-press) var(--ease-out);
+  }
+  .shuffle__button:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) {
+    .shuffle__button:hover { background: var(--surface-2); }
+  }
+
+  @media (max-width: 30em) {
+    :global(.js) .deck { height: 26rem; }
+    .quote { padding: var(--space-s); }
+  }
+  @media (min-width: 64em) {
+    .proof__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-2xl); align-items: start; }
+    .shuffle { justify-items: end; }
+    .shuffle__label { justify-self: end; width: min(100%, 27rem); }
+  }
+</style>

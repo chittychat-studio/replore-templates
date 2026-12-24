@@ -1,0 +1,23 @@
+/*
+  Type pairing: ochre (template-local). League Spartan, a geometric grotesk, set in wide-tracked capitals for
+  headlines; EB Garamond, an old-style serif with old-style figures, for text, prices and the small corner
+  captions. Both SIL Open Font License 1.1 (fonts/LICENSE-*.txt).
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+@font-face { font-family: "League Spartan"; src: url("../fonts/league-spartan-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("../fonts/eb-garamond-latin-wght-normal.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("../fonts/eb-garamond-latin-wght-italic.woff2") format("woff2"); font-weight: 400 800; font-style: italic; font-display: swap; }
+[data-type="ochre"] {
+  --font-display: "League Spartan", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "EB Garamond", Garamond, Georgia, serif;
+  --display-weight: 600;
+  --display-tracking: 0.06em;
+  --display-leading: 0.95;
+  --heading-weight: 600;
+  --heading-tracking: 0.05em;
+  --text-weight: 400;
+  --strong-weight: 600;
+  --text-display: clamp(2.8rem, 0.8rem + 6vw, 7rem);
+  --text-heading: clamp(2rem, 1.2rem + 2.6vw, 3.6rem);
+}
+[data-type="ochre"] body { font-size: 1.2rem; font-variant-numeric: oldstyle-nums proportional-nums; }

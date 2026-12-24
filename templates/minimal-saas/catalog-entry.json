@@ -1,0 +1,23 @@
+{
+  "slug": "minimal-saas",
+  "title": "Quiet",
+  "category": "SaaS landing",
+  "style": "Minimalism",
+  "family": "Clean and structured",
+  "tags": [
+    "saas",
+    "landing",
+    "minimal",
+    "pricing",
+    "changelog",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Changelog",
+    "404"
+  ],
+  "signature": "The product window shows its one job on a loop: four scattered notes lean in and fade as they merge into one dated changelog entry"
+}

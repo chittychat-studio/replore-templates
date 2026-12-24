@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noodle Riot: hand-pulled noodles from a truck, a different street every day (sample)</title>
+<meta name="description" content="A hand-pulled noodle truck that parks in a different street every day. Today's spot, the menu, build your bowl and book the truck. Sample site built with the Noodle Riot template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EEEAE2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1918" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("nr-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},3500)}</script>
+<link rel="preload" href="engine/fonts/big-shoulders-stencil-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="engine/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script type="module" src="js/street.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nr-top">
+  <div class="nr-wrap nr-top__row">
+    <a class="nr-logo" href="index.html" aria-label="Noodle Riot, home"><span>Noodle</span><span>Riot</span></a>
+    <nav class="nr-nav" id="nr-nav" aria-label="Main">
+      <a href="#where">Where</a>
+      <a href="#menu">Menu</a>
+      <a href="#bowl">Build a bowl</a>
+      <a href="#pull">How we pull</a>
+      <a href="#book">Book the truck</a>
+    </nav>
+    <a class="nr-today" href="#where" data-today-pill><span class="nr-dot" aria-hidden="true"></span><span data-today-short>Today: Canal Street</span></a>
+    <button class="nr-iconbtn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+      <svg class="nr-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
+      <svg class="nr-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="nr-iconbtn nr-menubtn" type="button" data-menu-toggle aria-controls="nr-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: stencil headline on the wall, the painted truck parked on the kerb, today's sticker -->
+  <section class="nr-hero" aria-labelledby="hero-title">
+    <div class="nr-wrap nr-hero__grid">
+      <p class="nr-kicker"><span class="nr-stencil-num">00</span> Hand-pulled to order, in front of you</p>
+      <h1 class="nr-hero__title" id="hero-title">
+        <span class="nr-line" data-spray="1">Hand-pulled,</span>
+        <span class="nr-line" data-spray="2"><span class="nr-over">curbside</span></span>
+      </h1>
+      <div class="nr-hero__copy">
+        <p class="nr-hero__lede">Dough rested overnight, pulled by hand at the hatch, into the wok and into your bowl in about four minutes. A different street every day; the map below says where.</p>
+        <div class="nr-actions">
+          <a class="nr-btn" href="#menu">See the menu</a>
+          <a class="nr-btn nr-btn--ghost" href="#where">Find the truck</a>
+        </div>
+      </div>
+
+      <figure class="nr-truck" aria-label="The Noodle Riot truck, painted with a pink throw-up, hatch open and steam rising" role="img">
+        <svg class="nr-truck__svg" viewBox="0 0 920 430" aria-hidden="true">
+          <defs>
+            <clipPath id="nr-body-clip"><rect x="40" y="52" width="650" height="262" rx="20"/></clipPath>
+          </defs>
+          <!-- steam from the hatch -->
+          <g class="nr-steam" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity=".35">
+            <path class="nr-steam__a" d="M300 92 c -18 -22, 18 -38, 0 -62"/>
+            <path class="nr-steam__b" d="M360 92 c -18 -22, 18 -38, 0 -62"/>
+            <path class="nr-steam__c" d="M420 92 c -18 -22, 18 -38, 0 -62"/>
+          </g>
+          <!-- body -->
+          <g class="nr-truck__body">
+            <rect x="40" y="52" width="650" height="262" rx="20" fill="#F6F3EC" stroke="#141414" stroke-width="7"/>
+            <g clip-path="url(#nr-body-clip)">
+              <!-- the throw-up painted on the side -->
+              <rect x="40" y="236" width="650" height="80" fill="#2747FF"/>
+              <path d="M40 236 h650" stroke="#141414" stroke-width="5"/>
+              <text x="74" y="300" font-family="Sedgwick Ave Display, Rubik, sans-serif" font-size="112" fill="#141414">Riot</text>
+              <text x="66" y="292" font-family="Sedgwick Ave Display, Rubik, sans-serif" font-size="112" fill="#FF5FA2" stroke="#141414" stroke-width="3">Riot</text>
+              <path d="M118 302 v18 M168 300 v26 M232 300 v14" stroke="#FF5FA2" stroke-width="5" stroke-linecap="round"/>
+              <g font-family="Big Shoulders Stencil Display, Impact, sans-serif" font-weight="900" fill="#F6F3EC" font-size="34" letter-spacing="2">
+                <text x="388" y="290">HAND-PULLED</text>
+              </g>
+              <circle cx="634" cy="282" r="22" fill="#FF4A1C" stroke="#141414" stroke-width="4"/>
+            </g>
+            <!-- the hatch: dark opening, counter, menu board -->
+            <rect x="196" y="96" width="330" height="118" fill="#141414"/>
+            <rect x="214" y="112" width="120" height="64" fill="#2E2C29"/>
+            <g fill="#F6F3EC" font-family="Rubik, sans-serif" font-weight="800" font-size="11" letter-spacing="1">
+              <text x="224" y="130">BIANG BIANG 11.5</text><text x="224" y="146">LAMB 13.5</text><text x="224" y="162">BROTH 12</text>
+            </g>
+            <circle cx="420" cy="170" r="30" fill="#2E2C29"/><path d="M394 170 q 26 -18 52 0" stroke="#FF4A1C" stroke-width="5" fill="none"/>
+            <rect x="182" y="210" width="358" height="14" fill="#141414"/>
+            <!-- the hatch door, propped up (hero.js lifts it) -->
+            <g class="nr-hatch">
+              <path d="M190 96 L 532 96 L 548 44 L 206 44 Z" fill="#FF4A1C" stroke="#141414" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M240 70 h 40 M300 70 h 70 M390 70 h 50" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <!-- cab -->
+            <path d="M690 112 H 790 Q 818 112 832 140 L 872 214 Q 880 230 880 248 V 300 Q 880 314 866 314 H 690 Z" fill="#F6F3EC" stroke="#141414" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M712 134 H 784 Q 800 134 808 150 L 838 206 H 712 Z" fill="#9FB4FF" stroke="#141414" stroke-width="6" stroke-linejoin="round"/>
+            <rect x="852" y="262" width="34" height="16" fill="#141414"/>
+            <circle cx="866" cy="236" r="9" fill="#FFD84A" stroke="#141414" stroke-width="4"/>
+            <rect x="720" y="236" width="40" height="8" rx="3" fill="#141414"/>
+            <rect x="40" y="300" width="840" height="20" fill="#141414"/>
+          </g>
+          <!-- wheels (hero.js spins them as the truck rolls in) -->
+          <g class="nr-wheel" style="transform-origin: 190px 330px"><circle cx="190" cy="330" r="52" fill="#141414"/><circle cx="190" cy="330" r="24" fill="#D6D0C3"/><path d="M190 306 v48 M166 330 h48" stroke="#141414" stroke-width="6"/></g>
+          <g class="nr-wheel" style="transform-origin: 760px 330px"><circle cx="760" cy="330" r="52" fill="#141414"/><circle cx="760" cy="330" r="24" fill="#D6D0C3"/><path d="M760 306 v48 M736 330 h48" stroke="#141414" stroke-width="6"/></g>
+        </svg>
+        <div class="nr-sticker nr-sticker--today" data-sticker>
+          <span>Today</span>
+          <strong data-today-name>Canal Street</strong>
+          <span data-today-hours>11:30 to 15:00</span>
+        </div>
+      </figure>
+      <div class="nr-kerb" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- 01 Where is the truck: day tabs, drawn street map, the truck drives to the pitch -->
+  <section class="nr-where" id="where" aria-labelledby="where-title">
+    <div class="nr-wrap nr-where__grid">
+      <div class="nr-where__info">
+        <p class="nr-kicker"><span class="nr-stencil-num">01</span> Where is the truck</p>
+        <h2 class="nr-h2" id="where-title">Seven days, <span class="nr-drip">seven</span> streets</h2>
+        <div class="nr-days" role="tablist" aria-label="Day of the week" data-days></div>
+        <div class="nr-spot" data-spot aria-live="polite">
+          <p class="nr-spot__status" data-spot-status>Open now</p>
+          <p class="nr-spot__name" data-spot-name>Canal Street</p>
+          <p class="nr-spot__street" data-spot-street>By the lock gates, opposite the boat yard</p>
+          <p class="nr-spot__hours" data-spot-hours>11:30 to 15:00</p>
+          <p class="nr-spot__note" data-spot-note>The queue is usually short after 14:00.</p>
+        </div>
+        <p class="nr-fine">Sample town and streets. Times are local; the open or closed line uses your clock.</p>
+      </div>
+      <figure class="nr-map" aria-label="A street map of the town with the truck's seven weekly pitches" role="img">
+        <svg viewBox="0 0 800 560" data-map>
+          <rect width="800" height="560" fill="none"/>
+          <!-- canal and park -->
+          <path d="M-10 404 C 120 380, 200 400, 300 360 S 520 300, 620 330 S 760 372, 810 360" fill="none" stroke="#2747FF" stroke-width="26" opacity=".85"/>
+          <path d="M560 36 L 760 36 L 760 190 L 600 190 Z" fill="url(#nr-hatch)" stroke="currentColor" stroke-width="2" opacity=".55"/>
+          <defs><pattern id="nr-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V10" stroke="#FF5FA2" stroke-width="3"/></pattern></defs>
+          <!-- streets -->
+          <g class="nr-streets" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke-width="14" d="M40 470 H 760"/>
+            <path stroke-width="10" d="M96 470 L 214 352 L 352 168 L 520 256 L 660 112"/>
+            <path stroke-width="10" d="M520 256 L 690 412 L 448 470"/>
+            <path stroke-width="8" d="M352 168 V 20 M214 352 H 20 M520 256 V 540 M660 112 H 790 M352 168 H 40"/>
+            <path stroke-width="6" opacity=".6" d="M140 20 V 470 M620 470 V 540 M760 230 L 690 412 M214 352 L 260 540 M430 20 L 430 214"/>
+          </g>
+          <!-- the truck's weekly route, Sun to Sat and back (hidden; street.js drives along it) -->
+          <path id="nr-route" d="M96 470 L 214 352 L 352 168 L 520 256 L 660 112 L 760 230 L 690 412 L 448 470 L 96 470" fill="none" stroke="none"/>
+          <g class="nr-labels" font-family="Big Shoulders Stencil Display, Impact, sans-serif" font-weight="900" font-size="20" letter-spacing="1" fill="currentColor">
+            <text x="580" y="60">THE PARK</text>
+            <text x="30" y="392" fill="#9FB4FF">CANAL</text>
+          </g>
+          <g data-pins></g>
+          <!-- the truck marker, seen from above -->
+          <g class="nr-marker" data-marker transform="translate(214 352)">
+            <g data-marker-rot>
+              <rect x="-26" y="-14" width="52" height="28" rx="5" fill="#FF4A1C" stroke="#141414" stroke-width="4"/>
+              <rect x="10" y="-11" width="14" height="22" rx="3" fill="#9FB4FF" stroke="#141414" stroke-width="3"/>
+              <path d="M-18 -6 h 22 M-18 6 h 22" stroke="#141414" stroke-width="3"/>
+            </g>
+          </g>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 Menu: wheatpasted posters on the wall -->
+  <section class="nr-menu" id="menu" aria-labelledby="menu-title">
+    <div class="nr-wrap">
+      <div class="nr-head">
+        <div>
+          <p class="nr-kicker"><span class="nr-stencil-num">02</span> The menu</p>
+          <h2 class="nr-h2" id="menu-title">Eight things, all <span class="nr-drip">pulled</span> to order</h2>
+        </div>
+        <p class="nr-head__aside">Chillies show the heat from none to five. V is vegetarian. Prices in EUR, sample menu. <a href="menu.html">Full menu with allergens</a></p>
+      </div>
+      <ul class="nr-posters" role="list">
+        <li class="nr-poster nr-poster--photo nr-poster--tall" style="--r:-1.5deg">
+          <img src="assets/img/bowl-lift.webp" width="900" height="1100" alt="Noodles lifted with chopsticks from a steaming bowl of broth" loading="lazy">
+          <div class="nr-poster__txt">
+            <h3>Biang biang chilli oil</h3>
+            <p>Wide belt noodles, sizzling chilli oil, garlic, black vinegar.</p>
+            <p class="nr-heat" aria-label="Heat 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></p>
+          </div>
+          <span class="nr-price">11.5</span><span class="nr-veg">V</span>
+        </li>
+        <li class="nr-poster nr-poster--type nr-poster--red" style="--r:2deg">
+          <p class="nr-poster__big">Cumin lamb</p>
+          <p>Wok-tossed lamb, cumin, chilli flakes, red onion, round noodles.</p>
+          <p class="nr-heat" aria-label="Heat 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></p>
+          <span class="nr-price">13.5</span>
+          <span class="nr-soldout" aria-label="Sold out today">Sold out today</span>
+        </li>
+        <li class="nr-poster nr-poster--photo" style="--r:1deg">
+          <img src="assets/img/chilli-bowl.webp" width="800" height="1000" alt="A bowl of noodles in red chilli broth topped with spring onion" loading="lazy">
+          <div class="nr-poster__txt">
+            <h3>Mushroom broth</h3>
+            <p>Clear shiitake broth, greens, soy egg.</p>
+            <p class="nr-heat" aria-label="Heat 0 of 5"><i></i><i></i><i></i><i></i><i></i></p>
+          </div>
+          <span class="nr-price">12</span><span class="nr-veg">V</span>
+        </li>
+        <li class="nr-poster nr-poster--type nr-poster--blue" style="--r:-2.5deg">
+          <p class="nr-poster__big">Smacked cucumber</p>
+          <p>Garlic, black vinegar, chilli crisp. A side for two.</p>
+          <p class="nr-heat" aria-label="Heat 1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i></p>
+          <span class="nr-price">5</span><span class="nr-veg">V</span>
+        </li>
+        <li class="nr-poster nr-poster--photo nr-poster--wide" style="--r:-1deg">
+          <img src="assets/img/beef-broth.webp" width="800" height="800" alt="Beef noodle soup with herbs and chilli in a ceramic bowl" loading="lazy">
+          <div class="nr-poster__txt">
+            <h3>Beef and star anise</h3>
+            <p>Slow beef broth, brisket, coriander, pickled greens.</p>
+            <p class="nr-heat" aria-label="Heat 1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i></p>
+          </div>
+          <span class="nr-price">13.5</span>
+        </li>
+        <li class="nr-poster nr-poster--type" style="--r:1.5deg">
+          <p class="nr-poster__big">Sesame cold noodles</p>
+          <p>Thin noodles, sesame paste, cucumber, peanuts. Summer only.</p>
+          <p class="nr-heat" aria-label="Heat 1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i></p>
+          <span class="nr-price">10.5</span><span class="nr-veg">V</span>
+        </li>
+        <li class="nr-poster nr-poster--type nr-poster--pink" style="--r:-1deg">
+          <p class="nr-poster__big">Plain for kids</p>
+          <p>Round noodles, butter and soy, egg on the side.</p>
+          <span class="nr-price">6</span><span class="nr-veg">V</span>
+        </li>
+        <li class="nr-poster nr-poster--type nr-poster--ink" style="--r:2.5deg">
+          <p class="nr-poster__big">Iced barley tea</p>
+          <p>Roasted barley, brewed every morning, no sugar.</p>
+          <span class="nr-price">3</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 03 Build your bowl: choices update the drawn bowl and the total -->
+  <section class="nr-bowl" id="bowl" aria-labelledby="bowl-title">
+    <div class="nr-wrap nr-bowl__grid">
+      <div class="nr-bowl__head">
+        <p class="nr-kicker"><span class="nr-stencil-num">03</span> Build a bowl</p>
+        <h2 class="nr-h2" id="bowl-title">Your bowl, <span class="nr-drip">your</span> heat</h2>
+        <p>Pick it here, say it at the hatch. We do not take orders online; this is so you know the price before you queue.</p>
+      </div>
+      <form class="nr-builder" data-builder aria-label="Build your bowl">
+        <fieldset>
+          <legend>Noodle</legend>
+          <div class="nr-pills" data-widths></div>
+        </fieldset>
+        <fieldset>
+          <legend>Style</legend>
+          <div class="nr-pills" data-styles></div>
+        </fieldset>
+        <fieldset class="nr-heatset">
+          <legend>Heat <output data-heat-name>Medium</output></legend>
+          <input type="range" min="0" max="5" step="1" value="2" data-heat aria-label="Heat, 0 to 5">
+          <div class="nr-heatscale" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        </fieldset>
+        <fieldset>
+          <legend>On top</legend>
+          <div class="nr-checks" data-toppings></div>
+        </fieldset>
+      </form>
+      <div class="nr-bowlart">
+        <svg viewBox="0 0 400 400" aria-hidden="true" data-bowl-svg>
+          <circle cx="200" cy="200" r="184" fill="#F6F3EC" stroke="#141414" stroke-width="8"/>
+          <circle cx="200" cy="200" r="150" fill="#E9C27A" data-broth stroke="#141414" stroke-width="3"/>
+          <g data-noodles fill="none" stroke="#F3DFA6" stroke-linecap="round"></g>
+          <g data-tops></g>
+          <path d="M70 70 L 300 330 M90 56 L 318 318" stroke="#141414" stroke-width="10" stroke-linecap="round"/>
+        </svg>
+        <div class="nr-sticker nr-sticker--total" aria-live="polite">
+          <span>Your bowl</span>
+          <strong data-total>11.50</strong>
+          <span>EUR, sample</span>
+        </div>
+        <p class="nr-bowlart__sum" data-summary>Round noodles in broth, medium heat.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 How we pull: three steps, big stencil numbers -->
+  <section class="nr-pull" id="pull" aria-labelledby="pull-title">
+    <div class="nr-wrap">
+      <p class="nr-kicker"><span class="nr-stencil-num">04</span> How we pull</p>
+      <h2 class="nr-h2" id="pull-title">Four minutes, <span class="nr-drip">one</span> pair of hands</h2>
+      <ol class="nr-steps" role="list">
+        <li class="nr-step" data-reveal>
+          <span class="nr-step__num" aria-hidden="true">01</span>
+          <img src="assets/img/dough-flour.webp" width="900" height="700" alt="Flour, eggs and fresh noodle nests on a wooden board" loading="lazy">
+          <h3>Rest</h3>
+          <p>Flour, water, salt. Kneaded at five in the morning, rested in oiled logs until lunch.</p>
+        </li>
+        <li class="nr-step nr-step--down" data-reveal>
+          <span class="nr-step__num" aria-hidden="true">02</span>
+          <img src="assets/img/pull-hand.webp" width="900" height="700" alt="A hand lifting freshly cut noodles from a floured board" loading="lazy">
+          <h3>Pull</h3>
+          <p>Each portion is stretched and slapped on the counter at the hatch, so you can watch it happen.</p>
+        </li>
+        <li class="nr-step nr-step--down2" data-reveal>
+          <span class="nr-step__num" aria-hidden="true">03</span>
+          <img src="assets/img/wok-fire.webp" width="900" height="700" alt="Flames rising round a wok on a street burner at night" loading="lazy">
+          <h3>Fire</h3>
+          <p>Ninety seconds in the pot, thirty in the wok, then chilli oil poured on hot so it spits.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 05 Book the truck -->
+  <section class="nr-book" id="book" aria-labelledby="book-title">
+    <div class="nr-wrap nr-book__grid">
+      <div>
+        <p class="nr-kicker"><span class="nr-stencil-num">05</span> Book the truck</p>
+        <h2 class="nr-h2" id="book-title">Weddings, street parties, <span class="nr-drip">late</span> shifts</h2>
+        <ul class="nr-terms" role="list">
+          <li><strong>From 14 EUR</strong> a head, two dishes and tea</li>
+          <li><strong>40 guests</strong> minimum, 300 at most</li>
+          <li><strong>3 by 7 m</strong> of flat ground and one socket</li>
+        </ul>
+        <p class="nr-fine">Sample terms for the template.</p>
+      </div>
+      <form class="nr-form" data-sample-form novalidate>
+        <label class="nr-field"><span>Date</span><input class="nr-input" type="date" name="date" required></label>
+        <label class="nr-field"><span>Guests</span><input class="nr-input" type="number" name="guests" min="40" max="300" value="80" required></label>
+        <label class="nr-field nr-field--wide"><span>Street and town</span><input class="nr-input" type="text" name="street" autocomplete="street-address" placeholder="Where we park" required></label>
+        <label class="nr-field nr-field--wide"><span>Email</span><input class="nr-input" type="email" name="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="book-msg"></label>
+        <button class="nr-btn" type="submit">Ask for a date</button>
+        <p class="nr-form-msg" id="book-msg" role="status" aria-live="polite">We answer within two days. Nothing is sent from this sample.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="nr-foot">
+  <div class="nr-wrap">
+    <p class="nr-foot__tag" aria-hidden="true">Noodle Riot</p>
+    <svg class="nr-foot__drips" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M90 0 v34 a6 6 0 0 0 12 0 V0 M260 0 v52 a6 6 0 0 0 12 0 V0 M430 0 v22 a5 5 0 0 0 10 0 V0 M640 0 v44 a6 6 0 0 0 12 0 V0 M880 0 v28 a5 5 0 0 0 10 0 V0 M1040 0 v50 a6 6 0 0 0 12 0 V0"/></svg>
+    <div class="nr-foot__cols">
+      <p>A hand-pulled noodle truck. Every name, street, price and figure on this site is sample content for the Noodle Riot template.</p>
+      <nav aria-label="Footer"><a href="#where">Where</a><a href="menu.html">Full menu</a><a href="#bowl">Build a bowl</a><a href="#book">Book the truck</a></nav>
+      <p class="nr-mono">Text orders on Fridays<br>+00 000 000 000 (sample)<br>hello@noodleriot.example</p>
+    </div>
+    <p class="nr-foot__fine">&copy; <span data-year>2026</span> Noodle Riot (sample). Built with the Noodle Riot template by Cardzo.</p>
+  </div>
+</footer>
+</body>
+</html>

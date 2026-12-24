@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-palette="littlelump" data-type="littlelump">
+<head>
+<meta charset="utf-8">
+<title>Render the clay stills</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../css/type.css">
+<!--
+  tools/render.html: renders every clay still in assets/clay/ from the same three.js models the site uses
+  (js/clay.js, js/shelf-scene.js), on a transparent background. Serve the template over http, open this page,
+  and each image appears below with a download link; window.RENDERS holds them as PNG data URLs (a capture
+  script can save them). Not linked from the site.
+  Original work for the Cardzo template gallery. MIT licence.
+-->
+<style>body{font:16px system-ui;margin:20px;background:#ddd}figure{display:inline-block;margin:8px;background:#fff8}img{width:220px;display:block}</style>
+</head>
+<body>
+<p id="state">Rendering...</p>
+<div id="out"></div>
+<script type="module">
+import * as THREE from "../vendor/three/three.module.js";
+import { letter, pot, bead, snake, lights, shadowFloor, clayMat, COLORS } from "../js/clay.js";
+import { buildShelf } from "../js/shelf-scene.js";
+
+await document.fonts.load('800 100px "Grandstander"');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+window.RENDERS = {};
+
+function shot(name, obj, { w = 720, h = 720, fov = 28, pos = [0, 1.6, 7], look = [0, 0.8, 0] } = {}) {
+  const scene = new THREE.Scene();
+  lights(scene);
+  scene.add(shadowFloor(0.16));
+  scene.add(obj);
+  renderer.setSize(w, h, false);
+  const cam = new THREE.PerspectiveCamera(fov, w / h, 0.1, 100);
+  cam.position.set(...pos); cam.lookAt(...look);
+  renderer.render(scene, cam);
+  const url = renderer.domElement.toDataURL("image/png");
+  window.RENDERS[name] = url;
+  document.getElementById("out").insertAdjacentHTML("beforeend", `<figure><img src="${url}"><figcaption><a download="${name}.png" href="${url}">${name}</a></figcaption></figure>`);
+}
+
+// hero still: the shelf at its final pose, same camera rule as the live scene at 1600 x 560
+{
+  const s = await buildShelf();
+  s.pieces.forEach((p) => { p.pivot.rotation.x = 0; });
+  const w = 1600, h = 560, fov = 26, t = Math.tan((fov * Math.PI) / 360);
+  const dist = Math.max(1.75 / t, 6.8 / (t * (w / h)));
+  shot("hero", s.group, { w, h, fov, pos: [0, dist * 0.3, dist], look: [0, 1.1, 0] });
+}
+// play: a pressed letter, a pot with beads, the snake
+{
+  const a = await letter("a", COLORS.tomato);
+  const k = 1.7 / a.userData.size.h;
+  const g = new THREE.Group(); a.scale.set(k * 1.18, k * 0.74, k * 1.18); a.rotation.y = 0.35; g.add(a);
+  shot("play-press", g, { pos: [0, 1.5, 6.4], look: [0, 0.6, 0] });
+}
+{
+  const g = new THREE.Group();
+  const p = pot(COLORS.sky); g.add(p);
+  [[0.95, 0.2, 0.6, COLORS.tomato], [1.35, 0.2, -0.1, COLORS.butter], [-1.05, 0.2, 0.55, COLORS.mint]].forEach(([x, y, z, c]) => { const b = bead(c, 0.24); b.position.set(x, y, z); g.add(b); });
+  [[-0.12, 0.92, 0.05, COLORS.pink], [0.18, 0.95, -0.05, COLORS.butter], [0.0, 1.0, 0.18, COLORS.tomato]].forEach(([x, y, z, c]) => { const b = bead(c, 0.2); b.position.set(x, y, z); g.add(b); });
+  g.rotation.y = 0.2;
+  shot("play-count", g, { pos: [0, 2.3, 4.6], look: [0, 0.55, 0] });
+}
+{
+  const g = snake(COLORS.mint); g.position.y = 0.2; g.rotation.y = -0.15;
+  shot("play-trace", g, { pos: [0, 1.4, 6.6], look: [0, 0.95, 0] });
+}
+// the week: one clay letter per day
+for (const [ch, c] of [["s", COLORS.mint], ["a", COLORS.tomato], ["t", COLORS.butter], ["p", COLORS.sky], ["i", COLORS.pink]]) {
+  const m = await letter(ch, c);
+  const k = 1.5 / m.userData.size.h;
+  m.scale.setScalar(k); m.rotation.y = -0.3;
+  const g = new THREE.Group(); g.add(m);
+  shot("week-" + ch, g, { w: 400, h: 400, pos: [0, 1.4, 6], look: [0, 0.75, 0] });
+}
+// beads for the lesson page
+for (const [n, c] of [["tomato", COLORS.tomato], ["butter", COLORS.butter], ["mint", COLORS.mint], ["pink", COLORS.pink], ["sky", COLORS.sky]]) {
+  const b = bead(c, 0.5); b.position.y = 0.45;
+  shot("bead-" + n, b, { w: 200, h: 200, fov: 24, pos: [0, 1.4, 3.6], look: [0, 0.45, 0] });
+}
+{
+  const p = pot(COLORS.sky); p.scale.setScalar(1.25);
+  shot("pot", p, { pos: [0, 3.4, 5.6], look: [0, 0.6, 0] });
+}
+// a soft blob for the closing band and a squashed one for the 404
+{
+  const geo = new THREE.SphereGeometry(1, 64, 48);
+  const pos = geo.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i); const k = 1 + 0.08 * Math.sin(v.x * 3.1) * Math.cos(v.z * 2.3); v.multiplyScalar(k); pos.setXYZ(i, v.x, v.y, v.z); }
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, clayMat(COLORS.tomato)); m.castShadow = true; m.scale.set(1.1, 0.85, 1); m.position.y = 0.85;
+  shot("blob", m, { w: 480, h: 480, pos: [0, 1.6, 6], look: [0, 0.8, 0] });
+  const s = new THREE.Mesh(geo, clayMat(COLORS.pink)); s.castShadow = true; s.scale.set(1.7, 0.42, 1.4); s.position.y = 0.4;
+  const g = new THREE.Group(); g.add(s);
+  const e1 = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), new THREE.MeshStandardMaterial({ color: "#3A2346" })); e1.position.set(-0.35, 0.62, 1.15);
+  const e2 = e1.clone(); e2.position.x = 0.35; g.add(e1, e2);
+  shot("squished", g, { w: 600, h: 400, pos: [0, 2.2, 6], look: [0, 0.4, 0] });
+}
+document.getElementById("state").textContent = "Done: " + Object.keys(window.RENDERS).length + " images";
+window.RENDER_DONE = true;
+</script>
+</body>
+</html>

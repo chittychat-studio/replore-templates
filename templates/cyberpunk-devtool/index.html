@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wirelatch: record production traffic, replay it on your laptop (sample site)</title>
+<meta name="description" content="Wirelatch is a command-line tool that records real HTTP traffic and replays it locally, so you can reproduce a production bug and diff two runs. Sample devtool site built with the Latch template.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06070A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},5200)}</script>
+<link rel="preload" href="assets/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/latch.css">
+<script defer src="js/site.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="cells" aria-label="Release facts">
+  <div class="wrap cells__row">
+    <span><i class="sq" aria-hidden="true"></i>Wirelatch v2.4 (sample)</span>
+    <span>Licence: MIT</span>
+    <span class="hide-s">Linux / macOS / Windows via WSL</span>
+    <span class="cells__end hide-s">HTTP/1.1 / HTTP/2 / gRPC</span>
+  </div>
+</div>
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="logo" href="index.html">Wirelatch<i class="sq" aria-hidden="true"></i></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#workflow">Workflow</a>
+      <a href="#diff">Diff</a>
+      <a href="#commands">Commands</a>
+      <a href="#pricing">Pricing</a>
+      <a href="docs.html">Docs</a>
+    </nav>
+    <a class="btn btn--red btn--small" href="docs.html#install">Install</a>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: the headline on the left, a live terminal on the right -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero__copy">
+      <p class="label"><span>00 // Traffic capture and local replay</span><span class="barcode" aria-hidden="true"></span></p>
+      <h1 class="hero__title" id="hero-title" data-glitch><span>Replay</span> <span class="red">the bug,</span> <span>not the</span> <span>guess</span></h1>
+      <p class="hero__lede">Wirelatch records the real requests hitting a service, then replays them against the build on your laptop. When the bug comes back, diff the two runs and see the exact byte that changed.</p>
+      <div class="install">
+        <code><span class="dollar" aria-hidden="true">$</span> <span data-copy-src>curl -sSL https://get.wirelatch.example | sh</span></code>
+        <button class="copy" type="button" data-copy aria-label="Copy the install command">Copy</button>
+      </div>
+      <div class="hero__ctas">
+        <a class="btn btn--red" href="docs.html">Read the docs</a>
+        <a class="btn btn--line" href="docs.html#source">View the source</a>
+      </div>
+    </div>
+
+    <div class="term" data-term aria-label="Sample terminal session">
+      <svg class="term__frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-frame>
+        <path d="M0 8 V0 H12"/><path d="M88 0 H100 V8"/><path d="M100 92 V100 H88"/><path d="M12 100 H0 V92"/>
+      </svg>
+      <div class="term__bar"><span><i class="sq" aria-hidden="true"></i>Terminal // session 092</span><span class="term__status"><i class="pulse" aria-hidden="true"></i>Replaying</span></div>
+      <p class="term__cmd"><span class="dollar">$</span> <span data-typed>wirelatch replay prod-0412.wlg --target :3000</span></p>
+      <ol class="reqs" role="list" data-reqs>
+        <li class="ok"><span class="code">200</span><span class="verb">POST</span><span class="path">/api/v2/checkout/session</span><span class="ms">24.1 ms</span><span class="tag">match</span></li>
+        <li class="ok"><span class="code">200</span><span class="verb">GET</span><span class="path">/api/v2/inventory/lock</span><span class="ms">8.4 ms</span><span class="tag">match</span></li>
+        <li class="bad" data-glitch-row><span class="code">500</span><span class="verb">POST</span><span class="path">/api/v2/payment/intent</span><span class="ms">142.8 ms</span><span class="tag tag--hot">diff found</span></li>
+        <li class="warn"><span class="code">409</span><span class="verb">PUT</span><span class="path">/api/v2/ledger/allocation</span><span class="ms">31.2 ms</span><span class="tag">fail</span></li>
+        <li class="ok"><span class="code">200</span><span class="verb">GET</span><span class="path">/api/v2/user/session-state</span><span class="ms">6.1 ms</span><span class="tag">match</span></li>
+      </ol>
+      <div class="fall" aria-hidden="true">
+        <p class="fall__head"><span>Waterfall, 0 to 200 ms</span><span>sample session</span></p>
+        <div class="fall__row"><span>#01</span><i style="--l:4%;--w:12%"></i></div>
+        <div class="fall__row"><span>#02</span><i style="--l:16%;--w:4%"></i></div>
+        <div class="fall__row fall__row--hot"><span>#03</span><i style="--l:20%;--w:71%"></i></div>
+        <div class="fall__row fall__row--warn"><span>#04</span><i style="--l:84%;--w:15%"></i></div>
+      </div>
+      <form class="prompt" data-prompt autocomplete="off">
+        <label class="sr-only" for="term-in">Type a command, for example help</label>
+        <span class="prompt__ps" aria-hidden="true">wirelatch&gt;</span>
+        <input id="term-in" class="prompt__in" type="text" spellcheck="false" placeholder="type help" data-term-in>
+        <span class="cursor" aria-hidden="true"></span>
+      </form>
+      <div class="term__out" data-term-out aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 01 Workflow -->
+  <section class="block" id="workflow" aria-labelledby="flow-title">
+    <div class="wrap">
+      <header class="head">
+        <p class="label"><span>01 // Workflow</span><span class="hatch" aria-hidden="true"></span></p>
+        <h2 class="head__title" id="flow-title">Three commands, one bug</h2>
+      </header>
+      <ol class="flow" role="list">
+        <li class="panel notch" data-rise>
+          <p class="panel__no">Step 01</p>
+          <h3>Record</h3>
+          <code class="cmd">wirelatch record --port 8080</code>
+          <p>A small proxy in front of your service writes every request and response to one trace file. Secrets are redacted before anything touches disk.</p>
+        </li>
+        <li class="panel panel--hot notch" data-rise>
+          <p class="panel__no">Step 02</p>
+          <h3>Replay</h3>
+          <code class="cmd">wirelatch replay trace.wlg</code>
+          <p>The same requests, in the same order and with the same timing, against your local build. Clocks and random seeds are pinned from the recording.</p>
+        </li>
+        <li class="panel notch" data-rise>
+          <p class="panel__no">Step 03</p>
+          <h3>Diff</h3>
+          <code class="cmd">wirelatch diff run-a run-b</code>
+          <p>Two runs side by side, response by response. Headers, bodies and timing, with the first change in each one marked.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 02 Diff view, with a run picker that works -->
+  <section class="block block--tint" id="diff" aria-labelledby="diff-title">
+    <div class="wrap">
+      <header class="head head--split">
+        <div>
+          <p class="label"><span>02 // Diff</span><span class="hatch" aria-hidden="true"></span></p>
+          <h2 class="head__title" id="diff-title">See the byte that changed</h2>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Request to compare">
+          <button class="tab" role="tab" type="button" aria-selected="true" aria-controls="d-pay" id="t-pay" data-tab>payment/intent</button>
+          <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="d-led" id="t-led" data-tab tabindex="-1">ledger/allocation</button>
+        </div>
+      </header>
+      <div class="diff notch" role="tabpanel" id="d-pay" aria-labelledby="t-pay">
+        <div class="diff__side">
+          <p class="diff__head"><span>Run A // prod recording</span><span class="red">500</span></p>
+<pre><code><span class="ln">1</span>{
+<span class="ln">2</span>  "intent_id": "pi_0412_sample",
+<span class="del"><span class="ln">3</span>  "amount": "49.90",</span>
+<span class="del"><span class="ln">4</span>  "currency": "eur",</span>
+<span class="ln">5</span>  "capture": "manual",
+<span class="del"><span class="ln">6</span>  "error": "amount must be an integer"</span>
+<span class="ln">7</span>}</code></pre>
+        </div>
+        <div class="diff__side">
+          <p class="diff__head"><span>Run B // local, branch fix-amount</span><span class="cyan">200</span></p>
+<pre><code><span class="ln">1</span>{
+<span class="ln">2</span>  "intent_id": "pi_0412_sample",
+<span class="add"><span class="ln">3</span>  "amount": 4990,</span>
+<span class="add"><span class="ln">4</span>  "currency": "EUR",</span>
+<span class="ln">5</span>  "capture": "manual",
+<span class="add"><span class="ln">6</span>  "status": "requires_capture"</span>
+<span class="ln">7</span>}</code></pre>
+        </div>
+        <p class="diff__foot"><span>First change: line 3, byte 13</span><span>3 lines removed, 3 added</span></p>
+      </div>
+      <div class="diff notch" role="tabpanel" id="d-led" aria-labelledby="t-led" hidden>
+        <div class="diff__side">
+          <p class="diff__head"><span>Run A // prod recording</span><span class="red">409</span></p>
+<pre><code><span class="ln">1</span>{
+<span class="ln">2</span>  "allocation": "al_77_sample",
+<span class="del"><span class="ln">3</span>  "version": 14,</span>
+<span class="ln">4</span>  "lines": 3,
+<span class="del"><span class="ln">5</span>  "error": "stale version"</span>
+<span class="ln">6</span>}</code></pre>
+        </div>
+        <div class="diff__side">
+          <p class="diff__head"><span>Run B // local, branch retry-on-409</span><span class="cyan">200</span></p>
+<pre><code><span class="ln">1</span>{
+<span class="ln">2</span>  "allocation": "al_77_sample",
+<span class="add"><span class="ln">3</span>  "version": 15,</span>
+<span class="ln">4</span>  "lines": 3,
+<span class="add"><span class="ln">5</span>  "retried": 1</span>
+<span class="ln">6</span>}</code></pre>
+        </div>
+        <p class="diff__foot"><span>First change: line 3, byte 15</span><span>2 lines removed, 2 added</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 What it hooks into -->
+  <section class="block" id="hooks" aria-labelledby="hooks-title">
+    <div class="wrap">
+      <header class="head">
+        <p class="label"><span>03 // Hooks into</span><span class="hatch" aria-hidden="true"></span></p>
+        <h2 class="head__title" id="hooks-title">Whatever your service speaks</h2>
+      </header>
+      <table class="matrix">
+        <caption class="sr-only">Protocols and how well Wirelatch supports them</caption>
+        <thead><tr><th scope="col">Protocol</th><th scope="col">Captured how</th><th scope="col">Replayed as</th><th scope="col">Support</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">HTTP/1.1 and HTTP/2</th><td>Reverse proxy on any port</td><td>Byte-exact requests</td><td><span class="lvl lvl--1">Full</span></td></tr>
+          <tr><th scope="row">gRPC and protobuf</th><td>Proxy, schema from reflection</td><td>Decoded, re-encoded</td><td><span class="lvl lvl--1">Full</span></td></tr>
+          <tr><th scope="row">WebSockets</th><td>Proxy, frame by frame</td><td>Frames with timing</td><td><span class="lvl lvl--2">Beta</span></td></tr>
+          <tr><th scope="row">Outbound calls</th><td>Second proxy for egress</td><td>Served from the trace</td><td><span class="lvl lvl--1">Full</span></td></tr>
+          <tr><th scope="row">Postgres wire protocol</th><td>TCP tap</td><td>Read-only mock</td><td><span class="lvl lvl--3">Planned</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 04 Commands -->
+  <section class="block block--tint" id="commands" aria-labelledby="cmd-title">
+    <div class="wrap">
+      <header class="head">
+        <p class="label"><span>04 // Commands</span><span class="hatch" aria-hidden="true"></span></p>
+        <h2 class="head__title" id="cmd-title">The whole tool on one screen</h2>
+      </header>
+      <ul class="sheet" role="list">
+        <li data-rise><code>wirelatch record --port 8080</code><p>Start the capture proxy and write a trace.</p><button class="copy" type="button" data-copy aria-label="Copy wirelatch record">Copy</button></li>
+        <li data-rise><code>wirelatch replay trace.wlg</code><p>Send the recorded requests to your local build.</p><button class="copy" type="button" data-copy aria-label="Copy wirelatch replay">Copy</button></li>
+        <li data-rise><code>wirelatch diff run-a run-b</code><p>Compare two runs response by response.</p><button class="copy" type="button" data-copy aria-label="Copy wirelatch diff">Copy</button></li>
+        <li data-rise><code>wirelatch redact trace.wlg</code><p>Strip tokens, cookies and emails with your own rules.</p><button class="copy" type="button" data-copy aria-label="Copy wirelatch redact">Copy</button></li>
+        <li data-rise><code>wirelatch mock --from trace.wlg</code><p>Serve recorded outbound calls as a local mock.</p><button class="copy" type="button" data-copy aria-label="Copy wirelatch mock">Copy</button></li>
+        <li data-rise><code>wirelatch share run-b</code><p>Bundle a run into one file for a teammate.</p><button class="copy" type="button" data-copy aria-label="Copy wirelatch share">Copy</button></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 Pricing, over a rainy street -->
+  <section class="block block--photo" id="pricing" aria-labelledby="price-title">
+    <img class="block__bg" src="assets/img/rain-street.webp" alt="" width="1600" height="900" loading="lazy">
+    <div class="wrap">
+      <header class="head">
+        <p class="label"><span>05 // Pricing</span><span class="hatch" aria-hidden="true"></span></p>
+        <h2 class="head__title" id="price-title">Free on your laptop</h2>
+        <p class="head__lede">The CLI is open source and stays that way. Teams pay for shared traces and history. Sample prices.</p>
+      </header>
+      <div class="plans">
+        <article class="plan notch" data-rise>
+          <p class="plan__tier">Solo</p>
+          <p class="plan__price">0 <small>EUR</small></p>
+          <ul role="list"><li>The full CLI, MIT licence</li><li>Unlimited local traces</li><li>Redaction rules</li></ul>
+          <a class="btn btn--line" href="docs.html#install">Install</a>
+        </article>
+        <article class="plan plan--hot notch" data-rise>
+          <p class="plan__tier">Team <em>Most teams</em></p>
+          <p class="plan__price">24 <small>EUR / seat / month</small></p>
+          <ul role="list"><li>Shared trace library</li><li>Run history and links</li><li>Diff review in the browser</li><li>Single sign-on</li></ul>
+          <a class="btn btn--red" href="docs.html#team">Start a 14-day trial</a>
+        </article>
+        <article class="plan notch" data-rise>
+          <p class="plan__tier">Self-hosted</p>
+          <p class="plan__price">Let's talk</p>
+          <ul role="list"><li>Runs inside your network</li><li>Your storage, your keys</li><li>Support with a named engineer</li></ul>
+          <a class="btn btn--line" href="mailto:hello@wirelatch.example">Email us</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Changelog -->
+  <section class="block" id="log" aria-labelledby="log-title">
+    <div class="wrap log-wrap">
+      <header class="head">
+        <p class="label"><span>06 // Changelog</span><span class="hatch" aria-hidden="true"></span></p>
+        <h2 class="head__title" id="log-title">Shipped lately</h2>
+        <p class="head__lede">Versions and dates are sample content.</p>
+      </header>
+      <ol class="log" role="list">
+        <li data-rise><span class="ver">v2.4.0</span><time datetime="2026-10-02">02 Oct</time><p>gRPC reflection: replay protobuf services without handing over .proto files.</p></li>
+        <li data-rise><span class="ver">v2.3.0</span><time datetime="2026-08-19">19 Aug</time><p><code>wirelatch share</code>: one file per run, opens in any teammate's CLI.</p></li>
+        <li data-rise><span class="ver">v2.2.1</span><time datetime="2026-07-04">04 Jul</time><p>Fixed replays drifting by a few milliseconds on long traces.</p></li>
+        <li data-rise><span class="ver">v2.2.0</span><time datetime="2026-06-11">11 Jun</time><p>Redaction rules in one YAML file, checked before anything is written.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__mark" aria-hidden="true">WIRELATCH</p>
+    <div class="foot__row">
+      <nav class="foot__nav" aria-label="Footer"><a href="docs.html">Docs</a><a href="docs.html#install">Install</a><a href="#commands">Commands</a><a href="#pricing">Pricing</a><a href="#log">Changelog</a></nav>
+      <p class="foot__fine">&copy; <span data-year>2026</span> Wirelatch (sample product). Names, versions, prices and terminal output are sample content. Built with the Latch template by Cardzo.</p>
+    </div>
+  </div>
+</footer>
+<p class="toast" data-toast role="status" hidden></p>
+</body>
+</html>

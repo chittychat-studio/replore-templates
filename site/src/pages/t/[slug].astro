@@ -1,0 +1,70 @@
+---
+import { Image, getImage } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Card from "../../components/Card.astro";
+import { withBase } from "../../lib/base.mjs";
+import { getTemplates, promptFor } from "../../lib/catalog.mjs";
+import { picture } from "../../lib/pictures";
+export const getStaticPaths = () => getTemplates().map((t) => ({ params: { slug: t.slug }, props: { t } }));
+const { t } = Astro.props, all = getTemplates(), at = all.indexOf(t);
+const near = [...all.slice(at + 1), ...all.slice(0, at)].filter((x) => x.group === t.group && x.home).slice(0, 3);
+const share = t.home && (await getImage({ src: picture(t.home.key), width: 1200, height: 750, format: "jpeg", fit: "cover", position: "top" })).src;
+const about = t.intro || `${t.tagline}.`;
+const short = about.length > 155 ? about.slice(0, 152).replace(/\s+\S*$/, "") + "..." : about;
+const gets = t.gets.slice(0, 6);
+const name = (p: string) => p.charAt(0).toUpperCase() + p.slice(1).replace(/[-_]/g, " ");
+---
+<Base title={`${t.title}: free ${t.category.toLowerCase()} website template | Replore`} description={short} image={share}>
+  <section class="t-hero">
+    <div class="t-head">
+      <div><a class="back" href={withBase("/")}>All templates</a><h1>{t.title}</h1><p>{t.tagline || t.category}</p></div>
+      <div class="acts">
+        {t.live && <a class="btn" href={withBase(`/live/${t.slug}/`)} target="_blank" rel="noopener">Try it live</a>}
+        <a class:list={["btn", { "btn-light": t.live }]} href={t.zip}>Download</a>
+        <a class="link-btn" href={t.code} target="_blank" rel="noopener">See the code</a>
+      </div>
+    </div>
+    {t.home && (
+      <div class:list={["t-shots", { solo: !t.phone }]}>
+        <Image class="shot" src={picture(t.home.key)} alt={`${t.title} home page on a computer`} widths={[760, 1440]} sizes="(max-width:860px) 92vw, 900px" quality={78} loading="eager" fetchpriority="high" />
+        {t.phone && <Image class="shot shot-phone" src={picture(t.phone.key)} alt={`${t.title} home page on a phone`} widths={[390]} sizes="230px" quality={78} loading="eager" />}
+      </div>
+    )}
+  </section>
+  <div class="wrap t-body">
+    <section class="t-about">
+      <h2>What is in it</h2>
+      <p>{about}</p>
+      {gets.length ? <ul class="ticks">{gets.map((g) => <li>{g}</li>)}</ul> : <p>{/[.!?]$/.test(t.signature) ? t.signature : `${t.signature}.`}</p>}
+      <dl>
+        <div><dt>Pages</dt><dd>{t.pages.join(", ")}</dd></div>
+        <div><dt>Built with</dt><dd>{t.stack}</dd></div>
+        <div><dt>Licence</dt><dd>The code is MIT: use it for anything, clients and paid work included.{t.photos && " The photos are stock demo pictures with their own licence, so swap in yours."}{t.ai && " Some pictures are AI-made demos: replace them before you launch."} <a href={withBase("/licence/")}>In plain words</a></dd></div>
+      </dl>
+    </section>
+    <section class="t-make">
+      <h2>Make it yours</h2>
+      <p>Paste this into Claude, ChatGPT or your coding tool. It asks for your details, then puts them in.</p>
+      <pre data-prompt tabindex="0" aria-label="Prompt for your AI">{promptFor(t)}</pre>
+      <button type="button" class="btn" data-copy>Copy the prompt</button>
+      <p class="sr-only" role="status" data-said></p>
+    </section>
+  </div>
+  {(t.dark || t.more.length > 0) && (
+    <section class="wrap"><h2>More screens</h2>
+      <ul class="screens">
+        {t.dark && <li><Image class="shot" src={picture(t.dark.key)} alt="" widths={[640, 1000]} sizes="(max-width:760px) 92vw, 560px" quality={74} /><span>Home, dark</span></li>}
+        {t.more.map((s) => <li><Image class="shot" src={picture(s.key)} alt="" widths={[640, 1000]} sizes="(max-width:760px) 92vw, 560px" quality={74} /><span>{name(s.page)}</span></li>)}
+      </ul>
+    </section>
+  )}
+  {near.length > 0 && <section class="wrap near"><h2>More like this</h2><ul class="grid">{near.map((x) => <Card t={x} />)}</ul></section>}
+  <script>
+    const b = document.querySelector<HTMLButtonElement>("[data-copy]")!, pre = document.querySelector<HTMLElement>("[data-prompt]")!, said = document.querySelector("[data-said]")!, label = b.textContent;
+    const say = (s: string) => { b.textContent = said.textContent = s; setTimeout(() => { b.textContent = label; }, 1800); };
+    b.addEventListener("click", () => {
+      const pickText = () => { getSelection()!.selectAllChildren(pre); say("Selected. Press copy"); };
+      if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent!).then(() => say("Copied"), pickText); else pickText();
+    });
+  </script>
+</Base>

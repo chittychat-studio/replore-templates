@@ -1,0 +1,289 @@
+---
+/*
+  WorkStrip: selected work as a sideways strip.
+  - Wide screens with motion allowed: the section holds in place and your normal vertical
+    scroll moves the strip sideways (CSS scroll-driven animation where supported, a small
+    rAF-throttled scroll handler elsewhere). Scrolling is never taken over.
+  - Phones, tablets and reduced motion: a row you swipe or scroll yourself, snapping to cards.
+  - Tabbing to a card brings it into view in either mode.
+*/
+import { projects, workStrip } from "../data/content";
+import { src, url } from "../data/paths";
+
+const featured = projects.filter((p) => p.featured);
+---
+<section class="strip" id="work" aria-labelledby="work-title">
+  <div class="wrap section-head strip__head">
+    <h2 id="work-title" data-split="lines">{workStrip.heading}</h2>
+    <div class="section-head__end">
+      <p>{workStrip.intro}</p>
+      <a class="arrow-link" href={url("/work")}><span>{workStrip.allLabel}</span></a>
+    </div>
+  </div>
+
+  <div class="strip__rail" data-strip>
+    <div class="strip__sticky">
+      <ul class="strip__track" role="list" data-strip-track>
+        {featured.map((p, i) => (
+          <li class:list={["strip__item", i % 3 === 0 ? "strip__item--lead" : "strip__item--small"]}>
+            <a class="strip__card" href={url(`/work/${p.slug}`)} data-handoff>
+              <div class="media media--4x3 zoom" data-handoff-media>
+                <img
+                  src={src(p.cover)}
+                  alt={p.cover.alt}
+                  width={p.cover.width}
+                  height={p.cover.height}
+                  loading={i < 2 ? "eager" : "lazy"}
+                  decoding="async"
+                />
+              </div>
+              <div class="strip__meta">
+                <h3 class="strip__title">{p.title}</h3>
+                <p class="strip__facts">{p.disciplines.join(", ")}, {p.year}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+        <li class="strip__item strip__item--end">
+          <a class="strip__end" href={url("/work")}>
+            <span class="strip__end-label">{workStrip.endHeading}</span>
+          </a>
+        </li>
+      </ul>
+      <div class="strip__progress" aria-hidden="true"><span data-strip-bar></span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .strip { padding-block: var(--space-2xl) var(--space-3xl); }
+  .strip__head { margin-bottom: var(--space-l); }
+  .section-head__end { display: grid; gap: var(--space-xs); justify-items: start; }
+
+  /* Default: a row you scroll yourself. */
+  .strip__track {
+    display: flex;
+    gap: var(--grid-gap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+    padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+    padding-bottom: var(--space-s);
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--ink) 30%, var(--bg)) transparent;
+  }
+  .strip__item { flex: 0 0 min(82vw, 30rem); scroll-snap-align: start; min-width: 0; }
+  @media (min-width: 40em) {
+    .strip__item { flex-basis: min(58vw, 34rem); }
+  }
+
+  .strip__card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+  .strip__meta {
+    display: grid;
+    gap: var(--space-3xs);
+    padding-top: var(--space-s);
+  }
+  .strip__title {
+    font-size: var(--text-lead);
+    line-height: var(--leading-snug);
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: transparent;
+    transition: text-decoration-color var(--dur-hover) var(--ease-out);
+  }
+  .strip__facts { color: var(--muted); }
+  @media (hover: hover) and (pointer: fine) {
+    .strip__card:hover .strip__title { text-decoration-color: currentColor; }
+  }
+  .strip__card:focus-visible { outline-offset: 6px; }
+
+  .strip__item--end { display: flex; }
+  .strip__end {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-l);
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: var(--space-m);
+    background: var(--accent);
+    color: var(--accent-ink);
+    text-decoration: none;
+    transition: background-color var(--dur-hover) var(--ease-out);
+  }
+  .strip__end-label {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-stretch: var(--display-stretch);
+    text-transform: uppercase;
+    font-size: var(--text-heading);
+    line-height: var(--leading-tight);
+    max-width: 8ch;
+  }
+  .strip__end-label { transition: transform var(--dur-ui) var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    .strip__end:hover { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); }
+    .strip__end:hover .strip__end-label { transform: translateX(calc(4px * var(--motion-travel))); }
+  }
+
+  .strip__progress { display: none; }
+
+  /* Pinned mode (set by script on wide screens with motion allowed). */
+  .strip__rail.is-pinned { position: relative; }
+  .strip__rail.is-pinned .strip__sticky {
+    position: sticky;
+    top: var(--header-h);
+    height: calc(100svh - var(--header-h));
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-l);
+  }
+  .strip__rail.is-pinned .strip__track {
+    position: relative;
+    width: max-content;
+    overflow: visible;
+    scroll-snap-type: none;
+    gap: clamp(2rem, 4vw, 5rem);
+    align-items: flex-start;
+    padding-bottom: 0;
+    will-change: transform;
+  }
+  .strip__rail.is-pinned .strip__item--lead { flex-basis: min(46vw, 46rem, calc((100svh - var(--header-h) - 11rem) * 4 / 3)); }
+  .strip__rail.is-pinned .strip__item--small { flex-basis: min(32vw, 32rem); margin-top: clamp(2rem, 10svh, 7rem); }
+  .strip__rail.is-pinned .strip__item--end { flex-basis: min(30vw, 28rem); margin-top: clamp(2rem, 10svh, 7rem); }
+
+  .strip__rail.is-pinned .strip__progress {
+    display: block;
+    position: relative;
+    width: min(100% - 2 * var(--gutter), var(--wrap));
+    height: 0.375rem;
+    margin-inline: auto;
+    background: var(--surface);
+    overflow: clip;
+  }
+  .strip__progress span {
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+
+  @keyframes strip-x {
+    from { transform: none; }
+    to { transform: translate3d(calc(-1 * var(--strip-shift, 0px)), 0, 0); }
+  }
+  @keyframes strip-bar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @supports (animation-timeline: view()) {
+    .strip__rail.is-pinned { view-timeline: --strip block; }
+    .strip__rail.is-pinned .strip__track {
+      animation: strip-x linear both;
+      animation-timeline: --strip;
+      animation-range: contain 0% contain 100%;
+    }
+    .strip__rail.is-pinned .strip__progress span {
+      animation: strip-bar linear both;
+      animation-timeline: --strip;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+</style>
+
+<script>
+  const rail = document.querySelector<HTMLElement>("[data-strip]");
+  const track = rail?.querySelector<HTMLElement>("[data-strip-track]");
+  const sticky = rail?.querySelector<HTMLElement>(".strip__sticky");
+  const bar = rail?.querySelector<HTMLElement>("[data-strip-bar]");
+
+  if (rail && track && sticky && bar) {
+    const wide = window.matchMedia("(min-width: 56em) and (prefers-reduced-motion: no-preference)");
+    const cssDriven = typeof CSS !== "undefined" && CSS.supports("animation-timeline: view()");
+    let shift = 0;
+    let ticking = false;
+    let listening = false;
+
+    const pinned = () => rail.classList.contains("is-pinned");
+
+    const update = () => {
+      ticking = false;
+      if (cssDriven || !pinned()) return;
+      const travel = rail.offsetHeight - window.innerHeight;
+      const p = travel > 0 ? Math.min(1, Math.max(0, -rail.getBoundingClientRect().top / travel)) : 0;
+      track.style.transform = `translate3d(${(-p * shift).toFixed(1)}px, 0, 0)`;
+      bar.style.transform = `scaleX(${p.toFixed(4)})`;
+    };
+    const onScroll = () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    };
+
+    // The scroll handler only listens while the strip is on screen, and only without CSS timelines.
+    let visible = false;
+    const syncListener = () => {
+      const want = visible && pinned() && !cssDriven;
+      if (want && !listening) { window.addEventListener("scroll", onScroll, { passive: true }); listening = true; onScroll(); }
+      if (!want && listening) { window.removeEventListener("scroll", onScroll); listening = false; }
+    };
+    const gate = new IntersectionObserver(([entry]) => {
+      visible = !!entry?.isIntersecting;
+      syncListener();
+    });
+
+    const layout = () => {
+      if (!wide.matches || track.children.length < 2) {
+        rail.classList.remove("is-pinned");
+        rail.style.height = "";
+        rail.style.removeProperty("--strip-shift");
+        track.style.transform = "";
+        bar.style.transform = "";
+        syncListener();
+        return;
+      }
+      rail.classList.add("is-pinned");
+      shift = Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
+      rail.style.setProperty("--strip-shift", `${shift}px`);
+      // One pixel of scroll moves the strip one pixel sideways.
+      rail.style.height = `${window.innerHeight + shift}px`;
+      update();
+      syncListener();
+    };
+
+    // Keyboard: a focused card scrolls the page to the point where that card is in view.
+    rail.addEventListener("focusin", (event) => {
+      if (!pinned() || shift <= 0) return;
+      const item = (event.target as HTMLElement).closest<HTMLElement>(".strip__item");
+      if (!item) return;
+      const padStart = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+      const p = Math.min(1, Math.max(0, (item.offsetLeft - padStart) / shift));
+      const top = rail.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: top + p * (rail.offsetHeight - window.innerHeight), behavior: "auto" });
+    });
+
+    layout();
+    gate.observe(rail);
+    wide.addEventListener("change", layout);
+    let resizeRaf = 0;
+    let lastWidth = window.innerWidth;
+    let lastHeight = window.innerHeight;
+    window.addEventListener("resize", () => {
+      if (window.innerWidth === lastWidth && window.innerHeight === lastHeight) return;
+      lastWidth = window.innerWidth;
+      lastHeight = window.innerHeight;
+      cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(layout);
+    }, { passive: true });
+    // Fonts change card text heights, never widths; one more layout after they load is enough.
+    document.fonts?.ready.then(layout);
+  }
+</script>

@@ -1,0 +1,160 @@
+---
+/*
+  Venue and travel: the building, the map with hotels marked, how to get there, where to stay,
+  and access. Content from venue.ts.
+*/
+import BaseLayout from "../layouts/BaseLayout.astro";
+import VenueMap from "../components/VenueMap.astro";
+import Icon from "../components/Icon.astro";
+import { event, rooms } from "../data/event";
+import { accessibility, hotels, travel, venue } from "../data/venue";
+
+const talkRooms = rooms.filter((r) => r.capacity);
+---
+<BaseLayout title="Venue and travel" current="venue" description={`${venue.name}, ${venue.address.join(", ")}: how to get there, where to stay and access at Quorum 2027.`}>
+  <div class="wrap page-head">
+    <h1>{venue.name}</h1>
+    <p class="lead">{venue.about[0]}</p>
+  </div>
+
+  <section class="wrap venue-top" aria-label="Map and address">
+    <div class="venue-top__map">
+      <VenueMap showHotels />
+    </div>
+    <div class="venue-top__side">
+      <address class="venue-address">
+        <span class="venue-address__name">{venue.name}</span>
+        {venue.address.map((l) => <span>{l}</span>)}
+      </address>
+      <a class="button" href={venue.directionsUrl} rel="noopener"><Icon name="pin" /> Directions</a>
+      <p class="muted">{venue.about[1]}</p>
+      <dl class="rooms">
+        {talkRooms.map((r) => (
+          <div>
+            <dt>{r.name}</dt>
+            <dd><span class="tnum">{r.capacity?.toLocaleString("en-GB")}</span> seats, {r.where.charAt(0).toLowerCase() + r.where.slice(1)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="travel-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="travel-title">Getting there</h2>
+        <p>{event.city} is easy without a car. Most people arrive by train and take the metro for the last six minutes.</p>
+      </div>
+      <dl class="travel">
+        {travel.map((t) => (
+          <div class="travel__item">
+            <dt>{t.mode}</dt>
+            <dd>{t.detail.map((p) => <p>{p}</p>)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section hotels-section" aria-labelledby="hotels-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="hotels-title">Where to stay</h2>
+        <p>Rates are the lowest we found for the event nights. The letters match the map.</p>
+      </div>
+      <ul class="hotels" role="list">
+        {[...hotels].sort((a, b) => a.walk - b.walk).map((h) => (
+          <li class="hotel">
+            <span class="hotel__key" aria-hidden="true">{h.name.replace(/^(Hotel|The)\s+/, "").charAt(0)}</span>
+            <div class="hotel__text">
+              <h3><a href={h.href} rel="noopener">{h.name}</a></h3>
+              <p class="hotel__facts">
+                <span><span class="tnum">{h.walk}</span> min walk</span>
+                <span>from <span class="tnum">&euro;{h.from}</span> a night</span>
+              </p>
+              <p class="hotel__note">{h.note}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="access-title">
+    <div class="wrap access">
+      <h2 id="access-title">Access</h2>
+      <div>
+        <ul class="seat-list seat-list--accent access__list" role="list">
+          {accessibility.map((a) => <li>{a}</li>)}
+        </ul>
+        <p class="access__note">
+          Need something we have not listed? Write to <a href={`mailto:${event.contact.email}`}>{event.contact.email}</a> and we will plan it with you.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .venue-top { display: grid; gap: var(--space-xl); padding-bottom: var(--space-2xl); }
+  @media (min-width: 64em) {
+    .venue-top { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-2xl); align-items: start; }
+  }
+  .venue-top__side { display: grid; gap: var(--space-m); justify-items: start; }
+  .venue-address { font-style: normal; display: grid; gap: 0.1rem; font-size: var(--text-lead); }
+  .venue-address__name { font-weight: 700; }
+  .rooms { display: grid; gap: var(--space-s); margin: 0; width: 100%; }
+  .rooms div { padding: var(--space-s) var(--space-m); background: var(--surface); }
+  .rooms dt { font-weight: 700; }
+  .rooms dd { margin: 0.15em 0 0; color: var(--muted); font-size: var(--text-small); }
+
+  .travel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: var(--space-xl) var(--space-l);
+    margin: 0;
+  }
+  .travel dt {
+    font-family: var(--font-display);
+    font-stretch: 68%;
+    font-weight: 850;
+    text-transform: uppercase;
+    font-size: var(--text-lead);
+    margin-bottom: var(--space-2xs);
+  }
+  .travel dd { margin: 0; max-width: 46ch; }
+
+  .hotels-section { background: var(--surface); }
+  .hotels { display: grid; gap: 3px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  .hotel {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: var(--space-s);
+    padding: var(--space-m);
+    background: var(--bg);
+  }
+  .hotel__key {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 700;
+  }
+  .hotel__text { display: grid; gap: 0.3rem; }
+  .hotel h3 { font-size: var(--text-lead); }
+  .hotel h3 a { text-decoration: none; }
+  .hotel__facts { display: flex; flex-wrap: wrap; gap: 0.2em 1em; font-weight: 600; }
+  .hotel__note { color: var(--muted); font-size: var(--text-small); }
+
+  .access { display: grid; gap: var(--space-l); }
+  @media (min-width: 56em) { .access { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); } }
+  .access__list { font-size: var(--text-lead); gap: 0.7em; }
+  .access__note { margin-top: var(--space-l); color: var(--muted); }
+  .access__note a { color: var(--ink); overflow-wrap: anywhere; }
+  @media (hover: hover) and (pointer: fine) {
+    .hotel h3 a:hover { text-decoration: underline; }
+  }
+</style>

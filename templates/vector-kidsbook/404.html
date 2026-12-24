@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-palette="lantern" data-type="lantern">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found: Little Lantern</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="404">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+<main id="main" tabindex="-1" class="lost">
+  <!-- EDIT: 404. The kite has blown away and only the string is left on the hill; the kite bobs (CSS) -->
+  <div class="container">
+    <svg viewBox="0 0 460 300" role="img" aria-label="Drawing: an empty hill with a kite string blowing loose, and the red kite far away in the sky">
+      <rect x="1.5" y="1.5" width="457" height="297" rx="16" fill="var(--sky)" stroke="var(--line)" stroke-width="3"/>
+      <path d="M2 230c90-40 220-50 456-14v68a16 16 0 0 1-16 16H18a16 16 0 0 1-16-16z" fill="var(--hill)" stroke="var(--line)" stroke-width="3"/>
+      <path d="M120 222c20-40 60-50 90-80s70-40 110-60" fill="none" stroke="var(--line)" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"/>
+      <rect x="112" y="214" width="20" height="16" rx="4" fill="#C7895B" stroke="var(--line)" stroke-width="3"/>
+      <g class="lost__kite"><g transform="translate(360 64) rotate(20) scale(.42)">
+        <path d="M0-64L46-4 0 66-46-4z" fill="var(--kite)" stroke="var(--line)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M0-64V66M-46-4H46" stroke="var(--line)" stroke-width="4"/>
+        <path d="M0 66c-14 22 14 36 0 58" fill="none" stroke="var(--line)" stroke-width="4"/>
+      </g></g>
+    </svg>
+    <h1 class="display">This page blew away.</h1>
+    <p class="lead">Like a kite on a windy night. The link may be old, or the page has flown somewhere new.</p>
+    <a class="button" data-press href="index.html">Back to the book</a>
+  </div>
+</main>
+<footer class="site-foot" id="footer"></footer>
+</body>
+</html>

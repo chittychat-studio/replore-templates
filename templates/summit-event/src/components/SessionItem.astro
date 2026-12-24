@@ -1,0 +1,134 @@
+---
+/*
+  SessionItem: one session on the schedule. Breaks are a single quiet line; everything else has
+  its format and track, the title as the link, who is speaking, the time and room, and an
+  add-to-calendar download. Data attributes drive the schedule's filters, time zone switch and
+  "on now" marker (src/scripts/schedule.ts).
+*/
+import type { Session } from "../data/types";
+import { durationMin, formatLabel, joinNames, roomName, sessionEnd, sessionStart, speakerNames, trackOf } from "../lib/content";
+import Icon from "./Icon.astro";
+
+interface Props {
+  session: Session;
+}
+const { session: s } = Astro.props;
+const track = trackOf(s.track);
+const start = sessionStart(s);
+const end = sessionEnd(s);
+const names = speakerNames(s);
+const who =
+  s.format === "panel" && names.length > 1 ? `Hosted by ${names[0]}, with ${joinNames(names.slice(1))}` : joinNames(names);
+const isBreak = s.format === "break";
+---
+{isBreak ? (
+  <li class="session session--break" data-format="break" data-track="" data-start={start} data-end={end}>
+    <p class="session__break-title">{s.title}</p>
+    <p class="session__meta">
+      <span>until <time data-t={end}>{s.end}</time></span>
+      <span>{roomName(s.room)}</span>
+    </p>
+  </li>
+) : (
+  <li
+    class:list={["session", `session--${s.format}`]}
+    data-format={s.format}
+    data-track={s.track ?? ""}
+    data-start={start}
+    data-end={end}
+    data-slug={s.slug}
+  >
+    <div class="session__chips">
+      <span class:list={["chip", { "chip--ink": s.format === "keynote" }]}>{formatLabel(s.format)}</span>
+      {track && <span class="chip chip--quiet">{track.name}</span>}
+      <span class="chip chip--accent session__live" data-live-chip hidden>On now</span>
+    </div>
+    <h3 class="session__title"><a href={`/talks/${s.slug}/`}>{s.title}</a></h3>
+    {who && <p class="session__who">{who}</p>}
+    <div class="session__foot">
+      <p class="session__meta">
+        <span class="tnum"><time data-t={start}>{s.start}</time>&ndash;<time data-t={end}>{s.end}</time></span>
+        <span>{roomName(s.room)}</span>
+        <span>{durationMin(s)} min</span>
+      </p>
+      <a class="session__ics" href={`/talks/${s.slug}.ics`} download={`${s.slug}.ics`}>
+        <Icon name="calendar" />
+        <span>Add to calendar<span class="sr-only">: {s.title}</span></span>
+      </a>
+    </div>
+  </li>
+)}
+
+<style>
+  .session {
+    position: relative;
+    display: grid;
+    gap: var(--space-2xs);
+    align-content: start;
+    padding: var(--space-m);
+    background: var(--surface);
+    transition: background-color var(--dur-ui) var(--ease-out), opacity var(--dur-ui) var(--ease-out);
+  }
+  .session--keynote { background: var(--surface-2); }
+  .session[data-live] { background: var(--bg); box-shadow: inset 0 0 0 3px var(--accent); }
+  .session[data-past] { opacity: 0.62; }
+  .session__chips { display: flex; flex-wrap: wrap; gap: var(--space-3xs) var(--space-2xs); align-items: center; }
+  .session__title {
+    font-size: var(--text-lead);
+    line-height: 1.2;
+    font-weight: 650;
+    margin-top: var(--space-3xs);
+  }
+  .session__title a { text-decoration: none; }
+  .session__title a::after { content: ""; position: absolute; inset: 0; }
+  .session__who { color: var(--muted); }
+  .session__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2xs) var(--space-s);
+    margin-top: var(--space-2xs);
+  }
+  .session__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2em 1em;
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+  .session__ics {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-height: 2.75rem;
+    padding-inline: 0.9em;
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    font-size: var(--text-small);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out);
+  }
+  .session__ics:active { transform: scale(0.97); }
+  .session:has(.session__title a:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .session__title a:focus-visible { outline: none; }
+
+  .session--break {
+    background: transparent;
+    padding-block: var(--space-xs);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3xs) var(--space-m);
+  }
+  .session__break-title { font-weight: 600; color: var(--muted); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .session:not(.session--break):hover { background: var(--surface-2); }
+    .session__ics:hover { background: var(--ink); color: var(--bg); }
+  }
+</style>

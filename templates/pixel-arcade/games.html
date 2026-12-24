@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floor map: The Token Room</title>
+<meta name="description" content="Where every cabinet and pinball table sits at The Token Room, a sample arcade bar. Built with The Token Room template.">
+<meta name="theme-color" content="#15100E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");setTimeout(function(){var d=document.documentElement;if(!d.classList.contains("ready"))d.classList.remove("js")},2500);</script>
+<link rel="preload" href="engine/fonts/tiny5-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="engine/fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/games.js"></script>
+</head>
+<body data-page="games">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Header: coin wordmark, five links, one action, and a segmented progress bar that fills as you scroll. -->
+<header class="pa-head">
+  <div class="pa-shell pa-head__in">
+    <a class="pa-logo" href="index.html" aria-label="The Token Room, home"><span class="pa-logo__coin" data-icon="coin" aria-hidden="true"></span>TOKEN ROOM</a>
+    <nav aria-label="Main">
+      <ul role="list" class="pa-nav" id="pa-nav">
+        <li><a href="index.html#floor">The floor</a></li>
+        <li><a href="index.html#powerups">Power-ups</a></li>
+        <li><a href="index.html#scores">High scores</a></li>
+        <li><a href="index.html#week">The week</a></li>
+        <li><a href="games.html">Floor map</a></li>
+      </ul>
+    </nav>
+    <a class="pa-btn pa-btn--small" href="index.html#book">Book a booth</a>
+    <button class="pa-burger" type="button" aria-expanded="false" aria-controls="pa-nav" data-menu><span class="sr-only">Menu</span><span aria-hidden="true"></span></button>
+  </div>
+  <div class="pa-progress" aria-hidden="true"><i data-progress></i></div>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- Page head -->
+  <section class="pa-pagehead">
+    <div class="pa-shell" data-reveal>
+      <p class="pa-stage">FLOOR MAP</p>
+      <h1>WHERE IT ALL IS</h1>
+      <p>Seventeen cabinets and two pinball tables in one railway arch. Pick a game to light it up on the map, or tap a cabinet on the map. Search by name or filter by genre.</p>
+    </div>
+  </section>
+  <!-- The map (drawn in SVG from js/content.js) beside the list of games. -->
+  <section class="pa-shell pa-mapwrap" aria-label="Floor map and games">
+    <div>
+      <div class="pa-map" data-reveal><svg viewBox="0 0 24 12" shape-rendering="crispEdges" role="img" aria-labelledby="map-t" data-map><title id="map-t">Floor plan of the arch with the bar, booths and every cabinet</title></svg></div>
+      <p class="pa-legend"><span><i style="background:#8A4B2A"></i>BAR</span><span><i style="background:#3A1F35"></i>BOOTHS</span><span><i style="background:#9BE25A"></i>DOOR</span><span>TALL CABINETS ARE PINBALL TABLES</span></p>
+    </div>
+    <div class="pa-list">
+      <label class="pa-list__search pa-field"><span>Search games</span><input type="search" placeholder="Try ferry or race" data-search autocomplete="off"></label>
+      <div class="pa-filters" role="group" aria-label="Filter by genre" data-genres style="padding:1rem 1rem 0"></div>
+      <ul role="list" data-list></ul>
+      <p class="pa-list__empty" data-empty hidden>Nothing by that name. Try another word or pick All.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="pa-foot">
+  <div class="pa-skyline" aria-hidden="true">
+    <svg class="pa-skyline__far" data-sky-far viewBox="0 0 360 60" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges"></svg>
+    <svg class="pa-skyline__near" data-sky-near viewBox="0 0 360 60" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges"></svg>
+  </div>
+  <div class="pa-foot__body">
+    <div class="pa-shell pa-foot__grid">
+      <div><p class="pa-foot__word">TOKEN ROOM</p><p>An arcade bar under the railway. Sample brand.</p></div>
+      <div><h3>VISIT</h3><p>Arch 14, Tannery Lane</p></div>
+      <div><h3>PLAY</h3><ul role="list"><li><a href="games.html">Floor map</a></li><li><a href="index.html#scores">High scores</a></li><li><a href="index.html#book">Book a booth</a></li></ul></div>
+      <div><h3>WRITE</h3><p><a href="mailto:play@tokenroom.example">play@tokenroom.example</a></p></div>
+    </div>
+    <p class="pa-shell pa-foot__base">The Token Room is a sample brand. Games, drinks, scores, prices and the address are sample content. Every pixel is drawn in code.</p>
+  </div>
+</footer>
+</body>
+</html>

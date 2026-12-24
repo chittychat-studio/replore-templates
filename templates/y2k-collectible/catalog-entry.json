@@ -1,0 +1,23 @@
+{
+  "slug": "y2k-collectible",
+  "title": "Starcharm",
+  "category": "Collectible drop",
+  "style": "Y2K",
+  "family": "Nostalgic",
+  "tags": [
+    "collectible",
+    "drop",
+    "waitlist",
+    "pricing",
+    "three.js",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, three.js 0.186.1, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "One charm",
+    "404"
+  ],
+  "signature": "A three.js mirror-chrome star charm turns over a wireframe globe on a printed poster and follows the scroll; turn the capsule machine's dial and the balls tumble, a capsule drops, splits open and shows a charm with a sample edition number"
+}

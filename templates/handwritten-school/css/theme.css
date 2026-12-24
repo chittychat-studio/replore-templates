@@ -1,0 +1,71 @@
+/*
+  theme.css: Wren Lane's inks and type on top of the engine tokens.
+  Day (light): squared exercise-book paper, graphite, a blue felt-tip for the teacher's notes, sunflower sticky notes.
+  Night (dark): the same book under a desk lamp, navy paper with a faint grid.
+*/
+@font-face { font-family: "Mali"; src: url("../fonts/mali-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Mali"; src: url("../fonts/mali-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gochi Hand"; src: url("../fonts/gochi-hand-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  --font-display: "Mali", "Comic Sans MS", "Chalkboard SE", sans-serif;
+  --font-hand: "Gochi Hand", "Segoe Print", "Chalkboard SE", cursive;
+  --font-text: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 700;
+  --heading-weight: 700;
+  --display-tracking: -0.01em;
+  --heading-tracking: -0.005em;
+  --display-leading: 1;
+  --text-weight: 400;
+  --strong-weight: 700;
+  --text-body: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --text-display: clamp(2.8rem, 1.2rem + 4.6vw, 5.6rem);
+  --text-heading: clamp(2.2rem, 1.5rem + 2.4vw, 3.6rem);
+
+  /* felt-tips and crayons (the same in both themes, a touch brighter at night) */
+  --sun: #F5C22B;
+  --grass: #3BA55C;
+  --tomato: #E0533A;
+  --plum: #7A4E9C;
+  --brick: #C9452F;
+  --trunk: #8A5A34;
+
+  --bg: #FBF8F0;
+  --grid: rgba(47, 93, 219, 0.09);
+  --card: #FFFFFF;
+  --surface: #F3EEDF;
+  --ink: #2B2B2B;
+  --muted: #5A5A5A;
+  --blue: #2F5DDB;
+  --accent: #2B2B2B;
+  --accent-ink: #FBF8F0;
+  --accent-text: #2F5DDB;
+  --focus: #2F5DDB;
+  --shadow: #2B2B2B;
+  --sticky: #F7D04E;
+  --sticky-ink: #2B2B2B;
+  --tape: rgba(244, 222, 160, 0.85);
+  --wood: #B98250;
+  --wood-dark: #8A5A34;
+}
+
+[data-theme="dark"] {
+  --bg: #18202E;
+  --grid: rgba(160, 190, 255, 0.07);
+  --card: #212B3C;
+  --surface: #1D2636;
+  --ink: #EEF0F4;
+  --muted: #B9C0CC;
+  --blue: #8FB0FF;
+  --accent: #F5C22B;
+  --accent-ink: #18202E;
+  --accent-text: #A9C2FF;
+  --focus: #F5C22B;
+  --shadow: #05080F;
+  --tape: rgba(240, 220, 160, 0.55);
+  --grass: #5CC57C;
+  --wood: #8A5A34;
+  --wood-dark: #5E3C22;
+}

@@ -1,0 +1,74 @@
+/*
+  Palette: notebook (template-local). Day: a lined notebook page (pale blue rules, a red margin line),
+  graphite pencil and one blue ballpoint. Night: the same notebook under a desk lamp, dark blue-grey paper,
+  chalky pencil, pale blue ink. --rule, --margin, --pencil, --hi (highlighter) and --tape are drawing roles.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="notebook"] {
+  color-scheme: light;
+  --bg: #FAF8F2;
+  --surface: #F3EFE4;
+  --surface-2: #EAE4D4;
+  --ink: #33312E;
+  --muted: #5C5852;
+  --accent: #2D4FA3;
+  --accent-ink: #FAF8F2;
+  --accent-text: #2D4FA3;
+  --field: #33312E;
+  --field-ink: #FAF8F2;
+  --border: #33312E;
+  --focus: #2D4FA3;
+  --rule: #D3E2EC;
+  --margin: #E58C86;
+  --pencil: #3A3835;
+  --blue: #2D4FA3;
+  --hi: rgba(255,226,94,.75);
+  --tape: rgba(226,214,186,.82);
+  --photo: #FFFFFF;
+}
+[data-palette="notebook"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1B2130;
+  --surface: #222A3B;
+  --surface-2: #2B3448;
+  --ink: #E9E4D8;
+  --muted: #AEB4C2;
+  --accent: #A7BCF2;
+  --accent-ink: #1B2130;
+  --accent-text: #A7BCF2;
+  --field: #E9E4D8;
+  --field-ink: #1B2130;
+  --border: #E9E4D8;
+  --focus: #A7BCF2;
+  --rule: #2A3346;
+  --margin: #9C5653;
+  --pencil: #DCD6C8;
+  --blue: #A7BCF2;
+  --hi: rgba(232,200,80,.35);
+  --tape: rgba(200,190,160,.55);
+  --photo: #2B3448;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="notebook"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1B2130;
+    --surface: #222A3B;
+    --surface-2: #2B3448;
+    --ink: #E9E4D8;
+    --muted: #AEB4C2;
+    --accent: #A7BCF2;
+    --accent-ink: #1B2130;
+    --accent-text: #A7BCF2;
+    --field: #E9E4D8;
+    --field-ink: #1B2130;
+    --border: #E9E4D8;
+    --focus: #A7BCF2;
+    --rule: #2A3346;
+    --margin: #9C5653;
+    --pencil: #DCD6C8;
+    --blue: #A7BCF2;
+    --hi: rgba(232,200,80,.35);
+    --tape: rgba(200,190,160,.55);
+    --photo: #2B3448;
+  }
+}

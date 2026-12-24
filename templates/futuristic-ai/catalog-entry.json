@@ -1,0 +1,22 @@
+{
+  "slug": "futuristic-ai",
+  "title": "Kepler",
+  "category": "AI product",
+  "style": "Futuristic",
+  "family": "Tech and future",
+  "tags": [
+    "landing",
+    "ai",
+    "saas",
+    "3d",
+    "dark",
+    "light"
+  ],
+  "stack": "HTML, CSS, ES modules, three.js 0.186.1, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Pricing",
+    "404"
+  ],
+  "signature": "A faceted 3D core in two orbit rings: points of light stream in and fall into it like sources being read, and it leans toward the pointer"
+}

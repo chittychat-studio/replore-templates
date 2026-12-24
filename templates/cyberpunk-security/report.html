@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample sweep report: Nightjar Sentinel (sample site)</title>
+<meta name="description" content="A sample morning summary from Sentinel: every asset swept overnight, what was found and what was fixed. Sample site built with the Nightjar template.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050607">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},5000)}</script>
+<link rel="preload" href="assets/fonts/tomorrow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/sentinel.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/render.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="logo" href="index.html" aria-label="Nightjar Security, home">
+      <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18 L16 8 L29 18 L22 16 L16 24 L10 16 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"/><rect x="14.6" y="13.6" width="2.8" height="2.8" fill="var(--amber)"/></svg>
+      <span class="logo__name">Nightjar</span><span class="logo__tag">Sentinel</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html#tonight">Findings</a>
+      <a href="index.html#sweep-run">How it works</a>
+      <a href="index.html#checks">Checks</a>
+      <a href="index.html#price">Pricing</a>
+      <a href="report.html" aria-current="page">Sample report</a>
+    </nav>
+    <p class="status-pill" aria-label="Sample status"><span class="live" aria-hidden="true"></span>Sweep <span data-clock>03:00</span></p>
+    <a class="btn btn--small" href="index.html#free-sweep">Free sweep</a>
+    <button class="menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="page-head" aria-labelledby="page-title">
+    <div class="wrap">
+      <p class="label"><span>RPT</span> // sample-co.example // <span data-report-date>Saturday 24 October</span></p>
+      <h1 class="page-title" id="page-title">Last night's sweep</h1>
+      <p class="page-lede">The morning summary for a sample company, as everyone else on the team reads it over coffee. Search it, filter it by type, and sort it by severity. Every row is sample content from js/content.js.</p>
+      <dl class="summary">
+        <div><dt>Assets swept</dt><dd data-sum="assets">12</dd></div>
+        <div><dt>Still open</dt><dd data-sum="open">4</dd></div>
+        <div><dt>Critical open</dt><dd class="is-hot" data-sum="crit">0</dd></div>
+        <div><dt>Fixed overnight</dt><dd data-sum="fixed">1</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="report wrap" aria-label="Assets and findings">
+    <div class="report-tools">
+      <div><label for="r-q">Search</label><input class="input" id="r-q" type="search" placeholder="asset, finding or status" data-q spellcheck="false"></div>
+      <div><label for="r-type">Type</label><select class="input" id="r-type" data-type></select></div>
+      <button class="btn btn--line" type="button" data-clear>Clear</button>
+    </div>
+    <div class="table-wrap">
+      <table class="rtable">
+        <thead><tr><th scope="col">Asset</th><th scope="col">Type</th><th scope="col"><button type="button" data-sort>Severity</button></th><th scope="col">Status</th><th scope="col">Detail</th></tr></thead>
+        <tbody data-report></tbody>
+      </table>
+    </div>
+    <p class="empty-state" data-report-empty hidden>No asset matches that search. Clear the filters to see all twelve.</p>
+    <noscript><p class="empty-state">The report table builds from js/content.js and needs JavaScript.</p></noscript>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__bar" aria-hidden="true"></div>
+    <div class="foot__grid">
+      <div>
+        <p class="logo__name">Nightjar</p>
+        <p class="small muted">Nightjar Security and Sentinel are a sample company and product. Every name, finding, price and time on this site is sample content for the Nightjar template.</p>
+      </div>
+      <nav class="foot__nav" aria-label="Footer">
+        <a href="index.html#tonight">Findings</a><a href="index.html#checks">Checks</a><a href="index.html#price">Pricing</a><a href="report.html">Sample report</a><a href="index.html#free-sweep">Free sweep</a>
+      </nav>
+      <p class="small mono foot__meta">&copy; <span data-year>2026</span> Nightjar Security (sample)<br>Sweep window 03:00 to 04:00</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

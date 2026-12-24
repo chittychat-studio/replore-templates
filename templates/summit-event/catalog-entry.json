@@ -1,0 +1,29 @@
+{
+  "slug": "summit-event",
+  "title": "Quorum",
+  "category": "Conference / event",
+  "style": "Swiss Design",
+  "family": "Clean and structured",
+  "tags": [
+    "conference",
+    "event",
+    "schedule",
+    "tickets",
+    "light and dark",
+    "three.js"
+  ],
+  "stack": "Astro 5, TypeScript, plain CSS, three.js",
+  "pages": [
+    "Home",
+    "Schedule",
+    "Speakers",
+    "Speaker",
+    "Talk",
+    "Tickets",
+    "Venue and travel",
+    "Sponsors",
+    "Code of conduct",
+    "404"
+  ],
+  "signature": "A hall of perforated seat rings around a stage whose seats light in the accent as the countdown to the doors runs down"
+}

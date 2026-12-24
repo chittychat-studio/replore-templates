@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" data-palette="kontur" data-type="kontur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontur: a design studio in Basel</title>
+<meta name="description" content="Kontur designs identities, posters, books and signs for cultural clients. Sample studio site made with the Raster template by Cardzo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3F2EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F0F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="engine/fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar" data-bar>
+  <div class="wrap bar__in">
+    <a class="mark" href="index.html" aria-label="Kontur, home">kontur<span class="mark__dot" aria-hidden="true"></span></a>
+    <p class="bar__meta">Design studio, Basel</p>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#studio">Studio</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="bar__end">
+      <button class="toggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="2" y="2" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2h8v16h-8z" fill="currentColor"/></svg>
+      </button>
+      <a class="bar__cta" href="#contact">Start a project</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero wrap g12" aria-labelledby="hero-title">
+  <div class="hero__left">
+    <h1 class="hero__word" id="hero-title"><span class="sr-only">Kontur, design studio in Basel</span><span aria-hidden="true" data-word>kontur</span><span class="hero__stop" aria-hidden="true" data-stop></span></h1>
+    <div class="wall">
+      <p class="wall__h">On the wall now</p>
+      <ol class="wall__list" role="list" data-wall></ol>
+    </div>
+    <div class="hero__row">
+      <p class="hero__lead" data-reveal>We design identities, posters, books and signs for orchestras, museums, ferries and publishers. Nine people, one grid, in Basel.</p>
+      <dl class="meta" data-reveal-group>
+        <div data-reveal><dt>Studio</dt><dd>Basel, on the Rhine</dd></div>
+        <div data-reveal><dt>Founded</dt><dd>2011</dd></div>
+        <div data-reveal><dt>People</dt><dd>Nine</dd></div>
+        <div data-reveal><dt>Next opening</dt><dd>March 2027</dd></div>
+      </dl>
+    </div>
+    <p class="hero__links"><a class="link-slide" href="#work">See the work</a><a class="link-slide" href="#contact">Start a project</a></p>
+  </div>
+  <figure class="poster" data-poster aria-roledescription="carousel" aria-label="Posters for clients">
+    <div class="poster__frame" data-poster-frame></div>
+    <figcaption class="cap">
+      <span class="cap__title" data-poster-title aria-live="polite"></span>
+      <span class="cap__meta" data-poster-meta></span>
+      <span class="cap__n" data-poster-n></span>
+    </figcaption>
+    <div class="poster__ctl">
+      <button type="button" data-poster-prev aria-label="Previous poster">Prev</button>
+      <button type="button" data-poster-pause aria-pressed="false">Pause</button>
+      <button type="button" data-poster-next aria-label="Next poster">Next</button>
+    </div>
+  </figure>
+</section>
+
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <header class="shead g12">
+      <p class="shead__n">01</p>
+      <h2 id="work-title" class="shead__h" data-reveal>Selected work</h2>
+      <p class="shead__note">Six of the last three years. All clients and projects here are sample content.</p>
+    </header>
+    <div class="work g12" data-work></div>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="disc-title">
+  <div class="wrap">
+    <header class="shead g12">
+      <p class="shead__n">02</p>
+      <h2 id="disc-title" class="shead__h" data-reveal>What we do</h2>
+      <p class="shead__note">Four disciplines. Most projects use two of them.</p>
+    </header>
+    <table class="disc" data-disc>
+      <caption class="sr-only">Disciplines, what you get, and typical length in weeks</caption>
+      <thead><tr><th scope="col">Discipline</th><th scope="col">What you get</th><th scope="col">Weeks</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="process" aria-labelledby="process-title">
+  <div class="wrap">
+    <header class="shead g12">
+      <p class="shead__n">03</p>
+      <h2 id="process-title" class="shead__h" data-reveal>Process, week by week</h2>
+      <div class="shead__note tabs" role="tablist" aria-label="Project type" data-tabs></div>
+    </header>
+    <div class="chart" data-chart>
+      <div class="chart__weeks" data-weeks aria-hidden="true"></div>
+      <ol class="chart__rows" role="list" data-rows></ol>
+      <p class="chart__foot"><span data-chart-total></span><span>Fig. 1. Phases of a typical project. Sample plan.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="statement" aria-labelledby="st-title">
+  <div class="statement__run" aria-hidden="true" data-run><span>raster raster raster raster raster</span></div>
+  <div class="wrap g12">
+    <p class="shead__n statement__n">04</p>
+    <h2 class="statement__text" id="st-title" data-reveal>A good grid is a promise to the reader: the same thing will always be in the same place.</h2>
+    <p class="statement__small" data-reveal>We draw the grid before anything else, and then we keep it, even when a client asks for one exception.</p>
+  </div>
+</section>
+
+<section class="section" id="studio" aria-labelledby="studio-title">
+  <div class="wrap g12 studio">
+    <header class="studio__head">
+      <p class="shead__n">05</p>
+      <h2 id="studio-title" data-reveal>Studio</h2>
+    </header>
+    <figure class="studio__photo" data-reveal="scale">
+      <img src="assets/img/metal-type.webp" width="1280" height="857" alt="Large metal printing letters lying in a tray, in black and white." loading="lazy" decoding="async">
+      <figcaption class="cap"><span class="cap__title">Wood and metal type</span><span class="cap__meta">The type room, Basel. Sample photo.</span><span class="cap__n">Fig. 2</span></figcaption>
+    </figure>
+    <div class="studio__list">
+      <p class="studio__lead" data-reveal>Nine people at two long tables. Partners draw on every project; nobody is passed down a chain.</p>
+      <ol class="people" role="list" data-people data-reveal-group></ol>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap g12">
+    <p class="shead__n contact__n">06</p>
+    <h2 class="contact__title" id="contact-title" data-reveal>Start a project.</h2>
+    <form class="brief" data-brief novalidate>
+      <div class="brief__f"><label for="b-name">Name</label><input id="b-name" name="name" autocomplete="name" required></div>
+      <div class="brief__f"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="brief__f"><label for="b-budget">Budget</label>
+        <select id="b-budget" name="budget"><option>Not sure yet</option><option>Under CHF 20,000</option><option>CHF 20,000 to 60,000</option><option>Over CHF 60,000</option></select></div>
+      <div class="brief__f brief__f--wide"><label for="b-msg">What is it, and by when?</label><textarea id="b-msg" name="message" rows="3" required></textarea></div>
+      <div class="brief__end"><button class="brief__btn" type="submit" data-brief-btn>Send the brief</button><p class="brief__msg" data-brief-msg aria-live="polite">We answer within two working days.</p></div>
+    </form>
+    <address class="contact__addr">
+      <span data-addr></span>
+      <a data-email href="mailto:studio@kontur.example">studio@kontur.example</a>
+      <span data-phone></span>
+    </address>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap g12 foot__in">
+    <a class="mark foot__mark" href="index.html">kontur<span class="mark__dot" aria-hidden="true"></span></a>
+    <p class="foot__note" data-footnote></p>
+    <nav class="foot__nav" aria-label="Footer"><a href="work.html">Case study</a><a href="#work">Work</a><a href="#contact">Contact</a><a href="#main">Top</a></nav>
+  </div>
+</footer>
+</body>
+</html>

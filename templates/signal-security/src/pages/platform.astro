@@ -1,0 +1,213 @@
+---
+/*
+  Platform: how the service works. The four-step loop every alert goes through, what each plan
+  covers (a real table), a sample of the monthly report, the people, and what it connects to.
+*/
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Closing from "../components/Closing.astro";
+import { platform, site } from "../content";
+const { loop, coverageTable, reports, people, integrations } = platform;
+---
+<BaseLayout title="Platform" description={platform.intro} current="platform">
+  <header class="page-head shell">
+    <h1>{platform.title}</h1>
+    <p class="page-intro">{platform.intro}</p>
+  </header>
+
+  <section class="band band--tight" aria-labelledby="loop-title">
+    <div class="shell">
+      <div class="band-head">
+        <h2 id="loop-title">{loop.heading}</h2>
+        <p>{loop.intro}</p>
+      </div>
+      <ol class="loop" role="list" data-reveal-group>
+        {loop.steps.map((s, i) => (
+          <li class="loop__step" data-reveal>
+            <span class="loop__bar" aria-hidden="true">
+              {loop.steps.map((_, j) => <i class:list={{ on: j <= i }} />)}
+            </span>
+            <h3 class="loop__name">{s.name}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band--tone" aria-labelledby="cover-title">
+    <div class="shell">
+      <div class="band-head">
+        <h2 id="cover-title">{coverageTable.heading}</h2>
+        <a class="text-link" href="/pricing/">See prices</a>
+      </div>
+      <div class="table-scroll" role="region" aria-labelledby="cover-title" tabindex="0">
+        <table class="cover">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Feature</span></th>
+              {coverageTable.columns.map((c) => <th scope="col">{c}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {coverageTable.rows.map((r) => (
+              <tr>
+                <th scope="row">{r.label}</th>
+                {r.cells.map((c) => (
+                  <td>
+                    {c === true && <><span class="incl incl--yes" aria-hidden="true"></span><span class="sr-only">Included</span></>}
+                    {c === false && <><span class="incl incl--no" aria-hidden="true"></span><span class="sr-only">Not included</span></>}
+                    {typeof c === "string" && c}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="reports-title">
+    <div class="shell reports">
+      <div>
+        <h2 id="reports-title">{reports.heading}</h2>
+        <p class="reports__intro">{reports.intro}</p>
+      </div>
+      <article class="report" data-ui aria-label="Sample monthly report summary" data-reveal="scale">
+        <header class="report__head">
+          <span class="report__mark" aria-hidden="true"></span>
+          <p><strong>{site.name} monthly summary</strong><br /><span>{reports.sample.period}</span></p>
+        </header>
+        <dl class="report__rows">
+          {reports.sample.rows.map((r) => (
+            <div><dt>{r.label}</dt><dd>{r.value}</dd></div>
+          ))}
+        </dl>
+        <h3 class="report__h">What we advise this month</h3>
+        <ul class="dot-list">
+          {reports.sample.advice.map((a) => <li>{a}</li>)}
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="band band--tone" aria-labelledby="people-title">
+    <div class="shell">
+      <div class="band-head">
+        <h2 id="people-title">{people.heading}</h2>
+        {site.sample && <p>{people.intro}</p>}
+      </div>
+      <div class="people-grid">
+        <figure class="people-photo" data-reveal="mask">
+          <img
+            src={`${people.photo.src}-640.webp`}
+            srcset={`${people.photo.src}-640.webp 640w, ${people.photo.src}-1120.webp 1120w`}
+            sizes="(min-width: 64em) 55vw, 100vw"
+            width="640"
+            height="480"
+            alt={people.photo.alt}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>{people.photo.caption}</figcaption>
+        </figure>
+        <dl class="people">
+          {people.facts.map((f) => (
+            <div><dt class="figure-label">{f.label}</dt><dd class="figure-value">{f.value}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="int-title">
+    <div class="shell">
+      <div class="band-head">
+        <h2 id="int-title">{integrations.heading}</h2>
+        <p>{integrations.intro}</p>
+      </div>
+      <div class="ints">
+        {integrations.groups.map((g) => (
+          <div>
+            <h3 class="ints__name">{g.name}</h3>
+            <ul class="dot-list">{g.items.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Closing />
+</BaseLayout>
+
+<style>
+  .loop { display: grid; gap: var(--space-xl); margin: 0; }
+  .loop__bar { display: flex; gap: 0.35rem; margin-bottom: var(--space-s); }
+  .loop__bar i { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--surface-2); }
+  .loop__bar i.on { background: var(--accent); }
+  .loop__name { font-size: var(--text-heading); letter-spacing: -0.04em; line-height: 1; margin-bottom: var(--space-xs); }
+  .loop__step p { max-width: 40ch; }
+  @media (min-width: 48em) { .loop { grid-template-columns: 1fr 1fr; column-gap: var(--space-2xl); } }
+  @media (min-width: 80em) { .loop { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--space-xl); } }
+
+  .table-scroll { overflow-x: auto; }
+  .table-scroll:focus-visible { outline-offset: 6px; }
+  .cover { width: 100%; min-width: 40rem; text-align: left; }
+  .cover th, .cover td { padding: var(--space-xs) var(--space-s); vertical-align: middle; }
+  .cover thead th {
+    font-family: var(--font-display);
+    font-size: var(--text-lead);
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    padding-bottom: var(--space-s);
+  }
+  .cover tbody tr:nth-child(odd) { background: var(--bg); }
+  .cover tbody th { font-weight: 500; width: 40%; }
+  .cover td { width: 20%; }
+  /* Included: a filled accent dot. Not included: an empty ring. The words are in sr-only text. */
+  .incl { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; vertical-align: middle; }
+  .incl--yes { background: var(--accent); }
+  .incl--no { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 58%, transparent); }
+
+  .reports { display: grid; gap: var(--space-xl); align-items: center; }
+  .reports h2 { max-width: 14ch; }
+  .reports__intro { margin-top: var(--space-m); color: var(--muted); max-width: 38ch; }
+  .report {
+    background: var(--surface);
+    padding: var(--space-l);
+    display: grid;
+    gap: var(--space-m);
+    max-width: 40rem;
+  }
+  .report__head { display: flex; align-items: center; gap: var(--space-s); }
+  .report__head span { color: var(--muted); font-size: var(--text-small); }
+  .report__mark { width: 2.25rem; height: 2.25rem; background: var(--accent); flex: none; clip-path: path("M18 0 0 6.5v11C0 27 7.6 34 18 36c10.4-2 18-9 18-18.5v-11Z"); }
+  .report__rows { display: grid; gap: 0; margin: 0; }
+  .report__rows div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-s);
+    padding: 0.6em 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  }
+  .report__rows dt { color: var(--muted); }
+  .report__rows dd { margin: 0; font-weight: var(--strong-weight); text-align: right; }
+  .report__h { font-family: var(--font-text); font-size: var(--text-body); font-weight: var(--strong-weight); letter-spacing: 0; }
+  @media (min-width: 64em) { .reports { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-2xl); } }
+
+  .people-grid { display: grid; gap: var(--space-xl); align-items: end; }
+  .people-photo { margin: 0; overflow: clip; }
+  .people-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--surface-2); }
+  .people-photo figcaption { margin-top: var(--space-2xs); font-size: var(--text-small); color: var(--muted); }
+  .people { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--space-l); margin: 0; align-content: end; }
+  @media (min-width: 64em) {
+    .people-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-2xl); }
+    .people { grid-template-columns: 1fr; }
+  }
+  .people div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  .people dd { margin: 0; }
+
+  .ints { display: grid; gap: var(--space-xl); }
+  .ints__name { margin-bottom: var(--space-s); }
+  @media (min-width: 56em) { .ints { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

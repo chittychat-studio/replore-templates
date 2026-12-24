@@ -1,0 +1,24 @@
+{
+  "slug": "popart-comicshop",
+  "title": "Inkwell",
+  "category": "Comic shop",
+  "style": "Pop Art",
+  "family": "Bold and expressive",
+  "tags": [
+    "shop",
+    "comics",
+    "pull list",
+    "events",
+    "pop art",
+    "halftone",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Pull list",
+    "404"
+  ],
+  "signature": "The first screen is a comic page that prints itself: panel borders ink in, colours roll on like print passes, the lead cover swings into its panel and a KRAK! burst pops (and cycles sound effects when pressed)"
+}

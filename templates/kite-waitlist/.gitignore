@@ -1,0 +1,13 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Local captures and tooling (fallback stills are committed only once moved into assets/)
+captures/
+.taste-skill/
+.impeccable/
+node_modules/
+*.log

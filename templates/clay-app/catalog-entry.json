@@ -1,0 +1,22 @@
+{
+  "slug": "clay-app",
+  "title": "Mochi",
+  "category": "Mobile app landing page",
+  "style": "Clay Style",
+  "family": "Crafted and organic",
+  "tags": [
+    "app",
+    "landing",
+    "habit tracker",
+    "3d",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, three.js 0.186.1, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Try it",
+    "404"
+  ],
+  "signature": "Matte clay pebbles, a ring and a capsule pop out around the phone, squash as they land and float (three.js); every pebble on the page squashes when pressed"
+}

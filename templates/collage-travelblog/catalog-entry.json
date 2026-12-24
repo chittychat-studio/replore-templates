@@ -1,0 +1,22 @@
+{
+  "slug": "collage-travelblog",
+  "title": "Far Margins",
+  "category": "Travel blog",
+  "style": "Collage Art",
+  "family": "Bold and expressive",
+  "tags": [
+    "blog",
+    "travel",
+    "collage",
+    "journal",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Trip story",
+    "404"
+  ],
+  "signature": "Route and postmarks: a dotted red route draws itself across a torn paper map through three photo postage stamps, and each postmark thumps down as the line arrives"
+}

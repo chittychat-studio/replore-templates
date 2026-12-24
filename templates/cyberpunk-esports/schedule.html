@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule and results, Null Vector (sample site)</title>
+<meta name="description" content="Every Null Vector match this season: upcoming fixtures, results and map scores, filterable. Sample team built with the Null Vector template.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04070A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok")}</script>
+<link rel="preload" href="assets/fonts/tektur-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script type="module" src="js/schedule.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="logo" href="index.html" aria-label="Null Vector, home">
+      <svg viewBox="0 0 36 28" aria-hidden="true"><path d="M2 26 L12 2 H18 L8 26 Z"/><path class="logo__b" d="M16 26 L26 2 H34 L24 26 Z"/></svg>
+      <span>Null<b>/</b>Vector</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html#replay">Replay</a>
+      <a href="index.html#roster">Roster</a>
+      <a href="index.html#bracket">Bracket</a>
+      <a href="index.html#jersey">Jersey</a>
+      <a href="schedule.html" aria-current="page">Schedule</a>
+    </nav>
+    <a class="btn btn--cyan btn--small hide-s" href="index.html#watch">Watch live</a>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+  <div class="ticker" aria-label="Recent results">
+    <div class="ticker__track mono" data-ticker></div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="sec spage" aria-labelledby="s-title">
+    <div class="wrap">
+      <div class="head head--split">
+        <div>
+          <p class="label mono">Season 4 // Schedule</p>
+          <h1 class="h2 spage__title" id="s-title">Every match, <span class="cy">every map</span></h1>
+        </div>
+        <p class="head__intro">Upcoming fixtures and every result this season, with the map scores. Times are venue time. All matches and scores are sample.</p>
+      </div>
+      <div class="sfilter" role="radiogroup" aria-label="Show">
+        <label><input type="radio" name="sf" value="all" checked><span>All</span></label>
+        <label><input type="radio" name="sf" value="up"><span>Upcoming</span></label>
+        <label><input type="radio" name="sf" value="w"><span>Wins</span></label>
+        <label><input type="radio" name="sf" value="l"><span>Losses</span></label>
+      </div>
+      <p class="srecord mono" data-record></p>
+      <ol class="slist" data-slist aria-live="polite"></ol>
+      <div class="sempty notch" data-sempty hidden>
+        <div><p class="h2">Nothing here yet</p><p class="head__intro">No match fits that filter. Show all matches instead.</p>
+        <button class="btn btn--line" type="button" data-sclear>Show all</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__mark" aria-hidden="true">NULL/VECTOR</p>
+    <div class="foot__grid">
+      <p class="foot__small">Null Vector is a sample team in an invented league. Every player, score, setting, date and price on this site is sample content for the Null Vector template.</p>
+      <nav class="foot__nav" aria-label="Footer"><a href="index.html#replay">Replay</a><a href="index.html#roster">Roster</a><a href="schedule.html">Schedule</a><a href="index.html#jersey">Jersey</a></nav>
+      <p class="foot__small mono">crew@nullvector.example<br>Press and partners: press@nullvector.example</p>
+    </div>
+    <div class="foot__base mono"><span>&copy; 2026 Null Vector (sample)</span><span>Built with the Null Vector template by Cardzo</span></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "slug": "glass-finance",
+  "title": "Tidepool",
+  "category": "Personal finance app",
+  "style": "Glassmorphism",
+  "family": "Tech and future",
+  "tags": [
+    "landing",
+    "fintech",
+    "app",
+    "3d",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, three.js 0.186.1, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Help",
+    "404"
+  ],
+  "signature": "A clear sea-glass pebble rests on a frosted app card over drifting colour fields, rocking and tilting toward the pointer while the pot bars fill like a payday being sorted"
+}

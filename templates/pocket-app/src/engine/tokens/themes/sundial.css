@@ -1,0 +1,98 @@
+/*
+  Theme: sundial
+  A flat sun yellow carried as a whole-section field, over a cool stone ground and a
+  green-black ink. Calm money, daylight, one weekly ritual. Added for the pocket-app template.
+  Light and dark palettes as CSS custom properties. Flat colours only.
+  Contrast is checked by tokens/check_contrast.py (run: python tokens/check_contrast.py).
+
+  Use: <html data-palette="sundial">            light, or dark when the OS asks for it
+       <html data-palette="sundial" data-theme="dark">   always dark
+       <html data-palette="sundial" data-theme="light">  always light
+
+  Roles
+    --bg            the ground, most of the surface
+    --surface       one tone step from the ground: panels, inputs, tiles
+    --surface-2     a second step, for hover on a surface or a nested well
+    --ink           body text and the strongest marks
+    --muted         secondary text (AA on bg and surface)
+    --accent        the one accent, as a fill (buttons, the live thing)
+    --accent-ink    text on the accent fill
+    --accent-text   the accent when it is text on the ground (links, "over" figures)
+    --field         a whole-section colour field (the sun stays the sun in dark mode)
+    --field-ink     text on the field
+    --border        input and control outlines (3:1 against the ground)
+    --focus         focus ring (3:1 against the ground)
+  Original work for the Cardzo template engine. MIT licence.
+*/
+
+/* light */
+[data-palette="sundial"] {
+  color-scheme: light;
+  --bg: #F4F5F3;
+  --surface: #E8EAE6;
+  --surface-2: #DBDED9;
+  --ink: #121815;
+  --muted: #4B544F;
+  --accent: #FFC233;
+  --accent-ink: #121815;
+  --accent-text: #7F5400;
+  --field: #FFC233;
+  --field-ink: #121815;
+  --border: #78817C;
+  --focus: #121815;
+}
+
+/* dark, set explicitly */
+[data-palette="sundial"][data-theme="dark"],
+[data-theme="dark"] [data-palette="sundial"] {
+  color-scheme: dark;
+  --bg: #0F1311;
+  --surface: #171C19;
+  --surface-2: #212723;
+  --ink: #ECEFEB;
+  --muted: #A2ABA6;
+  --accent: #FFC233;
+  --accent-ink: #121815;
+  --accent-text: #FFCB52;
+  --field: #FFC233;
+  --field-ink: #121815;
+  --border: #66706B;
+  --focus: #FFCB52;
+}
+
+/* dark, from the OS, unless light is set explicitly */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="sundial"],
+    :root:not([data-theme="light"]) [data-palette="sundial"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0F1311;
+    --surface: #171C19;
+    --surface-2: #212723;
+    --ink: #ECEFEB;
+    --muted: #A2ABA6;
+    --accent: #FFC233;
+    --accent-ink: #121815;
+    --accent-text: #FFCB52;
+    --field: #FFC233;
+    --field-ink: #121815;
+    --border: #66706B;
+    --focus: #FFCB52;
+  }
+}
+
+/* light, set explicitly inside a dark page */
+[data-palette="sundial"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #F4F5F3;
+  --surface: #E8EAE6;
+  --surface-2: #DBDED9;
+  --ink: #121815;
+  --muted: #4B544F;
+  --accent: #FFC233;
+  --accent-ink: #121815;
+  --accent-text: #7F5400;
+  --field: #FFC233;
+  --field-ink: #121815;
+  --border: #78817C;
+  --focus: #121815;
+}

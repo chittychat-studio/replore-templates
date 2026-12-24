@@ -1,0 +1,138 @@
+---
+/*
+  Newsletter: one email field. States: idle, invalid (said next to the field), sending (button
+  busy), sent (the form is replaced by a confirmation that takes focus), and failed (the reason
+  and a retry, input kept). With newsletter.action empty it runs in demo mode and sends nothing.
+  Without script, the browser's own validation and a normal form post still work.
+*/
+import { newsletter } from "../data/event";
+---
+<section class="section newsletter" aria-labelledby="newsletter-title" id="newsletter">
+  <div class="wrap">
+    <div class="newsletter__panel ticket">
+      <div class="newsletter__text">
+        <h2 id="newsletter-title">{newsletter.heading}</h2>
+        <p>{newsletter.text}</p>
+      </div>
+      <div class="newsletter__form-wrap">
+        <form
+          class="newsletter__form"
+          method="post"
+          action={newsletter.action || undefined}
+          data-newsletter
+          data-demo={newsletter.action ? undefined : ""}
+        >
+          <label for="nl-email">Email address</label>
+          <div class="newsletter__row">
+            <input
+              class="input"
+              id="nl-email"
+              name={newsletter.field}
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              spellcheck="false"
+              required
+              placeholder="you@example.com"
+              aria-describedby="nl-note nl-error"
+            />
+            <button class="button" type="submit" data-label-busy="Signing you up">Sign up</button>
+          </div>
+          <p class="form-error" id="nl-error" aria-live="polite" data-error></p>
+          <p class="form-note" id="nl-note">Three emails a year at most. Unsubscribe from any of them.</p>
+        </form>
+        <div class="newsletter__done" data-done hidden tabindex="-1">
+          <p class="newsletter__done-title">You are on the list.</p>
+          <p class="form-note" data-done-note>We will write when the full programme is out.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-newsletter]");
+  const done = document.querySelector<HTMLElement>("[data-done]");
+  if (form && done) {
+    form.noValidate = true;
+    const input = form.querySelector<HTMLInputElement>("input[type=email]")!;
+    const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const error = form.querySelector<HTMLElement>("[data-error]")!;
+    const label = button.textContent ?? "Sign up";
+    const demo = form.hasAttribute("data-demo");
+
+    const setError = (msg: string) => {
+      error.textContent = msg;
+      input.setAttribute("aria-invalid", msg ? "true" : "false");
+    };
+    input.addEventListener("input", () => { if (input.getAttribute("aria-invalid") === "true" && input.validity.valid) setError(""); });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const value = input.value.trim();
+      if (!value) { setError("Enter your email address."); input.focus(); return; }
+      if (!input.validity.valid) { setError("That does not look like an email address. Check for a missing @ or dot."); input.focus(); return; }
+      setError("");
+      button.disabled = true;
+      button.setAttribute("aria-busy", "true");
+      button.textContent = button.dataset.labelBusy ?? "Sending";
+      try {
+        if (demo) {
+          await new Promise((r) => setTimeout(r, 700));
+        } else {
+          const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+          if (!res.ok) throw new Error(String(res.status));
+        }
+        form.hidden = true;
+        done.hidden = false;
+        if (demo) {
+          const note = done.querySelector("[data-done-note]");
+          if (note) note.textContent = "Demo mode: nothing was sent. Connect your email service in src/data/event.ts.";
+        }
+        done.focus();
+      } catch {
+        setError("We could not sign you up just now. Check your connection and try again.");
+      } finally {
+        button.disabled = false;
+        button.removeAttribute("aria-busy");
+        button.textContent = label;
+      }
+    });
+  }
+</script>
+
+<style>
+  .newsletter__panel {
+    --notch-at: 50%;
+    display: grid;
+    gap: var(--space-l) var(--space-2xl);
+    padding: var(--space-xl) var(--space-l);
+    background: var(--surface);
+  }
+  @media (min-width: 56em) {
+    .newsletter__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding: var(--space-2xl) var(--space-xl); }
+  }
+  .newsletter__text { display: grid; gap: var(--space-s); }
+  .newsletter__text p { color: var(--muted); max-width: 40ch; }
+  .newsletter__form { display: grid; gap: var(--space-2xs); }
+  .newsletter__form label { font-weight: 600; }
+  .newsletter__row { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+  .newsletter__row .input { flex: 1 1 14rem; min-height: 3.25rem; border-radius: var(--radius-pill); padding-inline: 1.2em; font-size: 1rem; }
+  .newsletter__row .button { min-height: 3.25rem; flex: 0 0 auto; }
+  .newsletter__row .input[aria-invalid="true"] { border-color: var(--accent-text); }
+  .form-error:empty { display: none; }
+  .newsletter__done { display: grid; gap: var(--space-2xs); }
+  .newsletter__done:focus { outline: none; }
+  .newsletter__done-title {
+    font-family: var(--font-display);
+    font-stretch: 68%;
+    text-transform: uppercase;
+    font-weight: 850;
+    font-size: var(--text-heading);
+    line-height: 0.95;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .newsletter__done:not([hidden]) { animation: done-in 280ms var(--ease-out) both; }
+  }
+  @keyframes done-in { from { opacity: 0; transform: translateY(8px); } }
+</style>

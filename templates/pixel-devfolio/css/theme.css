@@ -1,0 +1,39 @@
+/*
+  theme.css: the Remy Calder palette and type. One dark theme by design (Pixel Art: a phosphor
+  screen), so there is no light switch. Flat colour, hard edges, no glows.
+*/
+@font-face { font-family: "Silkscreen"; src: url("../fonts/silkscreen-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Silkscreen"; src: url("../fonts/silkscreen-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --font-display: "Silkscreen", ui-monospace, monospace;
+  --font-text: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --display-weight: 700;
+  --display-tracking: 0;
+  --display-leading: 0.95;
+  --heading-weight: 700;
+  --heading-tracking: 0;
+  --text-weight: 400;
+  --strong-weight: 700;
+  --radius-control: 0;
+  --radius-media: 0;
+
+  --bg: #0A0C0A;
+  --surface: #111511;
+  --surface-2: #182018;
+  --cell: #141914;
+  --ink: #F2F5EF;
+  --muted: #A9B3A6;
+  --accent: #39FF7A;
+  --accent-ink: #0A0C0A;
+  --accent-text: #39FF7A;
+  --deep: #0E3B1F;
+  --mid: #16A34A;
+  --amber: #FFC233;
+  --field: #F2F5EF;
+  --field-ink: #0A0C0A;
+  --border: #39FF7A;
+  --focus: #FFC233;
+}

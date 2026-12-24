@@ -1,0 +1,7 @@
+---
+import Base from "../layouts/Base.astro";
+import { withBase } from "../lib/base.mjs";
+---
+<Base title="Page not found | Replore Templates" description="That page is not here." noindex>
+  <section class="hero hero-s"><div><h1>That page is not here</h1><p>The template may have moved.</p><p><a class="btn" href={withBase("/")}>See all templates</a></p></div></section>
+</Base>

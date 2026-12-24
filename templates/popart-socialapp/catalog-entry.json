@@ -1,0 +1,24 @@
+{
+  "slug": "popart-socialapp",
+  "title": "Plates",
+  "category": "Social app",
+  "style": "Pop Art",
+  "family": "Bold and expressive",
+  "tags": [
+    "app",
+    "social",
+    "photo",
+    "landing",
+    "pop art",
+    "halftone",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0, canvas (no build step)",
+  "pages": [
+    "Home",
+    "Print",
+    "404"
+  ],
+  "signature": "Real three-ink screen prints made in the browser: a pinned press where scrolling slides the sunflower, pink and cobalt Ben-Day plates onto the paper one by one from far out of register into register until the print is stamped as posted, plus a try-it bench that prints your own photo"
+}

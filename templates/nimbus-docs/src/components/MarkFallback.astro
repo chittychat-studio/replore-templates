@@ -1,0 +1,41 @@
+---
+/*
+  MarkFallback: the still picture under the hero's particle scene. The same mark, drawn as
+  dots at build time from a fixed seed, framed the way the live scene frames it (the mark fills
+  about 60% of the figure's height, centred). Colours come from the theme, so it follows light
+  and dark. It stays when WebGL is missing, script is off, or the scene fails.
+*/
+import { MARK, markDots } from "../lib/mark";
+
+interface Props {
+  /** Figure width and height ratio, matching --scene-ratio. */
+  width?: number;
+  height?: number;
+}
+const { width = 500, height = 400 } = Astro.props;
+const [vx, vy, vw, vh] = MARK.viewBox;
+const scale = (height * 0.6) / vh;
+const ox = (width - vw * scale) / 2 - vx * scale;
+const oy = (height - vh * scale) / 2 - vy * scale;
+const dots = markDots(1100).map((d) => ({
+  x: +(ox + d.x * scale).toFixed(1),
+  y: +(oy + d.y * scale).toFixed(1),
+  accent: d.accent,
+  loose: d.loose,
+}));
+const r = 1.9;
+---
+<svg class="scene__fallback mark-fallback" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="The Nimbus mark, a cloud drawn from small dots">
+  <g class="mark-fallback__ink">
+    {dots.filter((d) => !d.accent).map((d) => <circle cx={d.x} cy={d.y} r={d.loose ? r * 0.8 : r} opacity={d.loose ? 0.45 : 1} />)}
+  </g>
+  <g class="mark-fallback__accent">
+    {dots.filter((d) => d.accent).map((d) => <circle cx={d.x} cy={d.y} r={r} opacity={d.loose ? 0.45 : 1} />)}
+  </g>
+</svg>
+
+<style>
+  .mark-fallback { width: 100%; height: 100%; }
+  .mark-fallback__ink { fill: var(--ink); }
+  .mark-fallback__accent { fill: var(--accent); }
+</style>

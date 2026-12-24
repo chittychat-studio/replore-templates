@@ -1,0 +1,98 @@
+/*
+  Theme: citrus
+  Lemon lime used as a full field with near-black ink. Loud, happy, confident; the accent never carries text on white.
+  Light and dark palettes as CSS custom properties. Flat colours only.
+  Contrast is checked by tokens/check_contrast.py (run: python tokens/check_contrast.py).
+
+  Use: <html data-palette="citrus">            light, or dark when the OS asks for it
+       <html data-palette="citrus" data-theme="dark">   always dark
+       <html data-palette="citrus" data-theme="light">  always light
+  Any element can carry data-palette / data-theme to set a section in another palette.
+
+  Roles
+    --bg            the ground, most of the surface
+    --surface       one tone step from the ground: panels, inputs, tiles
+    --surface-2     a second step, for hover on a surface or a nested well
+    --ink           body text and the strongest marks
+    --muted         secondary text (AA on bg and surface)
+    --accent        the one accent, as a fill (buttons, the live thing)
+    --accent-ink    text on the accent fill
+    --accent-text   the accent when it is text on the ground (links)
+    --field         a whole-section colour field
+    --field-ink     text on the field
+    --border        input and control outlines (3:1 against the ground)
+    --focus         focus ring (3:1 against the ground)
+  Original work for the Cardzo template engine. MIT licence.
+*/
+
+/* light */
+[data-palette="citrus"] {
+  color-scheme: light;
+  --bg: #FAFAF6;
+  --surface: #F0F0E8;
+  --surface-2: #E5E5DA;
+  --ink: #181A10;
+  --muted: #53574A;
+  --accent: #D4E33A;
+  --accent-ink: #181A10;
+  --accent-text: #4E5A00;
+  --field: #D4E33A;
+  --field-ink: #181A10;
+  --border: #8A8D7C;
+  --focus: #4E5A00;
+}
+
+/* dark, set explicitly */
+[data-palette="citrus"][data-theme="dark"],
+[data-theme="dark"] [data-palette="citrus"] {
+  color-scheme: dark;
+  --bg: #11120C;
+  --surface: #1B1C14;
+  --surface-2: #26271D;
+  --ink: #F2F4E6;
+  --muted: #B0B39F;
+  --accent: #D4E33A;
+  --accent-ink: #181A10;
+  --accent-text: #DCEA5A;
+  --field: #D4E33A;
+  --field-ink: #181A10;
+  --border: #6C6F5C;
+  --focus: #DCEA5A;
+}
+
+/* dark, from the OS, unless light is set explicitly */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="citrus"],
+    :root:not([data-theme="light"]) [data-palette="citrus"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #11120C;
+    --surface: #1B1C14;
+    --surface-2: #26271D;
+    --ink: #F2F4E6;
+    --muted: #B0B39F;
+    --accent: #D4E33A;
+    --accent-ink: #181A10;
+    --accent-text: #DCEA5A;
+    --field: #D4E33A;
+    --field-ink: #181A10;
+    --border: #6C6F5C;
+    --focus: #DCEA5A;
+  }
+}
+
+/* light, set explicitly inside a dark page */
+[data-palette="citrus"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #FAFAF6;
+  --surface: #F0F0E8;
+  --surface-2: #E5E5DA;
+  --ink: #181A10;
+  --muted: #53574A;
+  --accent: #D4E33A;
+  --accent-ink: #181A10;
+  --accent-text: #4E5A00;
+  --field: #D4E33A;
+  --field-ink: #181A10;
+  --border: #8A8D7C;
+  --focus: #4E5A00;
+}

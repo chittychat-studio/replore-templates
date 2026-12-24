@@ -1,0 +1,83 @@
+/*
+  theme.css: the Quiet palette and type, in the engine's role names.
+  Palette "quiet": warm white, near-black, one ink-green accent. Dark: green-black ground, a lighter green.
+  Type pairing "quiet": Onest only, in two weights (400 text, 600 headings), sized far apart.
+  Onest is OFL 1.1, self-hosted from engine/fonts/.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face {
+  font-family: "Onest";
+  src: url("../engine/fonts/onest-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-type="quiet"] {
+  --font-display: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-text: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-leading: 1.02;
+  --heading-weight: 500;
+  --heading-tracking: -0.025em;
+  --text-weight: 400;
+  --strong-weight: 600;
+}
+
+[data-palette="quiet"] {
+  color-scheme: light;
+  --bg: #FAFAF7;
+  --surface: #F1F1EC;
+  --surface-2: #E7E7E0;
+  --ink: #141414;
+  --muted: #5B5B56;
+  --accent: #1F5F4A;
+  --accent-ink: #FFFFFF;
+  --accent-text: #1F5F4A;
+  --accent-soft: #E3EEE8;
+  --field: #141414;
+  --field-ink: #FAFAF7;
+  --border: #8D8D86;
+  --focus: #1F5F4A;
+  --card: #FFFFFF;
+}
+
+[data-palette="quiet"][data-theme="dark"],
+[data-theme="dark"] [data-palette="quiet"] {
+  color-scheme: dark;
+  --bg: #0F1110;
+  --surface: #171A18;
+  --surface-2: #222623;
+  --ink: #ECEDE8;
+  --muted: #A2A6A0;
+  --accent: #86CFAE;
+  --accent-ink: #0F1110;
+  --accent-text: #93D6B8;
+  --accent-soft: #1B2A23;
+  --field: #ECEDE8;
+  --field-ink: #0F1110;
+  --border: #646963;
+  --focus: #93D6B8;
+  --card: #141715;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="quiet"] {
+    color-scheme: dark;
+    --bg: #0F1110;
+    --surface: #171A18;
+    --surface-2: #222623;
+    --ink: #ECEDE8;
+    --muted: #A2A6A0;
+    --accent: #86CFAE;
+    --accent-ink: #0F1110;
+    --accent-text: #93D6B8;
+    --accent-soft: #1B2A23;
+    --field: #ECEDE8;
+    --field-ink: #0F1110;
+    --border: #646963;
+    --focus: #93D6B8;
+    --card: #141715;
+  }
+}

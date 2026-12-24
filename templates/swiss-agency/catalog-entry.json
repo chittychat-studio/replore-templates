@@ -1,0 +1,23 @@
+{
+  "slug": "swiss-agency",
+  "title": "Raster",
+  "category": "Design agency",
+  "style": "Swiss Design",
+  "family": "Clean and structured",
+  "tags": [
+    "agency",
+    "studio",
+    "portfolio",
+    "swiss",
+    "grid",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Case study",
+    "404"
+  ],
+  "signature": "The hero poster changes by grid column: the next one rises in six column strips, left to right, 70 ms apart, driven by an 'On the wall now' index, with Prev, Next and Pause"
+}

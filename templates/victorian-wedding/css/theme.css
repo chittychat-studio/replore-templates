@@ -1,0 +1,62 @@
+/*
+  theme.css: Hollowmere Hall's inks and type on top of the engine tokens.
+  Day (light): ivory card, warm ink, antique gold, dusty rose and deep moss, used flat like printing inks.
+  Candlelit (dark): the same stationery after dusk, gold on umber.
+*/
+@font-face { font-family: "Bodoni Moda"; src: url("../fonts/bodoni-moda-latin-opsz-normal.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bodoni Moda"; src: url("../fonts/bodoni-moda-latin-opsz-italic.woff2") format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("../fonts/cormorant-garamond-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("../fonts/cormorant-garamond-latin-wght-italic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
+
+:root {
+  --font-display: "Bodoni Moda", "Didot", Georgia, serif;
+  --font-text: "Cormorant Garamond", Garamond, Georgia, serif;
+  --display-weight: 500;
+  --heading-weight: 500;
+  --display-tracking: 0.02em;
+  --heading-tracking: 0.02em;
+  --display-leading: 0.92;
+  --text-weight: 500;
+  --strong-weight: 700;
+  --text-body: clamp(1.1875rem, 1.12rem + 0.25vw, 1.3125rem);
+  --text-display: clamp(3.4rem, 1rem + 8.2vw, 8.6rem);
+  --text-heading: clamp(2.4rem, 1.4rem + 3.4vw, 4.6rem);
+
+  --ivory: #F6F0E6;
+  --gold: #A8843F;
+  --rose: #B9726C;
+  --moss: #33402F;
+  --wax: #8E3B3A;
+
+  --bg: #F6F0E6;
+  --card: #FBF7F0;
+  --surface: #EFE6D7;
+  --ink: #231C1A;
+  --muted: #5E534B;
+  --line: #A8843F;
+  --gold-ink: #8A6A2C;
+  --accent: #33402F;
+  --accent-ink: #F6F0E6;
+  --accent-text: #8E3B3A;
+  --focus: #8E3B3A;
+  --band: #33402F;
+  --band-ink: #F3EADB;
+  --band-line: #C9A35A;
+}
+
+[data-theme="dark"] {
+  --bg: #1C1714;
+  --card: #241E1A;
+  --surface: #2A231E;
+  --ink: #EFE5D3;
+  --muted: #C3B6A2;
+  --line: #C9A35A;
+  --gold-ink: #D7B46C;
+  --accent: #C9A35A;
+  --accent-ink: #1C1714;
+  --accent-text: #E3A49C;
+  --focus: #E3B868;
+  --band: #121A13;
+  --band-ink: #EFE5D3;
+  --band-line: #C9A35A;
+}

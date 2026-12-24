@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { notFound } from "../content";
+---
+<BaseLayout title="Page not found" description={notFound.text}>
+  <section class="container lost" aria-labelledby="lost-title">
+    <div>
+      <h1 id="lost-title">{notFound.title}</h1>
+      <p>{notFound.text}</p>
+      <nav class="actions" aria-label="Where to go instead">
+        {notFound.links.map((l, i) => <a class={`button${i === 0 ? "" : " button--ghost"}`} href={l.href}>{l.label}</a>)}
+      </nav>
+    </div>
+    <div class="code lost__log" aria-hidden="true">
+      <div class="code__bar terminal__bar"><span class="terminal__cmd"><span class="prompt">$ </span>tern events get this-page</span></div>
+      <div class="terminal__log" style="height: auto">
+        <div class="terminal__row" data-state="held"><span class="terminal__time">attempt 1</span><span class="terminal__source">GET</span><span class="terminal__type">this page</span><span class="terminal__result"><span class="terminal__code">404</span><span class="terminal__note">retry 4s</span></span></div>
+        <div class="terminal__row" data-state="held"><span class="terminal__time">attempt 2</span><span class="terminal__source">GET</span><span class="terminal__type">this page</span><span class="terminal__result"><span class="terminal__code">404</span><span class="terminal__note">retry 8s</span></span></div>
+        <div class="terminal__row" data-state="held"><span class="terminal__time">attempt 3</span><span class="terminal__source">GET</span><span class="terminal__type">this page</span><span class="terminal__result"><span class="terminal__code">404</span><span class="terminal__note">parked</span></span></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

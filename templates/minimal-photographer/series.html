@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-palette="wren" data-type="wren">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A series by Wren Achterberg</title>
+<meta name="description" content="One photographic series by Wren Achterberg, every frame with its caption. Sample photographer site made with the Darkroom template by Cardzo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F3EF">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="engine/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="series">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="name" href="index.html" data-name>Wren Achterberg</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#series">Series</a><a href="index.html#sheet">Contact sheet</a><a href="index.html#commissions">Commissions</a><a href="index.html#prints">Prints</a>
+    </nav>
+    <div class="bar__end">
+      <p class="avail mono bar__avail"><span class="avail__dot" aria-hidden="true"></span><span data-avail-short></span></p>
+      <button class="toggle" type="button" data-theme-toggle aria-label="Darkroom theme" aria-pressed="false"><span class="toggle__dot" aria-hidden="true"></span><span class="toggle__label">Darkroom</span></button>
+      <a class="bar__cta" href="index.html#enquire">Enquire</a>
+    </div>
+  </div>
+</header>
+<div class="progress" data-progress aria-hidden="true"></div>
+<main id="main" tabindex="-1">
+  <nav class="wrap s-index" aria-label="All series" data-index></nav>
+  <div data-series-page>
+    <noscript><p class="wrap s-missing">This page lists the frames of one series from content.js and needs JavaScript. The five series are also listed on the <a href="index.html#series">home page</a>.</p></noscript>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p class="foot__name" data-name>Wren Achterberg</p>
+    <nav class="foot__nav" aria-label="Footer"><a href="index.html#series">Series</a><a href="series.html?s=low-water">Low Water</a><a href="index.html#prints">Prints</a><a href="index.html#enquire">Enquire</a><a href="#main">Back to top</a></nav>
+    <p class="small muted foot__note" data-footnote></p>
+  </div>
+</footer>
+</body>
+</html>

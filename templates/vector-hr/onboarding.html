@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-palette="teamhouse" data-type="teamhouse">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample checklist: Rui's first week at Teamhouse</title>
+<meta name="description" content="A sample onboarding checklist in Teamhouse: Rui's first week, grouped by who does each task, with progress, filters and a form to add a task.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF8F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17161A" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/onboarding.js"></script>
+</head>
+<body data-page="onboarding">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+  <!-- EDIT: page intro. The house lights one window per finished task (js/onboarding.js) -->
+  <section class="ob-hero" aria-labelledby="ob-title" data-own-motion>
+    <div class="container ob-hero__grid">
+      <div>
+        <p class="caps ob-kicker">Sample checklist</p>
+        <h1 id="ob-title" class="display ob-title">Rui starts on Monday.</h1>
+        <p class="lead">Nine tasks, four people, one list. Tick a task and everyone sees it move. Your ticks stay in this browser only.</p>
+      </div>
+      <div class="card ob-progress">
+        <svg class="ob-house" viewBox="0 0 280 200" role="img" aria-label="A small house whose windows light up as tasks are done">
+          <polygon points="20,92 140,22 260,92" fill="var(--cobalt)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="34" y="90" width="212" height="100" fill="var(--wall-down)" stroke="var(--line)" stroke-width="3"/>
+          <rect x="122" y="130" width="36" height="60" fill="var(--marigold)" stroke="var(--line)" stroke-width="3"/>
+          <rect x="48" y="102" width="28" height="20" rx="2" fill="var(--sky)" stroke="var(--line)" stroke-width="2.5"/><rect class="win" x="50" y="104" width="24" height="16" fill="var(--marigold)" opacity="0"/><rect x="84" y="102" width="28" height="20" rx="2" fill="var(--sky)" stroke="var(--line)" stroke-width="2.5"/><rect class="win" x="86" y="104" width="24" height="16" fill="var(--marigold)" opacity="0"/><rect x="126" y="100" width="28" height="20" rx="2" fill="var(--sky)" stroke="var(--line)" stroke-width="2.5"/><rect class="win" x="128" y="102" width="24" height="16" fill="var(--marigold)" opacity="0"/><rect x="168" y="102" width="28" height="20" rx="2" fill="var(--sky)" stroke="var(--line)" stroke-width="2.5"/><rect class="win" x="170" y="104" width="24" height="16" fill="var(--marigold)" opacity="0"/><rect x="204" y="102" width="28" height="20" rx="2" fill="var(--sky)" stroke="var(--line)" stroke-width="2.5"/><rect class="win" x="206" y="104" width="24" height="16" fill="var(--marigold)" opacity="0"/><rect x="48" y="140" width="28" height="24" rx="2" fill="var(--sky)" stroke="var(--line)" stroke-width="2.5"/><rect class="win" x="50" y="142" width="24" height="20" fill="var(--marigold)" opacity="0"/><rect x="84" y="140" width="28" height="24" rx="2" fill="var(--sky)" stroke="var(--line)" stroke-width="2.5"/><rect class="win" x="86" y="142" width="24" height="20" fill="var(--marigold)" opacity="0"/><rect x="168" y="140" width="28" height="24" rx="2" fill="var(--sky)" stroke="var(--line)" stroke-width="2.5"/><rect class="win" x="170" y="142" width="24" height="20" fill="var(--marigold)" opacity="0"/><rect x="204" y="140" width="28" height="24" rx="2" fill="var(--sky)" stroke="var(--line)" stroke-width="2.5"/><rect class="win" x="206" y="142" width="24" height="20" fill="var(--marigold)" opacity="0"/>
+          <rect x="6" y="188" width="268" height="10" fill="var(--ground)" stroke="var(--line)" stroke-width="3"/>
+        </svg>
+        <p class="ob-progress__n"><span data-done>0</span><span class="ob-progress__of"> of <span data-total>9</span> done</span></p>
+        <div class="ob-bar" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-bar><span></span></div>
+        <p class="small muted" data-next aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: the list. Tasks come from content.js (checklist) -->
+  <section class="section ob-main" aria-labelledby="ob-list-title" data-own-motion>
+    <div class="container">
+      <div class="ob-tools">
+        <h2 id="ob-list-title" class="ob-h">First week, by who does it</h2>
+        <div class="chips" role="group" aria-label="Show tasks" data-filter>
+          <button type="button" class="chip" data-f="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-f="open" aria-pressed="false">Still to do</button>
+          <button type="button" class="chip" data-f="done" aria-pressed="false">Done</button>
+        </div>
+      </div>
+      <div class="ob-board">
+      <div class="ob-groups" data-groups></div>
+      <div class="card ob-empty" data-empty hidden>
+        <p class="ob-empty__t">Nothing here.</p>
+        <p class="muted" data-empty-text>Every task in this view is finished.</p>
+        <button type="button" class="button button--quiet" data-show-all data-press>Show all tasks</button>
+      </div>
+
+      <form class="card ob-add" data-add novalidate>
+        <p class="caps ob-add__k">Add a task</p>
+        <label>Task<input name="task" maxlength="80" autocomplete="off" placeholder="For example: order a second monitor" aria-describedby="ob-err"></label>
+        <label>Who does it<select name="owner"><option>People</option><option>IT</option><option>Manager</option><option>Buddy</option><option>Rui</option></select></label>
+        <button class="button" type="submit" data-press>Add task</button>
+        <p class="ob-err" id="ob-err" aria-live="polite" data-err></p>
+      </form>
+      </div>
+      <p class="small muted ob-reset"><button type="button" class="linkish" data-reset>Reset the sample list</button></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot" id="footer"></footer>
+</body>
+</html>

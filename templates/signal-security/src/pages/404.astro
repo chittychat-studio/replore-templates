@@ -1,0 +1,53 @@
+---
+/*
+  404: a small field of dots with the shield's rim around an empty space, the page that is not
+  there. Drawn in SVG from the theme colours; links back to the main pages.
+*/
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { notFound, site } from "../content";
+
+// A 15 by 11 grid of dots; those on the shield outline take the accent, those inside are gone.
+const cols = 15, rows = 11, gap = 20;
+const half = (t: number) => (t <= 0.4 ? 4.2 : 4.2 * (1 - ((t - 0.4) / 0.6) ** 2));
+const dots: { x: number; y: number; kind: "open" | "rim" }[] = [];
+for (let j = 0; j < rows; j++) {
+  for (let i = 0; i < cols; i++) {
+    const x = i - (cols - 1) / 2;
+    const t = (j - 1) / (rows - 2);
+    const inRange = t >= 0 && t <= 1;
+    const d = inRange ? Math.abs(x) - half(t) : 9;
+    if (inRange && d < -0.6) continue;
+    dots.push({ x: 10 + i * gap, y: 10 + j * gap, kind: inRange && Math.abs(d) <= 0.6 ? "rim" : "open" });
+  }
+}
+---
+<BaseLayout title="Page not found" description={notFound.text}>
+  <section class="nf shell" aria-labelledby="nf-title">
+    <svg class="nf__art" viewBox={`0 0 ${cols * gap} ${rows * gap}`} aria-hidden="true" focusable="false">
+      {dots.map((d) => <circle cx={d.x} cy={d.y} r={d.kind === "rim" ? 4.5 : 3} class={d.kind} />)}
+    </svg>
+    <div class="nf__words">
+      <p class="nf__code">404</p>
+      <h1 id="nf-title">{notFound.title}</h1>
+      <p class="nf__text">{notFound.text}</p>
+      <div class="nf__actions">
+        <a class="button" href="/">Go to the home page</a>
+        <a class="text-link" href="/advisories/">Read the advisories</a>
+      </div>
+      <p class="nf__urgent">Looking for urgent help? <a href={site.emergency.href}>Incident help</a> or call {site.emergency.phone}.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf { display: grid; gap: var(--space-xl); padding-block: var(--space-2xl) var(--space-3xl); align-items: center; }
+  .nf__art { width: min(100%, 22rem); }
+  .nf__art .open { fill: color-mix(in srgb, var(--ink) 35%, var(--bg)); }
+  .nf__art .rim { fill: var(--accent); }
+  .nf__code { font-family: var(--font-display); font-weight: 700; color: var(--muted); }
+  .nf h1 { font-size: var(--text-heading); letter-spacing: -0.04em; max-width: 16ch; margin-top: var(--space-2xs); }
+  .nf__text { margin-top: var(--space-s); font-size: var(--text-lead); line-height: 1.38; max-width: 36ch; }
+  .nf__actions { display: flex; flex-wrap: wrap; gap: var(--space-s) var(--space-l); align-items: center; margin-top: var(--space-l); }
+  .nf__urgent { margin-top: var(--space-l); color: var(--muted); }
+  @media (min-width: 56em) { .nf { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-2xl); } }
+</style>

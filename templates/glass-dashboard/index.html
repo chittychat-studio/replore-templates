@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview: Sunfield solar co-op dashboard (sample)</title>
+<meta name="description" content="The overview screen of a community solar co-op's dashboard: live output, today's curve, where the energy is going, the battery, six arrays, maintenance and members' credit. Sample data, built with the Sunfield template.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0E1A2B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#DCE6EE" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("sunfield-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}try{var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")document.documentElement.setAttribute("data-theme",q)}catch(e){}document.documentElement.classList.add("js");if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},5000)}</script>
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/data.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/render.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="backdrop" aria-hidden="true"><div class="backdrop__photo"></div><div class="backdrop__light backdrop__light--sun"></div><div class="backdrop__light backdrop__light--lake"></div></div>
+
+<header class="topbar glass">
+  <span class="topbar__progress" data-progress aria-hidden="true"></span>
+  <a class="logo" href="index.html" aria-label="Sunfield, overview">
+    <svg class="logo__mark" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="11" r="5" fill="var(--sun)"/><path d="M3 24 L9 17 H19 L25 24 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 17 L9.5 24 M17 17 L18.5 24 M6 20.5 H22" stroke="currentColor" stroke-width="1.2"/></svg>
+    <span>Sunfield</span>
+  </a>
+  <nav class="tabs-nav" id="site-nav" aria-label="Main">
+    <a href="index.html" aria-current="page">Overview</a>
+    <a href="arrays.html">Arrays</a>
+    <a href="#battery">Battery</a>
+    <a href="#members">Members</a>
+  </nav>
+  <div class="seg" role="radiogroup" aria-label="Time range" data-range>
+    <button type="button" role="radio" aria-checked="true" data-r="today">Today</button>
+    <button type="button" role="radio" aria-checked="false" data-r="week">7 days</button>
+    <button type="button" role="radio" aria-checked="false" data-r="month">30 days</button>
+  </div>
+  <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme">
+    <svg class="sun-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    <svg class="moon-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+  </button>
+  <span class="who" title="Duty operator (sample)">DO</span>
+  <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</header>
+
+<main id="main" tabindex="-1" class="board">
+
+  <!-- Row 1: greeting, live output and the four totals -->
+  <section class="panel glass now" aria-labelledby="now-title">
+    <div class="now__head">
+      <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span data-today-label>Today</span> / sample data</p>
+      <h1 class="now__title" id="now-title" data-greeting>The arrays are making more than the village uses.</h1>
+    </div>
+    <div class="now__live">
+      <p class="now__k">Output now</p>
+      <p class="now__big"><span data-live>1.84</span><small>MW</small></p>
+      <svg class="spark" viewBox="0 0 240 56" preserveAspectRatio="none" aria-hidden="true"><path class="spark__area" data-spark-area d=""/><path class="spark__line" data-spark d=""/></svg>
+      <p class="now__sub" data-live-sub>of 2.50 MW installed</p>
+    </div>
+    <dl class="tiles" data-tiles></dl>
+  </section>
+
+  <!-- Row 2: the day's curve (scrub it) and where the energy is going at that hour -->
+  <section class="panel glass curve" aria-labelledby="curve-title">
+    <div class="panel__head">
+      <div>
+        <p class="eyebrow">Generation and use</p>
+        <h2 id="curve-title" data-curve-title>Today, hour by hour</h2>
+      </div>
+      <ul class="legend" role="list"><li><span class="key key--gen"></span>Made</li><li><span class="key key--use"></span>Used</li></ul>
+    </div>
+    <div class="chart" data-chart>
+      <svg class="chart__svg" data-chart-svg role="img" aria-label="Area chart of generation against use"></svg>
+      <div class="chart__tip glass-tip" data-tip hidden></div>
+    </div>
+    <p class="hint" data-hint>Drag or hover across the day to see where the energy went at each hour. Arrow keys work too.</p>
+  </section>
+
+  <section class="panel glass flow" aria-labelledby="flow-title">
+    <div class="panel__head">
+      <div>
+        <p class="eyebrow">Energy flow</p>
+        <h2 id="flow-title">At <span data-flow-time>13:00</span></h2>
+      </div>
+    </div>
+    <svg class="flow__svg" viewBox="0 0 320 360" data-flow role="img" aria-label="Energy flow map" aria-describedby="flow-read">
+      <g class="flow__paths">
+        <path id="fp-ah" data-fp="ah" d="M160 92 C 160 150, 80 160, 70 236"/>
+        <path id="fp-ab" data-fp="ab" d="M160 92 C 160 150, 250 160, 250 236"/>
+        <path id="fp-ag" data-fp="ag" d="M160 92 L 160 300"/>
+        <path id="fp-bh" data-fp="bh" d="M250 236 C 200 262, 120 262, 70 236"/>
+        <path id="fp-gh" data-fp="gh" d="M160 300 C 120 300, 80 280, 70 236"/>
+      </g>
+      <g data-dots></g>
+      <g class="flow__nodes">
+        <g class="node node--sun" transform="translate(160 64)"><circle r="28"/><text y="5">Arrays</text></g>
+        <g class="node node--home" transform="translate(70 236)"><circle r="30"/><text y="5">Homes</text></g>
+        <g class="node node--bat" transform="translate(250 236)"><circle r="30"/><text y="-2">Battery</text><text class="node__v" y="14" data-flow-soc>52%</text></g>
+        <g class="node node--grid" transform="translate(160 312)"><circle r="24"/><text y="5">Grid</text></g>
+      </g>
+    </svg>
+    <dl class="flow__read" id="flow-read" data-flow-read></dl>
+  </section>
+
+  <!-- Row 3: battery and arrays -->
+  <section class="panel glass battery" id="battery" aria-labelledby="bat-title">
+    <div class="panel__head"><div><p class="eyebrow">Storage</p><h2 id="bat-title">Battery</h2></div></div>
+    <div class="ring" data-ring>
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring__bg" cx="60" cy="60" r="50"/><circle class="ring__fg" cx="60" cy="60" r="50" pathLength="100" data-ring-fg/></svg>
+      <p class="ring__v"><span data-soc>52</span><small>%</small></p>
+    </div>
+    <dl class="mini" data-bat></dl>
+  </section>
+
+  <section class="panel glass arrays" aria-labelledby="arr-title">
+    <div class="panel__head">
+      <div><p class="eyebrow">Six arrays, 2.5 MW</p><h2 id="arr-title">Arrays right now</h2></div>
+      <a class="link" href="arrays.html">Open arrays</a>
+    </div>
+    <ul class="arr-grid" role="list" data-arrays></ul>
+  </section>
+
+  <!-- Row 4: maintenance and members -->
+  <section class="panel glass queue" aria-labelledby="q-title">
+    <div class="panel__head"><div><p class="eyebrow">Maintenance</p><h2 id="q-title">Queue</h2></div><p class="count" data-q-count>3 open</p></div>
+    <ul class="qlist" role="list" data-queue></ul>
+  </section>
+
+  <section class="panel glass members" id="members" aria-labelledby="m-title">
+    <div class="panel__head"><div><p class="eyebrow">This month</p><h2 id="m-title">Members' credit</h2></div></div>
+    <table class="mtable">
+      <thead><tr><th scope="col">Group</th><th scope="col">Sites</th><th scope="col" class="num">kWh credited</th><th scope="col">Share</th></tr></thead>
+      <tbody data-members></tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer class="foot glass">
+  <p>Sunfield is a sample co-op and every number on this dashboard is sample data for the Sunfield template.</p>
+  <p class="foot__right"><a href="arrays.html">Arrays</a><a href="#battery">Battery</a><a href="#members">Members</a><span>&copy; <span data-year>2026</span> Sunfield (sample)</span></p>
+</footer>
+</body>
+</html>

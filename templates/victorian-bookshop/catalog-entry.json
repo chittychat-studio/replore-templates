@@ -1,0 +1,23 @@
+{
+  "slug": "victorian-bookshop",
+  "title": "The Inkwell and Ivy",
+  "category": "Bookshop",
+  "style": "Victorian Style",
+  "family": "Nostalgic",
+  "tags": [
+    "shop",
+    "books",
+    "antiquarian",
+    "victorian",
+    "print",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), Motion 14.6.0, anime.js 4.5.0",
+  "pages": [
+    "Home",
+    "Catalogue",
+    "404"
+  ],
+  "signature": "The hero is an open book on the desk: an engraved frontispiece beside a nineteenth-century title page, and the pages turn on the spine to the contents, a note from the shop and the month's evenings"
+}

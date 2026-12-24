@@ -1,0 +1,59 @@
+---
+/*
+  Closing: the page's one colour field. Two ways forward, by urgency: the free assessment for
+  the planner, the incident line for the person reading this mid-attack. In light mode the
+  field is the night ink; in dark mode it turns guard green.
+*/
+import { home, site } from "../content";
+const { closing } = home;
+---
+<section class="band closing" aria-labelledby="closing-title">
+  <div class="shell closing__grid">
+    <div>
+      <h2 id="closing-title">{closing.heading}</h2>
+      <p class="closing__text">{closing.text}</p>
+      <a class="button button--large closing__cta" href={site.primaryCta.href}>
+        {site.primaryCta.label}
+      </a>
+    </div>
+    <div class="closing__incident">
+      <p class="closing__label">Under attack right now?</p>
+      <a class="closing__phone" href={site.emergency.phoneHref}>
+        {site.emergency.phone}
+      </a>
+      <p>{site.emergency.line}</p>
+      <a class="text-link closing__link" href={site.emergency.href}>What to do in the next ten minutes</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .closing { background: var(--field); color: var(--field-ink); }
+  .closing ::selection { background: var(--field-ink); color: var(--field); }
+  .closing__grid { display: grid; gap: var(--space-2xl); }
+  .closing h2 { font-size: var(--text-display); letter-spacing: var(--display-tracking); line-height: var(--display-leading); max-width: 11ch; }
+  .closing__text { margin-top: var(--space-m); font-size: var(--text-lead); line-height: 1.38; max-width: 40ch; }
+  .closing__cta { margin-top: var(--space-l); background: var(--field-ink); color: var(--field); }
+  @media (hover: hover) and (pointer: fine) {
+    .closing__cta:hover { background: color-mix(in srgb, var(--field-ink) 86%, var(--field)); }
+  }
+  .closing__incident { display: grid; gap: var(--space-2xs); align-content: end; }
+  .closing__label { font-weight: var(--strong-weight); }
+  .closing__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--text-heading);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .closing__link { color: var(--field-ink); }
+  .closing :global(:focus-visible) { outline-color: var(--field-ink); }
+  @media (min-width: 64em) {
+    .closing__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+  }
+</style>

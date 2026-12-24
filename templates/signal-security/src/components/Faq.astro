@@ -1,0 +1,20 @@
+---
+/*
+  Faq: questions as native details/summary (keyboard and screen reader friendly with no
+  script). Styles in global.css (.qa).
+*/
+import Icon from "./Icon.astro";
+
+interface Props {
+  items: { q: string; a: string }[];
+}
+const { items } = Astro.props;
+---
+<div class="qa">
+  {items.map((it) => (
+    <details>
+      <summary>{it.q}<Icon name="plus" /></summary>
+      <div class="qa__answer"><p>{it.a}</p></div>
+    </details>
+  ))}
+</div>

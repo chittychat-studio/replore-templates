@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-palette="margin" data-type="margin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ines Varga, software engineer for offline-first apps</title>
+<meta name="description" content="Ines Varga builds offline-first and sync software for small product teams. Sample portfolio made with the Margin template by Cardzo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="engine/fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="mark" href="index.html" aria-label="Ines Varga, home"><span class="mark__iv">IV</span><span class="mark__name">Ines Varga</span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="link-slide" href="#work">Work</a>
+      <a class="link-slide" href="#writing">Writing</a>
+      <a class="link-slide" href="#about">About</a>
+      <a class="link-slide" href="#contact">Contact</a>
+    </nav>
+    <button class="toggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" aria-labelledby="hero-name">
+  <ul class="rail" role="list" aria-label="Elsewhere">
+    <li><a href="https://example.com/github" rel="me">GitHub</a></li>
+    <li><a href="https://example.com/mastodon" rel="me">Mastodon</a></li>
+    <li><a href="https://example.com/readcv" rel="me">Read.cv</a></li>
+    <li><a href="mailto:hello@inesvarga.example">Email</a></li>
+  </ul>
+  <div class="wrap hero__in">
+    <aside class="now" aria-label="Now">
+      <p class="mono now__label">Now</p>
+      <p class="now__clock"><span class="mono">Lisbon</span> <time class="clock" data-clock data-tz="Europe/Lisbon">14:32</time></p>
+      <p class="now__avail"><span class="dot" aria-hidden="true"></span>Booking work from January</p>
+      <p class="now__line muted">Rewriting the sync layer of a field-notes app so a week offline merges in one pass.</p>
+    </aside>
+
+    <div class="hero__foot">
+      <h1 class="name" id="hero-name" data-split="lines">Ines<br>Varga</h1>
+      <div class="hero__side">
+        <p class="role">Software engineer for offline-first apps. I make data stay put when the network doesn't.</p>
+        <p class="hero__links">
+          <a class="link-slide" href="#work">Selected work</a>
+          <a class="link-slide" href="#contact">Write to me</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="work-title" data-reveal>Selected work</h2>
+      <p class="mono muted head__meta" data-reveal>2019 to 2026, five of thirty-one projects</p>
+    </div>
+
+    <ol class="index" role="list" data-index>
+      <li class="row" data-preview="assets/img/tidewater.webp" data-alt="Long-exposure sea washing round old wooden groynes" data-reveal>
+        <a class="row__link" href="tidewater.html">
+          <span class="row__n mono">01</span>
+          <span class="row__name">Tidewater</span>
+          <span class="row__desc">Offline sync for a field-notes app used on boats and in harbours.</span>
+          <span class="row__year mono">2026</span>
+          <span class="row__tags mono">Rust, SQLite, CRDT</span>
+          <span class="row__cta mono">Case study</span>
+        </a>
+        <img class="row__thumb" src="assets/img/tidewater.webp" alt="" width="960" height="720" loading="lazy">
+      </li>
+      <li class="row" data-preview="assets/img/ledgerline.webp" data-alt="A stack of white ring binders on a white desk" data-reveal>
+        <div class="row__link">
+          <span class="row__n mono">02</span>
+          <span class="row__name">Ledgerline</span>
+          <span class="row__desc">An append-only audit log for a small accounting team, readable by auditors.</span>
+          <span class="row__year mono">2025</span>
+          <span class="row__tags mono">Go, Postgres, S3</span>
+          <span class="row__cta mono muted">Notes on request</span>
+        </div>
+        <img class="row__thumb" src="assets/img/ledgerline.webp" alt="" width="960" height="720" loading="lazy">
+      </li>
+      <li class="row" data-preview="assets/img/fieldkit.webp" data-alt="A blank spiral notepad with three pencils laid beside it" data-reveal>
+        <div class="row__link">
+          <span class="row__n mono">03</span>
+          <span class="row__name">Fieldkit</span>
+          <span class="row__desc">Forms that work without signal for a soil survey charity, synced at the depot.</span>
+          <span class="row__year mono">2024</span>
+          <span class="row__tags mono">TypeScript, IndexedDB, PWA</span>
+          <span class="row__cta mono muted">Notes on request</span>
+        </div>
+        <img class="row__thumb" src="assets/img/fieldkit.webp" alt="" width="960" height="720" loading="lazy">
+      </li>
+      <li class="row" data-preview="assets/img/quayside.webp" data-alt="Looking down the long timber legs under a pier at low tide" data-reveal>
+        <div class="row__link">
+          <span class="row__n mono">04</span>
+          <span class="row__name">Quayside</span>
+          <span class="row__desc">Berth bookings for a marina cooperative, with a queue that survives bad wifi.</span>
+          <span class="row__year mono">2022</span>
+          <span class="row__tags mono">Elixir, Phoenix, Postgres</span>
+          <span class="row__cta mono muted">Notes on request</span>
+        </div>
+        <img class="row__thumb" src="assets/img/quayside.webp" alt="" width="960" height="720" loading="lazy">
+      </li>
+      <li class="row" data-preview="assets/img/paperweight.webp" data-alt="Sharpened black pencils in a concrete pot beside a stack of notebooks" data-reveal>
+        <div class="row__link">
+          <span class="row__n mono">05</span>
+          <span class="row__name">Paperweight</span>
+          <span class="row__desc">An open-source library that keeps local drafts safe across tabs and crashes.</span>
+          <span class="row__year mono">2019</span>
+          <span class="row__tags mono">TypeScript, Web Locks</span>
+          <span class="row__cta mono muted">Open source</span>
+        </div>
+        <img class="row__thumb" src="assets/img/paperweight.webp" alt="" width="960" height="720" loading="lazy">
+      </li>
+    </ol>
+  </div>
+  <figure class="peek" aria-hidden="true" data-peek>
+    <img src="assets/img/tidewater.webp" alt="" width="960" height="720">
+  </figure>
+</section>
+
+<section class="band" aria-labelledby="band-title">
+  <div class="wrap">
+    <h2 class="sr-only" id="band-title">How I work</h2>
+    <p class="mono band__label" data-reveal>Three rules I bring to every team</p>
+    <ol class="principles" role="list" data-reveal-group>
+      <li data-reveal><span class="mono">01</span><h3>The device in the pocket is the source of truth.</h3><p>The server is a very good backup. If a crew can't save a note on a boat, nothing else I built matters.</p></li>
+      <li data-reveal><span class="mono">02</span><h3>Every merge rule gets a story, then a test.</h3><p>"Two inspectors edit the same pump at once" is written down in plain words before any code decides who wins.</p></li>
+      <li data-reveal><span class="mono">03</span><h3>Fixed weeks, a written plan, one team.</h3><p>I take one client at a time, agree the plan on paper, and hand over code your people can read without me.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="writing" id="writing" aria-labelledby="writing-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="writing-title" data-reveal>Writing</h2>
+      <p class="mono muted head__meta" data-reveal>Notes from the work, roughly monthly</p>
+    </div>
+    <ol class="posts" role="list" data-reveal-group>
+      <li data-reveal><a class="post" href="note.html?n=merge"><time class="mono" datetime="2026-09-12">12 Sep 2026</time><span class="post__title">Conflict-free is not free</span><span class="post__len mono muted">7 min</span></a></li>
+      <li data-reveal><a class="post" href="note.html?n=clocks"><time class="mono" datetime="2026-07-30">30 Jul 2026</time><span class="post__title">Clocks lie, so we stopped asking them</span><span class="post__len mono muted">5 min</span></a></li>
+      <li data-reveal><a class="post" href="note.html?n=queue"><time class="mono" datetime="2026-05-18">18 May 2026</time><span class="post__title">A queue that forgives bad wifi</span><span class="post__len mono muted">6 min</span></a></li>
+      <li data-reveal><a class="post" href="note.html?n=estimate"><time class="mono" datetime="2026-03-02">2 Mar 2026</time><span class="post__title">How I price a fixed week</span><span class="post__len mono muted">4 min</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="wrap about__in">
+    <figure class="about__photo" data-reveal="scale">
+      <img src="assets/img/desk.webp" alt="A laptop, an open notebook and a pen on a dark desk, in black and white" width="900" height="900" loading="lazy">
+      <figcaption class="mono muted">The desk, Lisbon. Sample photo.</figcaption>
+    </figure>
+    <div class="about__text">
+      <h2 id="about-title" data-reveal>About</h2>
+      <p class="lead" data-reveal>I spent seven years on sync engines inside product teams, and the last three on my own, taking one project at a time.</p>
+      <p data-reveal>Most of my clients make tools for people who work away from a desk: crews, surveyors, inspectors, harbour staff. I join for six to twelve weeks, write the plan first, and leave the team with code they can read and tests that tell stories.</p>
+      <table class="cv" data-reveal>
+        <caption class="sr-only">Experience</caption>
+        <tbody>
+          <tr><th scope="row" class="mono">2023 to now</th><td>Independent engineer</td><td class="muted">Lisbon</td></tr>
+          <tr><th scope="row" class="mono">2019 to 2023</th><td>Staff engineer, sync team, Northline Notes</td><td class="muted">Remote</td></tr>
+          <tr><th scope="row" class="mono">2016 to 2019</th><td>Engineer, mobile platform, Harbourmaster</td><td class="muted">Porto</td></tr>
+        </tbody>
+      </table>
+      <dl class="tools" data-reveal>
+        <div><dt class="mono">Daily</dt><dd>Rust, TypeScript, SQLite, Postgres</dd></div>
+        <div><dt class="mono">Often</dt><dd>Go, Elixir, IndexedDB, Swift</dd></div>
+        <div><dt class="mono">Writing</dt><dd>Plans, runbooks, merge stories</dd></div>
+      </dl>
+      <p class="mono muted small">Company names on this page are invented sample content.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 class="contact__title mono" id="contact-title">Contact</h2>
+    <p class="contact__lead" data-reveal>Have a team, a deadline and data that keeps getting lost? Tell me about it.</p>
+    <a class="email" href="mailto:hello@inesvarga.example" data-email>hello@inesvarga.example</a>
+    <div class="contact__row">
+      <button class="copy" type="button" data-copy="hello@inesvarga.example"><span data-copy-label>Copy address</span></button>
+      <p class="muted" role="status" aria-live="polite" data-copy-status></p>
+      <p class="muted contact__note">Replies within two working days. Next opening: January.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span class="mark__iv">IV</span>
+    <p class="small muted">Ines Varga is a sample person. Sample portfolio built with the Margin template by Cardzo.</p>
+    <a class="small link-slide" href="#main">Back to top</a>
+  </div>
+</footer>
+</body>
+</html>

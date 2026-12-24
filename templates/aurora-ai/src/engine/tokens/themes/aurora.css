@@ -1,0 +1,99 @@
+/*
+  Theme: aurora
+  Polar night and the green of the aurora's oxygen line, on snow in the light mode.
+  Made for the Aurora template: a blue-black ground (never violet), one flat green that owns the
+  primary action and the colour field, and a deep spruce green for accent words on light grounds.
+  Light and dark palettes as CSS custom properties. Flat colours only.
+  Contrast is checked by tokens/check_contrast.py (run: python src/engine/tokens/check_contrast.py).
+
+  Use: <html data-palette="aurora">            light, or dark when the OS asks for it
+       <html data-palette="aurora" data-theme="dark">   always dark
+       <html data-palette="aurora" data-theme="light">  always light
+
+  Roles
+    --bg            the ground, most of the surface
+    --surface       one tone step from the ground: panels, inputs, tiles
+    --surface-2     a second step, for hover on a surface or a nested well
+    --ink           body text and the strongest marks
+    --muted         secondary text (AA on bg and surface)
+    --accent        the one accent, as a fill (buttons, the live thing)
+    --accent-ink    text on the accent fill
+    --accent-text   the accent when it is text on the ground (links)
+    --field         a whole-section colour field
+    --field-ink     text on the field
+    --border        input and control outlines (3:1 against the ground)
+    --focus         focus ring (3:1 against the ground)
+  Original work for the Cardzo template engine. MIT licence.
+*/
+
+/* light */
+[data-palette="aurora"] {
+  color-scheme: light;
+  --bg: #F4F7F5;
+  --surface: #E7EDE9;
+  --surface-2: #D9E2DC;
+  --ink: #0A1714;
+  --muted: #475752;
+  --accent: #3FE09A;
+  --accent-ink: #04140D;
+  --accent-text: #0A6B45;
+  --field: #3FE09A;
+  --field-ink: #04140D;
+  --border: #6F837C;
+  --focus: #0A6B45;
+}
+
+/* dark, set explicitly */
+[data-palette="aurora"][data-theme="dark"],
+[data-theme="dark"] [data-palette="aurora"] {
+  color-scheme: dark;
+  --bg: #070E11;
+  --surface: #0E181C;
+  --surface-2: #152328;
+  --ink: #E4EFEA;
+  --muted: #98ABA4;
+  --accent: #45E39D;
+  --accent-ink: #04140D;
+  --accent-text: #5CEBA9;
+  --field: #45E39D;
+  --field-ink: #04140D;
+  --border: #55706A;
+  --focus: #5CEBA9;
+}
+
+/* dark, from the OS, unless light is set explicitly */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="aurora"],
+    :root:not([data-theme="light"]) [data-palette="aurora"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #070E11;
+    --surface: #0E181C;
+    --surface-2: #152328;
+    --ink: #E4EFEA;
+    --muted: #98ABA4;
+    --accent: #45E39D;
+    --accent-ink: #04140D;
+    --accent-text: #5CEBA9;
+    --field: #45E39D;
+    --field-ink: #04140D;
+    --border: #55706A;
+    --focus: #5CEBA9;
+  }
+}
+
+/* light, set explicitly inside a dark page */
+[data-palette="aurora"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #F4F7F5;
+  --surface: #E7EDE9;
+  --surface-2: #D9E2DC;
+  --ink: #0A1714;
+  --muted: #475752;
+  --accent: #3FE09A;
+  --accent-ink: #04140D;
+  --accent-text: #0A6B45;
+  --field: #3FE09A;
+  --field-ink: #04140D;
+  --border: #6F837C;
+  --focus: #0A6B45;
+}

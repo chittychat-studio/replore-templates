@@ -1,0 +1,21 @@
+/*
+  Type pairing: moss (template-local). DotGothic16 (a dot-matrix pixel face) for headings, labels and the chat
+  timestamps; Instrument Sans for reading and messages. Both SIL Open Font License 1.1 (fonts/LICENSE-*.txt).
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+@font-face { font-family: "DotGothic16"; src: url("../fonts/dotgothic16-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("../fonts/instrument-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+[data-type="moss"] {
+  --font-display: "DotGothic16", ui-monospace, monospace;
+  --font-text: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-pixel: "DotGothic16", ui-monospace, monospace;
+  --display-weight: 400;
+  --display-tracking: 0;
+  --display-leading: 1.02;
+  --heading-weight: 400;
+  --heading-tracking: 0;
+  --text-weight: 450;
+  --strong-weight: 650;
+  --text-display: clamp(2.75rem, 1.2rem + 4.6vw, 5rem);
+  --text-heading: clamp(2rem, 1.3rem + 2.4vw, 3.4rem);
+}

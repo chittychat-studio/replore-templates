@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All gear: Fernwood Camp Co. (sample camping brand)</title>
+<meta name="description" content="Every Fernwood tent, blanket and piece of enamelware, with weights and prices. Sample camping brand site.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3E6CC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1410" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},4500)}</script>
+<link rel="preload" href="assets/fonts/rammetto-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/camp.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/render.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="wordmark" href="index.html" aria-label="Fernwood Camp Co., home">Fernwood <span>Camp Co.</span></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html#ranges">Ranges</a>
+      <a href="index.html#tent">The tent</a>
+      <a href="index.html#pack">Pack list</a>
+      <a href="index.html#recipes">Recipes</a>
+      <a href="index.html#sites">Where we camp</a>
+      <a href="gear.html" aria-current="page">All gear</a>
+    </nav>
+    <a class="bag-link" href="#bag" data-bag-link>Bag <span data-bag-count>0</span></a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="shop-hero" aria-labelledby="shop-title">
+    <div class="wrap">
+      <p class="sec-num">The catalogue</p>
+      <h1 id="shop-title">All the <span class="swipe">gear</span></h1>
+      <p>Nine pieces in three ranges, each with its packed weight so you can plan a trip before you buy. Sample prices and weights.</p>
+    </div>
+  </section>
+  <section aria-label="Gear" style="padding-bottom:6rem">
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="Range">
+          <button class="chip" type="button" data-range="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-range="tents" aria-pressed="false">Canvas tents</button>
+          <button class="chip" type="button" data-range="blankets" aria-pressed="false">Wool blankets</button>
+          <button class="chip" type="button" data-range="enamel" aria-pressed="false">Enamelware</button>
+          <button class="chip" type="button" data-max="50" aria-pressed="false">Under $50</button>
+        </div>
+        <label class="sort">Sort <select data-sort><option value="range">By range</option><option value="low">Price, low first</option><option value="high">Price, high first</option><option value="light">Lightest first</option></select></label>
+      </div>
+      <p class="k" data-count aria-live="polite">9 pieces</p>
+      <ul class="grid" role="list" data-grid></ul>
+      <div class="empty" data-empty hidden>
+        <h2>Nothing in that corner of the shop</h2>
+        <p>No piece matches both filters. Our smallest price is the speckled mugs at $38.</p>
+        <p style="margin-top:1.2rem"><button class="btn btn--pine" type="button" data-reset>Show everything</button></p>
+      </div>
+
+      <div class="bagbox" id="bag">
+        <div>
+          <p class="sec-num">Your bag (sample)</p>
+          <h2>What is going in the car</h2>
+          <ul class="baglist" role="list" data-baglist></ul>
+          <p class="bag-empty" data-bag-empty>Your bag is empty. Add a piece above; it stays here in this browser.</p>
+        </div>
+        <div class="ticket">
+          <dl class="leaders">
+            <div><dt>Total</dt><dd data-bag-total>$0</dd></div>
+            <div><dt>Shipping</dt><dd>Free over $150 (sample)</dd></div>
+          </dl>
+          <p class="ticket__note">A sample shop: checkout is not connected and nothing is charged. Point this at your own store.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <p class="foot__name">Fernwood<br>Camp Co.</p>
+      <p class="foot__tag">Canvas, wool and enamel for slow weekends. Sample brand: every name, place, price and spec on this site is sample content.</p>
+    </div>
+    <nav aria-label="Shop"><p class="k">Shop</p><a href="gear.html#tents">Canvas tents</a><a href="gear.html#blankets">Wool blankets</a><a href="gear.html#enamel">Enamelware</a><a href="gear.html">All gear</a></nav>
+    <nav aria-label="Camp"><p class="k">Camp</p><a href="index.html#pack">Pack list</a><a href="index.html#recipes">Recipes</a><a href="index.html#sites">Where we camp</a></nav>
+    <div><p class="k">Workshop</p><p>Repairs and re-proofing by post. Open Tuesday to Saturday, 9:00 to 17:00.</p></div>
+  </div>
+  <div class="wrap foot__legal"><p>© <span data-year>2026</span> Fernwood Camp Co. (sample)</p><p>Leave no trace</p></div>
+</footer>
+</body>
+</html>

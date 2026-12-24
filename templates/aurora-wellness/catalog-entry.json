@@ -1,0 +1,22 @@
+{
+  "slug": "aurora-wellness",
+  "title": "Solenne",
+  "category": "Wellness brand shop",
+  "style": "Aurora",
+  "family": "Tech and future",
+  "tags": [
+    "landing",
+    "shop",
+    "wellness",
+    "aurora",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), Motion 14.6.0, anime.js 4.5.0",
+  "pages": [
+    "Home",
+    "Product",
+    "404"
+  ],
+  "signature": "Mix your light: each chosen botanical's light pools into an arched vessel and the pools rearrange as the blend changes"
+}

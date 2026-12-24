@@ -1,0 +1,69 @@
+/*
+  theme.css: the Kiki Comet palette (light "silver poster" and dark "club night") and the type.
+  Template-local, on the engine's colour roles. Y2K style: gloss is allowed (owner's style list),
+  but only on the pill buttons and the CD. Every word stays solid ink or cobalt: no chrome or
+  gradient text. No pink, no purple.
+*/
+@font-face { font-family: "Syne"; src: url("../fonts/syne-latin-wght-normal.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Sora"; src: url("../fonts/sora-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url("../fonts/space-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url("../fonts/space-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --font-display: "Syne", "Arial Black", ui-sans-serif, sans-serif;
+  --font-text: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --display-weight: 800;
+  --display-tracking: -0.045em;
+  --display-leading: 0.84;
+  --heading-weight: 800;
+  --heading-tracking: -0.035em;
+  --text-weight: 400;
+  --strong-weight: 650;
+  --radius-control: 999px;
+  --radius-card: 18px;
+
+  /* light: silver poster */
+  color-scheme: light;
+  --bg: #E9ECF1;
+  --surface: #F6F7FA;
+  --surface-2: #DCE1E8;
+  --grid: #CFD5DE;
+  --ink: #0B0D12;
+  --muted: #4A505C;
+  --accent: #2340FF;
+  --accent-ink: #FFFFFF;
+  --accent-text: #1F36D6;
+  --field: #0B0D12;
+  --field-ink: #E9ECF1;
+  --border: #0B0D12;
+  --focus: #1F36D6;
+  --cobalt: #2340FF;
+  --sky: #7CC8FF;
+  --lime: #C6FF3D;
+  --orange: #FF6A1A;
+  --bar: #0B0D12;
+  --bar-ink: #E9ECF1;
+  --card: #FFFFFF;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #07080D;
+  --surface: #11141C;
+  --surface-2: #1A1F2B;
+  --grid: #161B26;
+  --ink: #EEF1F6;
+  --muted: #A3ABBA;
+  --accent: #4A62FF;
+  --accent-ink: #FFFFFF;
+  --accent-text: #8C9DFF;
+  --field: #EEF1F6;
+  --field-ink: #07080D;
+  --border: #EEF1F6;
+  --focus: #C6FF3D;
+  --cobalt: #3D57FF;
+  --bar: #C6FF3D;
+  --bar-ink: #07080D;
+  --card: #11141C;
+}

@@ -1,0 +1,75 @@
+---
+/*
+  Toc: "On this page". The heading you are reading is marked as you scroll (docs.ts).
+  Rendered twice by the docs page: as a sticky rail on wide screens and as a folded
+  <details> at the top of the article below that width.
+*/
+import type { Heading } from "../lib/docs";
+
+interface Props {
+  headings: Heading[];
+  variant: "rail" | "inline";
+}
+const { headings, variant } = Astro.props;
+---
+{headings.length > 1 && (
+  variant === "rail" ? (
+    <nav class="docs-toc" aria-labelledby="toc-title">
+      <p class="docs-toc__title" id="toc-title">On this page</p>
+      <ul role="list" data-toc>
+        {headings.map((h) => (
+          <li class={h.depth === 3 ? "is-sub" : undefined}><a href={`#${h.id}`} data-toc-link={h.id}>{h.text}</a></li>
+        ))}
+      </ul>
+    </nav>
+  ) : (
+    <details class="toc-inline">
+      <summary>On this page</summary>
+      <ul role="list">
+        {headings.map((h) => (
+          <li class={h.depth === 3 ? "is-sub" : undefined}><a href={`#${h.id}`}>{h.text}</a></li>
+        ))}
+      </ul>
+    </details>
+  )
+)}
+
+<style>
+  .docs-toc { padding-block: var(--space-l); font-size: 0.875rem; }
+  .docs-toc__title { margin-bottom: 0.5rem; font-weight: 650; color: var(--muted); font-size: 0.8125rem; }
+  ul { margin: 0; padding: 0; }
+  li.is-sub { padding-left: 0.875rem; }
+  .docs-toc a {
+    display: block;
+    padding: 0.3rem 0 0.3rem 0.75rem;
+    border-radius: var(--radius-s);
+    color: var(--muted);
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color var(--dur-hover) ease, background-color var(--dur-hover) ease;
+  }
+  /* The heading in view: ink colour and a soft tint, no stripe. */
+  .docs-toc a[aria-current="true"] { color: var(--ink); font-weight: 600; background: var(--surface); }
+  @media (hover: hover) and (pointer: fine) {
+    .docs-toc a:hover { color: var(--ink); }
+  }
+
+  .toc-inline {
+    border-radius: var(--radius-l);
+    background: var(--surface);
+    font-size: 0.9375rem;
+  }
+  .toc-inline summary {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    padding-inline: 1.125rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .toc-inline ul { padding: 0 1.125rem 0.875rem; }
+  .toc-inline a { display: block; padding-block: 0.4rem; color: var(--accent-text); text-decoration: none; }
+  @media (min-width: 80em) {
+    .toc-inline { display: none; }
+  }
+</style>

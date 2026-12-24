@@ -1,0 +1,20 @@
+---
+/*
+  Mark: Ward's symbol. A plain shield holding six dots from the hero field, the watched
+  endpoints. Flat accent fill, dots in the accent ink. Replace with your own mark.
+*/
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<svg class:list={["mark", cls]} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path class="mark__shield" d="M16 2 4 6.5v8.2C4 22.3 9.1 27.9 16 30c6.9-2.1 12-7.7 12-15.3V6.5Z" />
+  <g class="mark__dots">
+    <circle cx="11" cy="12" r="1.6" /><circle cx="16" cy="12" r="1.6" /><circle cx="21" cy="12" r="1.6" />
+    <circle cx="13.5" cy="17" r="1.6" /><circle cx="18.5" cy="17" r="1.6" /><circle cx="16" cy="22" r="1.6" />
+  </g>
+</svg>
+<style>
+  .mark { display: block; width: 2rem; height: 2rem; flex: none; }
+  .mark__shield { fill: var(--accent); }
+  .mark__dots { fill: var(--accent-ink); }
+</style>

@@ -1,0 +1,24 @@
+{
+  "slug": "editorial-author",
+  "title": "Margin",
+  "category": "Author site",
+  "style": "Editorial",
+  "family": "Clean and structured",
+  "tags": [
+    "author",
+    "book launch",
+    "novelist",
+    "editorial",
+    "serif",
+    "reading",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "First chapter",
+    "404"
+  ],
+  "signature": "A hardback in the hero opens on its spine: the jacket swings round in 3D to show the endpaper and dedication, then the printed first page settles in paragraph by paragraph; Close and Open the book"
+}

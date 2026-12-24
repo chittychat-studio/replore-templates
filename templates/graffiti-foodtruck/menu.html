@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full menu and allergens / Noodle Riot (sample)</title>
+<meta name="description" content="Every dish on the Noodle Riot truck with heat, vegetarian marks, prices and allergens. Sample menu for the Noodle Riot template.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("nr-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/menu.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script defer src="js/menu.js"></script>
+<script type="module" src="js/menu-motion.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="nr-top">
+  <div class="nr-wrap nr-top__row">
+    <a class="nr-logo" href="index.html" aria-label="Noodle Riot, home"><span>Noodle</span><span>Riot</span></a>
+    <nav class="nr-nav" id="nr-nav" aria-label="Main">
+      <a href="index.html#where">Where</a>
+      <a href="menu.html" aria-current="page">Menu</a>
+      <a href="index.html#bowl">Build a bowl</a>
+      <a href="index.html#book">Book the truck</a>
+    </nav>
+    <a class="nr-today" href="index.html#where" data-today-pill><span class="nr-dot" aria-hidden="true"></span><span data-today-short>Today</span></a>
+    <button class="nr-iconbtn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+      <svg class="nr-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
+      <svg class="nr-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="nr-iconbtn nr-menubtn" type="button" data-menu-toggle aria-controls="nr-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="nr-mpage">
+  <section class="nr-wrap nr-mhead">
+    <p class="nr-kicker"><span class="nr-stencil-num">M</span> Full menu</p>
+    <h1 class="nr-h2">Everything on <span class="nr-drip">the</span> board</h1>
+    <p class="nr-mhead__lede">Ask at the hatch about anything not listed here. We cook with wheat, soy and sesame all day in a small kitchen, so we cannot promise a dish is free of traces.</p>
+    <div class="nr-mfilters" role="group" aria-label="Filter dishes">
+      <button type="button" data-mfilter="all" aria-pressed="true">All</button>
+      <button type="button" data-mfilter="veg" aria-pressed="false">Vegetarian</button>
+      <button type="button" data-mfilter="mild" aria-pressed="false">No or low heat</button>
+      <button type="button" data-mfilter="hot" aria-pressed="false">Hot</button>
+    </div>
+  </section>
+
+  <section class="nr-wrap" aria-label="Dishes">
+    <div class="nr-mtable-wrap">
+      <table class="nr-mtable">
+        <caption class="sr-only">Dishes with heat, vegetarian mark, allergens and price</caption>
+        <thead><tr><th scope="col">Dish</th><th scope="col">Heat</th><th scope="col">Allergens</th><th scope="col" class="num">EUR</th></tr></thead>
+        <tbody data-mrows>
+          <tr><td colspan="4">Loading the menu. If this stays, the menu file did not load; ask at the hatch.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nr-mempty" data-mempty hidden>Nothing matches that filter today.</p>
+    <p class="nr-fine">Sample menu and prices. The dish list lives in <code>js/content.js</code>.</p>
+  </section>
+</main>
+
+<footer class="nr-foot">
+  <div class="nr-wrap">
+    <p class="nr-foot__tag" aria-hidden="true">Noodle Riot</p>
+    <div class="nr-foot__cols">
+      <p>A hand-pulled noodle truck. Every name, street, price and figure on this site is sample content for the Noodle Riot template.</p>
+      <nav aria-label="Footer"><a href="index.html#where">Where</a><a href="menu.html">Full menu</a><a href="index.html#bowl">Build a bowl</a><a href="index.html#book">Book the truck</a></nav>
+      <p class="nr-mono">hello@noodleriot.example</p>
+    </div>
+    <p class="nr-foot__fine">&copy; <span data-year>2026</span> Noodle Riot (sample). Built with the Noodle Riot template by Cardzo.</p>
+  </div>
+</footer>
+</body>
+</html>

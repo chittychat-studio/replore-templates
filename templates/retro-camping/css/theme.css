@@ -1,0 +1,112 @@
+/*
+  theme.css: the "Fernwood Camp Co." palette and type. Loaded after engine/tokens/base.css, in place of an engine
+  theme and type file.
+
+  Light is a 1970s park poster on oat paper: pine, rust, mustard and dusk brown, flat fills, a little grain. Dark is the
+  same poster after sundown: campfire-brown ground, oat ink, the paper tickets and photo frames keep their oat colour.
+
+  Type: Rammetto One (wide, heavy, rounded 70s display) for headings in caps; Red Hat Text for reading; Red Hat
+  Display for small caps labels and buttons. All SIL Open Font License 1.1 (NOTICE.md).
+  Original work for Cardzo. MIT licence.
+*/
+@font-face {
+  font-family: "Rammetto One";
+  src: url("../assets/fonts/rammetto-one-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Red Hat Text";
+  src: url("../assets/fonts/red-hat-text-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Red Hat Display";
+  src: url("../assets/fonts/red-hat-display-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 900; font-style: normal; font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  /* poster inks: the same in both themes */
+  --oat: #F3E6CC;
+  --oat-2: #EBD9B6;
+  --pine: #1F4A3A;
+  --pine-2: #2F6650;
+  --rust: #C2562B;
+  --rust-deep: #9C3F19;    /* rust for small text on oat (AA) */
+  --mustard: #E4A92F;
+  --dusk: #3A2418;
+  --sage: #7E9A7A;
+  --tan: #CDB892;
+
+  /* page roles */
+  --bg: #F3E6CC;
+  --surface: #F8EEDA;
+  --surface-2: #EBD9B6;
+  --ink: #2A1A10;
+  --muted: #5B4635;
+  --accent: #1F4A3A;
+  --accent-ink: #F3E6CC;
+  --accent-text: #9C3F19;
+  --head: #1F4A3A;
+  --field: #FFF8EA;
+  --field-ink: #2A1A10;
+  --border: #2A1A10;
+  --focus: #9C3F19;
+  --rule: rgba(42, 26, 16, 0.22);
+  --dots: rgba(58, 36, 24, 0.12);
+  --grain-opacity: 0.3;
+
+  --font-display: "Rammetto One", "Cooper Black", Georgia, serif;
+  --font-text: "Red Hat Text", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-label: "Red Hat Display", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: 0;
+  --display-leading: 1;
+  --heading-weight: 400;
+  --heading-tracking: 0;
+  --strong-weight: 650;
+  --leading-body: 1.6;
+  --radius-control: 999px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1A1410;
+  --surface: #241B15;
+  --surface-2: #2F241C;
+  --ink: #F3E6CC;
+  --muted: #CDBB9C;
+  --accent: #E4A92F;
+  --accent-ink: #1A1410;
+  --accent-text: #F0B95A;
+  --head: #F3E6CC;
+  --field: #241B15;
+  --field-ink: #F3E6CC;
+  --border: #F3E6CC;
+  --focus: #F0B95A;
+  --rule: rgba(243, 230, 204, 0.2);
+  --dots: rgba(243, 230, 204, 0.06);
+  --grain-opacity: 0.45;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1A1410;
+    --surface: #241B15;
+    --surface-2: #2F241C;
+    --ink: #F3E6CC;
+    --muted: #CDBB9C;
+    --accent: #E4A92F;
+    --accent-ink: #1A1410;
+    --accent-text: #F0B95A;
+    --head: #F3E6CC;
+    --field: #241B15;
+    --field-ink: #F3E6CC;
+    --border: #F3E6CC;
+    --focus: #F0B95A;
+    --rule: rgba(243, 230, 204, 0.2);
+    --dots: rgba(243, 230, 204, 0.06);
+    --grain-opacity: 0.45;
+  }
+}

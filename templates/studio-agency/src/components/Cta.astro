@@ -1,0 +1,39 @@
+---
+/*
+  Cta: the closing ask. One heading, one sentence, one button, and the address for people who
+  would rather write directly.
+*/
+import { cta, site } from "../data/content";
+import { url } from "../data/paths";
+---
+<section class="cta section" aria-labelledby="cta-title">
+  <div class="wrap cta__grid">
+    <h2 id="cta-title" class="display cta__title" data-split="lines">{cta.heading}</h2>
+    <div class="cta__aside">
+      <p class="lead">{cta.text}</p>
+      <div class="cta__actions">
+        <a class="button" href={url(cta.button.href)} data-magnetic>
+          {cta.button.label}
+        </a>
+        <a class="arrow-link wrap-anywhere" href={`mailto:${site.email}`}><span>{site.email}</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta__grid { display: grid; gap: var(--space-l) var(--grid-gap); align-items: end; }
+  .cta__title { font-size: min(var(--text-display), 10.6vw); }
+  .cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-m);
+    margin-top: var(--space-m);
+  }
+  @media (min-width: 56em) {
+    .cta__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .cta__title { grid-column: 1 / span 8; }
+    .cta__aside { grid-column: 9 / span 4; }
+  }
+</style>

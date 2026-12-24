@@ -1,0 +1,21 @@
+/*
+  Type pairing: fernbank (template-local). Gabarito, a chunky geometric sans with round bowls, for
+  display; Rethink Sans, a plain open grotesk, for text. Both SIL Open Font License 1.1
+  (fonts/LICENSE-gabarito.txt, fonts/LICENSE-rethink-sans.txt).
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+@font-face { font-family: "Gabarito"; src: url("../fonts/gabarito-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Rethink Sans"; src: url("../fonts/rethink-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }
+[data-type="fernbank"] {
+  --font-display: "Gabarito", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-text: "Rethink Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display-weight: 800;
+  --display-tracking: -0.035em;
+  --display-leading: 0.98;
+  --heading-weight: 750;
+  --heading-tracking: -0.025em;
+  --text-weight: 420;
+  --strong-weight: 650;
+  --text-display: clamp(2.75rem, 1rem + 6.2vw, 6.5rem);
+  --text-heading: clamp(2.1rem, 1.3rem + 2.6vw, 3.75rem);
+}

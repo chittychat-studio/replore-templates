@@ -1,0 +1,4 @@
+# Keep vendored files byte-identical so their SHA-256 in NOTICE.md stays true on every checkout.
+engine/vendor/** -text
+engine/fonts/** -text
+assets/** -text

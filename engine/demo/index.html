@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en" data-palette="cobalt" data-type="editorial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engine demo</title>
+  <meta name="description" content="Every palette, type pairing, motion helper and three.js scene in the Cardzo template engine, on one page.">
+  <script>
+    // Remembered choices before first paint, so nothing flashes.
+    try {
+      var d = document.documentElement, t = localStorage.getItem("theme"),
+          p = localStorage.getItem("engine-demo-palette"), f = localStorage.getItem("engine-demo-type");
+      if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
+      if (p) d.setAttribute("data-palette", p);
+      if (f) d.setAttribute("data-type", f);
+    } catch (e) {}
+    document.documentElement.classList.add("js");
+  </script>
+  <link rel="preload" href="../fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../tokens/base.css">
+  <link rel="stylesheet" href="../tokens/themes/ink.css">
+  <link rel="stylesheet" href="../tokens/themes/terracotta.css">
+  <link rel="stylesheet" href="../tokens/themes/forest.css">
+  <link rel="stylesheet" href="../tokens/themes/cobalt.css">
+  <link rel="stylesheet" href="../tokens/themes/citrus.css">
+  <link rel="stylesheet" href="../tokens/themes/plum.css">
+  <link rel="stylesheet" href="../tokens/themes/sand.css">
+  <link rel="stylesheet" href="../tokens/themes/graphite.css">
+  <link rel="stylesheet" href="../tokens/themes/coral.css">
+  <link rel="stylesheet" href="../tokens/themes/mint.css">
+  <link rel="stylesheet" href="../tokens/themes/ember.css">
+  <link rel="stylesheet" href="../tokens/themes/glacier.css">
+  <link rel="stylesheet" href="../tokens/type/editorial.css">
+  <link rel="stylesheet" href="../tokens/type/gazette.css">
+  <link rel="stylesheet" href="../tokens/type/studio.css">
+  <link rel="stylesheet" href="../tokens/type/poster.css">
+  <link rel="stylesheet" href="../tokens/type/precise.css">
+  <link rel="stylesheet" href="../tokens/type/warm.css">
+  <link rel="stylesheet" href="../motion/motion.css">
+  <link rel="stylesheet" href="../motion/marquee.css">
+  <link rel="stylesheet" href="../three/scene.css">
+  <style>
+    /* Demo page layout only. Everything visual comes from the engine tokens. */
+    :root { --scroll-offset: 5.5rem; }
+
+    .bar {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--bg);
+      transition: background-color var(--dur-ui) var(--ease-out);
+    }
+    .bar__inner {
+      display: flex; align-items: center; gap: var(--space-m);
+      min-height: 4.25rem;
+    }
+    .wordmark {
+      font-family: var(--font-display); font-weight: var(--heading-weight);
+      font-size: 1.25rem; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap;
+    }
+    .bar nav { display: flex; gap: var(--space-s); margin-inline-end: auto; }
+    .bar nav a { text-decoration: none; color: var(--muted); font-size: var(--text-small); }
+    .bar nav a:hover { color: var(--ink); }
+    .controls { display: flex; align-items: center; gap: var(--space-2xs); }
+    .controls label { font-size: var(--text-small); color: var(--muted); }
+    .select {
+      min-height: 2.5rem; padding: 0.35em 2em 0.35em 0.75em;
+      border: 0; border-radius: var(--radius-control);
+      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23777'/%3E%3C/svg%3E") no-repeat right 0.75em center;
+      appearance: none; font-size: var(--text-small); color: var(--ink);
+    }
+    .toggle {
+      min-height: 2.5rem; padding: 0 0.9em; border: 0; border-radius: var(--radius-control);
+      background: var(--ink); color: var(--bg); font-size: var(--text-small); font-weight: var(--strong-weight);
+      transition: transform var(--dur-press) var(--ease-out);
+    }
+    .toggle:active { transform: scale(0.97); }
+    @media (max-width: 60em) { .bar nav { display: none; } .bar__inner { flex-wrap: wrap; padding-block: var(--space-2xs); } .wordmark { margin-inline-end: auto; } }
+    @media (max-width: 30em) { .controls label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+
+    .hero { padding-block: var(--space-2xl) var(--space-3xl); }
+    .hero h1 { max-width: 15ch; }
+    .hero .lead { margin-top: var(--space-m); color: var(--ink); }
+
+    .section-head { display: grid; gap: var(--space-s); margin-bottom: var(--space-xl); }
+    .section-head p { color: var(--muted); }
+
+    /* Palettes */
+    .palettes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 34rem), 1fr)); gap: var(--space-m); }
+    .palette { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 30em) { .palette { grid-template-columns: 1fr; } }
+    .palette__half {
+      background: var(--bg); color: var(--ink);
+      padding: var(--space-m); display: grid; gap: var(--space-s); align-content: start;
+    }
+    .palette__name { font-family: var(--font-display); font-size: var(--text-lead); font-weight: var(--heading-weight); letter-spacing: -0.02em; line-height: 1.1; }
+    .palette__mode { font-size: var(--text-small); color: var(--muted); }
+    .chips { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .chip { min-height: 3.25rem; padding: 0.45rem 0.55rem; font-size: 0.75rem; line-height: 1.2; display: flex; align-items: flex-end; }
+    .palette__sample { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); }
+    .palette__sample .button { min-height: 2.5rem; padding: 0.5em 1em; font-size: var(--text-small); }
+    .palette__sample a { color: var(--accent-text); font-size: var(--text-small); }
+    .palette__ratios { font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .palette__use { justify-self: start; }
+
+    /* Type */
+    .specimens { display: grid; gap: var(--space-m); }
+    .specimen {
+      background: var(--surface); padding: var(--space-l);
+      display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--space-l); align-items: end;
+    }
+    @media (max-width: 52em) { .specimen { grid-template-columns: 1fr; } }
+    .specimen__display { font-family: var(--font-display); font-weight: var(--display-weight); font-variation-settings: var(--display-settings); font-stretch: var(--display-stretch); letter-spacing: var(--display-tracking); line-height: var(--display-leading); font-size: clamp(2.25rem, 1.2rem + 4vw, 4.75rem); text-wrap: balance; }
+    .specimen__meta { display: grid; gap: var(--space-xs); }
+    .specimen__faces { font-size: var(--text-small); color: var(--muted); }
+
+    /* Motion */
+    .demo-block { display: grid; gap: var(--space-m); padding-block: var(--space-xl); }
+    .demo-block + .demo-block { margin-top: var(--space-l); }
+    .demo-block h3 { font-size: var(--text-lead); }
+    .note { font-size: var(--text-small); color: var(--muted); max-width: 60ch; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space-s); list-style: none; padding: 0; margin: 0; }
+    .tile { background: var(--surface); padding: var(--space-m); min-height: 9rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .tile strong { font-family: var(--font-display); font-size: var(--text-lead); font-weight: var(--heading-weight); }
+    .statement { font-family: var(--font-display); font-size: clamp(1.5rem, 1rem + 2vw, 2.25rem); line-height: 1.15; letter-spacing: -0.02em; max-width: 26ch; font-weight: var(--heading-weight); }
+    .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--space-m); }
+    .figure__value { font-family: var(--font-display); font-size: var(--text-heading); line-height: 1; font-weight: var(--display-weight); letter-spacing: var(--display-tracking); }
+    .figure__label { color: var(--muted); margin-top: var(--space-2xs); }
+    .band { background: var(--field); color: var(--field-ink); padding-block: var(--space-m); }
+    .band .marquee__track li { font-family: var(--font-display); font-size: clamp(1.75rem, 1rem + 3vw, 3.5rem); font-weight: var(--heading-weight); letter-spacing: -0.02em; white-space: nowrap; }
+    .band .marquee__control { color: var(--field-ink); }
+    .frame { display: grid; place-items: center; height: 100%; font-family: var(--font-display); font-size: clamp(2.5rem, 1rem + 6vw, 6rem); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); }
+    .frame--a { background: var(--accent); color: var(--accent-ink); }
+    .frame--b { background: var(--ink); color: var(--bg); }
+    .frame--c { background: var(--surface-2); color: var(--ink); }
+    .pinned__steps h3 { font-size: var(--text-heading); }
+    .pinned__steps p { margin-top: var(--space-s); }
+    .actions { display: flex; flex-wrap: wrap; gap: var(--space-s); align-items: center; }
+
+    /* Scenes */
+    .stage-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); gap: var(--space-l); align-items: start; }
+    @media (max-width: 60em) { .stage-wrap { grid-template-columns: 1fr; } }
+    .stage { --scene-ratio: 16 / 10; background: var(--bg); }
+    .stage__note {
+      position: absolute; inset: 0; display: grid; place-items: center; padding: var(--space-l);
+      text-align: center; color: var(--muted); font-size: var(--text-small); background: var(--surface);
+    }
+    .stage[data-scene-state="live"] .stage__note { opacity: 0; transition: opacity var(--dur-ui) var(--ease-out); pointer-events: none; }
+    .scene-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+    .scene-list button {
+      width: 100%; text-align: start; border: 0; padding: 0.7rem 0.9rem;
+      background: var(--surface); color: var(--ink); border-radius: 0;
+      display: grid; gap: 0.15rem;
+      transition: background-color var(--dur-hover) var(--ease-out);
+    }
+    .scene-list button span { font-size: var(--text-small); color: var(--muted); }
+    .scene-list button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+    .scene-list button[aria-pressed="true"] span { color: color-mix(in srgb, var(--bg) 78%, var(--ink)); }
+    @media (hover: hover) and (pointer: fine) { .scene-list button:not([aria-pressed="true"]):hover { background: var(--surface-2); } }
+    .word-field { display: grid; gap: var(--space-3xs); max-width: 20rem; }
+    .word-field label { font-size: var(--text-small); color: var(--muted); }
+    .status { font-size: var(--text-small); color: var(--muted); min-height: 1.5em; }
+
+    .closing { padding-block: var(--space-3xl) var(--space-l); overflow: clip; }
+    .closing .monument { margin-top: var(--space-xl); }
+    .closing p { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the demo</a>
+
+  <header class="bar">
+    <div class="container bar__inner">
+      <a class="wordmark" href="#top">Cardzo engine</a>
+      <nav aria-label="Sections">
+        <a href="#palettes">Palettes</a>
+        <a href="#type">Type</a>
+        <a href="#motion">Motion</a>
+        <a href="#scenes">Scenes</a>
+      </nav>
+      <div class="controls">
+        <label for="pick-palette">Palette</label>
+        <select id="pick-palette" class="select"></select>
+        <label for="pick-type">Type</label>
+        <select id="pick-type" class="select"></select>
+        <button class="toggle" type="button" data-theme-toggle aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero container" id="top" aria-labelledby="hero-title">
+      <h1 class="display" id="hero-title" data-split="lines">One engine under every template</h1>
+      <p class="lead">Colour, type, native motion and three.js scenes, shared by every Cardzo template. Each part is shown working below, in the palette and type you pick above.</p>
+    </section>
+
+    <section class="section container" id="palettes" aria-labelledby="palettes-title">
+      <div class="section-head">
+        <h2 id="palettes-title">Twelve palettes, light and dark</h2>
+        <p>Flat colours with fixed roles. Every pair below passes WCAG AA, checked by <code>tokens/check_contrast.py</code>; the ratios are measured live on this page.</p>
+      </div>
+      <div class="palettes" id="palette-grid"></div>
+    </section>
+
+    <section class="section container" id="type" aria-labelledby="type-title">
+      <div class="section-head">
+        <h2 id="type-title">Six type pairings</h2>
+        <p>Self-hosted open-licence faces. The headlines and text below are sample copy.</p>
+      </div>
+      <div class="specimens" id="specimens"></div>
+    </section>
+
+    <section class="section container" id="motion" aria-labelledby="motion-title">
+      <div class="section-head">
+        <h2 id="motion-title">Native motion</h2>
+        <p>No animation library. Transform and opacity only, strong ease-out curves, and every helper calmer under reduced motion.</p>
+      </div>
+
+      <div class="demo-block">
+        <h3>Reveal on scroll</h3>
+        <p class="note">reveal.js: parts arrive once, in reading order, 50ms apart. Content stays visible if the script never runs.</p>
+        <ul class="tiles" data-reveal-group role="list">
+          <li class="tile" data-reveal><strong>Rise</strong><span class="muted">24px with opacity</span></li>
+          <li class="tile" data-reveal="fade"><strong>Fade</strong><span class="muted">opacity only</span></li>
+          <li class="tile" data-reveal="scale"><strong>Settle</strong><span class="muted">from 96 percent</span></li>
+          <li class="tile" data-reveal="mask"><strong>Open</strong><span class="muted">clip from the bottom edge</span></li>
+        </ul>
+      </div>
+
+      <div class="demo-block">
+        <h3>Split text</h3>
+        <p class="note">split-text.js: lines rise from behind their own baseline. Screen readers hear one clean sentence.</p>
+        <p class="statement" id="statement" data-split="lines">A good page reads well before anything moves, and better once it does.</p>
+        <div class="actions"><button class="button button--quiet" type="button" id="replay-split">Play it again</button></div>
+      </div>
+
+      <div class="demo-block">
+        <h3>Count up</h3>
+        <p class="note">count-up.js: the final figure is in the HTML; width is held, so nothing shifts. These count the engine itself.</p>
+        <div class="figures">
+          <div><div class="figure__value" data-count>12</div><div class="figure__label">palettes</div></div>
+          <div><div class="figure__value" data-count>6</div><div class="figure__label">type pairings</div></div>
+          <div><div class="figure__value" data-count>9</div><div class="figure__label">three.js scenes</div></div>
+          <div><div class="figure__value" data-count>8</div><div class="figure__label">motion helpers</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="marquee-title">
+      <h3 class="sr-only" id="marquee-title">Marquee</h3>
+      <div class="marquee-wrap container" style="width: 100%; max-width: none;">
+        <div class="marquee" style="--marquee-duration: 36s">
+          <ul class="marquee__track" role="list">
+            <li>Portfolio</li><li>Restaurant</li><li>Architecture</li><li>Event</li><li>Shop</li><li>Clinic</li><li>Software</li>
+          </ul>
+          <ul class="marquee__track" aria-hidden="true" role="list">
+            <li>Portfolio</li><li>Restaurant</li><li>Architecture</li><li>Event</li><li>Shop</li><li>Clinic</li><li>Software</li>
+          </ul>
+        </div>
+        <label class="marquee__control"><input type="checkbox" class="marquee__pause"> Pause the moving band</label>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="pinned-title">
+      <div class="section-head">
+        <h2 id="pinned-title">A held stage</h2>
+        <p>pinned-story.js: the stage stays while three claims scroll past it. Progress <span id="pinned-progress" class="tabular">0</span> percent.</p>
+      </div>
+      <div class="pinned" data-pinned>
+        <div class="pinned__stage">
+          <figure class="frame frame--a" data-frame="0"><span>Tokens</span></figure>
+          <figure class="frame frame--b" data-frame="1"><span>Motion</span></figure>
+          <figure class="frame frame--c" data-frame="2"><span>Scenes</span></figure>
+        </div>
+        <div class="pinned__steps">
+          <article data-step><h3>Tokens</h3><p>Colour roles, a five-step type scale, fluid spacing and motion curves, as CSS custom properties.</p></article>
+          <article data-step><h3>Motion</h3><p>Reveals, split text, figures, a held stage and theme changes, all built on browser features.</p></article>
+          <article data-step><h3>Scenes</h3><p>Nine three.js scenes that load late, pause off screen and fall back to a still image.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="touch-title">
+      <div class="section-head">
+        <h2 id="touch-title">Under the hand</h2>
+        <p>magnetic.js leans a primary action toward a mouse pointer (never on touch). smooth-anchor.js glides to a section and moves keyboard focus there. The theme button above changes theme through a view transition.</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="#scenes" data-magnetic><span data-magnetic-inner>Go to the scenes</span></a>
+        <a class="button button--quiet" href="#palettes">Back to the palettes</a>
+      </div>
+    </section>
+
+    <section class="section container" id="scenes" aria-labelledby="scenes-title">
+      <div class="section-head">
+        <h2 id="scenes-title">Nine three.js scenes</h2>
+        <p>One live at a time. Each loads only when needed, caps its pixel ratio at 2, pauses off screen, draws a still frame under reduced motion and takes its colours from the palette.</p>
+      </div>
+      <div class="stage-wrap">
+        <div>
+          <figure class="scene stage" id="stage" data-scene-group="demo">
+            <div class="stage__note" id="stage-note">Choose a scene. If WebGL is not available here, a template shows the scene's still image in this space.</div>
+          </figure>
+          <p class="status" id="stage-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="stack" style="--flow: var(--space-m)">
+          <ul class="scene-list" id="scene-list" role="list"></ul>
+          <div class="word-field">
+            <label for="scene-word">Word for the type scenes</label>
+            <input class="input" id="scene-word" value="Studio" maxlength="14" autocomplete="off">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="closing container" aria-labelledby="closing-title">
+      <h2 class="sr-only" id="closing-title">About this page</h2>
+      <p>Cardzo template engine, version 1. Template code under the MIT licence; three.js and the fonts under their own open licences, listed in NOTICE.md.</p>
+      <p class="monument" aria-hidden="true">Cardzo</p>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { reveal } from "../motion/reveal.js";
+    import { revealText } from "../motion/split-text.js";
+    import { countUp } from "../motion/count-up.js";
+    import { pinnedStory } from "../motion/pinned-story.js";
+    import { magnetic } from "../motion/magnetic.js";
+    import { smoothAnchors } from "../motion/smooth-anchor.js";
+    import { initThemeToggle, resolvedTheme } from "../motion/view-transitions.js";
+    import { mountScene, SCENES } from "../three/runner.js";
+
+    const root = document.documentElement;
+    const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+
+    /* Data ------------------------------------------------------------------------------ */
+    const PALETTES = {
+      ink: "Mono editorial. Paper white, true black.",
+      terracotta: "Fired clay as a whole field, on cool stone grey.",
+      forest: "Deep conifer green on pale moss white.",
+      cobalt: "Pure cobalt on a clean blue-grey white.",
+      citrus: "Lemon lime field, near-black ink.",
+      plum: "Wine plum, kept away from violet.",
+      sand: "Bone ground, deep sea-green accent.",
+      graphite: "Cool graphite with one signal orange.",
+      coral: "Coral field with a cocoa ink.",
+      mint: "Mint field with bottle-green ink.",
+      ember: "Charcoal and live-coal red-orange.",
+      glacier: "Ice white, glacial teal, fjord ink.",
+    };
+    const TYPES = {
+      editorial: ["Fraunces", "Instrument Sans", "The long table on Rua das Flores", "Dinner is one sitting at eight, twenty-two seats, the menu written that morning from what the boats brought in."],
+      gazette: ["Newsreader", "Schibsted Grotesk", "Council approves a night ferry", "The service starts in spring and runs every forty minutes until two, with the last crossing timed to the final train."],
+      studio: ["Bricolage Grotesque", "Figtree", "We make tools for small kitchens", "Three people, one workshop, a short list of things we would buy ourselves. Each piece is tested for a year before it ships."],
+      poster: ["Archivo", "Archivo", "Harbour Sound, 14 to 16 August", "Three nights on the old quay, two stages, and a last set at sunrise for anyone still standing."],
+      precise: ["Funnel Display", "Funnel Sans", "Close the month in an afternoon", "Bank feeds match themselves, the exceptions come to you in one list, and the report is ready when the list is empty."],
+      warm: ["Young Serif", "Public Sans", "A clinic that keeps Saturday hours", "Walk in before noon or book a time that suits you. The same doctor sees you each visit, unless you ask otherwise."],
+    };
+    const SCENE_INFO = {
+      "particle-field-morph": "Points assemble into the word, in the page's display face.",
+      "ribbon-flow": "Wide ribbons turn slowly, each side a palette colour.",
+      "low-poly-terrain": "Faceted land in tonal bands with accent marker pins.",
+      "glass-blob": "A changing glass form refracting three colour slabs.",
+      "extruded-type": "The word cut from a solid block, on a soft shadow.",
+      "product-turntable": "A product on a plinth. Drag to turn it.",
+      "city-massing": "A massing model rises; the site is in the accent.",
+      "orbit-rings": "Perforated rings orbit a centre, seats in the accent.",
+      "wave-grid": "A dot field on two swells; the pointer drops ripples.",
+    };
+
+    /* Controls -------------------------------------------------------------------------- */
+    const palSel = document.getElementById("pick-palette");
+    const typeSel = document.getElementById("pick-type");
+    for (const name of Object.keys(PALETTES)) palSel.add(new Option(name[0].toUpperCase() + name.slice(1), name));
+    for (const name of Object.keys(TYPES)) typeSel.add(new Option(name[0].toUpperCase() + name.slice(1), name));
+    palSel.value = root.getAttribute("data-palette");
+    typeSel.value = root.getAttribute("data-type");
+    const usePalette = (n) => { root.setAttribute("data-palette", n); palSel.value = n; store("engine-demo-palette", n); };
+    const useType = (n) => { root.setAttribute("data-type", n); typeSel.value = n; store("engine-demo-type", n); };
+    palSel.addEventListener("change", () => usePalette(palSel.value));
+    typeSel.addEventListener("change", () => useType(typeSel.value));
+
+    const toggle = document.querySelector("[data-theme-toggle]");
+    initThemeToggle(toggle);
+    const label = () => { toggle.textContent = resolvedTheme() === "dark" ? "Light" : "Dark"; toggle.setAttribute("aria-label", resolvedTheme() === "dark" ? "Switch to light theme" : "Switch to dark theme"); };
+    new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    label();
+
+    /* Palettes -------------------------------------------------------------------------- */
+    const grid = document.getElementById("palette-grid");
+    const ROLES = [["bg", "ink", "Ground"], ["surface", "ink", "Surface"], ["ink", "bg", "Ink"], ["muted", "bg", "Muted"], ["accent", "accent-ink", "Accent"], ["field", "field-ink", "Field"]];
+    for (const [name, desc] of Object.entries(PALETTES)) {
+      const card = document.createElement("article");
+      card.className = "palette";
+      card.setAttribute("aria-label", `${name} palette`);
+      card.dataset.reveal = "";
+      for (const mode of ["light", "dark"]) {
+        const half = document.createElement("div");
+        half.className = "palette__half";
+        half.setAttribute("data-palette", name);
+        half.setAttribute("data-theme", mode);
+        half.innerHTML = `
+          <div><div class="palette__name">${name[0].toUpperCase() + name.slice(1)}</div>
+          <div class="palette__mode">${mode === "light" ? desc : "Dark"}</div></div>
+          <div class="chips">${ROLES.map(([bg, fg, lab]) => `<div class="chip" style="background:var(--${bg});color:var(--${fg})">${lab}</div>`).join("")}</div>
+          <div class="palette__sample"><span class="button">Book a table</span><a href="#palettes">A link in the accent</a></div>
+          <div class="palette__ratios" data-ratios></div>
+          ${mode === "light" ? `<button class="button button--quiet palette__use" type="button" data-use="${name}">Use ${name}</button>` : ""}`;
+        card.appendChild(half);
+      }
+      grid.appendChild(card);
+    }
+    grid.addEventListener("click", (e) => { const b = e.target.closest("[data-use]"); if (b) usePalette(b.dataset.use); });
+
+    // Live contrast figures, from the computed colours.
+    const lum = (rgb) => { const [r, g, b] = rgb.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    const rgbOf = (css) => { probe.clearRect(0, 0, 1, 1); probe.fillStyle = "#000"; probe.fillStyle = css; probe.fillRect(0, 0, 1, 1); return Array.from(probe.getImageData(0, 0, 1, 1).data.slice(0, 3)); };
+    const ratio = (a, b) => { const x = lum(rgbOf(a)), y = lum(rgbOf(b)); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    function ratios() {
+      for (const half of grid.querySelectorAll(".palette__half")) {
+        const s = getComputedStyle(half), v = (k) => s.getPropertyValue(`--${k}`).trim();
+        half.querySelector("[data-ratios]").textContent =
+          `Ink ${ratio(v("ink"), v("bg")).toFixed(1)}:1, muted ${ratio(v("muted"), v("bg")).toFixed(1)}:1, button ${ratio(v("accent-ink"), v("accent")).toFixed(1)}:1, link ${ratio(v("accent-text"), v("bg")).toFixed(1)}:1`;
+      }
+    }
+    ratios();
+
+    /* Type ------------------------------------------------------------------------------ */
+    const specimens = document.getElementById("specimens");
+    for (const [name, [display, text, head, body]] of Object.entries(TYPES)) {
+      const el = document.createElement("article");
+      el.className = "specimen";
+      el.setAttribute("data-type", name);
+      el.dataset.reveal = "";
+      el.innerHTML = `
+        <h3 class="specimen__display">${head}</h3>
+        <div class="specimen__meta">
+          <p>${body}</p>
+          <p class="specimen__faces">${name[0].toUpperCase() + name.slice(1)}: ${display}${display === text ? ", two widths" : " and " + text}</p>
+          <button class="button button--quiet" type="button" data-use-type="${name}" style="justify-self:start">Use ${name}</button>
+        </div>`;
+      specimens.appendChild(el);
+    }
+    specimens.addEventListener("click", (e) => { const b = e.target.closest("[data-use-type]"); if (b) useType(b.dataset.useType); });
+
+    /* Motion ---------------------------------------------------------------------------- */
+    reveal();
+    let stopSplit = revealText("[data-split]");
+    document.getElementById("replay-split").addEventListener("click", () => {
+      stopSplit();
+      stopSplit = revealText("#statement", { on: "load" });
+    });
+    countUp("[data-count]");
+    const pct = document.getElementById("pinned-progress");
+    pinnedStory("[data-pinned]", { onProgress: (p) => { pct.textContent = String(Math.round(p * 100)); } });
+    magnetic("[data-magnetic]");
+    smoothAnchors({ offset: () => document.querySelector(".bar").offsetHeight + 12 });
+
+    /* Scenes ---------------------------------------------------------------------------- */
+    const stage = document.getElementById("stage");
+    const list = document.getElementById("scene-list");
+    const status = document.getElementById("stage-status");
+    const wordInput = document.getElementById("scene-word");
+    let handle = null, current = null;
+
+    for (const name of Object.keys(SCENES)) {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.dataset.scene = name;
+      b.setAttribute("aria-pressed", "false");
+      b.innerHTML = `<strong>${name}</strong><span>${SCENE_INFO[name] || ""}</span>`;
+      li.appendChild(b);
+      list.appendChild(li);
+    }
+
+    function show(name) {
+      if (handle) handle.destroy();
+      current = name;
+      for (const b of list.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.scene === name));
+      const word = wordInput.value.trim() || "Studio";
+      handle = mountScene(stage, {
+        scene: name,
+        options: { text: word },
+        rootMargin: "0px",
+        onState: (state) => {
+          const words = { idle: "Waiting until the stage is on screen.", loading: `Loading ${name}.`, live: `${name} is live.`, fallback: `${name} could not start here (${stage.getAttribute("data-scene-reason")}); a template would show its still image.` };
+          status.textContent = words[state] || "";
+          stage.dataset.sceneName = name;
+        },
+      });
+      const url = new URL(location.href);
+      url.searchParams.set("scene", name);
+      history.replaceState(null, "", url);
+    }
+    list.addEventListener("click", (e) => { const b = e.target.closest("button[data-scene]"); if (b) show(b.dataset.scene); });
+    let wordTimer = 0;
+    wordInput.addEventListener("input", () => {
+      clearTimeout(wordTimer);
+      if (current === "particle-field-morph" || current === "extruded-type") wordTimer = setTimeout(() => show(current), 500);
+    });
+
+    const first = new URL(location.href).searchParams.get("scene");
+    show(first && SCENES[first] ? first : "particle-field-morph");
+
+    // For capturing fallbacks (see three/tools/render-fallback.md).
+    window.engineDemo = { show, get handle() { return handle; } };
+  </script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden Arc: the quiet electric coupe for long days (sample site)</title>
+<meta name="description" content="Halden Arc, a compact electric coupe for city and motorway: range, charging, cabin, three versions and a refundable 200 EUR reservation. Sample brand built with the Arc template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ECEEF0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok")}</script>
+<link rel="preload" href="assets/fonts/michroma-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="engine/three/scene.css">
+<link rel="stylesheet" href="css/arc.css">
+<script defer src="js/site.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="logo" href="index.html" aria-label="Halden, home">Halden<span aria-hidden="true">/</span><small>Arc</small></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#range">Range</a>
+      <a href="#design">Design</a>
+      <a href="#charging">Charging</a>
+      <a href="#cabin">Cabin</a>
+      <a href="#models">Models</a>
+    </nav>
+    <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="btn btn--ghost btn--small hide-s" href="configure.html">Build yours</a>
+    <a class="btn btn--small" href="#reserve">Reserve</a>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: the wordmark behind the car on its turntable, specs and paint underneath -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="hero__top">
+      <div>
+        <p class="kicker"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 L11.6 8.4 L20 10 L11.6 11.6 L10 20 L8.4 11.6 L0 10 L8.4 8.4 Z"/></svg>Halden Arc / electric coupe</p>
+        <h1 class="hero__title" id="hero-title">The quiet coupe for long days</h1>
+      </div>
+      <div class="hero__side">
+        <p class="hero__lede">Four seats, one long charge and a cabin that stays calm at 130 km/h. Reservations for first deliveries in Europe are open.</p>
+        <div class="hero__ctas">
+          <a class="btn" href="#reserve">Reserve, 200 EUR deposit</a>
+          <a class="btn btn--ghost" href="configure.html">Build yours</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <p class="wordmark" aria-hidden="true">ARC</p>
+      <figure class="scene stage__car" data-car data-paint="#ECEEF0">
+        <img class="scene__fallback" src="assets/img/arc-still.webp" alt="The Halden Arc, a low four-seat electric coupe in chalk white, seen from the front three-quarters on a studio turntable" width="1280" height="388">
+      </figure>
+      <p class="stage__caption">Arc Long Range in <span data-paint-name>Chalk</span>. Rendered live in your browser.</p>
+    </div>
+
+    <div class="hero__base">
+      <dl class="specs">
+        <div><dt>Range</dt><dd>610 <small>km</small></dd><p>WLTP estimate, sample</p></div>
+        <div><dt>0 to 100</dt><dd>4.6 <small>s</small></dd><p>Dual motor</p></div>
+        <div><dt>Charge 10 to 80</dt><dd>18 <small>min</small></dd><p>At a 250 kW charger</p></div>
+        <div><dt>Seats</dt><dd>4 <small>+ 480 L</small></dd><p>Boot and front trunk</p></div>
+      </dl>
+      <fieldset class="paints">
+        <legend>Paint</legend>
+        <label class="paint"><input type="radio" name="paint" value="#ECEEF0" data-name="Chalk" checked><span class="paint__dot" style="--c:#ECEEF0"></span><span class="sr-only">Chalk</span></label>
+        <label class="paint"><input type="radio" name="paint" value="#8B9097" data-name="Basalt"><span class="paint__dot" style="--c:#8B9097"></span><span class="sr-only">Basalt</span></label>
+        <label class="paint"><input type="radio" name="paint" value="#2E4A5C" data-name="Fjord"><span class="paint__dot" style="--c:#2E4A5C"></span><span class="sr-only">Fjord</span></label>
+        <label class="paint"><input type="radio" name="paint" value="#1A1C1F" data-name="Graphite"><span class="paint__dot" style="--c:#1A1C1F"></span><span class="sr-only">Graphite</span></label>
+        <label class="paint"><input type="radio" name="paint" value="#C9532C" data-name="Ember"><span class="paint__dot" style="--c:#C9532C"></span><span class="sr-only">Ember</span></label>
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- 02 Range: a slider from 10 to 100 percent -->
+  <section class="band band--dark" id="range" aria-labelledby="range-title">
+    <div class="wrap range">
+      <header class="sec-head">
+        <p class="kicker"><span class="count">02 / 06</span>Range</p>
+        <h2 class="sec-title" id="range-title">How far is your battery?</h2>
+        <p class="sec-lede">Slide to the charge you have. Arc Long Range, mixed driving at 15 degrees. Sample figures.</p>
+      </header>
+      <div class="gauge" data-range>
+        <div class="gauge__read">
+          <p class="gauge__km"><span data-km>458</span><small>km</small></p>
+          <p class="gauge__note">about <span data-days>15</span> days of a 30 km commute</p>
+        </div>
+        <label class="gauge__label" for="battery">Battery <output data-pct for="battery">75</output>%</label>
+        <input class="gauge__input" id="battery" type="range" min="10" max="100" step="1" value="75" data-battery>
+        <div class="gauge__ticks" aria-hidden="true"><span>10%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+        <dl class="gauge__facts">
+          <div><dt>Top up to 80%</dt><dd><span data-charge>2</span> min</dd></div>
+          <div><dt>Motorway, 130 km/h</dt><dd><span data-mway>330</span> km</dd></div>
+          <div><dt>City only</dt><dd><span data-city>530</span> km</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Design: three drawn details -->
+  <section class="band" id="design" aria-labelledby="design-title">
+    <div class="wrap">
+      <header class="sec-head sec-head--row">
+        <div>
+          <p class="kicker"><span class="count">03 / 06</span>Design</p>
+          <h2 class="sec-title" id="design-title">Three lines that do the work</h2>
+        </div>
+        <p class="sec-lede">Every surface on the Arc either cuts drag or cuts noise. These are the three we argued about longest.</p>
+      </header>
+      <div class="details">
+        <article class="detail" data-rise>
+          <svg class="detail__art" viewBox="0 0 320 200" aria-hidden="true" data-draw>
+            <path d="M20 150 Q 40 70 120 60 L 260 58 Q 300 60 304 100 L 304 150 Z"/>
+            <path class="hot" d="M268 92 H 304"/>
+            <path d="M268 92 V 70 M304 92 V 70"/><path class="dim" d="M268 74 H 304"/>
+            <path d="M40 150 H 300"/>
+          </svg>
+          <p class="detail__no">D.01</p>
+          <h3 class="detail__name">The light bar</h3>
+          <p>One line of light across the whole tail, 1.7 m wide. It dims when the car behind you stops close.</p>
+          <p class="detail__spec">1,720 mm / 96 segments</p>
+        </article>
+        <article class="detail" data-rise>
+          <svg class="detail__art" viewBox="0 0 320 200" aria-hidden="true" data-draw>
+            <circle cx="160" cy="100" r="80"/><circle cx="160" cy="100" r="58"/><circle cx="160" cy="100" r="14"/>
+            <path d="M160 42 Q 176 70 172 86 M210 82 Q 190 96 184 104 M192 150 Q 178 124 170 116 M128 150 Q 142 124 150 116 M110 82 Q 130 96 136 104"/>
+            <path class="hot" d="M160 20 A 80 80 0 0 1 240 100"/>
+          </svg>
+          <p class="detail__no">D.02</p>
+          <h3 class="detail__name">Aero discs</h3>
+          <p>Flat 20 inch wheel faces with five shallow scoops. They keep the brakes cool and the air attached to the side.</p>
+          <p class="detail__spec">20 in / forged / 9.8 kg each</p>
+        </article>
+        <article class="detail" data-rise>
+          <svg class="detail__art" viewBox="0 0 320 200" aria-hidden="true" data-draw>
+            <path d="M20 140 Q 60 128 110 126 L 250 128 Q 296 130 304 140"/>
+            <path class="hot" d="M110 126 Q 150 74 200 72 Q 250 74 280 128"/>
+            <path d="M126 112 Q 156 86 196 84 Q 236 86 262 120"/><path class="dim" d="M200 72 V 40 M200 40 H 240"/>
+          </svg>
+          <p class="detail__no">D.03</p>
+          <h3 class="detail__name">One piece of glass</h3>
+          <p>The roof is a single laminated pane with a sound layer, from the windscreen to the rear seats.</p>
+          <p class="detail__spec">2.1 m&#178; / laminated / 64 dB at 100 km/h</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Charging: a timeline over a night road -->
+  <section class="band band--photo" id="charging" aria-labelledby="charge-title">
+    <img class="band__bg" src="assets/img/switchback.webp" alt="" width="1600" height="900" loading="lazy">
+    <div class="wrap charge">
+      <header class="sec-head">
+        <p class="kicker"><span class="count">04 / 06</span>Charging</p>
+        <h2 class="sec-title" id="charge-title">Coffee length, not lunch length</h2>
+        <p class="sec-lede">From 10 to 80 percent at a 250 kW charger. The car warms the battery on the way when you pick a charger in the map.</p>
+      </header>
+      <div class="timeline" data-timeline>
+        <div class="timeline__rail" aria-hidden="true"><span class="timeline__fill" data-fill></span></div>
+        <ol class="timeline__stops" role="list">
+          <li><p class="timeline__t">00 min</p><p class="timeline__what">Plug in</p><p>Battery at 10%. The car has warmed it to 35 degrees on the way in.</p></li>
+          <li><p class="timeline__t">09 min</p><p class="timeline__what">50 percent</p><p>Enough for 300 km. Charging runs at full speed until here.</p></li>
+          <li><p class="timeline__t">18 min</p><p class="timeline__what">80 percent</p><p>Enough for 490 km. The app tells you when to walk back.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Cabin -->
+  <section class="band" id="cabin" aria-labelledby="cabin-title">
+    <div class="wrap cabin">
+      <figure class="cabin__photo" data-rise>
+        <div class="cabin__frame"><img src="assets/img/cabin-road.webp" alt="View through a windscreen at dusk onto a long empty motorway, the dashboard lights low" width="1600" height="900" loading="lazy"></div>
+        <figcaption><span>05 / 06</span>Night mode dims every screen to one line of speed.</figcaption>
+      </figure>
+      <div class="cabin__copy">
+        <p class="kicker"><span class="count">05 / 06</span>Cabin</p>
+        <h2 class="sec-title" id="cabin-title">Quiet enough to hear the rain</h2>
+        <p class="sec-lede">One screen, real buttons for the things you touch while driving, and seats you can sit in for five hours.</p>
+        <dl class="facts">
+          <div><dt>Cabin noise at 100 km/h</dt><dd>64 dB</dd></div>
+          <div><dt>Seat fabric</dt><dd>Recycled wool</dd></div>
+          <div><dt>Physical controls</dt><dd>14</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Models: a spec table -->
+  <section class="band band--line" id="models" aria-labelledby="models-title">
+    <div class="wrap">
+      <header class="sec-head sec-head--row">
+        <div>
+          <p class="kicker"><span class="count">06 / 06</span>Models</p>
+          <h2 class="sec-title" id="models-title">Three ways to have one</h2>
+        </div>
+        <p class="sec-lede">All three share the body, the cabin and the glass. Prices include VAT in Germany. Sample prices.</p>
+      </header>
+      <div class="models" role="table" aria-label="Arc versions compared">
+        <div class="models__row models__row--head" role="row">
+          <span role="columnheader"><span class="sr-only">Spec</span></span>
+          <span role="columnheader">Arc</span>
+          <span role="columnheader" class="pick">Arc Long Range <em>Most chosen</em></span>
+          <span role="columnheader">Arc Performance</span>
+        </div>
+        <div class="models__row" role="row"><span role="rowheader">Price from</span><span role="cell" class="big">54,000 EUR</span><span role="cell" class="big pick">62,500 EUR</span><span role="cell" class="big">71,000 EUR</span></div>
+        <div class="models__row" role="row"><span role="rowheader">Drive</span><span role="cell">Rear motor</span><span role="cell" class="pick">Dual motor</span><span role="cell">Dual motor, tuned</span></div>
+        <div class="models__row" role="row"><span role="rowheader">Battery</span><span role="cell">82 kWh</span><span role="cell" class="pick">100 kWh</span><span role="cell">100 kWh</span></div>
+        <div class="models__row" role="row"><span role="rowheader">Range, WLTP estimate</span><span role="cell">520 km</span><span role="cell" class="pick">610 km</span><span role="cell">560 km</span></div>
+        <div class="models__row" role="row"><span role="rowheader">0 to 100 km/h</span><span role="cell">5.9 s</span><span role="cell" class="pick">4.6 s</span><span role="cell">3.4 s</span></div>
+        <div class="models__row" role="row"><span role="rowheader">Wheels</span><span role="cell">19 in aero</span><span role="cell" class="pick">20 in aero discs</span><span role="cell">21 in forged</span></div>
+        <div class="models__row models__row--cta" role="row">
+          <span role="cell"></span>
+          <span role="cell"><a class="btn btn--ghost btn--small" href="configure.html?model=arc">Configure Arc</a></span>
+          <span role="cell" class="pick"><a class="btn btn--small" href="configure.html?model=long">Configure Long Range</a></span>
+          <span role="cell"><a class="btn btn--ghost btn--small" href="configure.html?model=perf">Configure Performance</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reserve -->
+  <section class="band band--dark" id="reserve" aria-labelledby="reserve-title">
+    <div class="wrap reserve">
+      <div>
+        <p class="kicker"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 L11.6 8.4 L20 10 L11.6 11.6 L10 20 L8.4 11.6 L0 10 L8.4 8.4 Z"/></svg>Reserve</p>
+        <h2 class="sec-title" id="reserve-title">Hold a place in the first build</h2>
+        <ul class="terms" role="list">
+          <li>200 EUR deposit, refunded in full if you change your mind, any time before you confirm.</li>
+          <li>We confirm your build slot and final price 90 days before delivery.</li>
+          <li>First deliveries in Germany, the Netherlands and Denmark (sample).</li>
+        </ul>
+      </div>
+      <form class="form" data-sample-form novalidate>
+        <div class="form__row">
+          <label for="r-name">Full name</label>
+          <input class="inp" id="r-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="form__row">
+          <label for="r-email">Email</label>
+          <input class="inp" id="r-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="form__row">
+          <label for="r-country">Country</label>
+          <select class="inp" id="r-country" name="country" required>
+            <option value="">Choose a country</option><option>Germany</option><option>Netherlands</option><option>Denmark</option>
+          </select>
+        </div>
+        <p class="err" data-err hidden>Fill in your name, an email with an @, and a country.</p>
+        <button class="btn btn--accent" type="submit">Reserve for 200 EUR</button>
+        <p class="done" data-form-done tabindex="-1" hidden>Reserved. In the real site this opens payment; this sample sends nothing.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__mark" aria-hidden="true">HALDEN</p>
+    <div class="foot__row">
+      <nav class="foot__nav" aria-label="Footer">
+        <a href="configure.html">Configure</a><a href="#range">Range</a><a href="#charging">Charging</a><a href="#models">Models</a><a href="#reserve">Reserve</a>
+      </nav>
+      <p class="foot__fine">&copy; <span data-year>2026</span> Halden Motors (sample brand). Every figure on this site is sample content. Built with the Arc template by Cardzo.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

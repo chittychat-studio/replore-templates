@@ -1,0 +1,23 @@
+{
+  "slug": "victorian-wedding",
+  "title": "Hollowmere Hall",
+  "category": "Wedding venue",
+  "style": "Victorian Style",
+  "family": "Nostalgic",
+  "tags": [
+    "venue",
+    "wedding",
+    "calendar",
+    "enquiry",
+    "victorian",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), Motion 14.6.0, anime.js 4.5.0",
+  "pages": [
+    "Home",
+    "Dates and viewings",
+    "404"
+  ],
+  "signature": "Compose your invitation: set two names, a date, a room and a wording in the house type on a live card, then seal it; the card drops into an envelope, the flap folds over and a wax seal with your initials is pressed"
+}

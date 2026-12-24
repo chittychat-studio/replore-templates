@@ -1,0 +1,22 @@
+{
+  "slug": "retro-barber",
+  "title": "The Brass Chair",
+  "category": "Barbershop",
+  "style": "Retro",
+  "family": "Nostalgic",
+  "tags": [
+    "landing",
+    "local business",
+    "booking",
+    "retro",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), Motion 14.6.0, anime.js 4.5.0",
+  "pages": [
+    "Home",
+    "Services",
+    "404"
+  ],
+  "signature": "Book a chair and a perforated ticket feeds out of the counter slot and gets stamped; the barber pole turns faster while you scroll"
+}

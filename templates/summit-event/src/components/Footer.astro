@@ -1,0 +1,121 @@
+---
+/*
+  Footer: a graphite field. A last call to action, then the practical details in four columns,
+  then the small print. The sample notice shows while event.sample is true.
+*/
+import { event } from "../data/event";
+import { venue } from "../data/venue";
+import { dateRangeLabel } from "../lib/content";
+import Mark from "./Mark.astro";
+
+const year = new Date().getFullYear();
+const more = [
+  { label: "Code of conduct", href: "/code-of-conduct/" },
+  { label: "Calendar file (.ics)", href: "/schedule.ics" },
+];
+---
+<footer class="site-footer" data-palette="graphite" data-theme="dark">
+  <div class="wrap">
+    <div class="closing">
+      <h2>See you in {event.city}</h2>
+      <p class="closing__when">{dateRangeLabel()}, {venue.name}</p>
+      <a class="button button--large" href={event.primaryCta.href}>{event.primaryCta.label}</a>
+    </div>
+
+    <div class="columns">
+      <section aria-labelledby="f-where">
+        <h3 id="f-where">Where</h3>
+        <address>
+          {venue.name}<br />
+          {venue.address.map((l, i) => <Fragment>{l}{i < venue.address.length - 1 && <br />}</Fragment>)}
+        </address>
+        <a href="/venue/">Getting there</a>
+      </section>
+      <section aria-labelledby="f-site">
+        <h3 id="f-site">The event</h3>
+        <ul role="list">
+          {event.nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          {more.map((l) => <li><a href={l.href} download={l.href.endsWith(".ics") ? "" : undefined}>{l.label}</a></li>)}
+        </ul>
+      </section>
+      <section aria-labelledby="f-contact">
+        <h3 id="f-contact">Contact</h3>
+        <ul role="list">
+          <li><a href={`mailto:${event.contact.email}`}>{event.contact.email}</a></li>
+          <li><a href={`mailto:${event.contact.sponsorsEmail}`}>{event.contact.sponsorsEmail}</a></li>
+          <li>On site, any time: <a href={`tel:${event.contact.safetyPhone.replace(/\s/g, "")}`}>{event.contact.safetyPhone}</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="f-follow">
+        <h3 id="f-follow">Follow</h3>
+        <ul role="list">
+          {event.social.map((l) => <li><a href={l.href} rel="me noopener">{l.label}</a></li>)}
+        </ul>
+      </section>
+    </div>
+
+    <div class="small-print">
+      <a class="brand" href="/" aria-label={`${event.fullName}, home`}><Mark /></a>
+      <p>&copy; {year} {event.organiser}.</p>
+      {event.sample && (
+        <p class="sample">
+          Quorum is a fictional event. Every person, company, venue and price on this site is sample content.
+        </p>
+      )}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--bg);
+    color: var(--ink);
+    padding-block: var(--space-3xl) var(--space-l);
+  }
+  .closing {
+    display: grid;
+    gap: var(--space-m);
+    justify-items: start;
+    padding-bottom: var(--space-2xl);
+  }
+  .closing h2 {
+    font-size: var(--text-display);
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    line-height: var(--display-leading);
+    max-width: 12ch;
+  }
+  .closing__when { font-size: var(--text-lead); color: var(--muted); }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-xl) var(--space-l);
+    padding-block: var(--space-xl);
+    background: var(--surface);
+    padding-inline: var(--space-l);
+  }
+  .columns h3 {
+    font-size: var(--text-small);
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 0;
+    margin-bottom: var(--space-xs);
+  }
+  .columns ul { list-style: none; padding: 0; display: grid; gap: 0.35rem; }
+  .columns address { font-style: normal; margin-bottom: var(--space-2xs); }
+  .columns a { text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); overflow-wrap: anywhere; }
+
+  .small-print {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-l);
+    padding-top: var(--space-l);
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+  .small-print .brand { display: inline-flex; color: var(--ink); min-height: 2.75rem; align-items: center; }
+  .small-print .brand :global(.mark) { width: 1.75rem; height: 1.75rem; }
+  .sample { max-width: 60ch; }
+</style>

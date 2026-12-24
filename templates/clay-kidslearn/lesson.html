@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-palette="littlelump" data-type="littlelump">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try a lesson: count to five with Little Lump</title>
+<meta name="description" content="A sample Little Lump lesson: drop clay beads into the pot and count to five, then press letters to hear their sounds. Built with the Little Lump template.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/grandstander-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/lesson.js"></script>
+</head>
+<body data-page="lesson">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+<main id="main" tabindex="-1">
+  <!-- EDIT: lesson -->
+  <section class="lesson">
+    <div class="container lesson__grid">
+      <div class="stack">
+        <ol class="lesson__steps" aria-label="Lesson steps">
+          <li aria-current="step">1. Count</li>
+          <li>2. Press</li>
+        </ol>
+        <h1 class="display">Drop five beads in the pot</h1>
+        <p class="lead muted">Tap a bead. It drops into the pot and the number goes up, written and spoken. This is the real first lesson, exactly as a child sees it.</p>
+        <div class="press">
+          <h2 class="sr-only">Press a letter</h2>
+          <div class="press-row" id="press-row"></div>
+          <p class="press-say" id="press-say" aria-live="polite">Then press a letter to hear it.</p>
+        </div>
+      </div>
+      <div class="table">
+        <p class="count" id="count" aria-live="polite" aria-atomic="true">0</p>
+        <div class="potzone">
+          <img src="assets/clay/pot.webp" width="720" height="720" alt="A sky blue clay pot">
+          <div class="inpot" id="inpot" aria-hidden="true"></div>
+        </div>
+        <div class="beads" id="beads" aria-label="Beads to drop"></div>
+        <p class="lesson__done" id="done" role="status"></p>
+        <div class="lesson__ctrl">
+          <button type="button" class="button button--quiet" id="again" data-press>Tip them out</button>
+          <a class="button" data-press href="index.html#plans">Get Little Lump</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

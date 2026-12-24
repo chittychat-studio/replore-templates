@@ -1,0 +1,23 @@
+{
+  "slug": "futuristic-robotics",
+  "title": "Reach",
+  "category": "Robotics / industrial hardware",
+  "style": "Futuristic",
+  "family": "Tech and future",
+  "tags": [
+    "robotics",
+    "hardware",
+    "b2b",
+    "three.js",
+    "video",
+    "dark",
+    "light"
+  ],
+  "stack": "HTML, CSS, ES modules, three.js 0.186.1, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Specs",
+    "404"
+  ],
+  "signature": "A wrist-camera feed of a chrome arm that calibrates on load (frame corners draw, a lime scan sweeps, the target brackets lock onto the gripper and six joint readouts count to their angles), then a live three.js point cloud of a shelf bay with a scan line and a pickable next box"
+}

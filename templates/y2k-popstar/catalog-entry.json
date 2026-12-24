@@ -1,0 +1,23 @@
+{
+  "slug": "y2k-popstar",
+  "title": "Kiki Comet",
+  "category": "Pop artist",
+  "style": "Y2K",
+  "family": "Nostalgic",
+  "tags": [
+    "music",
+    "artist",
+    "album",
+    "tour",
+    "y2k",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), Motion 14.6.0, anime.js 4.5.0",
+  "pages": [
+    "Home",
+    "Tour",
+    "404"
+  ],
+  "signature": "The album's jewel case opens on its hinge, the iridescent CD slides out and spins, and the liner notes appear underneath; it opens itself once when the album scrolls into view"
+}

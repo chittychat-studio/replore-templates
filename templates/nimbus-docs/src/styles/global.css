@@ -1,0 +1,285 @@
+/*
+  global.css: what the engine does not already give. Layout frame, the docs reading styles,
+  callouts, steps, tables, parameter lists, search results and small shared pieces.
+  Colours only from the theme roles, so light and dark both follow from glacier.css.
+*/
+
+:root {
+  --header-h: 4rem;
+  --scroll-offset: calc(var(--header-h) + 1.5rem);
+  --radius-control: 8px;
+  --radius-media: 0;
+  /* A quiet divider for tables and lists, mixed from the theme so it follows light and dark. */
+  --line: color-mix(in srgb, var(--ink) 12%, transparent);
+  /* Callout tones: a tint of the surface and a strong ink for the icon and title. */
+  --tone-note: var(--accent-text);
+  --tone-tip: #2F6B3A;
+  --tone-warning: #8A5300;
+  --tone-danger: #A1262B;
+}
+[data-theme="dark"] {
+  --tone-tip: #8FD19C;
+  --tone-warning: #F1B867;
+  --tone-danger: #F59A9C;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --tone-tip: #8FD19C;
+    --tone-warning: #F1B867;
+    --tone-danger: #F59A9C;
+  }
+}
+
+/* The engine .container rule, under our own name. */
+.shell {
+  width: min(100% - 2 * var(--gutter), var(--container, var(--container-xl)));
+  margin-inline: auto;
+}
+
+html:not(.js) .js-only { display: none !important; }
+html.js .no-js-only { display: none !important; }
+html.is-locked { overflow: hidden; }
+
+main:focus { outline: none; }
+main { padding-bottom: var(--space-3xl); }
+.is-home main { padding-bottom: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* The engine sets tabular figures on time and tables; here they sit in running text. */
+time, data { font-variant-numeric: normal; }
+
+/* --font-mono is Atkinson Hyperlegible Mono, set by the engine's nimbus pairing (type/nimbus.css),
+   which also gives code a slashed zero. Display tracking here stays between -0.015em and -0.025em:
+   Atkinson Hyperlegible Next is wide and open, and its letters must never touch. */
+code, kbd, pre { font-family: var(--font-mono); }
+:not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0.05em 0.4em;
+  border-radius: 4px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 -1px 0 var(--line);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.button { border-radius: var(--radius-control); }
+.button .icon { width: 1.1em; height: 1.1em; }
+.button--large { min-height: 3.25rem; padding-inline: 1.5em; font-size: 1.0625rem; }
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+/* No arrow icons: a hairline under the link grows from the left on hover (transform only). */
+.text-link, .link-card__label { position: relative; }
+.text-link::after, .link-card__label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.15em;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0.18);
+  transform-origin: left center;
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .text-link:hover::after, .link-card:hover .link-card__label::after { transform: scaleX(1); }
+}
+.text-link:focus-visible::after { transform: scaleX(1); }
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.97) translateY(calc(-4px * var(--motion-travel))); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Scene: once live, the still picture is hidden for good (not only faded) so it never shows
+   through, and it never sits above the canvas. */
+.scene > .scene__fallback { z-index: 0; }
+.scene > .scene__canvas { z-index: 1; }
+.scene[data-scene-state="live"] > .scene__fallback {
+  visibility: hidden;
+  transition: opacity 600ms var(--ease-out) 120ms, visibility 0s linear 720ms;
+}
+
+/* Docs prose ---------------------------------------------------------------------------- */
+
+.prose { --flow: var(--space-s); font-size: 1.0625rem; line-height: 1.7; }
+.prose > * + * { margin-top: var(--flow); }
+.prose p { max-width: 70ch; }
+.prose a { color: var(--accent-text); text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+.prose h2, .prose h3 { position: relative; scroll-margin-top: var(--scroll-offset); }
+.prose h2 {
+  margin-top: var(--space-xl);
+  font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.prose h3 { margin-top: var(--space-l); font-size: 1.25rem; letter-spacing: -0.015em; }
+.prose h2 + *, .prose h3 + * { margin-top: var(--space-xs); }
+.prose ul, .prose ol { padding-left: 1.25em; }
+.prose li + li { margin-top: 0.4em; }
+.prose li::marker { color: var(--muted); }
+.prose strong { color: var(--ink); }
+
+.prose .anchor {
+  position: absolute;
+  right: 100%;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 100%;
+  max-height: 2.5rem;
+  color: var(--muted);
+  opacity: 0;
+  text-decoration: none;
+  transition: opacity var(--dur-hover) ease;
+}
+.prose .anchor { font-family: var(--font-mono); font-weight: 600; font-size: 0.9em; }
+.anchor:focus-visible { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .prose h2:hover .anchor, .prose h3:hover .anchor { opacity: 1; }
+}
+
+/* Callouts: a tinted panel with the tone named in type (no icon, no side stripe). */
+.callout {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-l);
+  background: color-mix(in srgb, var(--tone) 9%, var(--bg));
+  --tone: var(--tone-note);
+}
+.callout--tip { --tone: var(--tone-tip); }
+.callout--warning { --tone: var(--tone-warning); }
+.callout--danger { --tone: var(--tone-danger); }
+.callout > * + * { margin-top: 0 !important; }
+.callout__tone {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tone);
+}
+.callout__title { font-weight: 650; color: var(--ink); }
+.callout__body { max-width: 66ch; }
+
+/* Steps: numbered, with a quiet rail of numbers. */
+.steps { list-style: none; padding: 0 !important; counter-reset: step; }
+.steps > li { position: relative; padding-left: 3rem; counter-increment: step; }
+.steps > li + li { margin-top: var(--space-l); }
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -0.1rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 0.9375rem;
+  font-variant-numeric: lining-nums;
+}
+.prose .steps__title { margin-top: 0; font-family: var(--font-text); font-size: 1.0625rem; font-weight: 650; letter-spacing: 0; line-height: 1.6; }
+.prose .steps__text { margin-top: 0.25rem; }
+.steps .code { margin-top: var(--space-xs); }
+
+/* Tables: scroll sideways on phones instead of squashing. */
+.table-wrap { overflow-x: auto; border-radius: var(--radius-m); }
+.table-wrap:focus-visible { outline-offset: 4px; }
+.prose table { width: 100%; font-size: 0.9375rem; line-height: 1.5; font-variant-numeric: normal; }
+.prose th, .prose td { padding: 0.65rem 1rem 0.65rem 0; text-align: left; vertical-align: top; }
+.prose th { font-weight: 650; color: var(--muted); font-size: var(--text-small); white-space: nowrap; }
+.prose tbody tr { box-shadow: inset 0 1px 0 var(--line); }
+.prose td:first-child { white-space: nowrap; }
+
+/* Parameter lists. */
+.params__title { font-family: var(--font-mono); font-size: 0.9375rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.params { list-style: none; padding: 0 !important; }
+.params > li { padding-block: 0.85rem; box-shadow: inset 0 1px 0 var(--line); }
+.params > li + li { margin-top: 0 !important; }
+.params__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+.params__name { font-family: var(--font-mono); font-weight: 650; font-size: 0.9375rem; }
+.params__type { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent-text); overflow-wrap: anywhere; }
+.params__req { font-size: 0.75rem; font-weight: 650; color: var(--tone-danger); }
+.params__default { font-size: 0.8125rem; color: var(--muted); }
+.params__default code { font-size: 0.95em; }
+.params__text { margin-top: 0.25rem; font-size: 0.9375rem; color: var(--ink); }
+
+/* Link cards. */
+.cards { list-style: none; padding: 0 !important; display: grid; gap: var(--space-xs); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.cards > li + li { margin-top: 0 !important; }
+.link-card {
+  display: block;
+  height: 100%;
+  padding: 1.125rem 1.25rem 1.25rem;
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  color: var(--ink) !important;
+  text-decoration: none;
+  transition: background-color var(--dur-hover) ease;
+}
+.link-card__title { display: flex; align-items: center; gap: 0.5rem; font-weight: 650; }
+.link-card__label::after { background: var(--accent-text); }
+.link-card__text { display: block; margin-top: 0.25rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+@media (hover: hover) and (pointer: fine) {
+  .link-card:hover { background: var(--surface-2); }
+}
+
+/* Search results (dialog and page) -------------------------------------------------------- */
+
+.search-hit a {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: var(--radius-m);
+  text-decoration: none;
+  color: var(--ink);
+}
+.search-hit[aria-selected="true"] a { background: var(--surface); box-shadow: inset 0 0 0 2px var(--focus); }
+@media (hover: hover) and (pointer: fine) {
+  .search-hit a:hover { background: var(--surface); }
+}
+.search-hit__meta { font-size: 0.75rem; font-weight: 650; color: var(--muted); }
+.search-hit__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; }
+.search-hit__page { color: var(--muted); font-size: 0.9375rem; }
+.search-hit__page::after { content: " /"; }
+.search-hit__title { font-weight: 650; }
+.search-hit__snippet { font-size: 0.875rem; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+.search-hit mark { background: color-mix(in srgb, var(--accent) 22%, transparent); color: inherit; border-radius: 2px; padding-inline: 1px; }
+
+@media print {
+  .site-header, .site-footer, .docs-sidebar, .docs-toc, .feedback, .pager, .code__copy { display: none !important; }
+}
+
+/* Docs pages on phones also have the docs bar under the header. */
+@media (max-width: 63.99em) {
+  .is-docs { --scroll-offset: calc(var(--header-h) + 4.5rem); }
+}

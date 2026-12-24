@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Far Margins: long ways round, written down (sample travel blog)</title>
+<meta name="description" content="A slow-travel journal by two writers who cross Europe and North Africa by train, ferry and on foot. Trip stories, routes and packing notes. Sample site built with the Far Margins template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFE7D8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161B1D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("fm-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion-ok")</script>
+<link rel="preload" href="engine/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="engine/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/edges.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script defer src="js/site.js"></script>
+<script type="module" src="js/hero.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Top bar: name, sections, theme switch, small-screen menu -->
+<header class="fm-top">
+  <div class="fm-wrap fm-top__row">
+    <a class="fm-brand" href="index.html" aria-label="Far Margins, home">Far <em>Margins</em></a>
+    <nav class="fm-nav" id="fm-nav" aria-label="Main">
+      <a href="#latest">Latest</a>
+      <a href="#trips">Trips</a>
+      <a href="#journal">Journal</a>
+      <a href="#packing">Packing</a>
+      <a class="fm-nav__cta" href="#club">Postcard club</a>
+    </nav>
+    <button class="fm-iconbtn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+      <svg class="fm-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
+      <svg class="fm-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="fm-iconbtn fm-menubtn" type="button" data-menu-toggle aria-controls="fm-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: the intro on the left, the latest trip pasted onto a torn map on the right -->
+  <section class="fm-hero fm-wrap" aria-labelledby="hero-title">
+    <div class="fm-hero__intro">
+      <p class="fm-label">Trip 31 is up / Mallorca on foot</p>
+      <h1 class="fm-hero__title" id="hero-title">Long ways round, <em>written down</em></h1>
+      <p class="fm-hero__lede">Two writers, one rucksack each, no flights. We cross Europe and North Africa by slow train, night ferry and on foot, then write up the route, the costs and the lunches.</p>
+      <div class="fm-actions">
+        <a class="fm-btn" href="journal.html">Read the latest trip</a>
+        <a class="fm-btn fm-btn--line" href="#club">Get a postcard a month</a>
+      </div>
+      <p class="fm-fine">Ines and Tomas, writing since 2019. Names, trips and prices on this site are sample content.</p>
+    </div>
+
+    <div class="fm-collage" data-collage aria-label="The latest trip: a torn map of the Tramuntana with three photo stamps along the route" role="img">
+      <!-- the torn map strip -->
+      <div class="fm-map fm-strip2" aria-hidden="true">
+        <svg viewBox="0 0 760 360" preserveAspectRatio="none">
+          <g fill="none" stroke="currentColor" stroke-width="1" opacity=".55">
+            <path d="M-10 250 C 90 220, 160 280, 260 236 S 420 170, 520 206 S 690 260, 780 214"/>
+            <path d="M-10 214 C 100 184, 170 240, 270 200 S 420 132, 530 168 S 690 220, 780 176"/>
+            <path d="M-10 178 C 110 150, 180 204, 290 166 S 430 98, 540 132 S 690 184, 780 140"/>
+            <path d="M40 140 C 120 118, 190 160, 300 128 S 440 66, 550 98 S 680 140, 760 106"/>
+            <path d="M120 100 C 190 86, 250 112, 320 92 S 440 40, 540 62 S 640 92, 700 74"/>
+          </g>
+          <path d="M-10 318 C 60 300, 120 330, 200 312 S 330 286, 420 300 S 600 330, 780 296" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M-10 318 C 60 300, 120 330, 200 312 S 330 286, 420 300 S 600 330, 780 296 L 780 370 L -10 370 Z" fill="currentColor" opacity=".09"/>
+          <g font-family="DM Mono, monospace" font-size="11" fill="currentColor" letter-spacing="1.5">
+            <text x="586" y="350">MEDITERRANEAN</text>
+            <text x="452" y="52" opacity=".8">1,064 M</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- the dotted route, drawn by hero.js -->
+      <svg class="fm-route" viewBox="0 0 740 640" aria-hidden="true">
+        <defs>
+          <mask id="fm-route-mask" maskUnits="userSpaceOnUse">
+            <path class="fm-route__reveal" d="M14 560 C 70 470, 90 330, 132 214 C 170 300, 250 420, 372 468 C 450 420, 520 300, 588 196 C 630 140, 680 110, 728 96" fill="none" stroke="#fff" stroke-width="10"/>
+          </mask>
+        </defs>
+        <path class="fm-route__line" d="M14 560 C 70 470, 90 330, 132 214 C 170 300, 250 420, 372 468 C 450 420, 520 300, 588 196 C 630 140, 680 110, 728 96" mask="url(#fm-route-mask)"/>
+      </svg>
+
+      <figure class="fm-stamp fm-stamp--a" data-stop="1">
+        <div class="fm-stamp__face"><img src="assets/img/road-stamp.webp" width="520" height="640" alt="A road folding down a limestone mountainside in switchbacks"></div>
+        <figcaption><span>Sa Batalla</span><span>Day 3</span></figcaption>
+        <span class="fm-tape fm-tape--tl" aria-hidden="true"></span>
+      </figure>
+      <figure class="fm-stamp fm-stamp--b" data-stop="3">
+        <div class="fm-stamp__face"><img src="assets/img/harbour-stamp.webp" width="520" height="640" alt="A stone lighthouse at the end of a harbour wall under a big sky"></div>
+        <figcaption><span>Alcudia</span><span>Day 9</span></figcaption>
+        <span class="fm-tape fm-tape--tr" aria-hidden="true"></span>
+      </figure>
+      <figure class="fm-stamp fm-stamp--c" data-stop="2">
+        <div class="fm-stamp__face"><img src="assets/img/train-stamp.webp" width="520" height="640" alt="A blue train seat beside a window, the hills outside blurred by speed"></div>
+        <figcaption><span>Soller line</span><span>Day 6</span></figcaption>
+      </figure>
+
+      <!-- postmarks: town and date round the ring, thumped on by hero.js -->
+      <svg class="fm-postmark fm-postmark--a" data-mark="1" viewBox="0 0 120 120" aria-hidden="true">
+        <path id="pm-ring-a" d="M60 60 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0" fill="none"/>
+        <circle cx="60" cy="60" r="50" /><circle cx="60" cy="60" r="31" />
+        <text><textPath href="#pm-ring-a" startOffset="2%">SOLLER  *  MALLORCA  *</textPath></text>
+        <text class="fm-postmark__date" x="60" y="66" text-anchor="middle">12.04</text>
+      </svg>
+      <svg class="fm-postmark fm-postmark--c" data-mark="2" viewBox="0 0 120 120" aria-hidden="true">
+        <path id="pm-ring-c" d="M60 60 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0" fill="none"/>
+        <circle cx="60" cy="60" r="50" /><circle cx="60" cy="60" r="31" />
+        <text><textPath href="#pm-ring-c" startOffset="2%">PALMA  *  ESTACIO  *</textPath></text>
+        <text class="fm-postmark__date" x="60" y="66" text-anchor="middle">15.04</text>
+      </svg>
+      <svg class="fm-postmark fm-postmark--b" data-mark="3" viewBox="0 0 220 120" aria-hidden="true">
+        <path id="pm-ring-b" d="M60 60 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0" fill="none"/>
+        <circle cx="60" cy="60" r="50" /><circle cx="60" cy="60" r="31" />
+        <text><textPath href="#pm-ring-b" startOffset="2%">ALCUDIA  *  PORT  *</textPath></text>
+        <text class="fm-postmark__date" x="60" y="66" text-anchor="middle">18.04</text>
+        <path class="fm-postmark__wave" d="M114 38 q 13 -8 26 0 t 26 0 t 26 0 t 26 0 M118 60 q 13 -8 26 0 t 26 0 t 26 0 t 26 0 M114 82 q 13 -8 26 0 t 26 0 t 26 0 t 26 0"/>
+      </svg>
+
+      <div class="fm-ticket" aria-hidden="true">
+        <p class="fm-ticket__top"><span>Ferrocarril</span><span>No. 004127</span></p>
+        <p class="fm-ticket__route">Palma <span>to</span> Soller</p>
+        <p class="fm-ticket__meta"><span>15 APR</span><span>10:10</span><span>Seat 14</span><span>2nd</span></p>
+      </div>
+
+      <div class="fm-tag" aria-hidden="true">
+        <span class="fm-tag__hole"></span>
+        <p class="fm-tag__no">Trip 31</p>
+        <p class="fm-tag__name">Tramuntana on foot</p>
+        <p class="fm-tag__meta">112 km / 9 days</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 Latest dispatch: the postcard turns over -->
+  <section class="fm-sec fm-latest fm-wrap" id="latest" aria-labelledby="latest-title">
+    <div class="fm-latest__card">
+      <div class="fm-postcard" data-postcard>
+        <div class="fm-postcard__inner">
+          <figure class="fm-postcard__front fm-face">
+            <img src="assets/img/postcard-road.webp" width="1200" height="800" alt="The mountain road above Sa Calobra, folding back on itself between limestone walls" loading="lazy">
+            <figcaption class="fm-postcard__cap">Ma-2141 above Sa Calobra, 07:50</figcaption>
+          </figure>
+          <div class="fm-postcard__back fm-face" aria-hidden="true">
+            <p class="fm-postcard__note">Nine days, one hundred and twelve kilometres, most of them uphill. The refuge at Tossals Verds had soup and one free bunk. Tomas has a blister the shape of the island. Full write-up is online now. I. &amp; T.</p>
+            <div class="fm-postcard__right">
+              <span class="fm-postcard__stamp"><img src="assets/img/harbour-stamp.webp" width="520" height="640" alt="" loading="lazy"></span>
+              <svg class="fm-postmark fm-postmark--card" viewBox="0 0 220 120" aria-hidden="true">
+                <path id="pm-ring-d" d="M60 60 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0" fill="none"/>
+                <circle cx="60" cy="60" r="50" /><circle cx="60" cy="60" r="31" />
+                <text><textPath href="#pm-ring-d" startOffset="2%">SOLLER  *  MALLORCA  *</textPath></text>
+                <text class="fm-postmark__date" x="60" y="66" text-anchor="middle">19.04</text>
+                <path class="fm-postmark__wave" d="M114 38 q 13 -8 26 0 t 26 0 t 26 0 t 26 0 M118 60 q 13 -8 26 0 t 26 0 t 26 0 t 26 0 M114 82 q 13 -8 26 0 t 26 0 t 26 0 t 26 0"/>
+              </svg>
+              <p class="fm-postcard__addr">Everyone on the postcard list<br>Far Margins<br>Post box 41 (sample)</p>
+            </div>
+          </div>
+        </div>
+        <span class="fm-tape fm-tape--card" aria-hidden="true"></span>
+      </div>
+      <button class="fm-btn fm-btn--line fm-turn" type="button" data-turn aria-pressed="false">Turn it over</button>
+    </div>
+    <div class="fm-latest__text" data-reveal>
+      <p class="fm-label"><span class="fm-num">01</span> Latest dispatch</p>
+      <h2 class="fm-h2" id="latest-title">Nine days on the Tramuntana, mostly <em>uphill</em></h2>
+      <p>We walked the GR 221 from Port d'Andratx to Pollenca in April, sleeping in mountain refuges and one very cold monastery. The post has the stages, the refuge bookings, what the buses actually do on Sundays, and what we would leave at home next time.</p>
+      <dl class="fm-facts">
+        <div><dt>Distance</dt><dd>112 km</dd></div>
+        <div><dt>Climb</dt><dd>6,300 m</dd></div>
+        <div><dt>Spent</dt><dd>612 EUR each</dd></div>
+        <div><dt>Read</dt><dd>14 min</dd></div>
+      </dl>
+      <p class="fm-small">Figures are sample content for the template.</p>
+      <a class="fm-more link-slide" href="journal.html">Read the whole trip</a>
+    </div>
+  </section>
+
+  <!-- 02 Trips: luggage tags on a line, filter by region or way of travel -->
+  <section class="fm-sec fm-trips" id="trips" aria-labelledby="trips-title">
+    <div class="fm-wrap fm-sechead">
+      <div>
+        <p class="fm-label"><span class="fm-num">02</span> Trips</p>
+        <h2 class="fm-h2" id="trips-title">Thirty-one trips, <em>no flights</em></h2>
+      </div>
+      <div class="fm-chips" role="group" aria-label="Filter trips">
+        <button type="button" class="fm-chip" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="fm-chip" data-filter="rail" aria-pressed="false">By rail</button>
+        <button type="button" class="fm-chip" data-filter="sea" aria-pressed="false">By sea</button>
+        <button type="button" class="fm-chip" data-filter="foot" aria-pressed="false">On foot</button>
+        <button type="button" class="fm-chip" data-filter="africa" aria-pressed="false">North Africa</button>
+      </div>
+    </div>
+    <div class="fm-line">
+      <svg class="fm-line__string" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 14 Q 720 52 1450 14"/></svg>
+      <ul class="fm-tags fm-wrap" role="list" data-tags>
+        <li class="fm-ltag" data-kind="foot" style="--drop:34px; --r:-3deg">
+          <a href="journal.html">
+            <span class="fm-ltag__hole" aria-hidden="true"></span>
+            <img class="fm-all2" src="assets/img/road-stamp.webp" width="520" height="640" alt="" loading="lazy">
+            <span class="fm-ltag__no">Trip 31 / Apr 2026</span>
+            <strong class="fm-ltag__name">Tramuntana on foot</strong>
+            <span class="fm-ltag__meta">112 km, 9 days, Mallorca</span>
+          </a>
+        </li>
+        <li class="fm-ltag" data-kind="sea" style="--drop:70px; --r:2deg">
+          <a href="journal.html">
+            <span class="fm-ltag__hole" aria-hidden="true"></span>
+            <img class="fm-all1" src="assets/img/crete-lighthouse.webp" width="900" height="640" alt="" loading="lazy">
+            <span class="fm-ltag__no">Trip 30 / Mar 2026</span>
+            <strong class="fm-ltag__name">Harbours of western Crete</strong>
+            <span class="fm-ltag__meta">Bus and boat, 6 days</span>
+          </a>
+        </li>
+        <li class="fm-ltag" data-kind="africa" style="--drop:46px; --r:-1.5deg">
+          <a href="journal.html">
+            <span class="fm-ltag__hole" aria-hidden="true"></span>
+            <img class="fm-all3" src="assets/img/atlas-kasbah.webp" width="900" height="640" alt="" loading="lazy">
+            <span class="fm-ltag__no">Trip 29 / Feb 2026</span>
+            <strong class="fm-ltag__name">The Atlas by bus</strong>
+            <span class="fm-ltag__meta">740 km, 14 days, Morocco</span>
+          </a>
+        </li>
+        <li class="fm-ltag" data-kind="sea" style="--drop:88px; --r:3deg">
+          <a href="journal.html">
+            <span class="fm-ltag__hole" aria-hidden="true"></span>
+            <img class="fm-all4" src="assets/img/ferry-wake.webp" width="900" height="640" alt="" loading="lazy">
+            <span class="fm-ltag__no">Trip 27 / Feb 2026</span>
+            <strong class="fm-ltag__name">Baltic ferries</strong>
+            <span class="fm-ltag__meta">Tallinn to Stockholm, 2 nights</span>
+          </a>
+        </li>
+        <li class="fm-ltag" data-kind="rail" style="--drop:40px; --r:-2.5deg">
+          <a href="journal.html">
+            <span class="fm-ltag__hole" aria-hidden="true"></span>
+            <img class="fm-all1" src="assets/img/alps-tracks.webp" width="900" height="640" alt="" loading="lazy">
+            <span class="fm-ltag__no">Trip 26 / Jan 2026</span>
+            <strong class="fm-ltag__name">Alpine night trains</strong>
+            <span class="fm-ltag__meta">5 trains, 1,420 km</span>
+          </a>
+        </li>
+        <li class="fm-ltag" data-kind="africa rail" style="--drop:62px; --r:1.5deg">
+          <a href="journal.html">
+            <span class="fm-ltag__hole" aria-hidden="true"></span>
+            <img class="fm-all2" src="assets/img/souk-spices.webp" width="720" height="720" alt="" loading="lazy">
+            <span class="fm-ltag__no">Trip 24 / Dec 2025</span>
+            <strong class="fm-ltag__name">Fez to Marrakesh by rail</strong>
+            <span class="fm-ltag__meta">520 km, 8 days</span>
+          </a>
+        </li>
+      </ul>
+      <p class="fm-empty fm-wrap" data-tags-empty hidden>No trips like that yet. The next one is planned by sea.</p>
+    </div>
+    <p class="fm-wrap fm-small fm-trips__note">Showing six of thirty-one sample trips. Every tag opens the sample story page.</p>
+  </section>
+
+  <!-- 03 Journal: the ruled list of recent posts -->
+  <section class="fm-sec fm-journal fm-wrap" id="journal" aria-labelledby="journal-title">
+    <div class="fm-sechead">
+      <div>
+        <p class="fm-label"><span class="fm-num">03</span> Journal</p>
+        <h2 class="fm-h2" id="journal-title">Recent pages from <em>the notebook</em></h2>
+      </div>
+      <p class="fm-sechead__aside">One long post per trip and short notes in between. Distances are on foot or on the ticket.</p>
+    </div>
+    <ol class="fm-entries" role="list">
+      <li class="fm-entry" data-reveal>
+        <time class="fm-entry__date" datetime="2026-04-19">19 Apr 2026</time>
+        <div class="fm-entry__body">
+          <p class="fm-entry__place">Soller, Mallorca</p>
+          <h3 class="fm-entry__title"><a href="journal.html">Nine days on the Tramuntana, mostly uphill</a></h3>
+          <p class="fm-entry__dek">Refuges, Sunday buses and the one stage we would skip.</p>
+        </div>
+        <p class="fm-entry__meta">112 km<br>14 min read</p>
+        <img class="fm-entry__img fm-all1" src="assets/img/road-wide.webp" width="1800" height="1000" alt="" loading="lazy" style="--r:2deg">
+      </li>
+      <li class="fm-entry" data-reveal>
+        <time class="fm-entry__date" datetime="2026-03-28">28 Mar 2026</time>
+        <div class="fm-entry__body">
+          <p class="fm-entry__place">Chania, Crete</p>
+          <h3 class="fm-entry__title"><a href="journal.html">A lighthouse, a bus timetable and a long lunch</a></h3>
+          <p class="fm-entry__dek">The KTEL timetable is a suggestion. Lunch is not.</p>
+        </div>
+        <p class="fm-entry__meta">86 km<br>9 min read</p>
+        <img class="fm-entry__img fm-all2" src="assets/img/crete-lighthouse.webp" width="900" height="640" alt="" loading="lazy" style="--r:-2deg">
+      </li>
+      <li class="fm-entry" data-reveal>
+        <time class="fm-entry__date" datetime="2026-03-02">02 Mar 2026</time>
+        <div class="fm-entry__body">
+          <p class="fm-entry__place">Ait Benhaddou, Morocco</p>
+          <h3 class="fm-entry__title"><a href="journal.html">Every bus in the Atlas leaves when it is full</a></h3>
+          <p class="fm-entry__dek">Waiting, mint tea and the road over the Tizi n'Tichka.</p>
+        </div>
+        <p class="fm-entry__meta">740 km<br>12 min read</p>
+        <img class="fm-entry__img fm-all3" src="assets/img/atlas-valley.webp" width="900" height="640" alt="" loading="lazy" style="--r:1.5deg">
+      </li>
+      <li class="fm-entry" data-reveal>
+        <time class="fm-entry__date" datetime="2026-02-14">14 Feb 2026</time>
+        <div class="fm-entry__body">
+          <p class="fm-entry__place">The Baltic Sea</p>
+          <h3 class="fm-entry__title"><a href="journal.html">Two nights in a cabin the size of a wardrobe</a></h3>
+          <p class="fm-entry__dek">Ferry food, ice on the rails and a 05:40 arrival.</p>
+        </div>
+        <p class="fm-entry__meta">380 km<br>8 min read</p>
+        <img class="fm-entry__img fm-all4" src="assets/img/ferry-rail.webp" width="900" height="640" alt="" loading="lazy" style="--r:-1.5deg">
+      </li>
+      <li class="fm-entry" data-reveal>
+        <time class="fm-entry__date" datetime="2026-01-20">20 Jan 2026</time>
+        <div class="fm-entry__body">
+          <p class="fm-entry__place">Visp to Zermatt</p>
+          <h3 class="fm-entry__title"><a href="journal.html">Snow on the rails and a 06:12 connection</a></h3>
+          <p class="fm-entry__dek">How five night trains connect, and where they do not.</p>
+        </div>
+        <p class="fm-entry__meta">1,420 km<br>7 min read</p>
+        <img class="fm-entry__img fm-all1" src="assets/img/alps-tracks.webp" width="900" height="640" alt="" loading="lazy" style="--r:2.5deg">
+      </li>
+      <li class="fm-entry" data-reveal>
+        <time class="fm-entry__date" datetime="2026-01-05">05 Jan 2026</time>
+        <div class="fm-entry__body">
+          <p class="fm-entry__place">North coast, Spain</p>
+          <h3 class="fm-entry__title"><a href="journal.html">The boats came in all at once at ten</a></h3>
+          <p class="fm-entry__dek">A short note from a harbour town on the slow line west.</p>
+        </div>
+        <p class="fm-entry__meta">Note<br>3 min read</p>
+        <img class="fm-entry__img fm-all2" src="assets/img/north-harbour.webp" width="900" height="640" alt="" loading="lazy" style="--r:-2deg">
+      </li>
+    </ol>
+  </section>
+
+  <!-- 04 Packing: the list slides out of a kraft envelope; ticks add up the weight -->
+  <section class="fm-sec fm-packing" id="packing" aria-labelledby="packing-title">
+    <div class="fm-wrap fm-packing__grid">
+      <div class="fm-packing__text" data-reveal>
+        <p class="fm-label"><span class="fm-num">04</span> Packing</p>
+        <h2 class="fm-h2" id="packing-title">Everything in <em>32 litres</em></h2>
+        <p>The list we pin to the door the night before. Tick what is already in the bag; the slip adds up what you are carrying. Weights are ours, weighed on a kitchen scale.</p>
+        <p class="fm-packing__count" aria-live="polite"><span data-packed>0</span> of 8 packed, <span data-grams>0</span> g in the bag</p>
+        <button class="fm-btn fm-btn--line" type="button" data-unpack>Unpack everything</button>
+      </div>
+      <div class="fm-envelope" data-reveal>
+        <div class="fm-envelope__back" aria-hidden="true"></div>
+        <form class="fm-slip fm-bot1" aria-label="Packing list">
+          <p class="fm-slip__head"><span>The list</span><span>1,660 g total</span></p>
+          <ul role="list">
+            <li><label><input type="checkbox" value="310"><span class="fm-slip__item">Rain shell</span><span class="fm-slip__g">310 g</span></label></li>
+            <li><label><input type="checkbox" value="240"><span class="fm-slip__item">Merino layer</span><span class="fm-slip__g">240 g</span></label></li>
+            <li><label><input type="checkbox" value="420"><span class="fm-slip__item">Sandals for evenings</span><span class="fm-slip__g">420 g</span></label></li>
+            <li><label><input type="checkbox" value="180"><span class="fm-slip__item">Notebook, two pens</span><span class="fm-slip__g">180 g</span></label></li>
+            <li><label><input type="checkbox" value="90"><span class="fm-slip__item">Paper map of the route</span><span class="fm-slip__g">90 g</span></label></li>
+            <li><label><input type="checkbox" value="160"><span class="fm-slip__item">One litre bottle</span><span class="fm-slip__g">160 g</span></label></li>
+            <li><label><input type="checkbox" value="140"><span class="fm-slip__item">First-aid pouch</span><span class="fm-slip__g">140 g</span></label></li>
+            <li><label><input type="checkbox" value="120"><span class="fm-slip__item">Charger and one cable</span><span class="fm-slip__g">120 g</span></label></li>
+          </ul>
+        </form>
+        <div class="fm-envelope__front" aria-hidden="true"><span>Packing, trip 32</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Postcard club: sign-up on the back of a card -->
+  <section class="fm-sec fm-club fm-wrap" id="club" aria-labelledby="club-title">
+    <div class="fm-club__card fm-all3" data-reveal>
+      <div class="fm-club__left">
+        <p class="fm-label"><span class="fm-num">05</span> Postcard club</p>
+        <h2 class="fm-h2" id="club-title">One real postcard a month, from <em>wherever we are</em></h2>
+        <p>Printed from our photos, written by hand, posted from the town on the front. Free for the first 500 readers; we pay the stamps (sample offer).</p>
+      </div>
+      <form class="fm-club__form" data-sample-form novalidate>
+        <label class="fm-field" for="club-email"><span>Email</span>
+          <input class="fm-input" id="club-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="club-msg">
+        </label>
+        <label class="fm-field" for="club-pref"><span>Send me cards from</span>
+          <select class="fm-input" id="club-pref" name="pref">
+            <option>Anywhere</option><option>Trains and stations</option><option>Islands and harbours</option><option>Mountains</option>
+          </select>
+        </label>
+        <button class="fm-btn" type="submit">Put me on the list</button>
+        <p class="fm-form-msg" id="club-msg" role="status" aria-live="polite">We ask for your postal address after you confirm the email. Nothing is sent from this sample.</p>
+      </form>
+      <span class="fm-tape fm-tape--club" aria-hidden="true"></span>
+    </div>
+  </section>
+</main>
+
+<footer class="fm-foot">
+  <div class="fm-foot__paper fm-strip3">
+    <div class="fm-wrap">
+      <p class="fm-foot__name" aria-hidden="true">Far <em>Margins</em></p>
+      <div class="fm-foot__cols">
+        <p>A slow-travel journal by Ines and Tomas. Every name, trip, price and figure on this site is sample content for the Far Margins template.</p>
+        <nav aria-label="Footer"><a href="#latest">Latest</a><a href="#trips">Trips</a><a href="#journal">Journal</a><a href="journal.html">Story page</a><a href="404.html">Lost page</a></nav>
+        <p class="fm-mono">Post box 41 (sample)<br>hello@farmargins.example</p>
+      </div>
+      <p class="fm-foot__fine fm-mono">&copy; <span data-year>2026</span> Far Margins (sample). Built with the Far Margins template by Cardzo.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

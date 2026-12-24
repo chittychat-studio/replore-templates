@@ -1,0 +1,114 @@
+/*
+  Palette: waymark (template-local). Day: paper ground, navy ink and outlines, sky, sea, palm, sun and one
+  coral for actions. Night (dark theme): the same drawings at dusk, deep navy sky, lit windows, a moon.
+  Every drawing uses --line for its one outline colour, so the art follows the theme.
+  Button text on --accent is navy at 5.0:1 (AA).
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="waymark"] {
+  color-scheme: light;
+  --bg: #FFF8EC;
+  --surface: #F7EBD3;
+  --surface-2: #EEDCB8;
+  --ink: #1B2A4A;
+  --muted: #4A5672;
+  --accent: #FF7A59;
+  --accent-ink: #1B2A4A;
+  --accent-text: #C2462A;
+  --field: #1B2A4A;
+  --field-ink: #FFF8EC;
+  --border: #1B2A4A;
+  --focus: #1B2A4A;
+  --line: #1B2A4A;
+  --offset: #1B2A4A;
+  --paper: #FFFDF7;
+  --sky: #BFE3F2;
+  --sky-2: #A3D3EA;
+  --sea: #2F8FBF;
+  --sea-2: #5FB0D8;
+  --sun: #FFB547;
+  --coral: #FF7A59;
+  --palm: #5DBB8A;
+  --palm-2: #8FD3A7;
+  --sand: #F4D9A6;
+  --hill: #CDE9C6;
+  --far: #8CC3DA;
+  --window: #FFFDF7;
+  --band: #DDF0F7;
+  --foot: #1B2A4A;
+  --foot-ink: #FFF8EC;
+  --star: transparent;
+  --moon: #FFB547;
+}
+[data-palette="waymark"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101A31;
+  --surface: #18264A;
+  --surface-2: #22345E;
+  --ink: #F6EEDC;
+  --muted: #B7C0D6;
+  --accent: #FF7A59;
+  --accent-ink: #101A31;
+  --accent-text: #FF9B80;
+  --field: #FFB547;
+  --field-ink: #101A31;
+  --border: #F6EEDC;
+  --focus: #FFB547;
+  --line: #0A1124;
+  --offset: #050A18;
+  --paper: #FBF3E2;
+  --sky: #22345E;
+  --sky-2: #2C4274;
+  --sea: #1D5F8A;
+  --sea-2: #2B76A3;
+  --sun: #FFE3A3;
+  --coral: #F0704F;
+  --palm: #2F7D63;
+  --palm-2: #3F9677;
+  --sand: #B99A6A;
+  --hill: #24524A;
+  --far: #2E4878;
+  --window: #FFC966;
+  --band: #152346;
+  --foot: #0A1124;
+  --foot-ink: #F6EEDC;
+  --star: #FBF3E2;
+  --moon: #FFE3A3;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="waymark"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #101A31;
+    --surface: #18264A;
+    --surface-2: #22345E;
+    --ink: #F6EEDC;
+    --muted: #B7C0D6;
+    --accent: #FF7A59;
+    --accent-ink: #101A31;
+    --accent-text: #FF9B80;
+    --field: #FFB547;
+    --field-ink: #101A31;
+    --border: #F6EEDC;
+    --focus: #FFB547;
+    --line: #0A1124;
+    --offset: #050A18;
+    --paper: #FBF3E2;
+    --sky: #22345E;
+    --sky-2: #2C4274;
+    --sea: #1D5F8A;
+    --sea-2: #2B76A3;
+    --sun: #FFE3A3;
+    --coral: #F0704F;
+    --palm: #2F7D63;
+    --palm-2: #3F9677;
+    --sand: #B99A6A;
+    --hill: #24524A;
+    --far: #2E4878;
+    --window: #FFC966;
+    --band: #152346;
+    --foot: #0A1124;
+    --foot-ink: #F6EEDC;
+    --star: #FBF3E2;
+    --moon: #FFE3A3;
+  }
+}

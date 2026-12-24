@@ -1,0 +1,15 @@
+---
+/*
+  CopyButton: copies the code in the nearest [data-code] (or the active tab's panel). Shows
+  "Copied" with a tick for two seconds and announces it. Only shown when script runs.
+  Behaviour: src/scripts/docs.ts.
+*/
+import Icon from "./Icon.astro";
+---
+<button class="code__copy js-only" type="button" data-copy>
+  <span class="code__copy-icons">
+    <Icon name="copy" class="icon-copy" />
+    <Icon name="check" class="icon-done" />
+  </span>
+  <span data-copy-label>Copy</span>
+</button>

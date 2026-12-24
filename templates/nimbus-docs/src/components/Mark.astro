@@ -1,0 +1,13 @@
+---
+/* Mark: the Nimbus cloud as a solid shape, in the accent. Shapes live in src/lib/mark.ts. */
+import { markD, viewBoxString } from "../lib/mark";
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<svg class:list={["mark", cls]} viewBox={viewBoxString} aria-hidden="true" focusable="false">
+  <path d={markD} fill="currentColor" />
+</svg>
+
+<style>
+  .mark { color: var(--accent-text); flex: none; }
+</style>

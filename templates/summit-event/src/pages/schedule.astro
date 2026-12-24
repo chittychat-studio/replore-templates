@@ -1,0 +1,291 @@
+---
+/*
+  Schedule: both days, grouped by start time on a sticky time rail. With script: day tabs,
+  track and format filters, a switch between event time and the reader's own time zone, and an
+  "on now" marker while the event runs (src/scripts/schedule.ts). Without script: both days in
+  full, in event time. Every session has an add-to-calendar download.
+*/
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SessionItem from "../components/SessionItem.astro";
+import Icon from "../components/Icon.astro";
+import { event, tracks } from "../data/event";
+import type { DayNumber } from "../data/types";
+import { dayLabel, isoAt, slotsOnDay } from "../lib/content";
+
+const days = event.days.map((d) => ({ ...d, label: dayLabel(d.day as DayNumber), short: dayLabel(d.day as DayNumber, { short: true }), slots: slotsOnDay(d.day as DayNumber) }));
+const formats = [
+  { id: "all", label: "Everything" },
+  { id: "keynote", label: "Keynotes" },
+  { id: "talk", label: "Talks" },
+  { id: "workshop", label: "Workshops" },
+  { id: "panel", label: "Panels" },
+];
+---
+<BaseLayout
+  title="Schedule"
+  current="schedule"
+  description={`The full Quorum 2027 programme: ${event.days.length} days, keynotes, talks, workshops and panels, with calendar files for every session.`}
+>
+  <div class="wrap page-head">
+    <h1>Schedule</h1>
+    <p class="lead">
+      Two days across three rooms. Times are {event.timezoneLabel} (CEST) unless you switch to your own below.
+    </p>
+    <p class="page-head__actions">
+      <a class="text-link" href="/schedule.ics" download="quorum-2027.ics"><Icon name="download" /> Whole programme as a calendar file</a>
+    </p>
+  </div>
+
+  <div class="wrap controls js-only" data-controls>
+    <fieldset class="filter">
+      <legend>Track</legend>
+      <div class="filter__options">
+        <input type="radio" name="track" id="track-all" value="all" checked />
+        <label for="track-all">All tracks</label>
+        {tracks.map((t) => (
+          <Fragment>
+            <input type="radio" name="track" id={`track-${t.id}`} value={t.id} />
+            <label for={`track-${t.id}`}>{t.name}</label>
+          </Fragment>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset class="filter">
+      <legend>Format</legend>
+      <div class="filter__options">
+        {formats.map((f, i) => (
+          <Fragment>
+            <input type="radio" name="format" id={`format-${f.id}`} value={f.id} checked={i === 0} />
+            <label for={`format-${f.id}`}>{f.label}</label>
+          </Fragment>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset class="filter">
+      <legend>Times shown in</legend>
+      <div class="filter__options">
+        <input type="radio" name="tz" id="tz-event" value="event" checked />
+        <label for="tz-event">{event.timezoneLabel}</label>
+        <input type="radio" name="tz" id="tz-local" value="local" />
+        <label for="tz-local" data-local-label>Your time</label>
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="daybar js-only" data-daybar>
+    <div class="wrap daybar__inner">
+      <div class="tabs" role="tablist" aria-label="Day">
+        {days.map((d, i) => (
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id={`tab-day-${d.day}`}
+            aria-controls={`day-${d.day}`}
+            aria-selected={i === 0 ? "true" : "false"}
+            tabindex={i === 0 ? 0 : -1}
+            data-tab={d.day}
+          >
+            <span class="tab__name">Day {d.day}</span>
+            <span class="tab__date">{d.short}</span>
+          </button>
+        ))}
+      </div>
+      <a class="button button--quiet now-jump" href="#now" data-now-jump hidden>
+        <Icon name="clock" /> Jump to now
+      </a>
+      <p class="sr-only" aria-live="polite" data-status></p>
+    </div>
+  </div>
+
+  <div class="wrap days" data-days data-timezone={event.timezone} data-offset={event.utcOffset}>
+    {days.map((d) => (
+      <section class="day" id={`day-${d.day}`} data-day={d.day} aria-labelledby={`day-title-${d.day}`}>
+        <h2 class="day__title" id={`day-title-${d.day}`}>{d.label}</h2>
+        <ol class="slots" role="list">
+          {d.slots.map((slot) => (
+            <li class="slot" data-slot-start={isoAt(d.day as DayNumber, slot.start)}>
+              <div class="slot__rail">
+                <time class="slot__time tnum" data-t={isoAt(d.day as DayNumber, slot.start)}>{slot.start}</time>
+              </div>
+              <ul class:list={["slot__items", { "slot__items--single": slot.items.length === 1 }]} role="list">
+                {slot.items.map((s) => <SessionItem session={s} />)}
+              </ul>
+            </li>
+          ))}
+        </ol>
+        <div class="empty" data-empty hidden>
+          <p class="empty__title">Nothing on {d.label.split(" ")[0]} matches those filters.</p>
+          <p>Try another track or format, or check the other day.</p>
+          <button class="button button--quiet" type="button" data-clear>Show everything</button>
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<script>
+  import "../scripts/schedule";
+</script>
+
+<style>
+  .page-head__actions { margin-top: var(--space-s); }
+  .page-head__actions .text-link { color: var(--ink); }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m) var(--space-xl);
+    padding-bottom: var(--space-l);
+  }
+  .filter { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .filter legend { padding: 0; margin-bottom: var(--space-2xs); font-size: var(--text-small); color: var(--muted); font-weight: 600; }
+  .filter__options { position: relative; display: flex; flex-wrap: wrap; gap: var(--space-3xs); }
+  .filter input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+  .filter label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 1em;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    font-weight: 550;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out);
+  }
+  .filter label:active { transform: scale(0.97); }
+  .filter input:checked + label { background: var(--ink); color: var(--bg); }
+  .filter input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .filter input:disabled + label { opacity: 0.5; cursor: not-allowed; }
+  @media (hover: hover) and (pointer: fine) {
+    .filter input:not(:checked):not(:disabled) + label:hover { background: var(--surface-2); }
+  }
+
+  .daybar {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 20;
+    background: var(--bg);
+  }
+  .daybar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+    padding-block: var(--space-2xs);
+  }
+  .tabs { display: flex; gap: var(--space-3xs); }
+  .tab {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5em;
+    min-height: 3rem;
+    padding: 0.4em 1.1em;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--ink);
+    transition: background-color var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out);
+  }
+  .tab:active { transform: scale(0.97); }
+  .tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+  .tab__name {
+    font-family: var(--font-display);
+    font-stretch: 68%;
+    font-weight: 850;
+    text-transform: uppercase;
+    font-size: 1.35rem;
+    line-height: 1;
+  }
+  .tab__date { font-size: var(--text-small); font-weight: 600; }
+  @media (hover: hover) and (pointer: fine) {
+    .tab[aria-selected="false"]:hover { background: var(--surface-2); }
+  }
+  @media (max-width: 30em) {
+    .tab__date { display: none; }
+    .now-jump { padding-inline: 0.9em; }
+  }
+
+  .days { padding-bottom: var(--space-3xl); }
+  /* Until the script picks a day, show only the first, so the page does not jump. */
+  :global(.js) .days:not([data-ready]) .day + .day { display: none; }
+  .day + .day { margin-top: var(--space-2xl); }
+  :global(.js) .day + .day { margin-top: 0; }
+  .day__title {
+    font-size: var(--text-heading);
+    padding-block: var(--space-l) var(--space-m);
+  }
+  :global(.js) .day__title { padding-top: var(--space-m); }
+
+  .slots { margin: 0; display: grid; gap: var(--space-2xs); }
+  .slot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2xs);
+  }
+  .slot__rail { padding-top: var(--space-s); }
+  .slot__time {
+    position: sticky;
+    top: calc(var(--header-h) + var(--daybar-h, 0px) + var(--space-2xs));
+    display: inline-block;
+    font-family: var(--font-display);
+    font-stretch: 68%;
+    font-weight: 850;
+    font-size: var(--text-lead);
+    line-height: 1;
+  }
+  .slot__items {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: 0;
+  }
+  @media (min-width: 48em) {
+    .slot { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-m); }
+    .slot__items { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+    .slot__time { font-size: var(--text-heading); }
+  }
+  .slot[hidden] { display: none; }
+
+  /* The "now" marker: a thick bar in the accent with the time, placed between slots. */
+  :global(.now-line) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    margin-block: var(--space-xs);
+    scroll-margin-top: calc(var(--header-h) + var(--daybar-h, 0px) + var(--space-l));
+  }
+  :global(.now-line::before) {
+    content: "";
+    order: 2;
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  :global(.now-line__label) {
+    order: 1;
+    font-weight: 700;
+    font-size: var(--text-small);
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: var(--radius-pill);
+    padding: 0.35em 0.9em;
+  }
+
+  .empty {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-s);
+    padding: var(--space-xl) var(--space-l);
+    background: var(--surface);
+  }
+  .empty__title { font-size: var(--text-lead); font-weight: 650; }
+</style>

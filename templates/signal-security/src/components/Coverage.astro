@@ -1,0 +1,57 @@
+---
+/*
+  Coverage: the five places attacks start. The heading holds the left column (sticky on wide
+  screens) while the five rows run down the right: the name large, then what we watch, what
+  we catch and what we do. No cards, no icons: names and plain sentences.
+*/
+import { home } from "../content";
+const { coverage } = home;
+---
+<section class="band coverage" aria-labelledby="coverage-title">
+  <div class="shell coverage__grid">
+    <div class="coverage__head">
+      <h2 id="coverage-title">{coverage.heading}</h2>
+      <p>{coverage.intro}</p>
+    </div>
+    <ul class="coverage__list" role="list">
+      {coverage.items.map((c) => (
+        <li class="coverage__item" data-reveal>
+          <h3 class="coverage__name">{c.name}</h3>
+          <p class="coverage__what">{c.what}</p>
+          <dl class="coverage__facts">
+            <div><dt>What we catch</dt><dd>{c.catch}</dd></div>
+            <div><dt>What we do</dt><dd>{c.act}</dd></div>
+          </dl>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .coverage__grid { display: grid; gap: var(--space-xl); }
+  .coverage__head h2 { max-width: 14ch; }
+  .coverage__head p { margin-top: var(--space-m); color: var(--muted); max-width: 38ch; }
+  .coverage__list { display: grid; gap: var(--space-xl); margin: 0; }
+  .coverage__name {
+    font-size: var(--text-heading);
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+  .coverage__what { margin-top: var(--space-xs); font-size: var(--text-lead); line-height: 1.38; max-width: 40ch; }
+  .coverage__facts {
+    display: grid;
+    gap: var(--space-s) var(--space-l);
+    margin-top: var(--space-m);
+  }
+  .coverage__facts dt { font-size: var(--text-small); font-weight: var(--strong-weight); color: var(--muted); }
+  .coverage__facts dd { margin: 0.25em 0 0; max-width: 40ch; }
+  @media (min-width: 48em) {
+    .coverage__facts { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 64em) {
+    .coverage__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-2xl); }
+    .coverage__head { position: sticky; top: calc(var(--header-h) + var(--space-l)); align-self: start; }
+    .coverage__list { gap: var(--space-2xl); }
+  }
+</style>

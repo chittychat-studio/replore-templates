@@ -1,0 +1,185 @@
+---
+/*
+  Header: wordmark, three links, one action and the light/dark switch. A plain bar, no blur.
+  On phones the links move into a full-height menu.
+*/
+import Icon from "./Icon.astro";
+import { nav, navAction, site } from "../data/content";
+import { isCurrent, url } from "../data/paths";
+
+const path = Astro.url.pathname;
+---
+<header class="site-header" data-header>
+  <div class="wrap site-header__bar">
+    <a class="wordmark" href={url("/")} aria-label={`${site.name}, home`}>{site.name}</a>
+
+    <nav class="site-nav" aria-label="Main">
+      <ul role="list">
+        {nav.map((item) => (
+          <li>
+            <a href={url(item.href)} aria-current={isCurrent(path, item.href) ? "page" : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="site-header__end">
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <Icon name="moon" class="theme-toggle__moon" />
+        <Icon name="sun" class="theme-toggle__sun" />
+        <span class="visually-hidden">Dark theme</span>
+      </button>
+      <a class="button header-action" href={url(navAction.href)}>{navAction.label}</a>
+      <button
+        class="icon-button menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-menu"
+        data-menu-toggle
+      >
+        <Icon name="menu" class="menu-toggle__open" />
+        <Icon name="close" class="menu-toggle__close" />
+        <span class="visually-hidden">Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="site-menu" id="site-menu" data-menu hidden>
+    <nav class="wrap" aria-label="Main, mobile">
+      <ul role="list">
+        {nav.map((item) => (
+          <li>
+            <a href={url(item.href)} aria-current={isCurrent(path, item.href) ? "page" : undefined}>{item.label}</a>
+          </li>
+        ))}
+        <li><a href={url(navAction.href)}>{navAction.label}</a></li>
+      </ul>
+      <p class="site-menu__mail"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
+    transition: background-color var(--dur-ui) var(--ease-out);
+  }
+  .site-header__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+    min-height: var(--header-h);
+  }
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-stretch: var(--display-stretch);
+    text-transform: uppercase;
+    font-size: 1.75rem;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    margin-right: auto;
+    padding-block: 0.4rem;
+  }
+
+  .site-nav { display: none; }
+  .site-nav ul { display: flex; gap: var(--space-l); }
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: var(--strong-weight);
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
+    text-decoration-color: transparent;
+    transition: text-decoration-color var(--dur-hover) var(--ease-out);
+  }
+  .site-nav a[aria-current="page"] { text-decoration-color: var(--accent); }
+  @media (hover: hover) and (pointer: fine) {
+    .site-nav a:hover { text-decoration-color: currentColor; }
+  }
+
+  .site-header__end { display: flex; align-items: center; gap: var(--space-2xs); }
+  .header-action { display: none; min-height: 2.75rem; }
+
+  .icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    transition: background-color var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out);
+  }
+  .icon-button:active { transform: scale(0.94); }
+  .icon-button .icon { width: 1.375rem; height: 1.375rem; }
+  @media (hover: hover) and (pointer: fine) {
+    .icon-button:hover { background: var(--surface); }
+  }
+
+  /* The switch shows what you will get: a moon in light, a sun in dark. */
+  .theme-toggle :global(.theme-toggle__sun) { display: none; }
+  .theme-toggle[aria-pressed="true"] :global(.theme-toggle__sun) { display: block; }
+  .theme-toggle[aria-pressed="true"] :global(.theme-toggle__moon) { display: none; }
+  /* Without script the switch cannot work, so it is not shown. */
+  :global(html:not(.js)) .theme-toggle { display: none; }
+
+  .menu-toggle :global(.menu-toggle__close) { display: none; }
+  .menu-toggle[aria-expanded="true"] :global(.menu-toggle__close) { display: block; }
+  .menu-toggle[aria-expanded="true"] :global(.menu-toggle__open) { display: none; }
+  :global(html:not(.js)) .menu-toggle { display: none; }
+
+  @media (min-width: 48em) {
+    .site-nav { display: block; }
+    .header-action { display: inline-flex; }
+    .menu-toggle { display: none; }
+  }
+
+  /* Without script on a phone, the links stay reachable as a simple row. */
+  @media (max-width: 47.99em) {
+    :global(html:not(.js)) .site-nav { display: block; }
+    :global(html:not(.js)) .site-nav ul { gap: var(--space-s); }
+  }
+
+  .site-menu {
+    position: fixed;
+    inset: var(--header-h) 0 0;
+    z-index: 49;
+    background: var(--bg);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-block: var(--space-l) var(--space-2xl);
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+  }
+  .site-menu[data-open] {
+    opacity: 1;
+    transform: none;
+    transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
+  }
+  .site-menu ul { display: grid; gap: var(--space-2xs); }
+  .site-menu li a {
+    display: block;
+    padding-block: 0.15em;
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-stretch: var(--display-stretch);
+    text-transform: uppercase;
+    font-size: var(--text-heading);
+    line-height: 1;
+    text-decoration: none;
+  }
+  .site-menu li a[aria-current="page"] { color: var(--accent-text); }
+  .site-menu__mail { margin-top: var(--space-xl); font-size: var(--text-lead); }
+  @media (prefers-reduced-motion: reduce) {
+    .site-menu, .site-menu[data-open] { transform: none; }
+  }
+</style>

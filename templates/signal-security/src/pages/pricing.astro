@@ -1,0 +1,166 @@
+---
+/*
+  Pricing: the three plans, a calculator (devices and plan in, monthly and yearly cost out),
+  and billing questions. Without script the calculator is replaced by worked examples.
+*/
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PlanTable from "../components/PlanTable.astro";
+import Faq from "../components/Faq.astro";
+import Closing from "../components/Closing.astro";
+import { pricing } from "../content";
+import { formatMoney } from "../lib/format";
+
+const { calculator, plans, currency, minDevices, maxDevices } = pricing;
+const start = calculator.defaultDevices;
+const startPlan = plans.find((p) => p.recommended) ?? plans[0]!;
+const examples = [100, 250, 1000];
+---
+<BaseLayout title="Pricing" description={pricing.intro} current="pricing">
+  <header class="page-head shell">
+    <h1>{pricing.title}</h1>
+    <p class="page-intro">{pricing.intro}</p>
+  </header>
+
+  <section class="band band--tight band--flush-top" aria-label="Plans">
+    <div class="shell"><PlanTable /></div>
+  </section>
+
+  <section class="band band--tone" aria-labelledby="calc-title">
+    <div class="shell calc-grid">
+      <div>
+        <h2 id="calc-title">{calculator.heading}</h2>
+        <p class="calc-intro">{calculator.intro}</p>
+      </div>
+
+      <form class="calc js-only" data-calc data-currency={currency} data-min={minDevices} data-max={maxDevices} onsubmit="return false">
+        <div class="form-item">
+          <label for="calc-devices">Devices</label>
+          <div class="calc__devices">
+            <input class="calc__range" type="range" id="calc-range" min={minDevices} max={2000} step="10" value={start} aria-label="Devices, slider" data-range />
+            <input class="input calc__number" type="number" id="calc-devices" inputmode="numeric" min={minDevices} max={maxDevices} step="1" value={start} data-number aria-describedby="calc-hint" />
+          </div>
+          <p class="hint" id="calc-hint">From {minDevices} to {maxDevices.toLocaleString("en-GB")}. Type a number above 2,000 if you need it.</p>
+        </div>
+        <fieldset class="calc__plans">
+          <legend class="form-label">Plan</legend>
+          {plans.map((p) => (
+            <label class="calc__plan">
+              <input type="radio" name="plan" value={p.id} data-price={p.price} checked={p.id === startPlan.id} />
+              <span>{p.name}<small>{currency}{p.price} a device</small></span>
+            </label>
+          ))}
+        </fieldset>
+        <div class="calc__out" aria-live="polite">
+          <p><span>A month</span><output data-month>{formatMoney(start * startPlan.price, currency)}</output></p>
+          <p><span>A year, billed yearly</span><output data-year>{formatMoney(start * startPlan.price * 12, currency)}</output></p>
+        </div>
+        <p class="form-note" data-calc-note hidden></p>
+      </form>
+
+      <div class="no-js-only">
+        <table class="examples">
+          <caption class="sr-only">Monthly cost by number of devices</caption>
+          <thead><tr><th scope="col">Devices</th>{plans.map((p) => <th scope="col">{p.name}</th>)}</tr></thead>
+          <tbody>
+            {examples.map((n) => (
+              <tr><th scope="row">{n.toLocaleString("en-GB")}</th>{plans.map((p) => <td>{formatMoney(n * p.price, currency)} a month</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="billing-title">
+    <div class="shell billing">
+      <div>
+        <h2 id="billing-title">Billing questions</h2>
+        <a class="text-link" href="/contact/">Ask us anything else</a>
+      </div>
+      <Faq items={pricing.faq} />
+    </div>
+  </section>
+
+  <Closing />
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-calc]");
+  if (form) {
+    const range = form.querySelector<HTMLInputElement>("[data-range]")!;
+    const number = form.querySelector<HTMLInputElement>("[data-number]")!;
+    const month = form.querySelector<HTMLOutputElement>("[data-month]")!;
+    const year = form.querySelector<HTMLOutputElement>("[data-year]")!;
+    const note = form.querySelector<HTMLElement>("[data-calc-note]")!;
+    const currency = form.dataset.currency ?? "£";
+    const min = Number(form.dataset.min ?? 50);
+    const max = Number(form.dataset.max ?? 5000);
+    const money = (v: number) => `${currency}${Math.round(v).toLocaleString("en-GB")}`;
+
+    const update = (devices: number) => {
+      const price = Number(form.querySelector<HTMLInputElement>('input[name="plan"]:checked')?.dataset.price ?? 0);
+      let n = Math.round(devices);
+      note.hidden = true;
+      if (!Number.isFinite(n) || n < min) { n = min; note.textContent = `The minimum is ${min} devices, so we priced ${min}.`; note.hidden = false; }
+      if (n > max) { n = max; note.textContent = `Above ${max.toLocaleString("en-GB")} devices we quote by hand. Priced at ${max.toLocaleString("en-GB")}.`; note.hidden = false; }
+      month.value = money(n * price);
+      year.value = money(n * price * 12);
+    };
+
+    range.addEventListener("input", () => { number.value = range.value; update(Number(range.value)); });
+    number.addEventListener("input", () => {
+      const v = Number(number.value);
+      if (Number.isFinite(v)) range.value = String(Math.min(Number(range.max), Math.max(min, v)));
+      update(v);
+    });
+    form.querySelectorAll<HTMLInputElement>('input[name="plan"]').forEach((r) => r.addEventListener("change", () => update(Number(number.value))));
+    update(Number(number.value));
+  }
+</script>
+
+<style>
+  .band--flush-top { padding-top: 0; }
+  .calc-grid { display: grid; gap: var(--space-xl); }
+  .calc-grid h2 { max-width: 12ch; }
+  .calc-intro { margin-top: var(--space-m); color: var(--muted); max-width: 34ch; }
+  .calc { display: grid; gap: var(--space-l); padding: var(--space-l); background: var(--bg); }
+  .calc__devices { display: grid; grid-template-columns: minmax(0, 1fr) 7rem; gap: var(--space-s); align-items: center; }
+  .calc__range { width: 100%; accent-color: var(--accent); min-height: 2.75rem; }
+  .calc__number { font-variant-numeric: tabular-nums; }
+  .calc__plans { border: 0; padding: 0; margin: 0; display: grid; gap: var(--space-2xs); }
+  .calc__plans legend { margin-bottom: var(--space-2xs); }
+  .calc__plan {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    min-height: 3.25rem;
+    padding: 0.5rem var(--space-s);
+    background: var(--surface);
+    cursor: pointer;
+    transition: background-color var(--dur-hover) ease;
+  }
+  .calc__plan:has(input:checked) { background: var(--surface-2); }
+  .calc__plan input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent-text); }
+  .calc__plan span { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25em 1em; flex: 1; font-weight: var(--strong-weight); }
+  .calc__plan small { font-weight: 400; color: var(--muted); font-size: var(--text-small); }
+  .calc__out { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-m); }
+  .calc__out p { display: grid; gap: 0.2em; }
+  .calc__out span { color: var(--muted); font-size: var(--text-small); }
+  .calc__out output {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--text-heading);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .examples { width: 100%; text-align: left; }
+  .examples th, .examples td { padding: var(--space-2xs) var(--space-s); }
+  .examples tbody tr:nth-child(odd) { background: var(--bg); }
+
+  .billing { display: grid; gap: var(--space-xl); }
+  .billing h2 { margin-bottom: var(--space-s); max-width: 10ch; }
+  @media (min-width: 64em) {
+    .calc-grid, .billing { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-2xl); align-items: start; }
+  }
+</style>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-palette="oblique" data-type="oblique">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: Oblique</title>
+<meta name="description" content="A case study from Oblique, a design and motion studio. Sample site built with the Oblique template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFE6DA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11211D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/work.js"></script>
+</head>
+<body data-page="work">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1" class="case">
+  <!-- EDIT: this page is filled from content.js projects; work.html?p=<slug> picks the project -->
+  <section class="container case__top">
+    <a class="case__back mono" href="index.html#work">Back to the work</a>
+    <div class="case__grid" data-rise="kids">
+      <div>
+        <p class="kicker mono" data-case="plate">Plate</p>
+        <h1 class="case__title" data-case="title">Project</h1>
+      </div>
+      <div>
+        <p class="case__lead" data-case="lead"></p>
+      </div>
+    </div>
+    <figure class="case__hero" data-parallax>
+      <img data-case="image" src="assets/img/work-archive.webp" width="900" height="1200" alt="">
+      <figcaption class="tag tag--bl mono" data-case="caption"></figcaption>
+    </figure>
+  </section>
+  <section class="container">
+    <dl class="meta" data-case="meta"></dl>
+    <div class="case__body" data-rise="kids">
+      <div class="case__block"><h2>The brief</h2><p data-case="brief"></p></div>
+      <div class="case__block"><h2>The angle</h2><p data-case="angle"></p></div>
+      <div class="case__block"><h2>What we made</h2><ul data-case="made"></ul></div>
+    </div>
+    <div class="case__plates" data-rise="kids">
+      <figure><img src="assets/img/plate-rails.webp" width="1000" height="1250" alt="Shadows of a handrail falling across concrete steps in hard sun" loading="lazy"><figcaption class="mono">Plate 09, studies of shadow for the project</figcaption></figure>
+      <figure><img src="assets/img/plate-colonnade.webp" width="1400" height="788" alt="A long stone colonnade receding into soft grey light" loading="lazy"><figcaption class="mono">Plate 10, the room the work was made for</figcaption></figure>
+    </div>
+  </section>
+  <section class="container case__next">
+    <p class="kicker mono">Next room</p>
+    <a data-case="next" href="work.html"></a>
+  </section>
+</main>
+<footer class="site-foot" id="footer"></footer>
+</body>
+</html>

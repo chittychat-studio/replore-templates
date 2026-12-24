@@ -1,0 +1,98 @@
+/*
+  theme.css: the Dispatch palette and type, in the engine's role names.
+  Palette "dispatch": cool newsprint, ink, and one bus-stop yellow used as a highlighter, a button fill
+  and one band. Dark: the night edition, blue-black ground with the same yellow.
+  Type "dispatch": Bricolage Grotesque, heavy and tight, for the masthead and headlines; Newsreader for
+  reading. Both OFL 1.1, self-hosted from engine/fonts/.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../engine/fonts/bricolage-grotesque-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("../engine/fonts/newsreader-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-type="dispatch"] {
+  --font-display: "Bricolage Grotesque", "Arial Narrow", Arial, sans-serif;
+  --font-text: "Newsreader", Georgia, "Times New Roman", serif;
+  --display-weight: 800;
+  --display-tracking: -0.04em;
+  --display-leading: 0.88;
+  --heading-weight: 700;
+  --heading-tracking: -0.03em;
+  --text-weight: 400;
+  --strong-weight: 600;
+}
+
+[data-palette="dispatch"] {
+  color-scheme: light;
+  --bg: #F7F6F2;
+  --surface: #ECEAE3;
+  --surface-2: #E1DED5;
+  --ink: #141414;
+  --muted: #5F5D57;
+  --accent: #F4C430;
+  --accent-ink: #141414;
+  --accent-text: #141414;
+  --mark: #F4C430;
+  --mark-ink: #141414;
+  --field: #141414;
+  --field-ink: #F7F6F2;
+  --rule: #141414;
+  --rule-soft: color-mix(in srgb, #141414 20%, transparent);
+  --border: #8A877F;
+  --focus: #141414;
+}
+
+[data-palette="dispatch"][data-theme="dark"],
+[data-theme="dark"] [data-palette="dispatch"] {
+  color-scheme: dark;
+  --bg: #0E1116;
+  --surface: #171B22;
+  --surface-2: #212630;
+  --ink: #EEECE6;
+  --muted: #A3A69F;
+  --accent: #F4C430;
+  --accent-ink: #141414;
+  --accent-text: #F6CF55;
+  --mark: #F4C430;
+  --mark-ink: #141414;
+  --field: #F4C430;
+  --field-ink: #141414;
+  --rule: #EEECE6;
+  --rule-soft: color-mix(in srgb, #EEECE6 20%, transparent);
+  --border: #626770;
+  --focus: #F6CF55;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="dispatch"] {
+    color-scheme: dark;
+    --bg: #0E1116;
+    --surface: #171B22;
+    --surface-2: #212630;
+    --ink: #EEECE6;
+    --muted: #A3A69F;
+    --accent: #F4C430;
+    --accent-ink: #141414;
+    --accent-text: #F6CF55;
+    --mark: #F4C430;
+    --mark-ink: #141414;
+    --field: #F4C430;
+    --field-ink: #141414;
+    --rule: #EEECE6;
+    --rule-soft: color-mix(in srgb, #EEECE6 20%, transparent);
+    --border: #626770;
+    --focus: #F6CF55;
+  }
+}

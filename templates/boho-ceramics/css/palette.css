@@ -1,0 +1,89 @@
+/*
+  Palette: ochre (template-local). Bone page, a deep clay band, near-black cut-paper shapes, terracotta for
+  actions and olive for small accents; --g-* are the five glaze colours. Light and dark use the engine roles.
+  Bone on clay is 5:1; bone on terracotta buttons is 4.8:1.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="ochre"] {
+  color-scheme: light;
+  --bg: #F3ECE0;
+  --surface: #EADFCC;
+  --surface-2: #DFD1BA;
+  --ink: #16120E;
+  --muted: #5E5245;
+  --accent: #A24F2E;
+  --accent-ink: #F3ECE0;
+  --accent-text: #9A4426;
+  --field: #7A5F43;
+  --field-ink: #F3ECE0;
+  --border: #B9A68C;
+  --focus: #9A4426;
+  --clay: #7A5F43;
+  --clay-ink: #F3ECE0;
+  --cut: #16120E;
+  --olive: #6B6B3A;
+  --terracotta: #B65A36;
+  --g-ash: #C9C3B6;
+  --g-iron: #8E3B22;
+  --g-celadon: #9DB5A0;
+  --g-oat: #E3D3B6;
+  --g-tenmoku: #2E2119;
+  --foot: #16120E;
+  --foot-ink: #EFE6D7;
+}
+[data-palette="ochre"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14100C;
+  --surface: #1E1913;
+  --surface-2: #2A231B;
+  --ink: #EFE6D7;
+  --muted: #B3A592;
+  --accent: #C9683F;
+  --accent-ink: #14100C;
+  --accent-text: #E08A5F;
+  --field: #5E4A33;
+  --field-ink: #EFE6D7;
+  --border: #4A3D2F;
+  --focus: #E08A5F;
+  --clay: #5E4A33;
+  --clay-ink: #EFE6D7;
+  --cut: #0A0806;
+  --olive: #8A8A55;
+  --terracotta: #C9683F;
+  --g-ash: #BDB6A8;
+  --g-iron: #A9482A;
+  --g-celadon: #90AA94;
+  --g-oat: #D9C8A9;
+  --g-tenmoku: #3A2B21;
+  --foot: #0A0806;
+  --foot-ink: #EFE6D7;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="ochre"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #14100C;
+    --surface: #1E1913;
+    --surface-2: #2A231B;
+    --ink: #EFE6D7;
+    --muted: #B3A592;
+    --accent: #C9683F;
+    --accent-ink: #14100C;
+    --accent-text: #E08A5F;
+    --field: #5E4A33;
+    --field-ink: #EFE6D7;
+    --border: #4A3D2F;
+    --focus: #E08A5F;
+    --clay: #5E4A33;
+    --clay-ink: #EFE6D7;
+    --cut: #0A0806;
+    --olive: #8A8A55;
+    --terracotta: #C9683F;
+    --g-ash: #BDB6A8;
+    --g-iron: #A9482A;
+    --g-celadon: #90AA94;
+    --g-oat: #D9C8A9;
+    --g-tenmoku: #3A2B21;
+    --foot: #0A0806;
+    --foot-ink: #EFE6D7;
+  }
+}

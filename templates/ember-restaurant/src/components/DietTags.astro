@@ -1,0 +1,18 @@
+---
+import { dietLabels, type Diet } from "../content";
+
+interface Props {
+  diet: Diet[];
+}
+const { diet } = Astro.props;
+---
+{diet.length > 0 && (
+  <ul role="list" class="diet">
+    {diet.map((d) => (
+      <li class="diet__tag" title={dietLabels[d].long}>
+        <span aria-hidden="true">{dietLabels[d].short}</span>
+        <span class="sr-only">{dietLabels[d].long}</span>
+      </li>
+    ))}
+  </ul>
+)}

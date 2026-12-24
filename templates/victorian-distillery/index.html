@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kell &amp; Daughters: gin made slowly in copper</title>
+<meta name="description" content="Kell &amp; Daughters distil gin in a copper pot still under a railway arch: how a run works, the eight botanicals, three gins, tours on Fridays and Saturdays and the batch ledger. Sample site built with the Kell &amp; Daughters template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFE6D2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14231C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();</script>
+<link rel="preload" href="fonts/ultra-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead" id="masthead">
+  <div class="masthead__inner shell">
+    <a class="wordmark" href="index.html"><span class="wordmark__k">K&amp;D</span><span>Kell &amp; Daughters</span></a>
+    <nav class="nav" aria-label="Main">
+      <ul role="list">
+        <li><a href="index.html#run">The run</a></li>
+        <li><a href="index.html#cabinet">Botanicals</a></li>
+        <li><a href="index.html#bottles">The gins</a></li>
+        <li><a href="tours.html">Tours</a></li>
+        <li><a href="index.html#ledger">Ledger</a></li>
+      </ul>
+    </nav>
+    <div class="masthead__tools">
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="Switch between day and night">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-sun" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM12 1v3M12 20v3M1 12h3M20 12h3" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="i-moon" d="M12 3c-1 4 0 9 6 11-1 4-5 7-9 6.5A9 9 0 0 1 12 3Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <button class="cartbtn" type="button" data-cart-open aria-haspopup="dialog">Order <span data-cart-count>0</span></button>
+      <a class="btn btn--solid btn--small masthead__cta" href="tours.html">Book a tour</a>
+      <button class="iconbtn menu-btn" type="button" data-menu aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero: a playbill stack beside Fig. 1, the still, which engraves itself. -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__grid shell">
+      <div class="bill">
+        <p class="bill__top" data-rise><span>Kell &amp; Daughters</span><span>distillers</span><span>Arch 14</span></p>
+        <h1 class="bill__title" id="hero-title">
+          <span class="bill__l1" data-rise>Gin</span>
+          <span class="bill__l2" data-rise>made <em>slowly</em></span>
+          <span class="bill__l3" data-rise>in copper</span>
+        </h1>
+        <div data-rule-slot class="bill__rule"></div>
+        <p class="bill__lead" data-rise>One pot still under a railway arch, a fire lit at seven, and only the middle of every run kept. Three gins, about three hundred bottles a week.</p>
+        <div class="bill__cta" data-rise>
+          <a class="btn btn--solid" href="tours.html">Book a tour</a>
+          <a class="btn btn--line" href="#bottles">Buy a bottle</a>
+        </div>
+        <p class="bill__foot" data-rise><span class="sc">Tours</span> Friday evenings and all Saturday <span class="sc">Shop</span> Thursday to Saturday</p>
+      </div>
+      <figure class="plate hero__plate">
+        <span class="cf cf--tl"></span><span class="cf cf--tr"></span><span class="cf cf--bl"></span><span class="cf cf--br"></span>
+        <div class="plate__art" data-still></div>
+        <figcaption><span class="sc">Fig. 1.</span> <em>The still.</em> 1 the pot, 2 the swan neck, 3 the worm in its tub, 4 the spirit safe.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- The run: pinned while the fire builds, vapour rises and the cuts are made. -->
+  <section class="run" id="run" aria-labelledby="run-title">
+    <div class="run__pin">
+      <div class="run__inner shell">
+        <header class="run__head">
+          <p class="label">Plate II. The still in section</p>
+          <h2 id="run-title">The run</h2>
+          <p class="run__hint"><em>Scroll, and the still is lit.</em></p>
+        </header>
+        <div class="run__art" data-run-art></div>
+        <div class="run__side">
+          <div class="run__gauge"><div data-thermo></div><p class="run__temp"><span data-temp>20</span> <span class="sc">degrees at the neck</span></p></div>
+          <ol class="cuts" role="list" data-cuts></ol>
+          <p class="run__now" data-run-now aria-live="polite">The fire is lit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The cabinet: eight drawers of botanicals. -->
+  <section class="cabinet" id="cabinet" aria-labelledby="cab-title">
+    <header class="sechead shell" data-reveal>
+      <p class="label">In the drawers</p>
+      <h2 id="cab-title">Eight botanicals</h2>
+      <div data-rule-slot></div>
+      <p class="sechead__lead">Steeped overnight in the spirit, then distilled. Pull a drawer.</p>
+    </header>
+    <div class="cabinet__grid shell">
+      <div class="drawers" role="tablist" aria-label="Botanicals" data-drawers data-reveal></div>
+      <article class="specimen" role="tabpanel" data-specimen aria-live="polite" data-reveal></article>
+    </div>
+  </section>
+
+  <!-- The gins. -->
+  <section class="bottles" id="bottles" aria-labelledby="bottles-title">
+    <header class="sechead shell" data-reveal>
+      <p class="label">From the shop</p>
+      <h2 id="bottles-title">Three gins</h2>
+      <div data-rule-slot></div>
+    </header>
+    <div class="bottles__row shell" data-bottles></div>
+    <p class="caption shell">Sample prices. Collect from the arch or have them sent. You must be 18 or over to buy.</p>
+  </section>
+
+  <!-- Tours. -->
+  <section class="tours" id="tours" aria-labelledby="tours-title">
+    <div class="tours__grid shell">
+      <div data-reveal>
+        <p class="label">At the arch</p>
+        <h2 id="tours-title">Tours</h2>
+        <p class="tours__lead">Ninety minutes with whoever is distilling that day: the still, the drawers, the ledger, and three measures with a mixer at the end. Fourteen places a tour.</p>
+        <table class="bill-table" data-timetable></table>
+        <p class="caption">Places left are sample numbers. <a href="tours.html">Book on the tours page</a>.</p>
+      </div>
+      <figure class="photo photo--tall" data-reveal>
+        <div class="photo__frame"><img src="assets/barrels.webp" width="1280" height="960" alt="Old wooden casks stacked in a dim cellar" loading="lazy"></div>
+        <figcaption><span class="sc">Plate III.</span> <em>Casks for Slow Shunt, resting under the arch. Sample photograph.</em></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- A photograph band. -->
+  <figure class="band" aria-labelledby="band-cap">
+    <div class="band__img"><img src="assets/stills.webp" width="1280" height="853" alt="A row of copper pot stills in a distillery hall" loading="lazy"></div>
+    <figcaption id="band-cap" class="shell"><span class="sc">Plate IV.</span> <em>Copper, because it takes the sulphur out of the spirit. Sample photograph of pot stills.</em></figcaption>
+  </figure>
+
+  <!-- The batch ledger. -->
+  <section class="ledger" id="ledger" aria-labelledby="ledger-title">
+    <div class="ledger__grid shell">
+      <header data-reveal>
+        <p class="label">Written up every Friday</p>
+        <h2 id="ledger-title">The batch ledger</h2>
+        <p>Every bottle carries its batch number on the back label. Look yours up here.</p>
+        <label class="lookup"><span class="sc">Your batch number</span><input type="text" inputmode="numeric" maxlength="4" data-lookup placeholder="214"></label>
+        <p class="lookup__msg" data-lookup-msg aria-live="polite"></p>
+      </header>
+      <table class="ledger__t" data-ledger data-reveal></table>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer__inner">
+    <div data-rule-slot></div>
+    <p class="footer__mark">Kell &amp; Daughters</p>
+    <p class="footer__addr" data-footer-addr></p>
+    <ul class="footer__links" role="list">
+      <li><a href="index.html#run">The run</a></li><li><a href="index.html#bottles">The gins</a></li><li><a href="tours.html">Tours</a></li><li><a href="index.html#ledger">Ledger</a></li>
+    </ul>
+    <p class="footer__small">Please drink responsibly. Kell &amp; Daughters is an invented sample distillery; every gin, price, batch and time is sample content. Photographs from Pixabay, engravings drawn in code.</p>
+  </div>
+</footer>
+
+<div class="agebar" data-agebar hidden>
+  <p>This site sells spirits. Please confirm you are 18 or over.</p>
+  <button class="btn btn--solid btn--small" type="button" data-age-ok>I am 18 or over</button>
+</div>
+<dialog class="cart" data-cart aria-labelledby="cart-title">
+  <div class="cart__inner">
+    <header class="cart__head"><h2 id="cart-title">Your order</h2><button class="iconbtn" type="button" data-cart-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5"/></svg></button></header>
+    <ul class="cart__list" role="list" data-cart-list></ul>
+    <p class="caption" data-cart-empty>Nothing yet.</p>
+    <p class="cart__total"><span class="sc">Total</span> <span data-cart-total>£0</span></p>
+    <p class="caption">A sample shop: checkout is not connected.</p>
+  </div>
+</dialog>
+<p class="toast" data-toast role="status" aria-live="polite"></p>
+</body>
+</html>

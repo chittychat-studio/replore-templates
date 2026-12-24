@@ -1,0 +1,97 @@
+/*
+  theme.css: the Popsicle palette and type, in the engine's role names.
+  Palette "popsicle": comic-print primaries (cyan, magenta, lemon, tangerine) on paper, with 4px ink
+  outlines and hard ink shadows. Dark: the bedtime edition, a navy ground with the same inks.
+  Type "popsicle": Red Hat Display in black weight for the shouting, Figtree for reading. Both OFL 1.1,
+  self-hosted from engine/fonts/.
+  Original work for Cardzo. MIT licence.
+*/
+@font-face {
+  font-family: "Red Hat Display";
+  src: url("../engine/fonts/red-hat-display-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("../engine/fonts/figtree-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-type="popsicle"] {
+  --font-display: "Red Hat Display", "Arial Rounded MT Bold", Arial, sans-serif;
+  --font-text: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 900;
+  --display-tracking: -0.035em;
+  --display-leading: 0.9;
+  --heading-weight: 900;
+  --heading-tracking: -0.03em;
+  --text-weight: 500;
+  --strong-weight: 800;
+}
+
+[data-palette="popsicle"] {
+  color-scheme: light;
+  --paper: #FFFBF0;
+  --ink-solid: #111111;
+  --cyan: #00B3F0;
+  --magenta: #FF2E88;
+  --lemon: #FFE600;
+  --tangerine: #FF8A00;
+  --bg: #FFFBF0;
+  --surface: #FFF1C9;
+  --surface-2: #FFE7A0;
+  --ink: #111111;
+  --muted: #4A4740;
+  --accent: #FF2E88;
+  --accent-ink: #111111;
+  --accent-text: #C8105F;
+  --hero: #00B3F0;
+  --field: #111111;
+  --field-ink: #FFFBF0;
+  --border: #111111;
+  --focus: #111111;
+  --hard: 8px 8px 0 #111111;
+}
+
+[data-palette="popsicle"][data-theme="dark"],
+[data-theme="dark"] [data-palette="popsicle"] {
+  color-scheme: dark;
+  --bg: #13163A;
+  --surface: #1D2150;
+  --surface-2: #272C66;
+  --ink: #FFFBF0;
+  --muted: #C7C9E6;
+  --accent: #FF2E88;
+  --accent-ink: #111111;
+  --accent-text: #FF7AB6;
+  --hero: #1B2A7A;
+  --field: #FFFBF0;
+  --field-ink: #111111;
+  --border: #000000;
+  --focus: #FFE600;
+  --hard: 8px 8px 0 #000000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="popsicle"] {
+    color-scheme: dark;
+    --bg: #13163A;
+    --surface: #1D2150;
+    --surface-2: #272C66;
+    --ink: #FFFBF0;
+    --muted: #C7C9E6;
+    --accent: #FF2E88;
+    --accent-ink: #111111;
+    --accent-text: #FF7AB6;
+    --hero: #1B2A7A;
+    --field: #FFFBF0;
+    --field-ink: #111111;
+    --border: #000000;
+    --focus: #FFE600;
+    --hard: 8px 8px 0 #000000;
+  }
+}

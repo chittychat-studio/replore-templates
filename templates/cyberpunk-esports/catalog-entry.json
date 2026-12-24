@@ -1,0 +1,22 @@
+{
+  "slug": "cyberpunk-esports",
+  "title": "Null Vector",
+  "category": "Esports team",
+  "style": "Cyberpunk",
+  "family": "Tech and future",
+  "tags": [
+    "esports",
+    "gaming",
+    "team",
+    "schedule",
+    "merch",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Schedule",
+    "404"
+  ],
+  "signature": "Replay the clutch: a top-down map where both teams play out a 1v3 round on a single anime.js round clock, with a live kill feed, alive count and spike timer; play, pause or scrub to any second"
+}

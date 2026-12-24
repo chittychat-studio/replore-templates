@@ -1,0 +1,82 @@
+---
+/*
+  A docs page, one per entry in `docs` in content.ts. The body is a list of typed blocks
+  (paragraph, heading, code, tabs, note, list, steps, table) rendered below; the right-hand
+  column lists the page's headings and follows the reader's position.
+*/
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import DocsNav from "../../components/DocsNav.astro";
+import CodeBlock from "../../components/CodeBlock.astro";
+import CodeTabs from "../../components/CodeTabs.astro";
+import { docs, type DocPage } from "../../content";
+import { inline, plain } from "../../lib/inline";
+
+export function getStaticPaths() {
+  return docs.map((page, i) => ({ params: { slug: page.slug }, props: { page, index: i } }));
+}
+
+interface Props { page: DocPage; index: number }
+const { page, index } = Astro.props;
+const prev = docs[index - 1];
+const next = docs[index + 1];
+const headings = page.blocks.filter((b): b is Extract<DocPage["blocks"][number], { type: "h2" }> => b.type === "h2");
+---
+<BaseLayout title={page.title} description={plain(page.summary)} current="/docs/">
+  <div class="container docs docs--toc">
+    <DocsNav current={page.slug} />
+
+    <article class="doc-body" aria-labelledby="doc-title">
+      <p class="crumbs"><a href="/docs/">Docs</a><span aria-hidden="true"> / </span><span class="sr-only">, section: </span>{page.group}</p>
+      <h1 id="doc-title">{page.title}</h1>
+      <p class="summary">{page.summary}</p>
+      {page.blocks.map((b, i) => {
+        switch (b.type) {
+          case "p": return <p set:html={inline(b.text)} />;
+          case "h2": return <h2 id={b.id}><a href={`#${b.id}`}>{b.text}</a></h2>;
+          case "code": return <CodeBlock code={b.code} lang={b.lang} title={b.title} />;
+          case "tabs": return <CodeTabs items={b.items} id={`${page.slug}-tabs-${i}`} />;
+          case "note": return <div class="note" role="note"><strong class="note__label">Note</strong><p set:html={inline(b.text)} /></div>;
+          case "list": return <ul>{b.items.map((t) => <li set:html={inline(t)} />)}</ul>;
+          case "steps": return <ol>{b.items.map((t) => <li set:html={inline(t)} />)}</ol>;
+          case "table": return (
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Table" style="background: none">
+              <table>
+                <thead><tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+                <tbody>{b.rows.map((r) => <tr>{r.map((c) => <td set:html={inline(c)} />)}</tr>)}</tbody>
+              </table>
+            </div>
+          );
+          default: return null;
+        }
+      })}
+
+      <nav class="pager" aria-label="Previous and next page">
+        {prev && <a class="prev" href={`/docs/${prev.slug}/`} rel="prev"><span>Previous</span><strong>{prev.title}</strong></a>}
+        {next && <a class="next" href={`/docs/${next.slug}/`} rel="next"><span>Next</span><strong>{next.title}</strong></a>}
+      </nav>
+    </article>
+
+    {headings.length > 0 && (
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul role="list">{headings.map((h) => <li><a href={`#${h.id}`} data-toc={h.id}>{h.text}</a></li>)}</ul>
+      </nav>
+    )}
+  </div>
+
+  <script>
+    // Mark the heading the reader is on in "On this page".
+    const links = new Map(Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-toc]")).map((a) => [a.dataset.toc, a]));
+    const seen = new Set<string>();
+    if (links.size) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) seen.add(e.target.id); else seen.delete(e.target.id);
+        }
+        const first = Array.from(links.keys()).find((id) => id && seen.has(id));
+        for (const [id, a] of links) a.toggleAttribute("data-active", id === first);
+      }, { rootMargin: "-80px 0px -55% 0px" });
+      for (const id of links.keys()) { const h = id && document.getElementById(id); if (h) io.observe(h); }
+    }
+  </script>
+</BaseLayout>

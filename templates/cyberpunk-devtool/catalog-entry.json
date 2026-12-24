@@ -1,0 +1,21 @@
+{
+  "slug": "cyberpunk-devtool",
+  "title": "Latch",
+  "category": "Developer tool / CLI",
+  "style": "Cyberpunk",
+  "family": "Tech and future",
+  "tags": [
+    "devtool",
+    "cli",
+    "docs",
+    "terminal",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Docs",
+    "404"
+  ],
+  "signature": "Terminal boot: red HUD brackets draw round a live terminal, the replay command types itself, requests stream in, the failing one splits red and cyan once, the waterfall grows and a prompt you can type into appears"
+}

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remy Calder: front-end and tools engineer</title>
+<meta name="description" content="Remy Calder builds fast web tools and the occasional game. Projects, work history and contact. Sample portfolio built with the Remy Calder template.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A0C0A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="fonts/silkscreen-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="masthead__inner shell">
+    <a class="wordmark" href="index.html" aria-label="Remy Calder, home"><span class="wordmark__px" aria-hidden="true"></span>REMY.CALDER</a>
+    <nav class="nav" aria-label="Main">
+      <ul role="list" class="nav__list" id="nav-list">
+        <li><a class="nav__link" href="index.html#levels">Levels</a></li>
+        <li><a class="nav__link" href="index.html#quests">Quests</a></li>
+        <li><a class="nav__link" href="index.html#side">Side quests</a></li>
+        <li><a class="nav__link nav__link--cta" href="index.html#save">Save point</a></li>
+      </ul>
+    </nav>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-list" data-menu><span class="sr-only">Menu</span><span class="menu-button__bars" aria-hidden="true"></span></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: the name in pixel caps beside a little desk scene; a HUD bar along the bottom. -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="shell hero__grid">
+      <div class="hero__copy">
+        <h1 class="hero__name" id="hero-title" data-rise>Remy<br>Calder</h1>
+        <p class="hero__lead" data-rise>Builds fast web tools and the occasional game. Front-end and tools engineer, happiest where the browser meets a canvas.</p>
+        <ul class="facts" role="list" data-rise>
+          <li><span>Base</span>Rotterdam</li>
+          <li><span>Mode</span>Remote or hybrid</li>
+          <li><span>Since</span>2015</li>
+        </ul>
+        <div class="hero__actions" data-rise>
+          <a class="btn btn--solid" href="#levels">Press start</a>
+          <a class="btn" href="#save">Hire me</a>
+        </div>
+      </div>
+      <figure class="screen screen--desk" data-rise>
+        <canvas width="96" height="64" data-desk aria-label="Pixel scene: a developer typing at a desk at night, a cat beside the monitor, a plant and a steaming mug" role="img"></canvas>
+        <figcaption><span>Night shift</span><span class="blink" aria-hidden="true">_</span></figcaption>
+      </figure>
+    </div>
+    <div class="hud" aria-label="Status">
+      <div class="shell hud__inner">
+        <p><span>Status</span> Open to work from January</p>
+        <p><span>Class</span> Front-end, tools, WebGL</p>
+        <p class="hud__press blink-slow">Press start to continue</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1-1 Level select: the signature overworld. -->
+  <section class="levels" id="levels" aria-labelledby="levels-title">
+    <div class="shell">
+      <div class="sec-head">
+        <p class="sec-head__n">1-1</p>
+        <h2 id="levels-title" data-reveal>Level select</h2>
+        <p class="sec-head__hint">Pick a flag, or use the arrow keys on the map. Remy walks there.</p>
+      </div>
+      <div class="levels__grid">
+        <div class="map">
+          <div class="map__frame"><canvas width="384" height="192" class="map__canvas" data-map tabindex="0" role="application" aria-label="Project map. Use left and right arrow keys to walk between the five projects." aria-describedby="level-panel"></canvas></div>
+          <ol class="map__list" role="list" data-level-list></ol>
+        </div>
+        <article class="panel" id="level-panel" aria-live="polite" data-panel>
+          <p class="panel__tab" data-p-id>1-1</p>
+          <h3 class="panel__name" data-p-name>Tidepool</h3>
+          <dl class="panel__meta">
+            <div><dt>Year</dt><dd data-p-year>2025</dd></div>
+            <div><dt>Role</dt><dd data-p-role>Lead front-end</dd></div>
+          </dl>
+          <p class="panel__text" data-p-text>A level editor that runs in the browser for a four-person game studio.</p>
+          <ul class="techs" role="list" data-p-stack></ul>
+          <a class="btn btn--solid panel__link" href="case.html" data-p-link>Read the case study</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1-2 Quest log: work history -->
+  <section class="quests" id="quests" aria-labelledby="quests-title">
+    <div class="shell">
+      <div class="sec-head">
+        <p class="sec-head__n">1-2</p>
+        <h2 id="quests-title" data-reveal>Quest log</h2>
+        <p class="sec-head__hint">Work history, newest first.</p>
+      </div>
+      <ol class="questlog" role="list">
+        <li class="quest" data-reveal>
+          <div class="quest__head"><p class="quest__type">Main quest</p><h3>Senior front-end engineer</h3><p class="quest__where">Lumen Maps <span>2022 to now</span></p></div>
+          <ul class="objectives" role="list">
+            <li class="is-done">Moved the map renderer from DOM tiles to WebGL</li>
+            <li class="is-done">Wrote the decoding path in Rust, compiled to WebAssembly</li>
+            <li class="is-done">Ran the front-end guild and onboarded new hires</li>
+          </ul>
+        </li>
+        <li class="quest" data-reveal>
+          <div class="quest__head"><p class="quest__type">Main quest</p><h3>Front-end engineer</h3><p class="quest__where">Harbour and Co, a product studio <span>2018 to 2022</span></p></div>
+          <ul class="objectives" role="list">
+            <li class="is-done">Shipped booking and ticketing apps for three venues</li>
+            <li class="is-done">Built the studio's shared component library</li>
+            <li class="is-done">Set up visual tests that ran on every pull request</li>
+          </ul>
+        </li>
+        <li class="quest" data-reveal>
+          <div class="quest__head"><p class="quest__type">Tutorial</p><h3>Junior developer</h3><p class="quest__where">Pixel Foundry, a small games agency <span>2015 to 2018</span></p></div>
+          <ul class="objectives" role="list">
+            <li class="is-done">Made browser games for museums and libraries</li>
+            <li class="is-done">Learned to profile a frame before guessing</li>
+            <li class="is-done">Broke the build once, wrote the fix up for everyone</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 1-3 Side quests: open source, talks, writing -->
+  <section class="side" id="side" aria-labelledby="side-title">
+    <div class="shell">
+      <div class="sec-head">
+        <p class="sec-head__n">1-3</p>
+        <h2 id="side-title" data-reveal>Side quests</h2>
+        <p class="sec-head__hint">Things made for fun, for free, or for an audience.</p>
+      </div>
+      <div class="side__grid">
+        <section aria-labelledby="oss-title" data-reveal><h3 id="oss-title" class="side__h">Open source</h3>
+          <ul role="list" class="side__list">
+            <li><a href="#save">tilekit</a><span>A tiny tilemap renderer for canvas, no dependencies</span></li>
+            <li><a href="#save">quiet-worker</a><span>Move a function to a Web Worker with one wrapper</span></li>
+          </ul></section>
+        <section aria-labelledby="talk-title" data-reveal><h3 id="talk-title" class="side__h">Talks</h3>
+          <ul role="list" class="side__list">
+            <li><a href="#save">Sixteen milliseconds</a><span>Frame budgets for people who build forms, a meetup talk</span></li>
+            <li><a href="#save">Maps on bad phones</a><span>What WebGL taught us about cheap Android devices</span></li>
+          </ul></section>
+        <section aria-labelledby="write-title" data-reveal><h3 id="write-title" class="side__h">Writing</h3>
+          <ul role="list" class="side__list">
+            <li><a href="#save">Integer scaling, explained slowly</a><span>Why pixel art goes blurry and how to stop it</span></li>
+            <li><a href="#save">Offline first, honestly</a><span>The parts of Railnote that were hard</span></li>
+          </ul></section>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1-4 Save point: contact -->
+  <section class="save" id="save" aria-labelledby="save-title">
+    <div class="shell save__grid">
+      <div class="sec-head sec-head--stack">
+        <p class="sec-head__n">1-4</p>
+        <h2 id="save-title" data-reveal>Save point</h2>
+        <p class="sec-head__hint">Roles, freelance tools work, or a talk. Replies within two working days.</p>
+        <p class="save__mail"><a href="mailto:remy@calder.example">remy@calder.example</a></p>
+      </div>
+      <form class="dialog" data-contact novalidate>
+        <p class="dialog__tab">Remy</p>
+        <p class="dialog__line" data-typer>Leave a message at the save point. I'll read every one.</p>
+        <div class="ff"><label for="c-name">Your name</label><input id="c-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="ff"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="ff ff--wide"><label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="4" required></textarea></div>
+        <div class="dialog__foot"><button class="btn btn--solid" type="submit">Save message</button><p class="dialog__msg" data-contact-msg role="status" aria-live="polite"></p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer__inner">
+    <p class="footer__name">REMY.CALDER<span class="blink" aria-hidden="true">_</span></p>
+    <ul role="list" class="footer__links"><li><a href="index.html#levels">Levels</a></li><li><a href="case.html">Case study</a></li><li><a href="index.html#quests">Quests</a></li><li><a href="mailto:remy@calder.example">Email</a></li></ul>
+    <p class="footer__note">Sample content: Remy Calder, the projects and companies are fictional. Every pixel drawn in code.</p>
+  </div>
+</footer>
+</body>
+</html>

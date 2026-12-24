@@ -1,0 +1,23 @@
+{
+  "slug": "pixel-hackathon",
+  "title": "Shipyard 48",
+  "category": "Hackathon",
+  "style": "Pixel Art",
+  "family": "Nostalgic",
+  "tags": [
+    "event",
+    "hackathon",
+    "schedule",
+    "registration",
+    "pixel",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), Motion 14.6.0, anime.js 4.5.0, canvas pixel art",
+  "pages": [
+    "Home",
+    "Schedule",
+    "404"
+  ],
+  "signature": "A pixel harbour that works all weekend: cranes swing containers onto a moored boat in the hero, and the 48-hour timetable drives a harbour window whose sky, sun, moon and lit sheds tick hour by hour to the row you scroll to"
+}

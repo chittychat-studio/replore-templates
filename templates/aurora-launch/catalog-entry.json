@@ -1,0 +1,25 @@
+{
+  "slug": "aurora-launch",
+  "title": "Daylight",
+  "category": "Product launch page",
+  "style": "Aurora",
+  "family": "Tech and future",
+  "tags": [
+    "launch",
+    "product",
+    "waitlist",
+    "pre-order",
+    "countdown",
+    "hardware",
+    "aurora",
+    "dark",
+    "light"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Full specs",
+    "404"
+  ],
+  "signature": "A day in light: the section pins while you scroll and the hour runs 07:00 to 23:00 (or drag the sun); the kelvin, brightness and mode read out, and the lamp's black-body colour and the light fields behind the whole page shift with it; on load the drawn lamp's arm draws itself and its cone of light opens over the headline in the colour of the visitor's own hour"
+}

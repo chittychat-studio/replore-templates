@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arch 9 Barbell: strength club under the railway (sample gym site)</title>
+<meta name="description" content="A strength and conditioning club inside a railway arch: small coached classes, a barbell club, boxing and open gym. Book a free first session. Sample site built with the Arch template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFEDE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},4500)}</script>
+<link rel="preload" href="assets/fonts/big-shoulders-stencil-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/rubik-spray-paint-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/gym.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/render.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="brand" href="index.html" aria-label="Arch 9 Barbell, home"><span class="brand__tag">Arch 9</span><span class="brand__name">Barbell</span></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#bar">Load the bar</a>
+      <a href="#week">Timetable</a>
+      <a href="#coaches">Coaches</a>
+      <a href="#join">Membership</a>
+      <a href="classes.html">Classes</a>
+      <a href="#visit">Find us</a>
+    </nav>
+    <a class="btn btn--small" href="#visit">Free session</a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: the whitewashed arch wall. Headline top left, a paste-up poster on the right, the ARCH 9 tag sprayed across the bottom. -->
+  <section class="hero wall" aria-labelledby="hero-title">
+    <div class="wrap hero__stage">
+      <div class="hero__copy">
+        <p class="label">Arch 9 / Brickfield Road viaduct (sample)</p>
+        <h1 class="hero__title" id="hero-title">Lift heavy<br>under the<br>railway</h1>
+        <p class="hero__lede">A strength club in a railway arch. Small classes, a coach who watches every set, and trains overhead every eleven minutes.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#visit">Book a free session</a>
+          <a class="btn btn--line" href="#week">See the timetable</a>
+        </div>
+      </div>
+
+      <figure class="poster" data-hero-bit="poster" data-rot="2.5">
+        <img src="assets/img/poster-kettle.webp" width="760" height="868" alt="A chalked fist gripping a kettlebell handle, in hard black and white">
+        <figcaption class="poster__cap">Grip it like you mean it</figcaption>
+        <span class="gaffer gaffer--tl" aria-hidden="true"></span>
+        <span class="gaffer gaffer--br" aria-hidden="true"></span>
+      </figure>
+
+      <p class="sticker sticker--free" data-hero-bit="sticker" data-rot="-9"><span>First week</span><strong>Free</strong></p>
+      <p class="sticker sticker--hours" data-hero-bit="hours" data-rot="4"><span>Open</span><strong>06:00 to 22:00</strong></p>
+
+      <svg class="tag" viewBox="0 0 1320 330" role="img" aria-label="Arch 9, sprayed on the wall" data-tag>
+        <defs>
+          <filter id="spray-edge" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <mask id="tag-mask" maskUnits="userSpaceOnUse" x="-40" y="-40" width="1400" height="420">
+            <path class="tag__pass" d="M-30 70 H1350 V170 H-30 V270 H1350" fill="none" stroke="#fff" stroke-width="130" stroke-linejoin="round" filter="url(#spray-edge)" data-tag-pass/>
+          </mask>
+        </defs>
+        <g mask="url(#tag-mask)">
+          <text class="tag__shadow" x="668" y="292" text-anchor="middle" textLength="1260" lengthAdjust="spacingAndGlyphs">ARCH 9</text>
+          <text class="tag__text" x="660" y="282" text-anchor="middle" textLength="1260" lengthAdjust="spacingAndGlyphs">ARCH 9</text>
+        </g>
+        <g class="tag__drips" aria-hidden="true">
+          <g data-drip><rect x="145" y="262" width="10" height="46" rx="5"/><circle cx="150" cy="308" r="7.5"/></g>
+          <g data-drip><rect x="399" y="262" width="10" height="34" rx="5"/><circle cx="404" cy="296" r="7.5"/></g>
+          <g data-drip><rect x="653" y="262" width="10" height="60" rx="5"/><circle cx="658" cy="322" r="7.5"/></g>
+          <g data-drip><rect x="877" y="262" width="10" height="28" rx="5"/><circle cx="882" cy="290" r="7.5"/></g>
+          <g data-drip><rect x="1185" y="262" width="10" height="50" rx="5"/><circle cx="1190" cy="312" r="7.5"/></g>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Load the bar: the signature tool. Plates go on both sleeves; the total is sprayed. -->
+  <section class="loader" id="bar" aria-labelledby="bar-title">
+    <div class="wrap">
+      <div class="loader__head">
+        <div>
+          <p class="label label--light">Arch 9 / 02</p>
+          <h2 id="bar-title">Load the bar</h2>
+        </div>
+        <p class="loader__lede">Pick plates for one side; we load the other to match. The bar alone is 20 kg, and that is where your first session starts.</p>
+      </div>
+      <div class="rig" data-rig>
+        <div class="rig__total" aria-live="polite"><span class="rig__num" data-total>20</span><span class="rig__kg">kg</span></div>
+        <div class="barbell" aria-hidden="true">
+          <div class="barbell__side barbell__side--l" data-side="l"></div>
+          <div class="barbell__collar"></div>
+          <div class="barbell__shaft"><span>20 kg bar</span></div>
+          <div class="barbell__collar"></div>
+          <div class="barbell__side barbell__side--r" data-side="r"></div>
+        </div>
+        <p class="rig__per" data-per>Empty bar. Each side: nothing yet.</p>
+        <div class="rig__controls" role="group" aria-label="Add a plate to each side" data-plate-buttons></div>
+        <div class="rig__more">
+          <button class="btn btn--line btn--light" type="button" data-plate-undo>Take the last pair off</button>
+          <button class="btn btn--line btn--light" type="button" data-plate-clear>Strip the bar</button>
+          <p class="rig__msg" data-plate-msg aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- This week: the timetable painted on the wall -->
+  <section class="week wall" id="week" aria-labelledby="week-title">
+    <div class="wrap">
+      <div class="week__head">
+        <div>
+          <p class="label">Arch 9 / 03</p>
+          <h2 id="week-title">This week on the wall</h2>
+        </div>
+        <div class="chips" role="group" aria-label="Filter classes" data-week-filter>
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+        </div>
+      </div>
+      <div class="timetable" data-week></div>
+      <noscript><p class="note">The timetable needs JavaScript. Every class is listed on <a href="classes.html">the classes page</a>.</p></noscript>
+      <p class="week__foot">Classes are capped at eight. Open gym runs alongside every class except Barbell Club. <a href="classes.html">What happens in each class</a></p>
+    </div>
+  </section>
+
+  <!-- Coaches: halftone paste-ups with taped name tags, no faces -->
+  <section class="coaches" id="coaches" aria-labelledby="coaches-title">
+    <div class="wrap">
+      <div class="coaches__head">
+        <p class="label">Arch 9 / 04</p>
+        <h2 id="coaches-title">Four coaches, one arch</h2>
+      </div>
+      <ul class="crew" role="list" data-coaches></ul>
+    </div>
+  </section>
+
+  <!-- Membership: price boards of different sizes, with a monthly or yearly switch -->
+  <section class="join wall" id="join" aria-labelledby="join-title">
+    <div class="wrap">
+      <div class="join__head">
+        <div>
+          <p class="label">Arch 9 / 05</p>
+          <h2 id="join-title">Pick how you pay</h2>
+        </div>
+        <div class="switch" role="group" aria-label="Billing">
+          <button type="button" data-bill="monthly" aria-pressed="true">Pay monthly</button>
+          <button type="button" data-bill="yearly" aria-pressed="false">Pay for the year</button>
+        </div>
+      </div>
+      <div class="boards" data-plans></div>
+      <p class="join__fine">Prices in GBP, sample. No joining fee. Stop or pause any month with a week's notice.</p>
+    </div>
+  </section>
+
+  <!-- The PB wall: a chalkboard of member bests -->
+  <section class="pbs" aria-labelledby="pbs-title">
+    <div class="wrap pbs__grid">
+      <div class="pbs__text">
+        <p class="label">Arch 9 / 06</p>
+        <h2 id="pbs-title">The PB wall</h2>
+        <p>Every personal best goes on the board in chalk and stays up for a month. These are sample members; yours go here.</p>
+      </div>
+      <div class="board">
+        <p class="board__head">Bests this month</p>
+        <ol class="board__list" role="list" data-pbs></ol>
+        <span class="board__smudge" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Find the arch: drawn viaduct map, hours and the free session form -->
+  <section class="visit" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <p class="label">Arch 9 / 07</p>
+      <h2 id="visit-title">Find the blue door</h2>
+      <div class="visit__grid">
+        <figure class="map" aria-label="Map: a viaduct with arches numbered 1 to 14 along Brickfield Road. Arch 9, with the blue door, is between the bike shop in arch 8 and the bakery in arch 10.">
+          <svg viewBox="0 0 720 360" aria-hidden="true">
+            <rect x="0" y="0" width="720" height="360" class="map__ground"/>
+            <path d="M0 300 H720" class="map__road"/>
+            <path d="M0 330 H720" class="map__road map__road--edge"/>
+            <text x="18" y="350" class="map__label">BRICKFIELD ROAD</text>
+            <path d="M0 96 H720" class="map__rail"/>
+            <path d="M0 106 H720" class="map__rail"/>
+            <g class="map__arches"></g>
+            <text x="18" y="40" class="map__label">VIADUCT, TRAINS EVERY 11 MIN</text>
+            <g class="map__train"><rect x="0" y="66" width="250" height="26" rx="4"/><g class="map__windows"><rect x="14" y="72" width="22" height="10"/><rect x="48" y="72" width="22" height="10"/><rect x="82" y="72" width="22" height="10"/><rect x="132" y="72" width="22" height="10"/><rect x="166" y="72" width="22" height="10"/><rect x="200" y="72" width="22" height="10"/></g></g>
+            <circle cx="660" cy="300" r="10" class="map__pin"/>
+            <text x="590" y="276" class="map__label">BUS 47</text>
+          </svg>
+          <figcaption class="hand-note">Blue door, between the bike shop and the bakery</figcaption>
+        </figure>
+        <div class="visit__info">
+          <dl class="hours" data-hours></dl>
+          <p class="visit__addr">Arch 9, Brickfield Road, under the viaduct (sample address). Step-free from the street, showers and lockers inside, bike rack by the door.</p>
+          <form class="book" data-sample-form novalidate>
+            <p class="book__title">Book a free first session</p>
+            <label for="bk-name">First name</label>
+            <input class="input" id="bk-name" name="name" autocomplete="given-name" required>
+            <label for="bk-email">Email</label>
+            <input class="input" id="bk-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+            <label for="bk-slot">When suits you</label>
+            <select class="input" id="bk-slot" name="slot">
+              <option>Weekday early (06:30 or 07:00)</option>
+              <option>Weekday lunchtime (12:15)</option>
+              <option selected>Weekday evening (18:00 to 19:45)</option>
+              <option>Saturday morning</option>
+            </select>
+            <p class="form-err" data-err hidden>Add your first name and an email we can reply to.</p>
+            <button class="btn" type="submit">Book it</button>
+            <p class="form-done" data-form-done tabindex="-1" hidden>Booked in. A coach will email you within a day to pick a time. (Sample form: nothing was sent.)</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot wall">
+  <div class="wrap">
+    <p class="foot__tag" aria-hidden="true">Arch 9</p>
+    <div class="foot__row">
+      <p class="small">Arch 9 Barbell is a sample gym. Every name, time, price and best on this site is invented for the Arch template.</p>
+      <nav class="foot__nav" aria-label="Footer">
+        <a href="classes.html">Classes</a>
+        <a href="#week">Timetable</a>
+        <a href="#join">Membership</a>
+        <a href="#visit">Find us</a>
+      </nav>
+      <p class="small">hello@arch9.example (sample) &middot; <span data-year>2026</span></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

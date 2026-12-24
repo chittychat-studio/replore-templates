@@ -1,0 +1,127 @@
+---
+/*
+  Footer: a designed close. The incident line and a short line about the company, the offices
+  and links, then the name returns at full width. The sample notice shows while site.sample is
+  true.
+*/
+import { site } from "../content";
+import Mark from "./Mark.astro";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-top">
+      <div class="footer-line">
+        <Mark />
+        <p>{site.footerLine}</p>
+      </div>
+      <div class="footer-incident">
+        <p class="footer-incident__label">Incident line, 24/7</p>
+        <a class="footer-incident__phone" href={site.emergency.phoneHref}>{site.emergency.phone}</a>
+        <p class="footer-incident__note">{site.emergency.line}</p>
+      </div>
+    </div>
+
+    <div class="footer-grid">
+      <nav aria-label="Footer">
+        <h2 class="footer-h">Site</h2>
+        <ul role="list">
+          {site.nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          <li><a href={site.emergency.href}>Incident help</a></li>
+        </ul>
+      </nav>
+      {site.offices.map((o) => (
+        <div>
+          <h2 class="footer-h">{o.city}</h2>
+          <address>
+            {o.lines.map((l) => <span>{l}</span>)}
+            <span>{o.phone}</span>
+          </address>
+        </div>
+      ))}
+      <div>
+        <h2 class="footer-h">Email</h2>
+        <ul role="list">
+          <li><a href={`mailto:${site.email.sales}`}>{site.email.sales}</a></li>
+          <li><a href={`mailto:${site.email.incidents}`}>{site.email.incidents}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer-name monument" aria-hidden="true">{site.name}</p>
+
+    <div class="footer-legal">
+      <p>&copy; {year} {site.legalName}</p>
+      {site.sample && (
+        <p>Sample content: Ward is a fictional company. Figures, people, prices and advisories are invented to show the design.</p>
+      )}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--surface);
+    color: var(--ink);
+    padding-top: var(--space-2xl);
+    overflow: clip;
+  }
+  .footer-top {
+    display: grid;
+    gap: var(--space-xl);
+    padding-bottom: var(--space-xl);
+  }
+  .footer-line { display: grid; gap: var(--space-s); align-content: start; }
+  .footer-line p { font-size: var(--text-lead); line-height: 1.35; max-width: 30ch; }
+  .footer-incident__label { color: var(--muted); }
+  .footer-incident__phone {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--text-heading);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .footer-incident__note { color: var(--muted); margin-top: 0.3em; }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--space-l);
+  }
+  .footer-h {
+    font-family: var(--font-text);
+    font-size: var(--text-small);
+    font-weight: var(--strong-weight);
+    letter-spacing: 0;
+    color: var(--muted);
+    margin-bottom: var(--space-2xs);
+  }
+  .footer-grid ul { display: grid; gap: 0.15rem; margin: 0; }
+  .footer-grid a { display: inline-flex; align-items: center; min-height: 2.25rem; text-decoration: none; }
+  @media (hover: hover) and (pointer: fine) { .footer-grid a:hover { text-decoration: underline; } }
+  address { font-style: normal; display: grid; gap: 0.35rem; }
+  .footer-name {
+    margin-top: var(--space-xl);
+    font-size: clamp(6rem, 1rem + 30vw, 30rem);
+    line-height: 0.74;
+    letter-spacing: -0.065em;
+    margin-left: -0.04em;
+    max-width: none;
+    color: var(--ink);
+  }
+  .footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2xs) var(--space-l);
+    padding-block: var(--space-m);
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+  .footer-legal p { max-width: 70ch; }
+  @media (min-width: 56em) {
+    .footer-top { grid-template-columns: 1fr auto; align-items: start; }
+  }
+</style>

@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en" data-palette="waymark" data-type="waymark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waymark: slow trips, planned on one map</title>
+<meta name="description" content="Waymark plans slow trips by train, ferry and bus, day by day, with offline maps, tickets in one place and a shared packing list. Sample site built with the Waymark template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFF8EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101A31" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+
+  <!-- EDIT: hero. The boarding pass words are here; the three routes (Coast, Lakes, Islands) come from content.js -->
+  <section class="hero" aria-labelledby="hero-title">
+    <figure class="scape" aria-label="Illustration: a flat landscape with mountains, a lake, a railway viaduct over an estuary, a harbour town on a headland and a small island. A dotted route links two towns and a train, bus or ferry travels along it.">
+      <svg class="scape__svg" viewBox="0 0 1440 820" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+        <rect class="f-sky" width="1440" height="820"/>
+        <g class="stars">
+          <circle cx="700" cy="90" r="2.5"/><circle cx="820" cy="60" r="2"/><circle cx="940" cy="130" r="2.5"/><circle cx="1080" cy="70" r="2"/><circle cx="1160" cy="180" r="2"/><circle cx="1380" cy="90" r="2.5"/><circle cx="1330" cy="250" r="2"/><circle cx="660" cy="210" r="2"/>
+        </g>
+        <g class="sz sz-sun"><circle cx="1262" cy="154" r="58" class="f-sun o"/><circle class="moonbite" cx="1290" cy="134" r="50"/></g>
+        <g class="sz sz-cloud1"><path class="f-paper o" d="M700 150h150a26 26 0 0 0 0-52 36 36 0 0 0-66-12 28 28 0 0 0-50 14 25 25 0 0 0-34 50Z"/></g>
+        <g class="sz sz-cloud2"><path class="f-paper o" d="M1010 262h108a20 20 0 0 0 0-40 27 27 0 0 0-50-9 21 21 0 0 0-37 11 19 19 0 0 0-21 38Z"/></g>
+        <!-- far mountains -->
+        <path class="f-far o" d="M560 520V420l118-96 70 52 128-112 104 96 92-70 116 92 82-58 98 66 92-34v164Z"/>
+        <path class="f-paper o-join" d="M876 264l-30 28 15-3 15 11 14-10 16 4Z M1132 376l-26 22 13-2 13 8 12-8 13 2Z"/>
+        <!-- the lake -->
+        <path class="f-sea2 o" d="M716 494c60-24 290-26 360-4-60 24-298 26-360 4Z"/>
+        <path class="wave" d="M800 492h40M900 486h56M1010 494h30"/>
+        <!-- sea and estuary -->
+        <path class="f-sea o" d="M800 704c120-14 300-12 420-2s160-6 230-14V830H800Z"/>
+        <path class="wave" d="M900 744h44M980 776h60M1240 788h50M1360 752h40"/>
+        <!-- island -->
+        <g class="island"><path class="f-sand o" d="M990 786c20-24 120-28 150-4 4 10-150 14-150 4Z"/><path class="o" d="M1072 776c-2-22 2-38 10-50" fill="none"/><path class="f-palm o" d="M1082 726c-16-10-34-6-40 4 14-2 26 0 40-4Zm0 0c10-14 30-16 40-8-14 2-26 4-40 8Zm0 0c-4-16 4-28 14-32-2 12-6 22-14 32Z"/></g>
+        <!-- left hill -->
+        <path class="f-hill o" d="M-10 540c160-60 390-70 610-12 100 24 180 32 240 72 20 20 30 80 30 220H-10Z"/>
+        <!-- headland with the town -->
+        <path class="f-palm2 o" d="M1150 830c5-120 10-226 28-254 52-16 152-20 270-28V700c-50 2-100 12-130 40-20 20-40 50-50 90Z"/>
+        <!-- viaduct -->
+        <path class="f-sand o" d="M836 556h342v164h-16v-70a32 32 0 0 0-64 0v70h-16v-70a32 32 0 0 0-64 0v70h-16v-70a32 32 0 0 0-64 0v70h-16v-70a32 32 0 0 0-64 0v70h-22Z"/>
+        <path class="o-thin" d="M836 576h342"/>
+        <!-- trees -->
+        <g class="trees">
+          <path class="f-palm o" d="M170 512l18-40 18 40Zm52-6l14-32 14 32Zm190 8l18-42 18 42ZM456 512l12-28 12 28ZM700 538l14-32 14 32Z"/>
+          <path class="o" d="M188 512v10M236 506v8M430 514v10M468 512v8M714 538v8"/>
+        </g>
+        <!-- town -->
+        <g class="town">
+          <path class="f-coral o" d="M1216 574v-30l20-18 20 18v30Z"/><rect class="win" x="1230" y="550" width="12" height="12"/>
+          <path class="f-paper o" d="M1260 572v-44h40v44Z"/><path class="f-ink" d="M1256 530l24-20 24 20Z"/><rect class="win" x="1268" y="540" width="10" height="12"/><rect class="win" x="1284" y="540" width="10" height="12"/>
+          <path class="f-sun o" d="M1306 568v-26l18-16 18 16v26Z"/><rect class="win" x="1318" y="548" width="12" height="12"/>
+          <path class="f-sky2 o" d="M1346 566v-36h44v36Z"/><path class="f-coral o" d="M1342 532l26-20 26 20Z"/><rect class="win" x="1360" y="542" width="12" height="12"/>
+          <path class="f-paper o" d="M1402 562v-74h22v74Z"/><path class="f-coral o" d="M1398 488h30l-6-16h-18Z"/><rect class="lamp" x="1406" y="496" width="14" height="10"/>
+          <path class="o" d="M1300 712l-6 30M1340 708l-6 30" fill="none"/>
+          <path class="f-sand o" d="M1278 712h80v10h-80Z"/>
+        </g>
+        <!-- foreground dune under the pass -->
+        <path class="f-sand o" d="M-10 744c190-40 430-26 630 14 80 16 160 40 240 72H-10Z"/>
+        <path class="o-thin" d="M120 772c40-6 80-6 120 0M420 778c30-4 60-2 90 4"/>
+
+        <!-- routes: one per destination tab. Each has a dotted line, two pins and a label -->
+        <g class="route" data-route="coast">
+          <path id="route-coast" class="route__line" d="M772 560c24-2 44-4 64-4h342c40 0 80-2 112-6"/>
+          <g class="pin" transform="translate(772 560)"><g class="pop"><path class="f-coral o" d="M0 0c-12-14-16-22-16-30a16 16 0 0 1 32 0c0 8-4 16-16 30Z"/><circle cy="-30" r="6" class="f-paper o-thin"/></g></g>
+          <g class="pin" transform="translate(1290 550)"><g class="pop"><path class="f-coral o" d="M0 0c-12-14-16-22-16-30a16 16 0 0 1 32 0c0 8-4 16-16 30Z"/><circle cy="-30" r="6" class="f-paper o-thin"/></g></g>
+          <g class="flag" transform="translate(744 476)"><g class="pop"><rect width="124" height="34" rx="8" class="f-paper o"/><text x="62" y="23" class="svg-label">Halden</text></g></g>
+          <g class="flag" transform="translate(1222 466)"><g class="pop"><rect width="136" height="34" rx="8" class="f-paper o"/><text x="68" y="23" class="svg-label">Port Ess</text></g></g>
+        </g>
+        <g class="route" data-route="lakes">
+          <path id="route-lakes" class="route__line" d="M772 560c30-30 70-56 112-66 16-4 30-6 46-8"/>
+          <g class="pin" transform="translate(772 560)"><g class="pop"><path class="f-coral o" d="M0 0c-12-14-16-22-16-30a16 16 0 0 1 32 0c0 8-4 16-16 30Z"/><circle cy="-30" r="6" class="f-paper o-thin"/></g></g>
+          <g class="pin" transform="translate(930 486)"><g class="pop"><path class="f-coral o" d="M0 0c-12-14-16-22-16-30a16 16 0 0 1 32 0c0 8-4 16-16 30Z"/><circle cy="-30" r="6" class="f-paper o-thin"/></g></g>
+          <g class="flag" transform="translate(744 476)"><g class="pop"><rect width="124" height="34" rx="8" class="f-paper o"/><text x="62" y="23" class="svg-label">Halden</text></g></g>
+          <g class="flag" transform="translate(866 404)"><g class="pop"><rect width="128" height="34" rx="8" class="f-paper o"/><text x="64" y="23" class="svg-label">Lake Orm</text></g></g>
+        </g>
+        <g class="route" data-route="islands">
+          <path id="route-islands" class="route__line" d="M1318 724c-40 30-110 44-170 50-40 4-62 4-82 2"/>
+          <g class="pin" transform="translate(1318 718)"><g class="pop"><path class="f-coral o" d="M0 0c-12-14-16-22-16-30a16 16 0 0 1 32 0c0 8-4 16-16 30Z"/><circle cy="-30" r="6" class="f-paper o-thin"/></g></g>
+          <g class="pin" transform="translate(1064 772)"><g class="pop"><path class="f-coral o" d="M0 0c-12-14-16-22-16-30a16 16 0 0 1 32 0c0 8-4 16-16 30Z"/><circle cy="-30" r="6" class="f-paper o-thin"/></g></g>
+          <g class="flag" transform="translate(1250 628)"><g class="pop"><rect width="136" height="34" rx="8" class="f-paper o"/><text x="68" y="23" class="svg-label">Port Ess</text></g></g>
+          <g class="flag" transform="translate(1004 690)"><g class="pop"><rect width="120" height="34" rx="8" class="f-paper o"/><text x="60" y="23" class="svg-label">Skerry</text></g></g>
+        </g>
+
+        <!-- vehicles: drawn at the origin, bottom on the line; js/home.js moves the active one along its route -->
+        <g class="vehicle" data-mode="coast">
+          <g class="vehicle__body">
+            <rect x="-112" y="-26" width="70" height="24" rx="6" class="f-coral o"/>
+            <rect x="-36" y="-26" width="70" height="24" rx="6" class="f-paper o"/>
+            <path d="M40-26h48c14 0 24 10 24 24H40Z" class="f-coral o"/>
+            <rect x="-102" y="-20" width="14" height="9" class="win"/><rect x="-80" y="-20" width="14" height="9" class="win"/><rect x="-58" y="-20" width="10" height="9" class="win"/>
+            <rect x="-26" y="-20" width="14" height="9" class="f-sky2"/><rect x="-4" y="-20" width="14" height="9" class="f-sky2"/><rect x="18" y="-20" width="10" height="9" class="f-sky2"/>
+            <rect x="52" y="-20" width="18" height="9" class="win"/>
+          </g>
+        </g>
+        <g class="vehicle" data-mode="lakes">
+          <g class="vehicle__body">
+            <rect x="-40" y="-32" width="80" height="26" rx="7" class="f-sun o"/>
+            <rect x="-32" y="-26" width="14" height="9" class="f-sky2"/><rect x="-14" y="-26" width="14" height="9" class="f-sky2"/><rect x="4" y="-26" width="14" height="9" class="f-sky2"/><rect x="22" y="-26" width="12" height="12" class="f-sky2"/>
+            <circle cx="-22" cy="-5" r="6" class="f-ink"/><circle cx="22" cy="-5" r="6" class="f-ink"/>
+          </g>
+        </g>
+        <g class="vehicle" data-mode="islands">
+          <g class="vehicle__body">
+            <path d="M-46-14h92l-12 16h-70Z" class="f-paper o"/>
+            <rect x="-28" y="-30" width="44" height="16" rx="3" class="f-sky2 o"/>
+            <rect x="-4" y="-44" width="12" height="14" class="f-coral o"/>
+            <path d="M-46-6h92" class="o-thin"/>
+          </g>
+        </g>
+      </svg>
+    </figure>
+
+    <div class="hero__shell container">
+      <article class="pass" aria-labelledby="hero-title">
+        <div class="pass__main">
+          <p class="pass__kicker"><span>Boarding pass</span><span class="pass__sample">Sample trip</span></p>
+          <h1 id="hero-title" class="display pass__title">Slow trips, planned on one map.</h1>
+          <p class="pass__lead">Trains, ferries and the odd bus, day by day, offline.</p>
+          <div class="pass__tabs" role="tablist" aria-label="Sample routes">
+            <button type="button" role="tab" id="tab-coast" aria-selected="true" aria-controls="pass-details" data-route="coast">Coast</button>
+            <button type="button" role="tab" id="tab-lakes" aria-selected="false" aria-controls="pass-details" data-route="lakes" tabindex="-1">Lakes</button>
+            <button type="button" role="tab" id="tab-islands" aria-selected="false" aria-controls="pass-details" data-route="islands" tabindex="-1">Islands</button>
+          </div>
+          <dl class="pass__grid" id="pass-details" role="tabpanel" aria-labelledby="tab-coast" aria-live="polite">
+            <div class="pass__ft"><dt>From</dt><dd data-f="from">Halden</dd></div>
+            <div class="pass__ft pass__ft--to"><dt>To</dt><dd data-f="to">Port Ess</dd></div>
+            <div><dt>Date</dt><dd data-f="date">Sat 14 Jun</dd></div>
+            <div><dt>Departs</dt><dd data-f="time">09:12</dd></div>
+            <div><dt>By</dt><dd data-f="mode">Train</dd></div>
+            <div><dt>Seat</dt><dd data-f="seat">Coach C, 41</dd></div>
+          </dl>
+          <div class="pass__actions">
+            <a class="button" data-press href="#planner">Plan this trip</a>
+            <a class="button button--ghost" href="trip.html">Open the sample trip</a>
+          </div>
+        </div>
+        <div class="pass__stub" aria-hidden="true">
+          <span class="pass__stubk">Legs</span>
+          <span class="pass__stubv" data-f="legs">2 trains, 1 walk</span>
+          <span class="pass__stamp">Saved offline</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EDIT: planner. Days, stops and legs come from content.js (days) -->
+  <section class="section planner" id="planner" aria-labelledby="planner-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="planner-title">Four days on the coast, one leg at a time</h2>
+        <p class="lead">Every day is a short list of legs with the time you leave, how you go and what to do if it does not run. Pick a day.</p>
+      </div>
+      <div class="planner__tabs" role="tablist" aria-label="Days of the sample trip" id="day-tabs"></div>
+      <div class="planner__grid" id="day-panel" role="tabpanel">
+        <figure class="map card-pop">
+          <svg class="map__svg" viewBox="0 0 600 440" role="img" aria-labelledby="map-cap">
+            <rect width="600" height="440" class="f-paper"/>
+            <path class="f-sea o" d="M380 0h220v440H520c-20-40-60-60-80-100-16-32 10-60 0-100-12-46-60-60-70-110-6-30 10-80 10-130Z"/>
+            <path class="wave" d="M470 60h30M530 120h34M500 300h30M560 380h24"/>
+            <path class="f-sea2 o" d="M150 80c40-24 120-20 140 6 8 20-40 40-90 36-40-4-64-24-50-42Z"/>
+            <path class="f-hill o" d="M0 230c60-30 140-30 200-10 50 16 90 40 120 90 20 34 30 80 30 130H0Z"/>
+            <path class="f-palm2 o" d="M40 40c30-20 70-20 90 0 12 14-20 30-50 28-28-2-54-14-40-28Z"/>
+            <path class="f-sand o" d="M522 350c14-10 40-10 50 2 4 10-48 12-50-2Z"/>
+            <path class="f-palm o" d="M40 300l12-26 12 26ZM70 380l12-26 12 26ZM180 290l12-26 12 26ZM250 400l10-22 10 22ZM110 160l10-22 10 22ZM300 60l10-22 10 22Z"/><path class="f-coral o" d="M420 118h18v16h-18Z"/><path class="f-paper o" d="M442 112h16v22h-16Z"/><path class="f-sun o" d="M408 140h16v14h-16Z"/><path class="f-paper o" d="M548 238h10v30h-10Z"/><path class="f-coral o" d="M546 238h14l-7-12Z"/><path class="o-thin" d="M280 262l40-14M300 236v32M340 226v30"/><path class="rail" d="M90 330C150 300 230 270 300 250s120-60 170-100"/>
+            <path class="road" d="M90 330C110 250 160 160 210 110"/>
+            <path id="day-route" class="map__route" d=""/>
+            <g id="day-stops"></g>
+          </svg>
+          <figcaption id="map-cap" class="map__cap"></figcaption>
+        </figure>
+        <div class="legs">
+          <p class="legs__sum" id="day-sum"></p>
+          <ol class="legs__list" id="day-legs"></ol>
+          <a class="link-slide legs__more" href="trip.html">See all four days, fares and Plan B</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: packing. The list comes from content.js (packing); ticks are kept in this browser only -->
+  <section class="section packing" id="packing" aria-labelledby="packing-title">
+    <div class="container packing__grid">
+      <div class="packing__art">
+        <svg class="case" viewBox="0 0 520 420" role="img" aria-label="An open suitcase that fills with the items you tick">
+          <rect x="70" y="20" width="380" height="170" rx="22" class="f-coral o"/>
+          <rect x="96" y="44" width="328" height="122" rx="12" class="f-sand o"/>
+          <path class="o-thin" d="M120 80h280M120 110h280M120 140h280"/>
+          <rect x="60" y="190" width="400" height="200" rx="24" class="f-coral o"/>
+          <rect x="84" y="208" width="352" height="160" rx="14" class="case__in o"/>
+          <rect x="226" y="380" width="68" height="18" rx="6" class="f-ink"/>
+          <g id="case-items"></g>
+        </svg>
+        <p class="packing__count" id="pack-count" aria-live="polite">0 of 8 packed</p>
+      </div>
+      <div class="packing__copy">
+        <h2 id="packing-title">One list, and a suitcase that fills as you tick</h2>
+        <p class="lead">Share the list with whoever is coming. Everyone sees what is packed and nobody brings three chargers.</p>
+        <form class="checks" id="pack-list" aria-label="Packing list"></form>
+        <div class="packing__foot">
+          <div class="meter" aria-hidden="true"><span id="pack-meter"></span></div>
+          <button type="button" class="button button--ghost" id="pack-reset">Unpack everything</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: postcards (what the app does) -->
+  <section class="section cards" id="features" aria-labelledby="cards-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="cards-title">Postcards from the parts you never think about</h2>
+        <p class="lead">The bits that go wrong on a slow trip, handled before you leave.</p>
+      </div>
+      <div class="wall">
+        <article class="post post--big" data-rise="0">
+          <div class="post__art">
+            <svg viewBox="0 0 420 300" aria-hidden="true">
+              <rect x="40" y="120" width="300" height="130" rx="14" class="f-sun o" transform="rotate(-6 190 185)"/>
+              <rect x="70" y="80" width="300" height="130" rx="14" class="f-paper o" transform="rotate(3 220 145)"/>
+              <path class="o-thin" d="M110 116h120M110 140h170M110 164h90" transform="rotate(3 220 145)"/>
+              <path class="dash" d="M300 86v124" transform="rotate(3 220 145)"/>
+              <text x="316" y="155" class="svg-tag" transform="rotate(3 220 145)">C 41</text>
+              <path class="f-ink" d="M150 40h60l30 30h-90Z"/>
+              <path class="o" d="M120 70h180" />
+              <text x="180" y="60" class="svg-tag svg-tag--inv">Tunnel</text>
+            </svg>
+          </div>
+          <div class="post__text">
+            <span class="stamp" aria-hidden="true"><svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" class="f-sea o stamp__edge"/><circle cx="30" cy="28" r="11" class="f-sun"/><path d="M8 50c6-5 10-5 14 0s10 5 14 0 10-5 16 0" class="wave"/></svg></span>
+            <h3>Tickets that open in a tunnel</h3>
+            <p>Every ticket, booking number and timetable for the trip is saved to your phone when you plan it. No signal, no problem.</p>
+            <p class="post__addr">To: you, Coach C, seat 41</p>
+          </div>
+        </article>
+        <article class="post post--tilt" data-rise="1">
+          <span class="stamp" aria-hidden="true"><svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" class="f-palm o stamp__edge"/><path d="M14 50l16-28 16 28Z" class="f-paper"/></svg></span>
+          <svg class="post__mini" viewBox="0 0 300 120" aria-hidden="true">
+            <path class="route__mini" d="M20 90C80 20 140 110 200 50s60-20 80-30"/>
+            <circle cx="20" cy="90" r="9" class="f-coral o"/><circle cx="200" cy="50" r="9" class="f-sun o"/><circle cx="280" cy="20" r="9" class="f-palm o"/>
+          </svg>
+          <h3>Plan B for every ferry</h3>
+          <p>Each leg comes with the next departure or another way round, ready before you need it.</p>
+        </article>
+        <article class="post" data-rise="2">
+          <span class="stamp" aria-hidden="true"><svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" class="f-coral o stamp__edge"/><circle cx="30" cy="34" r="14" class="f-paper"/></svg></span>
+          <svg class="post__mini" viewBox="0 0 300 120" aria-hidden="true">
+            <g class="tags"><rect x="14" y="30" width="56" height="70" rx="10" class="f-sun o"/><rect x="84" y="20" width="56" height="70" rx="10" class="f-sky2 o"/><rect x="154" y="34" width="56" height="70" rx="10" class="f-palm o"/><rect x="224" y="24" width="56" height="70" rx="10" class="f-coral o"/></g>
+            <g class="holes"><circle cx="42" cy="44" r="6" class="f-paper o-thin"/><circle cx="112" cy="34" r="6" class="f-paper o-thin"/><circle cx="182" cy="48" r="6" class="f-paper o-thin"/><circle cx="252" cy="38" r="6" class="f-paper o-thin"/></g>
+          </svg>
+          <h3>One trip, six people</h3>
+          <p>Share the days and the list. Changes reach everyone, and the trip keeps a note of who changed what.</p>
+        </article>
+        <article class="post post--tilt2 post--wide" data-rise="3">
+          <span class="stamp" aria-hidden="true"><svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" class="f-sun o stamp__edge"/><path d="M14 40h32" class="o"/></svg></span>
+          <svg class="post__mini" viewBox="0 0 300 120" aria-hidden="true">
+            <path class="o-thin" d="M10 96h280"/>
+            <circle cx="40" cy="56" r="16" class="f-sun o"/>
+            <path class="f-paper o" d="M110 70h50a12 12 0 0 0 0-24 17 17 0 0 0-31-5 13 13 0 0 0-19 29Z"/>
+            <path class="f-paper o" d="M200 66h56a13 13 0 0 0 0-26 19 19 0 0 0-35-5 14 14 0 0 0-21 31Z"/><path class="o" d="M212 76l-6 12M230 76l-6 12M248 76l-6 12" fill="none"/>
+            <text x="28" y="116" class="svg-tag">09:00</text><text x="110" y="116" class="svg-tag">12:00</text><text x="206" y="116" class="svg-tag">15:00</text>
+          </svg>
+          <h3>Weather along the route</h3>
+          <p>Not just at home: at each stop, at the hour you will be there.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: sample trips (from content.js trips) -->
+  <section class="section trips" id="trips" aria-labelledby="trips-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="trips-title">Trips to copy and make your own</h2>
+        <p class="lead">Start from a sample route, then move the days around. Every one is planned for trains, ferries and buses.</p>
+      </div>
+      <ul class="tags-row" id="trip-tags" role="list"></ul>
+    </div>
+  </section>
+
+  <!-- EDIT: plans (from content.js plans) -->
+  <section class="section plans" id="plans" aria-labelledby="plans-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="plans-title">Free for one trip. Explorer for all of them.</h2>
+        <p class="lead">No ads, no selling your routes. Prices are a sample.</p>
+      </div>
+      <div class="plans__grid" data-plans></div>
+    </div>
+  </section>
+
+  <!-- EDIT: questions (from content.js faq) -->
+  <section class="section faq-sec" id="questions" aria-labelledby="faq-title">
+    <div class="container faq-sec__grid">
+      <h2 id="faq-title">Questions before the first trip</h2>
+      <div class="faq" data-faq></div>
+    </div>
+  </section>
+
+  <!-- EDIT: closing band -->
+  <section class="closer" aria-labelledby="closer-title">
+    <div class="container closer__in">
+      <svg class="closer__art" viewBox="0 0 220 140" aria-hidden="true">
+        <rect x="14" y="20" width="190" height="100" rx="14" class="f-paper o"/>
+        <path class="dash" d="M150 26v88"/>
+        <circle cx="150" cy="20" r="10" class="f-sun"/><circle cx="150" cy="120" r="10" class="f-sun"/>
+        <path class="o-thin" d="M36 52h90M36 74h70M36 96h50"/>
+        <path d="M166 58l18 12-18 12Z" class="f-coral o"/>
+      </svg>
+      <div>
+        <h2 id="closer-title">Where to next, and how slowly?</h2>
+        <p class="lead">Plan your first trip free. It takes about as long as a cup of tea.</p>
+      </div>
+      <a class="button button--dark" data-press href="#plans">Get the app</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-palette="margin" data-type="margin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewater case study, Ines Varga</title>
+<meta name="description" content="How a field-notes app learned to work a week offline. Sample case study, Margin template by Cardzo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="engine/fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="case">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="mark" href="index.html" aria-label="Ines Varga, home"><span class="mark__iv">IV</span><span class="mark__name">Ines Varga</span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="link-slide" href="index.html#work">Work</a>
+      <a class="link-slide" href="index.html#writing">Writing</a>
+      <a class="link-slide" href="index.html#about">About</a>
+      <a class="link-slide" href="index.html#contact">Contact</a>
+    </nav>
+    <button class="toggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="progress" aria-hidden="true"></div>
+<main id="main" tabindex="-1">
+<header class="wrap page-head">
+  <p class="crumbs mono"><a href="index.html#work">Work</a><span aria-hidden="true">/</span><span>01</span><span>Case study</span></p>
+  <h1 class="page-title" data-split="lines">Tidewater</h1>
+  <p class="page-lead">Offline sync for a field-notes app used on fishing boats and in harbour offices, where a week without signal is ordinary.</p>
+  <dl class="facts">
+    <div><dt class="mono">Client</dt><dd>Tidewater Logs (sample)</dd></div>
+    <div><dt class="mono">Role</dt><dd>Sync lead, solo engineer</dd></div>
+    <div><dt class="mono">Length</dt><dd>Ten fixed weeks, 2026</dd></div>
+    <div><dt class="mono">Stack</dt><dd>Rust, SQLite, CRDT</dd></div>
+  </dl>
+</header>
+<div class="wrap">
+  <figure class="wide" data-reveal="scale">
+    <img src="assets/img/tidewater-wide.webp" alt="Long-exposure sea washing round old wooden groynes, in black and white" width="1600" height="900">
+    <figcaption class="mono muted">The coast the app was built for. Sample photo.</figcaption>
+  </figure>
+</div>
+<div class="wrap body-grid">
+  <nav class="toc" aria-label="On this page">
+    <p class="mono muted">On this page</p>
+    <ol>
+      <li><a href="#problem">The problem</a></li>
+      <li><a href="#approach">The approach</a></li>
+      <li><a href="#merge">Merge stories</a></li>
+      <li><a href="#result">What changed</a></li>
+    </ol>
+  </nav>
+  <article class="prose">
+    <h2 id="problem">The problem</h2>
+    <p>Skippers kept their catch logs in the app, and the app kept them on a server. When a boat lost signal, which was most of every trip, the app showed a spinner and quietly lost whatever was typed after it.</p>
+    <p>Crews had gone back to paper. The office typed the paper in on Mondays. The brief was short: make the app the thing people trust again.</p>
+    <h2 id="approach">The approach</h2>
+    <p>Week one was a written plan, made on the quay with the people who use the app. Every later week had one goal and a Friday demo on a real tablet with the radio switched off.</p>
+    <ul>
+      <li>Every write goes to SQLite on the device first. The screen never waits for the network.</li>
+      <li>Changes travel as small operations, ordered by a logical clock, not the tablet's own time.</li>
+      <li>The server merges and stores, and is never asked before a crew can save a note.</li>
+    </ul>
+<pre><code>// a write lands locally first, then joins the outbox
+fn save(entry: Entry) -&gt; Result&lt;()&gt; {
+    db.insert(&amp;entry)?;
+    outbox.push(Op::upsert(entry, clock.tick()))
+}</code></pre>
+    <h2 id="merge">Merge stories</h2>
+    <p>Before any merge code, each tricky case was written as a short story in plain words, agreed with the crews, and turned into a test with the same name.</p>
+    <blockquote><p>Two skippers add the same crate while both are out of signal. It shows once, with both names on it.</p></blockquote>
+    <p>Twenty-three stories covered every case the crews could think of. Anything the rules cannot settle goes to a review list in the office, never to a silent winner.</p>
+    <h2 id="result">What changed</h2>
+    <div class="outcome">
+      <div><strong>One pass</strong><span>A week of offline edits merges in a single sync.</span></div>
+      <div><strong>No paper</strong><span>Crews log straight into the app again.</span></div>
+      <div><strong>23 stories</strong><span>Each merge rule has a test with a plain name.</span></div>
+    </div>
+    <p>The office no longer types up paper logs on Mondays. The crews stopped asking whether a note was saved, which was the real measure.</p>
+    <p class="note">Sample case study for the Margin template. The client, figures and quotes are invented.</p>
+  </article>
+</div>
+<section class="next" aria-label="Next">
+  <div class="wrap">
+    <a href="note.html?n=merge"><p class="mono">Read next, from the notes</p><p class="next__title">Conflict-free is not free</p></a>
+  </div>
+</section>
+</main>
+
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span class="mark__iv">IV</span>
+    <p class="small muted">Ines Varga is a sample person. Sample portfolio built with the Margin template by Cardzo.</p>
+    <a class="small link-slide" href="#main">Back to top</a>
+  </div>
+</footer>
+</body>
+</html>

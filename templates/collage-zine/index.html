@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foldover: a paper zine about walking your city slowly (sample site)</title>
+<meta name="description" content="Issue 07, Bus Stops: 32 photocopied pages about shelters, benches and the notes people leave on timetables. Sample zine site built with the Foldover template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E7E3DA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},4000)}</script>
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/courier-prime-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/edges.css">
+<link rel="stylesheet" href="css/zine.css">
+<script defer src="js/site.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="brandmark" href="index.html" aria-label="Foldover, home">
+      <span class="rl rl--a" style="--r:-3deg" aria-hidden="true">F</span><span class="rl rl--b" style="--r:2deg" aria-hidden="true">O</span><span class="brandmark__rest" aria-hidden="true">LDOVER</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#inside">Inside</a>
+      <a href="#contents">Contents</a>
+      <a href="archive.html">Back issues</a>
+      <a href="#submit">Submit</a>
+      <a href="#stockists">Stockists</a>
+    </nav>
+    <a class="btn btn--small" href="#subscribe">Subscribe</a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: the intro on the left, issue 07's cover in the middle, the contents slip on the right -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero__intro">
+      <p class="folio">p.01 / Introduction</p>
+      <h1 class="hero__title" id="hero-title">A paper zine about walking your city <span class="mark">slowly</span></h1>
+      <p class="hero__lede">Every quarter we pick one ordinary thing in the street and walk until we have thirty-two pages about it. This time: bus stops, their benches, and the notes people write on the timetables.</p>
+      <div class="hero__actions">
+        <a class="btn" href="#subscribe">Get issue 07, 8 EUR</a>
+        <a class="btn btn--line" href="#subscribe">Subscribe</a>
+      </div>
+      <p class="hero__fine">A5, 32 pages, black toner on 90 gsm recycled paper, stapled by hand. Edition of 300 (sample).</p>
+    </div>
+
+    <div class="hero__cover">
+      <div class="scrap scrap--cross tear-all2" aria-hidden="true" data-cover-bit><img src="assets/img/crosswalk.webp" alt="" width="720" height="460"></div>
+      <p class="ticket" aria-hidden="true" data-cover-bit><span class="ticket__k">Single fare</span><span class="ticket__v">Zone 1 to 2</span><span class="ticket__n">No. 000 07</span></p>
+      <div class="cover" data-cover>
+        <span class="staple staple--1" aria-hidden="true"></span>
+        <span class="staple staple--2" aria-hidden="true"></span>
+        <span class="tape tape--cover" style="--r:-6deg" aria-hidden="true" data-cover-bit></span>
+        <div class="cover__sheet">
+          <p class="ransom" aria-label="Foldover">
+            <span class="rl rl--a" style="--r:-5deg" aria-hidden="true" data-letter>F</span><span class="rl rl--b" style="--r:3deg" aria-hidden="true" data-letter>O</span><span class="rl rl--c" style="--r:-2deg" aria-hidden="true" data-letter>L</span><span class="rl rl--d" style="--r:4deg" aria-hidden="true" data-letter>D</span><span class="rl rl--e" style="--r:-4deg" aria-hidden="true" data-letter>O</span><span class="rl rl--a" style="--r:2deg" aria-hidden="true" data-letter>V</span><span class="rl rl--d" style="--r:-3deg" aria-hidden="true" data-letter>E</span><span class="rl rl--b" style="--r:5deg" aria-hidden="true" data-letter>R</span>
+          </p>
+          <div class="cover__meta"><span>No. 07</span><span>Winter (sample)</span></div>
+          <figure class="print cover__photo">
+            <span class="print__over" style="-webkit-mask-image:url(assets/img/cover-shelter.webp);mask-image:url(assets/img/cover-shelter.webp)" aria-hidden="true"></span>
+            <img src="assets/img/cover-shelter.webp" alt="Photocopied photo of an empty bus shelter against a tiled office wall" width="760" height="741">
+          </figure>
+          <p class="stamp" data-cover-bit><span>Issue 07</span>Bus Stops</p>
+          <div class="cover__foot"><span>32 pages</span><span>8 EUR</span></div>
+        </div>
+      </div>
+      <p class="caption">Fig. 1: the front cover, photocopied, folded and stapled.</p>
+    </div>
+
+    <aside class="hero__slip tear-b1" aria-labelledby="slip-title">
+      <p class="folio">p.02 / In this issue</p>
+      <h2 class="slip__title" id="slip-title">Five to start with</h2>
+      <ol class="slip__list" role="list">
+        <li><span class="pg">04</span><a href="#contents">Cold glass on Route 38</a></li>
+        <li><span class="pg">08</span><a href="#contents">Twenty minutes on a bench</a></li>
+        <li><span class="pg">12</span><a href="#contents">The night route in halftone</a></li>
+        <li><span class="pg">16</span><a href="#contents">Timetables with notes</a></li>
+        <li><span class="pg">28</span><a href="#contents">Stop names, read aloud</a></li>
+      </ol>
+      <a class="slip__more" href="#contents">All eight stories</a>
+    </aside>
+  </section>
+
+  <!-- p.03 Inside: a spread viewer. Without scripts every spread shows, one under the other. -->
+  <section class="block" id="inside" aria-labelledby="inside-title">
+    <div class="wrap">
+      <header class="block__head">
+        <p class="folio">p.03 / Inside this issue</p>
+        <h2 class="block__title" id="inside-title">Leaf through it</h2>
+        <p class="block__note">Six spreads from issue 07, at the size they print.</p>
+      </header>
+
+      <div class="viewer" data-viewer>
+        <div class="viewer__stage" data-stage aria-live="polite">
+          <article class="spread" data-spread aria-label="Spread 1 of 6, pages 4 and 5">
+            <div class="page page--l">
+              <figure class="print print--full">
+                <span class="print__over print__over--y" style="-webkit-mask-image:url(assets/img/seats.webp);mask-image:url(assets/img/seats.webp)" aria-hidden="true"></span>
+                <img src="assets/img/seats.webp" alt="Three metal seats in a shelter at night, lit from behind the glass" width="720" height="514" loading="lazy">
+              </figure>
+              <p class="caption">Route 38, the stop by the laundrette, 06:10.</p>
+              <span class="page__no">04</span>
+            </div>
+            <div class="page page--r">
+              <h3 class="page__title">Cold glass on Route 38</h3>
+              <p class="page__by">Words: Wren Okafor (sample)</p>
+              <p>In January the shelter glass fogs from the inside first. People draw on it while they wait: a cat, a phone number, a row of ticks for every bus that did not come.</p>
+              <p>I traced eleven of these drawings onto tracing paper before the bus pulled in and the warm air from the doors wiped them out.</p>
+              <p class="page__pull">The glass keeps a record for about four minutes.</p>
+              <span class="page__no">05</span>
+            </div>
+          </article>
+
+          <article class="spread" data-spread aria-label="Spread 2 of 6, pages 8 and 9">
+            <div class="page page--l">
+              <h3 class="page__title">Twenty minutes on a bench</h3>
+              <p class="page__by">Words: Ilse Marr (sample)</p>
+              <p>Miss one bus on purpose and the stop changes. You hear the bakery fan, the same pigeon working the gutter, a man practising a speech under his breath.</p>
+              <p>I sat for twenty minutes at six stops and wrote down only what moved.</p>
+              <p class="page__pull">Waiting is the only time a street lets you stay.</p>
+              <span class="page__no">08</span>
+            </div>
+            <div class="page page--r">
+              <figure class="print print--full">
+                <span class="print__over" style="-webkit-mask-image:url(assets/img/puddle.webp);mask-image:url(assets/img/puddle.webp)" aria-hidden="true"></span>
+                <img src="assets/img/puddle.webp" alt="A rain puddle on cobblestones reflecting the buildings upside down" width="640" height="426" loading="lazy">
+              </figure>
+              <p class="caption">The puddle at stop 14 holds the whole street upside down.</p>
+              <span class="page__no">09</span>
+            </div>
+          </article>
+
+          <article class="spread" data-spread aria-label="Spread 3 of 6, pages 12 and 13">
+            <div class="page page--l">
+              <figure class="print print--full">
+                <img src="assets/img/nightwalk.webp" alt="A figure seen from behind walking along a dark street as a bus approaches with its lights on" width="560" height="760" loading="lazy">
+              </figure>
+              <span class="page__no">12</span>
+            </div>
+            <div class="page page--r">
+              <h3 class="page__title">The night route in halftone</h3>
+              <p class="page__by">Photos: Tomas Reyes (sample)</p>
+              <p>The last bus runs at 00:40. Tomas rode it for a month with a flash and a cheap film camera, then asked us to print the results as coarse as the copier would go.</p>
+              <p>The dots are the point: at night the city is mostly gaps.</p>
+              <span class="page__no">13</span>
+            </div>
+          </article>
+
+          <article class="spread" data-spread aria-label="Spread 4 of 6, pages 16 and 17">
+            <div class="page page--l">
+              <h3 class="page__title">Timetables with notes</h3>
+              <p class="page__by">Collected by Pia Lund (sample)</p>
+              <ul class="notes" role="list">
+                <li>"This one is always late. Walk to the next stop."</li>
+                <li>"The 22 smells of oranges on Fridays."</li>
+                <li>"Driver on the 06:52 waves. Wave back."</li>
+                <li>"Sunday times are a rumour."</li>
+              </ul>
+              <span class="page__no">16</span>
+            </div>
+            <div class="page page--r">
+              <figure class="print print--full">
+                <span class="print__over" style="-webkit-mask-image:url(assets/img/feet.webp);mask-image:url(assets/img/feet.webp)" aria-hidden="true"></span>
+                <img src="assets/img/feet.webp" alt="Legs and shoes of people crossing a road on a zebra crossing" width="720" height="478" loading="lazy">
+              </figure>
+              <p class="caption">Rush hour at the interchange, from knee height.</p>
+              <span class="page__no">17</span>
+            </div>
+          </article>
+
+          <article class="spread" data-spread aria-label="Spread 5 of 6, pages 24 and 25">
+            <div class="page page--l">
+              <figure class="print print--full">
+                <img src="assets/img/tunnel.webp" alt="Three people walking out of a dark railway underpass into the light" width="720" height="478" loading="lazy">
+              </figure>
+              <p class="caption">The underpass between stops 9 and 10.</p>
+              <span class="page__no">24</span>
+            </div>
+            <div class="page page--r">
+              <h3 class="page__title">Waiting is a kind of walking</h3>
+              <p class="page__by">Words: Sam Okoro (sample)</p>
+              <p>A stop is a place where walking pauses without ending. Your feet keep the rhythm of the street you came from, and the street you are going to is already on the sign.</p>
+              <p class="page__pull">Stand still long enough and the route walks past you.</p>
+              <span class="page__no">25</span>
+            </div>
+          </article>
+
+          <article class="spread" data-spread aria-label="Spread 6 of 6, pages 28 and 29">
+            <div class="page page--l">
+              <h3 class="page__title">Stop names, read aloud</h3>
+              <p class="page__by">A list poem by Kit Ferreira (sample)</p>
+              <p class="poem">Chapel Row. Tannery Lane.<br>The Laundrette. Gasworks.<br>Orchard Street (no orchard).<br>Fourteen. Market Hall.<br>Terminus, change here.</p>
+              <span class="page__no">28</span>
+            </div>
+            <div class="page page--r">
+              <figure class="print print--full">
+                <span class="print__over print__over--y" style="-webkit-mask-image:url(assets/img/weed.webp);mask-image:url(assets/img/weed.webp)" aria-hidden="true"></span>
+                <img src="assets/img/weed.webp" alt="A small tuft of grass growing between paving stones" width="560" height="373" loading="lazy">
+              </figure>
+              <p class="caption">Terminus, change here.</p>
+              <span class="page__no">29</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="viewer__bar" data-viewer-bar hidden>
+          <button class="btn btn--line btn--small" type="button" data-prev>Previous spread</button>
+          <p class="viewer__count" data-count>Spread 1 of 6</p>
+          <button class="btn btn--small" type="button" data-next>Next spread</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- p.04 Contents: the full table -->
+  <section class="block" id="contents" aria-labelledby="contents-title">
+    <div class="wrap">
+      <header class="block__head">
+        <p class="folio">p.04 / Contents</p>
+        <h2 class="block__title" id="contents-title">
+          <span class="ransom ransom--head" aria-hidden="true"><span class="rl rl--a" style="--r:-3deg">C</span><span class="rl rl--b" style="--r:2deg">o</span><span class="rl rl--d" style="--r:-2deg">n</span><span class="rl rl--c" style="--r:3deg">t</span><span class="rl rl--e" style="--r:-4deg">e</span><span class="rl rl--a" style="--r:2deg">n</span><span class="rl rl--b" style="--r:-2deg">t</span><span class="rl rl--d" style="--r:4deg">s</span></span>
+          <span class="sr-only">Contents</span>
+        </h2>
+        <p class="block__note">Eight stories, one map. Contributor names are sample names.</p>
+      </header>
+      <div class="sheet tear-b2" data-pin>
+        <table class="toc">
+          <caption class="sr-only">Contents of issue 07</caption>
+          <thead><tr><th scope="col">Page</th><th scope="col">Story</th><th scope="col">By</th><th scope="col">What it is</th></tr></thead>
+          <tbody>
+            <tr><td>p.04</td><th scope="row">Cold glass on Route 38</th><td>Wren Okafor</td><td>Drawings on fogged shelter glass, traced before the bus came.</td></tr>
+            <tr><td>p.08</td><th scope="row">Twenty minutes on a bench</th><td>Ilse Marr</td><td>What you notice when you miss one bus on purpose.</td></tr>
+            <tr><td>p.12</td><th scope="row">The night route in halftone</th><td>Tomas Reyes</td><td>Flash photos from the last bus, printed coarse.</td></tr>
+            <tr><td>p.16</td><th scope="row">Timetables with notes</th><td>Pia Lund</td><td>Corrections, jokes and advice written on the schedules.</td></tr>
+            <tr><td>p.20</td><th scope="row">A short history of the shelter roof</th><td>Noor Haddad</td><td>Curved glass, flat steel, and the one with a garden on top.</td></tr>
+            <tr><td>p.24</td><th scope="row">Waiting is a kind of walking</th><td>Sam Okoro</td><td>An essay on standing still in the street.</td></tr>
+            <tr><td>p.28</td><th scope="row">Stop names, read aloud</th><td>Kit Ferreira</td><td>A list poem made of every stop on one line.</td></tr>
+            <tr><td>p.31</td><th scope="row">Eleven shelters worth the detour</th><td>The editors</td><td>A fold-out walking map on the back cover.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- p.05 Back issues: a shelf of covers in mixed sizes -->
+  <section class="block block--dark" id="back" aria-labelledby="back-title">
+    <div class="wrap">
+      <header class="block__head">
+        <p class="folio">p.05 / Back issues</p>
+        <h2 class="block__title" id="back-title">Six walks so far</h2>
+        <p class="block__note">Reprints happen when the copier is free. Two are gone for now.</p>
+      </header>
+      <ul class="shelf" role="list">
+        <li class="mini mini--l" style="--r:-2deg" data-pin>
+          <a href="archive.html#issue-06">
+            <span class="mini__cover mini__cover--pink"><img src="assets/img/pigeon.webp" alt="" width="520" height="560" loading="lazy"><span class="mini__no">06</span></span>
+            <span class="mini__name">Pigeons</span><span class="mini__meta">Autumn, 6 EUR</span>
+          </a>
+        </li>
+        <li class="mini" style="--r:1.5deg" data-pin>
+          <a href="archive.html#issue-05">
+            <span class="mini__cover mini__cover--yellow"><img src="assets/img/bench.webp" alt="" width="520" height="578" loading="lazy"><span class="mini__no">05</span><span class="sold">Sold out</span></span>
+            <span class="mini__name">Benches</span><span class="mini__meta">Summer</span>
+          </a>
+        </li>
+        <li class="mini mini--s" style="--r:-1deg" data-pin>
+          <a href="archive.html#issue-04">
+            <span class="mini__cover"><img src="assets/img/bridge.webp" alt="" width="520" height="560" loading="lazy"><span class="mini__no">04</span></span>
+            <span class="mini__name">Bridges</span><span class="mini__meta">Spring, 6 EUR</span>
+          </a>
+        </li>
+        <li class="mini mini--l" style="--r:2deg" data-pin>
+          <a href="archive.html#issue-03">
+            <span class="mini__cover mini__cover--yellow"><img src="assets/img/alley.webp" alt="" width="520" height="588" loading="lazy"><span class="mini__no">03</span><span class="sold">Sold out</span></span>
+            <span class="mini__name">Street lamps</span><span class="mini__meta">Winter</span>
+          </a>
+        </li>
+        <li class="mini mini--s" style="--r:-2.5deg" data-pin>
+          <a href="archive.html#issue-02">
+            <span class="mini__cover mini__cover--pink"><img src="assets/img/facade.webp" alt="" width="520" height="576" loading="lazy"><span class="mini__no">02</span></span>
+            <span class="mini__name">Corner shops</span><span class="mini__meta">Autumn, 6 EUR</span>
+          </a>
+        </li>
+        <li class="mini" style="--r:1deg" data-pin>
+          <a href="archive.html#issue-01">
+            <span class="mini__cover"><img src="assets/img/stairs.webp" alt="" width="520" height="578" loading="lazy"><span class="mini__no">01</span></span>
+            <span class="mini__name">Stairs</span><span class="mini__meta">Summer, 6 EUR</span>
+          </a>
+        </li>
+      </ul>
+      <p class="shelf__more"><a class="btn btn--line" href="archive.html">Browse the archive</a></p>
+    </div>
+  </section>
+
+  <!-- p.06 Submit: the call for pages, a torn sheet with a stamp -->
+  <section class="block" id="submit" aria-labelledby="submit-title">
+    <div class="wrap submit">
+      <header class="block__head submit__head">
+        <p class="folio">p.06 / Send us your pages</p>
+        <h2 class="block__title" id="submit-title">Issue 08 is about laundrettes</h2>
+        <p class="block__note">Walk to one, sit while something spins, then make us up to four pages about it.</p>
+        <p class="deadline"><span>Deadline</span> 15 January (sample)</p>
+      </header>
+      <div class="sheet sheet--rules tear-all1" data-pin>
+        <span class="tape" style="--r:4deg" aria-hidden="true"></span>
+        <ol class="rules" role="list">
+          <li><strong>Made on foot.</strong> Go there before you write about it. We can tell.</li>
+          <li><strong>Up to four A5 pages,</strong> black and white. Leave 8 mm at the edges for the copier.</li>
+          <li><strong>Photos printed or scanned at 300 dpi.</strong> We screen them into dots ourselves.</li>
+          <li><strong>Typed, handwritten or cut out:</strong> all welcome, as long as we can read it.</li>
+          <li><strong>Contributors get five copies</strong> and a year's subscription.</li>
+        </ol>
+        <p class="rules__send"><a class="btn" href="mailto:pages@foldover.example">Email your pages</a> <span>pages@foldover.example (sample)</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- p.07 Stockists -->
+  <section class="block" id="stockists" aria-labelledby="stock-title">
+    <div class="wrap stock">
+      <header class="block__head">
+        <p class="folio">p.07 / Stockists</p>
+        <h2 class="block__title" id="stock-title">Pick one up on your walk</h2>
+        <p class="block__note">Small shops that keep a stack by the till. All sample shops.</p>
+      </header>
+      <ul class="stock__list" role="list">
+        <li data-pin><span class="stock__city">Lisbon</span><span class="stock__name">Paper Weight</span><span class="stock__addr">Rua das Flores 21</span><span class="stock__has">07, 06, 04</span></li>
+        <li data-pin><span class="stock__city">Glasgow</span><span class="stock__name">Second Floor Books</span><span class="stock__addr">14 Bank Street</span><span class="stock__has">07</span></li>
+        <li data-pin><span class="stock__city">Leipzig</span><span class="stock__name">Kiosk Ost</span><span class="stock__addr">Eisenbahnstrasse 88</span><span class="stock__has">07, 06</span></li>
+        <li data-pin><span class="stock__city">Rotterdam</span><span class="stock__name">Margins</span><span class="stock__addr">Witte de Withstraat 5</span><span class="stock__has">07, 02</span></li>
+        <li data-pin><span class="stock__city">Montreal</span><span class="stock__name">Low Shelf</span><span class="stock__addr">4410 Rue Saint-Denis</span><span class="stock__has">07</span></li>
+        <li data-pin><span class="stock__city">Melbourne</span><span class="stock__name">The Copy Room</span><span class="stock__addr">9 Degraves Lane</span><span class="stock__has">07, 06, 01</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- p.08 Subscribe: two slips and a form -->
+  <section class="block" id="subscribe" aria-labelledby="sub-title">
+    <div class="wrap">
+      <header class="block__head">
+        <p class="folio">p.08 / Subscribe</p>
+        <h2 class="block__title" id="sub-title">By post, four times a year</h2>
+        <p class="block__note">Prices include postage in Europe. Sample prices.</p>
+      </header>
+      <div class="slips">
+        <article class="slip tear-r1" style="--r:-1.5deg" data-pin>
+          <p class="slip__kind">One issue</p>
+          <p class="slip__price">8 EUR</p>
+          <p>Issue 07, Bus Stops, in a plain brown envelope with a stamp we chose for you.</p>
+          <a class="btn btn--line" href="#sub-form" data-plan="issue">Choose one issue</a>
+        </article>
+        <article class="slip slip--year tear-r1" style="--r:1deg" data-pin>
+          <span class="stamp stamp--small" aria-hidden="true"><span>Best</span>value</span>
+          <p class="slip__kind">A year, four issues</p>
+          <p class="slip__price">28 EUR</p>
+          <p>Starts with issue 07 or 08, your choice. Includes the fold-out map from each issue.</p>
+          <a class="btn" href="#sub-form" data-plan="year">Choose a year</a>
+        </article>
+        <form class="subform sheet" id="sub-form" data-sample-form novalidate data-pin>
+          <p class="subform__title">Your address goes on the envelope</p>
+          <fieldset class="subform__plans">
+            <legend class="sr-only">Plan</legend>
+            <label><input type="radio" name="plan" value="issue"> One issue, 8 EUR</label>
+            <label><input type="radio" name="plan" value="year" checked> A year, 28 EUR</label>
+          </fieldset>
+          <label class="lbl" for="sub-email">Email</label>
+          <input class="inp" id="sub-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          <p class="err" data-err hidden>That email needs an @ and a domain.</p>
+          <button class="btn" type="submit">Continue to address</button>
+          <p class="done" data-form-done tabindex="-1" hidden>Thanks. In the real site this goes to checkout. This sample sends nothing.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__mast" aria-hidden="true">FOLDOVER</p>
+    <div class="foot__cols">
+      <p class="foot__colophon">Foldover is written, photocopied and stapled by a small group of walkers. Sample zine, sample content: every name, shop and price on this site is invented for the template.</p>
+      <nav class="foot__nav" aria-label="Footer">
+        <a href="#inside">Inside issue 07</a>
+        <a href="archive.html">Back issues</a>
+        <a href="#submit">Send us pages</a>
+        <a href="#subscribe">Subscribe</a>
+      </nav>
+      <p class="foot__fine">&copy; <span data-year>2026</span> Foldover (sample).<br>Built with the Foldover template by Cardzo.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

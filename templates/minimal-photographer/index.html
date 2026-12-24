@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-palette="wren" data-type="wren">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wren Achterberg, photographer: buildings, coastlines and empty rooms</title>
+<meta name="description" content="Wren Achterberg photographs buildings, coastlines and empty rooms for architects and magazines, and sells signed edition prints. Sample photographer site made with the Darkroom template by Cardzo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F3EF">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="engine/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/lw-01-groyne.webp" as="image">
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="name" href="index.html" data-name>Wren Achterberg</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#series">Series</a><a href="#sheet">Contact sheet</a><a href="#commissions">Commissions</a><a href="#prints">Prints</a>
+    </nav>
+    <div class="bar__end">
+      <p class="avail mono bar__avail"><span class="avail__dot" aria-hidden="true"></span><span data-avail-short></span></p>
+      <button class="toggle" type="button" data-theme-toggle aria-label="Darkroom theme" aria-pressed="false"><span class="toggle__dot" aria-hidden="true"></span><span class="toggle__label">Darkroom</span></button>
+      <a class="bar__cta" href="#enquire">Enquire</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- Hero: the print on the wall becomes the room as you scroll (Motion scroll, pinned) -->
+<section class="hero" aria-labelledby="hero-title" data-hero>
+  <div class="hero__stick">
+    <div class="hero__mat" aria-hidden="true" data-mat></div>
+    <figure class="hero__photo" data-print>
+      <img src="assets/img/lw-01-groyne.webp" width="1280" height="854" alt="A single line of weathered wooden posts runs straight out across a calm, silver sea under a pale sky." fetchpriority="high">
+    </figure>
+    <p class="hero__cap mono" data-hero-cap></p>
+    <p class="hero__full mono" data-hero-full aria-hidden="true"></p>
+    <div class="wrap hero__grid">
+      <div class="hero__copy" data-hero-copy>
+        <p class="mono hero__kicker"><span data-city>Rotterdam</span>, photographer</p>
+        <h1 id="hero-title" class="hero__title">Buildings, coastlines and the hour before anyone arrives.</h1>
+        <p class="hero__links mono"><a href="#series">See the series</a><a href="#commissions">Commission a shoot</a></p>
+      </div>
+      <div class="hero__slot" data-slot aria-hidden="true"></div>
+    </div>
+    <div class="wrap hero__rule mono" data-hero-rule><span>Index of work, 2022 to 2026</span><span>Film and digital, available light only</span></div>
+  </div>
+</section>
+
+<!-- Selected series: a filmstrip that moves sideways as you scroll down (Motion scroll) -->
+<section class="series" id="series" aria-labelledby="series-title" data-series>
+  <div class="series__stick">
+    <div class="wrap series__head">
+      <h2 id="series-title" class="h2">Five series</h2>
+      <p class="series__intro">Personal work, made slowly, a place at a time. Each series has its own page with every frame and its caption.</p>
+      <p class="mono series__count" aria-live="polite"><span data-series-now>01</span> / <span data-series-total>05</span></p>
+    </div>
+    <div class="strip" data-strip-view>
+      <ol class="strip__track" role="list" data-strip></ol>
+    </div>
+  </div>
+</section>
+
+<!-- Contact sheet: grease-pencil picks draw themselves (anime.js), the two rows slide like film on a light box (Motion scroll) -->
+<section class="sheet" id="sheet" aria-labelledby="sheet-title" data-sheet>
+  <div class="wrap sheet__head">
+    <p class="mono sheet__label" data-roll></p>
+    <h2 id="sheet-title" class="h2">Twelve frames from one morning. Two made the book.</h2>
+    <p class="sheet__text">I walk the same line of posts until the tide turns, one frame every few steps. Most of a roll is looking. The red marks are the picks, made with a grease pencil on the light box, the same way since my first darkroom.</p>
+  </div>
+  <div class="film" data-film>
+    <ol class="film__row" role="list" data-film-row="0"></ol>
+    <ol class="film__row" role="list" data-film-row="1"></ol>
+    <div class="loupe" aria-hidden="true" data-loupe></div>
+  </div>
+  <p class="wrap mono sheet__foot">Hover a frame for the loupe. Picks: frames <span data-picks></span>.</p>
+</section>
+
+<!-- Commissions: the room photo settles as the steps scroll past it (Motion scroll); steps rise in (inView) -->
+<section class="comm" id="commissions" aria-labelledby="comm-title">
+  <div class="wrap comm__grid">
+    <div class="comm__media">
+      <figure class="comm__photo" data-comm-photo>
+        <img src="assets/img/sr-room.webp" width="1278" height="852" loading="lazy" alt="An empty round tower room with bare plaster walls, lit by one small deep window that throws a square of light on the floor.">
+      </figure>
+      <p class="mono cap">From Salt Rooms. Tower room, one window.</p>
+    </div>
+    <div class="comm__body">
+      <h2 id="comm-title" class="h2">Commissions</h2>
+      <p class="lead">For architects, interior studios and magazines. I photograph spaces as they are used and lit, so the pictures still look like the building a year later.</p>
+      <ol class="steps" role="list" data-steps></ol>
+      <dl class="rates" data-rates></dl>
+      <p class="small muted">Sample rates, excluding VAT.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Prints: the wall comes closer as you scroll (Motion scroll); size and print switches scale the frame against the bench -->
+<section class="prints" id="prints" aria-labelledby="prints-title" data-prints>
+  <div class="wrap prints__grid">
+    <div class="wall" data-wall>
+      <div class="wall__in" data-wall-in>
+        <div class="frame" data-frame>
+          <div class="frame__mat"><img src="assets/img/of-snow.webp" width="1280" height="853" loading="lazy" alt="" data-frame-img></div>
+        </div>
+        <svg class="bench" viewBox="0 0 300 70" aria-hidden="true"><path d="M8 20 H292 M8 26 H292 M30 26 V68 M270 26 V68 M30 52 H270" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <p class="mono wall__scale">Bench, 120 cm, for scale</p>
+      </div>
+    </div>
+    <div class="prints__body">
+      <h2 id="prints-title" class="h2">Edition prints</h2>
+      <p class="prints__lead" data-print-note></p>
+      <fieldset class="pick">
+        <legend class="mono">Print</legend>
+        <div class="pick__opts" data-print-opts></div>
+      </fieldset>
+      <fieldset class="pick">
+        <legend class="mono">Size</legend>
+        <div class="pick__opts pick__opts--size" data-size-opts></div>
+      </fieldset>
+      <div class="buy">
+        <p class="buy__title" data-buy-title></p>
+        <p class="mono buy__meta" data-buy-meta aria-live="polite"></p>
+        <p class="buy__price" data-buy-price></p>
+        <a class="buy__link" href="#enquire" data-buy-link>Request this print</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry: the address wipes in (inView); the form has error, sending and sent states -->
+<section class="enq" id="enquire" aria-labelledby="enq-title">
+  <div class="wrap">
+    <h2 id="enq-title" class="mono enq__label">Enquiries</h2>
+    <p class="enq__mail"><a href="#" data-email-link data-email></a></p>
+    <p class="avail mono"><span class="avail__dot" aria-hidden="true"></span><span data-avail></span></p>
+    <form class="form" novalidate data-form>
+      <div class="form__row">
+        <label class="fld"><span class="mono">Name</span><input name="name" autocomplete="name" required></label>
+        <label class="fld"><span class="mono">Email</span><input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <fieldset class="fld fld--kinds">
+        <legend class="mono">What is it for</legend>
+        <div class="kinds" data-kinds></div>
+      </fieldset>
+      <div class="form__row">
+        <label class="fld"><span class="mono">Dates or deadline</span><input name="when" placeholder="For example: late March, before the opening"></label>
+        <label class="fld fld--wide"><span class="mono">The place, in a sentence or two</span><textarea name="msg" rows="3" required></textarea></label>
+      </div>
+      <p class="form__err mono" role="alert" data-form-err hidden></p>
+      <div class="form__end">
+        <button class="send" type="submit" data-send>Send enquiry</button>
+        <p class="small muted">Replies within two working days. This sample form sends nothing.</p>
+      </div>
+      <div class="form__done" data-form-done hidden tabindex="-1">
+        <p class="form__done-title">Thank you. Your enquiry is on the light box.</p>
+        <p class="muted">A reply will come to <span data-done-mail></span> within two working days. Sample state: nothing was sent.</p>
+        <button class="linkbtn" type="button" data-form-again>Write another</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p class="foot__name" data-name>Wren Achterberg</p>
+    <nav class="foot__nav" aria-label="Footer"><a href="#series">Series</a><a href="series.html?s=low-water">Low Water</a><a href="#prints">Prints</a><a href="#enquire">Enquire</a><a href="#main">Back to top</a></nav>
+    <p class="small muted foot__note" data-footnote></p>
+  </div>
+</footer>
+</body>
+</html>

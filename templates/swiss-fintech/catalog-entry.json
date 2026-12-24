@@ -1,0 +1,23 @@
+{
+  "slug": "swiss-fintech",
+  "title": "Raster",
+  "category": "Fintech",
+  "style": "Swiss Design",
+  "family": "Clean and structured",
+  "tags": [
+    "fintech",
+    "business account",
+    "currency",
+    "swiss",
+    "grid",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Rates",
+    "404"
+  ],
+  "signature": "Fig. 1, a poster of four flat circles sized by each currency balance: a working converter draws a dashed ring where money will land, then one circle shrinks and another swells on a spring while the figures count"
+}

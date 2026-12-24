@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>Lowband panel: a recorded tunnel journey as a bandwidth trace with the app requests below</title>
+<rect width="1600" height="1000" fill="#10202C"/>
+<text x="80" y="100" font-size="36" font-weight="800" fill="#E7EDF0" text-anchor="start">Lowband</text>
+<text x="270" y="100" font-size="26" font-weight="400" fill="#9FB0BC" text-anchor="start">replaying: Maastunnel, northbound, 3 min 40 s</text>
+<path d="M80 700 L80 434 L92 423 L104 359 L116 384 L128 328 L140 327 L152 341 L164 300 L176 338 L188 311 L200 351 L212 364 L224 356 L236 346 L248 426 L260 443 L272 436 L284 434 L296 485 L308 518 L320 486 L332 571 L344 511 L356 556 L368 562 L380 554 L392 523 L404 464 L416 493 L428 437 L440 407 L452 403 L464 365 L476 383 L488 365 L500 338 L512 291 L524 306 L536 316 L548 300 L560 321 L572 349 L584 328 L596 358 L608 418 L620 417 L632 446 L644 640 L656 640 L668 640 L680 640 L692 640 L704 700 L716 700 L728 700 L740 700 L752 700 L764 700 L776 700 L788 700 L800 700 L812 700 L824 700 L836 700 L848 700 L860 700 L872 700 L884 640 L896 640 L908 640 L920 640 L932 304 L944 335 L956 393 L968 362 L980 456 L992 456 L1004 453 L1016 523 L1028 514 L1040 563 L1052 522 L1064 519 L1076 533 L1088 502 L1100 536 L1112 490 L1124 478 L1136 457 L1148 443 L1160 387 L1172 354 L1184 368 L1196 331 L1208 362 L1220 297 L1232 292 L1244 261 L1256 276 L1268 325 L1280 329 L1292 322 L1304 393 L1316 381 L1328 428 L1340 458 L1352 487 L1364 454 L1376 526 L1388 534 L1400 536 L1412 506 L1424 573 L1436 542 L1448 528 L1460 489 L1472 478 L1484 455 L1496 479 L1508 444 L1520 423 L1520 700 Z" fill="#2E5E7E"/>
+<path d="M80 434 L92 423 L104 359 L116 384 L128 328 L140 327 L152 341 L164 300 L176 338 L188 311 L200 351 L212 364 L224 356 L236 346 L248 426 L260 443 L272 436 L284 434 L296 485 L308 518 L320 486 L332 571 L344 511 L356 556 L368 562 L380 554 L392 523 L404 464 L416 493 L428 437 L440 407 L452 403 L464 365 L476 383 L488 365 L500 338 L512 291 L524 306 L536 316 L548 300 L560 321 L572 349 L584 328 L596 358 L608 418 L620 417 L632 446 L644 640 L656 640 L668 640 L680 640 L692 640 L704 700 L716 700 L728 700 L740 700 L752 700 L764 700 L776 700 L788 700 L800 700 L812 700 L824 700 L836 700 L848 700 L860 700 L872 700 L884 640 L896 640 L908 640 L920 640 L932 304 L944 335 L956 393 L968 362 L980 456 L992 456 L1004 453 L1016 523 L1028 514 L1040 563 L1052 522 L1064 519 L1076 533 L1088 502 L1100 536 L1112 490 L1124 478 L1136 457 L1148 443 L1160 387 L1172 354 L1184 368 L1196 331 L1208 362 L1220 297 L1232 292 L1244 261 L1256 276 L1268 325 L1280 329 L1292 322 L1304 393 L1316 381 L1328 428 L1340 458 L1352 487 L1364 454 L1376 526 L1388 534 L1400 536 L1412 506 L1424 573 L1436 542 L1448 528 L1460 489 L1472 478 L1484 455 L1496 479 L1508 444 L1520 423" fill="none" stroke="#7CC4F0" stroke-width="4" stroke-linejoin="round"/>
+<rect x="704" y="180" width="168" height="520" rx="0" fill="#F6C21C" opacity="0.16"/>
+<text x="788" y="230" font-size="24" font-weight="700" fill="#F6C21C" text-anchor="middle">Tunnel: no signal, 7 s</text>
+<rect x="80" y="700" width="1440" height="4" rx="0" fill="#5B7283"/>
+<circle cx="80" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="128" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="176" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="224" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="272" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="320" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="368" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="416" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="464" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="512" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="560" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="608" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="656" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="704" cy="790" r="9" fill="#FF7B6B"/>
+<circle cx="752" cy="790" r="9" fill="#FF7B6B"/>
+<circle cx="800" cy="790" r="9" fill="#FF7B6B"/>
+<circle cx="848" cy="790" r="9" fill="#FF7B6B"/>
+<circle cx="896" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="944" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="992" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="1040" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="1088" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="1136" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="1184" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="1232" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="1280" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="1328" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="1376" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="1424" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="1472" cy="790" r="7" fill="#A9D68E"/>
+<circle cx="1520" cy="790" r="7" fill="#A9D68E"/>
+<text x="80" y="860" font-size="22" font-weight="600" fill="#9FB0BC" text-anchor="start">Requests</text>
+<text x="80" y="900" font-size="26" font-weight="600" fill="#E7EDF0" text-anchor="start">4 retried after the tunnel, 0 lost</text>
+<text x="1520" y="860" font-size="22" font-weight="600" fill="#9FB0BC" text-anchor="end">Bandwidth, kbit/s</text>
+</svg>

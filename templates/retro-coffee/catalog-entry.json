@@ -1,0 +1,24 @@
+{
+  "slug": "retro-coffee",
+  "title": "Marigold",
+  "category": "Coffee shop and roaster",
+  "style": "Retro",
+  "family": "Nostalgic",
+  "tags": [
+    "coffee shop",
+    "cafe",
+    "restaurant",
+    "menu",
+    "retro",
+    "1970s",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, JavaScript (no build step), Motion 14.6.0, anime.js 4.5.0",
+  "pages": [
+    "Home",
+    "Menu",
+    "404"
+  ],
+  "signature": "A felt letter board: each letter of today's menu drops into its slot one after another, while three 70s stripes draw themselves round the arched hero window"
+}

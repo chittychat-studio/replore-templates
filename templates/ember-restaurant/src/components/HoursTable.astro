@@ -1,0 +1,39 @@
+---
+/* The week as a table. Script marks today's row (src/scripts/site.ts). */
+import { site } from "../content";
+
+interface Props {
+  compact?: boolean;
+  class?: string;
+}
+const { compact = false, class: className } = Astro.props;
+const range = (a: string, b: string) => `${a} to ${b}`;
+---
+<table class:list={["hours", compact && "hours--compact", className]} data-hours-table>
+  <caption class="sr-only">Opening hours, by day</caption>
+  <thead class="sr-only">
+    <tr><th scope="col">Day</th><th scope="col">Hours</th></tr>
+  </thead>
+  <tbody>
+    {site.hours.map((d) => (
+      <tr class:list={["hours__row", d.services.length === 0 && "hours__row--closed"]} data-day={d.day}>
+        <th scope="row" class="hours__day">
+          {compact ? d.name.slice(0, 3) : d.name}
+          <span class="hours__today" hidden>, today</span>
+        </th>
+        <td class="hours__times">
+          {d.services.length === 0 ? (
+            <span>Closed</span>
+          ) : (
+            d.services.map((s) => (
+              <span class="hours__service">
+                {!compact && <span class="hours__name">{s.name}</span>}
+                <span class="tabular">{range(s.opens, s.closes)}</span>
+              </span>
+            ))
+          )}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

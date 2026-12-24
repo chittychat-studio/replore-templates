@@ -1,0 +1,72 @@
+---
+/*
+  NumbersBand: the key numbers as one typographic run on the signal field, counted from the data
+  (src/lib/content.ts keyNumbers) so they are always true. The page's one full colour field.
+*/
+import { formatNumber, keyNumbers } from "../lib/content";
+
+const items = keyNumbers();
+---
+<section class="numbers" aria-labelledby="numbers-title">
+  <div class="wrap numbers__inner">
+    <h2 id="numbers-title" class="numbers__title">The short version</h2>
+    <ul class="numbers__run" role="list" data-reveal-group>
+      {items.map((n) => (
+        <li data-reveal>
+          <span class="numbers__value">{formatNumber(n.value)}</span>
+          <span class="numbers__label">{n.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .numbers {
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding-block: var(--space-2xl);
+  }
+  .numbers ::selection { background: var(--accent-ink); color: var(--accent); }
+  .numbers__inner {
+    display: grid;
+    gap: var(--space-l);
+  }
+  .numbers__title {
+    font-size: var(--text-lead);
+    font-family: var(--font-text);
+    font-stretch: 100%;
+    text-transform: none;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .numbers__run {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-s) var(--space-xl);
+    margin: 0;
+  }
+  .numbers__run li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35em;
+  }
+  .numbers__value {
+    font-family: var(--font-display);
+    font-stretch: 68%;
+    font-weight: 850;
+    font-size: var(--text-display);
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+  }
+  .numbers__label {
+    font-size: var(--text-lead);
+    font-weight: 600;
+    line-height: 1.1;
+    max-width: 9ch;
+  }
+  @media (min-width: 64em) {
+    .numbers__inner { grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); align-items: baseline; }
+  }
+</style>

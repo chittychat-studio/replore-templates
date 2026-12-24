@@ -1,0 +1,44 @@
+---
+import { site } from "../content";
+import HoursTable from "./HoursTable.astro";
+
+const year = new Date().getFullYear();
+const c = site.contact;
+const name = site.brand.name;
+---
+<footer class="site-footer" data-palette="ember" data-theme="dark">
+  <div class="container">
+    <div class="site-footer__grid">
+      <section class="site-footer__col" aria-labelledby="f-visit">
+        <h2 class="site-footer__heading" id="f-visit">Visit</h2>
+        <address class="site-footer__address">
+          {c.street}<br />{c.area} {c.postcode}
+        </address>
+        <p class="site-footer__contact">
+          <a href={c.phoneHref}>{c.phone}</a><br />
+          <a class="break-anywhere" href={`mailto:${c.email}`}>{c.email}</a>
+        </p>
+      </section>
+      <section class="site-footer__col" aria-labelledby="f-hours">
+        <h2 class="site-footer__heading" id="f-hours">Hours</h2>
+        <HoursTable compact />
+      </section>
+      <nav class="site-footer__col" aria-labelledby="f-pages">
+        <h2 class="site-footer__heading" id="f-pages">Pages</h2>
+        <ul role="list" class="site-footer__links">
+          <li><a href="/menu/">Menu</a></li>
+          <li><a href="/reservations/">{site.bookLabel}</a></li>
+          <li><a href="/about/">Chef</a></li>
+          <li><a href="/private-dining/">Private dining</a></li>
+          <li><a href="/gift-cards/">Gift cards</a></li>
+          <li><a href={c.instagram} rel="noopener">Instagram</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="site-footer__name monument" aria-hidden="true" style={`--chars: ${name.length}`}>{name}</p>
+    <div class="site-footer__legal">
+      <p>{site.brand.sampleNotice}</p>
+      <p>&copy; {year} {name}. Website template by Cardzo.</p>
+    </div>
+  </div>
+</footer>

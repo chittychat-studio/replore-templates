@@ -1,0 +1,111 @@
+/*
+  Theme: vela (this template's own palette, on the engine's role names).
+  A cool grey-green paper with near-black ink, and one signal orange spent on the action, the seats
+  that signed the latest block, and the "no" side of a vote. Dark mode is not the same page dimmed:
+  the ground turns near-black, the orbit's centre turns pale, and the field bands flip to light.
+  Flat colours only. Contrast (WCAG AA), computed for this file:
+    light  ink/bg 16.1, muted/bg 6.6, accent-text/bg 5.7 (5.1 on surface), accent-ink on accent 5.8,
+           border/bg 3.2, field-muted/field 8.3, field-accent/field 6.6
+    dark   ink/bg 16.3, muted/bg 7.6, accent-text/bg 7.7, accent-ink on accent 6.4, border/bg 3.5,
+           field-muted/field 6.4, field-accent/field 6.0
+  The bright --accent is a fill only; on the ground as text use --accent-text, on the field
+  --field-accent.
+  Template roles on top of the engine's: --field-muted (secondary text on the field), --field-accent (accent text on the field), --ok and
+  --danger (status), --field-danger (form errors on the field), --header-h.
+  Original work for this Cardzo template. MIT licence.
+*/
+
+/* light */
+[data-palette="vela"] {
+  color-scheme: light;
+  --bg: #EDEFEA;
+  --surface: #E1E4DE;
+  --surface-2: #D4D8D1;
+  --ink: #0D1412;
+  --muted: #4C5651;
+  --accent: #FF5420;
+  --accent-ink: #0D1412;
+  --accent-text: #A93510;
+  --field: #0D1412;
+  --field-ink: #EDEFEA;
+  --field-muted: #A5AFA9;
+  --field-danger: #FF9C7E;
+  --field-accent: #FF6A3A;
+  --border: #7D8781;
+  --focus: #A93510;
+  --ok: #1F7A4D;
+  --danger: #B42318;
+  --header-h: 4.5rem;
+  --scroll-offset: calc(var(--header-h) + 1.5rem);
+  --radius-l: 22px;
+}
+
+/* dark, set explicitly */
+[data-palette="vela"][data-theme="dark"],
+[data-theme="dark"] [data-palette="vela"] {
+  color-scheme: dark;
+  --bg: #0A0E0D;
+  --surface: #141A18;
+  --surface-2: #1D2522;
+  --ink: #E8ECE7;
+  --muted: #9AA59F;
+  --accent: #FF5E2B;
+  --accent-ink: #0A0E0D;
+  --accent-text: #FF7D52;
+  --field: #E8ECE7;
+  --field-ink: #0A0E0D;
+  --field-muted: #4C5651;
+  --field-danger: #A1260F;
+  --field-accent: #A1300C;
+  --border: #5F6A65;
+  --focus: #FF7D52;
+  --ok: #4FC48A;
+  --danger: #FF8E80;
+}
+
+/* dark, from the OS, unless light is set explicitly */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="vela"],
+  :root:not([data-theme="light"]) [data-palette="vela"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0A0E0D;
+    --surface: #141A18;
+    --surface-2: #1D2522;
+    --ink: #E8ECE7;
+    --muted: #9AA59F;
+    --accent: #FF5E2B;
+    --accent-ink: #0A0E0D;
+    --accent-text: #FF7D52;
+    --field: #E8ECE7;
+    --field-ink: #0A0E0D;
+    --field-muted: #4C5651;
+    --field-danger: #A1260F;
+    --field-accent: #A1300C;
+    --border: #5F6A65;
+    --focus: #FF7D52;
+    --ok: #4FC48A;
+    --danger: #FF8E80;
+  }
+}
+
+/* light, set explicitly inside a dark page */
+[data-palette="vela"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #EDEFEA;
+  --surface: #E1E4DE;
+  --surface-2: #D4D8D1;
+  --ink: #0D1412;
+  --muted: #4C5651;
+  --accent: #FF5420;
+  --accent-ink: #0D1412;
+  --accent-text: #A93510;
+  --field: #0D1412;
+  --field-ink: #EDEFEA;
+  --field-muted: #A5AFA9;
+  --field-danger: #FF9C7E;
+  --field-accent: #FF6A3A;
+  --border: #7D8781;
+  --focus: #A93510;
+  --ok: #1F7A4D;
+  --danger: #B42318;
+}

@@ -1,0 +1,57 @@
+---
+/*
+  CodeTabs: the same thing in several flavours (npm, pnpm, yarn; TypeScript, React).
+  ARIA tabs with arrow-key movement. Blocks that share a `group` switch together across the
+  page and the choice is remembered. Without script every panel shows, each with its label.
+  Behaviour: src/scripts/docs.ts.
+*/
+import { Code } from "astro:components";
+import type { Lang } from "../types";
+import CopyButton from "./CopyButton.astro";
+
+interface Props {
+  items: { label: string; lang: Lang; code: string }[];
+  group?: string;
+  /** Unique on the page, for ids. */
+  uid: string;
+}
+const { items, group, uid } = Astro.props;
+---
+<div class="code code-tabs" data-code data-tabs data-tab-group={group}>
+  <div class="code__bar code__bar--tabs">
+    <div class="code-tabs__list js-only" role="tablist" aria-label="Choose a version of this code">
+      {items.map((it, i) => (
+        <button
+          class="code-tabs__tab"
+          type="button"
+          role="tab"
+          id={`${uid}-tab-${i}`}
+          aria-controls={`${uid}-panel-${i}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? 0 : -1}
+          data-tab={it.label}
+        >{it.label}</button>
+      ))}
+    </div>
+    <CopyButton />
+  </div>
+  {items.map((it, i) => (
+    <div
+      class="code-tabs__panel"
+      role="tabpanel"
+      id={`${uid}-panel-${i}`}
+      aria-labelledby={`${uid}-tab-${i}`}
+      data-active={i === 0 ? "" : undefined}
+      data-panel={it.label}
+    >
+      <p class="code-tabs__label">{it.label}</p>
+      <Code code={it.code} lang={it.lang} theme="css-variables" />
+    </div>
+  ))}
+</div>
+
+<style>
+  .code__bar--tabs { padding-left: 0; align-items: stretch; }
+  .code__bar--tabs :global(.code__copy) { align-self: center; border-radius: var(--radius-m); margin-right: 0.25rem; }
+  :global(html:not(.js)) .code__bar--tabs { display: none; }
+</style>

@@ -1,0 +1,37 @@
+---
+/*
+  CodeTabs: one code panel with a tab per language and a copy button. Tabs follow the ARIA tabs
+  pattern (arrow keys, Home, End); the chosen language is remembered across the site, so picking
+  Python once shows Python everywhere. Without script every sample shows under its own label.
+*/
+import { highlight } from "../lib/highlight";
+import type { Sample } from "../content";
+
+interface Props { items: Sample[]; title?: string; id: string }
+const { items, title, id } = Astro.props;
+---
+<div class="code" data-tabs>
+  <div class="code__bar">
+    {title && <span class="code__title" id={`${id}-title`}>{title}</span>}
+    <div class="tabs" role="tablist" aria-label={title ? `${title}, language` : "Language"}>
+      {items.map((s, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`${id}-tab-${i}`}
+          aria-controls={`${id}-panel-${i}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? 0 : -1}
+          data-lang={s.label}
+        >{s.label}</button>
+      ))}
+    </div>
+    <button class="copy" type="button" data-copy><span data-copy-label>Copy</span></button>
+  </div>
+  {items.map((s, i) => (
+    <div role="tabpanel" id={`${id}-panel-${i}`} aria-labelledby={`${id}-tab-${i}`} data-inactive={i === 0 ? undefined : ""}>
+      <span class="code__label">{s.label}</span>
+      <pre tabindex="0"><code data-code set:html={highlight(s.code, s.lang)} /></pre>
+    </div>
+  ))}
+</div>

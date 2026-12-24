@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import DocsNav from "../../components/DocsNav.astro";
+import { docs, docsHome } from "../../content";
+import { plain } from "../../lib/inline";
+
+// The filter matches a page's title, summary, headings and paragraphs.
+const index = docsHome.paths.map((p) => {
+  const page = docs.find((d) => d.slug === p.slug);
+  const words = page
+    ? [page.title, page.summary, ...page.blocks.map((b) => ("text" in b ? plain(b.text) : ""))].join(" ")
+    : p.text;
+  return { ...p, page, haystack: `${words} ${p.text}`.toLowerCase() };
+});
+---
+<BaseLayout title="Docs" description={docsHome.lead} current="/docs/">
+  <div class="container docs">
+    <DocsNav current="" />
+
+    <div class="doc-body">
+      <h1>{docsHome.title}</h1>
+      <p class="summary">{docsHome.lead}</p>
+
+      <div class="docs-search" role="search">
+        <label class="sr-only" for="docs-filter">{docsHome.searchLabel}</label>
+        <input class="input" id="docs-filter" type="search" placeholder={docsHome.searchLabel} autocomplete="off" aria-describedby="docs-count" data-docs-filter />
+      </div>
+      <p class="sr-only" id="docs-count" aria-live="polite" data-docs-count></p>
+
+      <ul class="paths" role="list" data-docs-list>
+        {index.map((p, i) => (
+          <li data-haystack={p.haystack}>
+            <a href={`/docs/${p.slug}/`}>
+              <span>{String(i + 1).padStart(2, "0")} {p.page?.group}</span>
+              <strong>{p.page?.title ?? p.slug}</strong>
+              <p>{p.text}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="empty" hidden data-docs-empty>{docsHome.empty}</p>
+
+      <h2 id="sdks">Install</h2>
+      <div class="sdks">
+        {docsHome.sdks.map((s) => (
+          <div class="sdk">
+            <strong>{s.name}</strong>
+            <code data-code>{s.install}</code>
+            <button class="copy" type="button" data-copy aria-label={`Copy the ${s.name} install command`}><span data-copy-label>Copy</span></button>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const input = document.querySelector<HTMLInputElement>("[data-docs-filter]");
+    const items = Array.from(document.querySelectorAll<HTMLElement>("[data-docs-list] > li"));
+    const empty = document.querySelector<HTMLElement>("[data-docs-empty]");
+    const count = document.querySelector<HTMLElement>("[data-docs-count]");
+    input?.addEventListener("input", () => {
+      const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const li of items) {
+        const hay = li.dataset.haystack || "";
+        const match = words.every((w) => hay.includes(w));
+        li.hidden = !match;
+        if (match) shown++;
+      }
+      if (empty) empty.hidden = shown > 0;
+      if (count) count.textContent = words.length ? `${shown} ${shown === 1 ? "page" : "pages"} found` : "";
+    });
+  </script>
+</BaseLayout>

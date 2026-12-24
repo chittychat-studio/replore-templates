@@ -1,0 +1,22 @@
+{
+  "slug": "glass-dashboard",
+  "title": "Sunfield",
+  "category": "Dashboard / operations app",
+  "style": "Glassmorphism",
+  "family": "Tech and future",
+  "tags": [
+    "dashboard",
+    "admin",
+    "charts",
+    "energy",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Overview",
+    "Arrays",
+    "404"
+  ],
+  "signature": "An energy flow map in glass where dots travel each live line as fast as the megawatts on it; scrub the day on the chart and the energy re-routes from arrays to battery to grid hour by hour"
+}

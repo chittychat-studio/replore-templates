@@ -1,0 +1,23 @@
+{
+  "slug": "surreal-gallery",
+  "title": "Hollow Moon",
+  "category": "Art gallery",
+  "style": "Surreal design",
+  "family": "Crafted and organic",
+  "tags": [
+    "art",
+    "gallery",
+    "museum",
+    "exhibition",
+    "photography",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, three.js 0.186.1, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Exhibition",
+    "404"
+  ],
+  "signature": "A door stands far out in a still sea; it swings open, its light comes on and spreads over the water (three.js over a graded photograph), dusk in light theme and night in dark"
+}

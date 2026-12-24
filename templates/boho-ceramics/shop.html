@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-palette="ochre" data-type="ochre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop batch 14: Ochre and Ash</title>
+<meta name="description" content="Every piece from batch 14, by glaze and type. Sample shop built with the Ochre and Ash template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#7A5F43">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/league-spartan-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/shop.js"></script>
+</head>
+<body data-page="shop">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead masthead--clay" id="masthead"></header>
+
+<!-- organic masks, shared by every masked photo (objectBoundingBox: they scale with the image) -->
+<svg class="masks" width="0" height="0" aria-hidden="true" focusable="false">
+  <clipPath id="m1" clipPathUnits="objectBoundingBox"><path d="M.5 0C.82 0 .96 .18 .97 .42 .99 .72 .86 1 .5 1 .16 1 .02 .78 .03 .46 .04 .18 .2 0 .5 0Z"/></clipPath>
+  <clipPath id="m2" clipPathUnits="objectBoundingBox"><path d="M.12 .06C.38-.02 .78 .01 .93 .12 1.02 .36 .99 .74 .9 .92 .66 1.01 .26 .99 .08 .88-.01 .62 .01 .28 .12 .06Z"/></clipPath>
+  <clipPath id="m3" clipPathUnits="objectBoundingBox"><path d="M.5 .02C.8 .02 .97 .26 .98 .55L1 1H0L.02 .55C.03 .26 .2 .02 .5 .02Z"/></clipPath>
+  <clipPath id="m4" clipPathUnits="objectBoundingBox"><path d="M.04 .5C.12 .14 .42 0 .62 .03 .88 .07 1 .3 .98 .55 .95 .85 .7 1 .42 .98 .16 .95 0 .8 .04 .5Z"/></clipPath>
+  <clipPath id="m5" clipPathUnits="objectBoundingBox"><path d="M.5 0C.86 .22 1 .5 .9 .78 .8 .96 .62 1 .5 1 .38 1 .2 .96 .1 .78 0 .5 .14 .22 .5 0Z"/></clipPath>
+  <clipPath id="m6" clipPathUnits="objectBoundingBox"><path d="M.06 .1C.3 0 .7 .04 .96 0 1 .4 .97 .7 1 .98 .66 1 .3 .96 .02 1 .04 .66 0 .36 .06 .1Z"/></clipPath>
+</svg>
+
+<main id="main" tabindex="-1">
+  <!-- EDIT: shop head -->
+  <section class="shop-head">
+    <div class="container">
+      <h1>Batch 14</h1>
+      <p class="cap">Every piece from this firing. Filter by glaze or by what it is for; sold pieces stay listed until the next batch.</p>
+    </div>
+  </section>
+  <section class="container" aria-label="Pieces">
+    <form class="filters" id="filters">
+      <fieldset><legend>Glaze</legend><div id="f-glaze"></div></fieldset>
+      <fieldset><legend>Type</legend><div id="f-type"></div></fieldset>
+    </form>
+    <p class="shop-count" id="count" role="status"></p>
+    <div class="grid-shop" id="grid"></div>
+  </section>
+  <div class="weave" aria-hidden="true"></div>
+</main>
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

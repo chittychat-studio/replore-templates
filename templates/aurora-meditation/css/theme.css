@@ -1,0 +1,91 @@
+/*
+  theme.css: the Stillwater palette (light "dawn" and dark "night") and the type pairing.
+  Template-local, on the engine's colour roles (see engine/tokens/themes/ for the pattern).
+  The boot script in each page's <head> always sets data-theme="light" or "dark" (remembered
+  choice first, then the OS), so the two blocks below are all the page needs.
+  Aurora style: soft flowing light gradients are allowed here (owner's style list).
+*/
+
+@font-face {
+  font-family: "Outfit";
+  src: url("../fonts/outfit-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/instrument-serif-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/instrument-serif-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-text: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.015em;
+  --display-leading: 0.98;
+  --heading-weight: 400;
+  --heading-tracking: -0.01em;
+  --text-weight: 300;
+  --strong-weight: 600;
+  --radius-control: var(--radius-pill);
+  --radius-card: 28px;
+  --radius-media: 22px;
+
+  /* light: dawn */
+  color-scheme: light;
+  --bg: #F4F5F1;
+  --surface: #E7EEEB;
+  --surface-2: #DAE5E1;
+  --ink: #12202B;
+  --muted: #4A5968;
+  --accent: #0E7A73;
+  --accent-ink: #FFFFFF;
+  --accent-text: #0B6C66;
+  --field: #DDEBE8;
+  --field-ink: #0D1A2A;
+  --border: #8696A3;
+  --focus: #0B6C66;
+  --panel: color-mix(in srgb, #FFFFFF 62%, transparent);
+  --panel-line: color-mix(in srgb, var(--ink) 9%, transparent);
+  --a-teal: #8ED2C6;
+  --a-green: #BEDCA2;
+  --a-rose: #EEB8C4;
+  --a-blue: #A8C5EC;
+  --aurora-blend: normal;
+  --aurora-strength: 1;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0A0F23;
+  --surface: #121A33;
+  --surface-2: #1A2442;
+  --ink: #E8EDFB;
+  --muted: #A5B0CB;
+  --accent: #63E2D7;
+  --accent-ink: #032220;
+  --accent-text: #7DEAE0;
+  --field: #142140;
+  --field-ink: #E8EDFB;
+  --border: #4A5878;
+  --focus: #7DEAE0;
+  --panel: color-mix(in srgb, #16203E 58%, transparent);
+  --panel-line: color-mix(in srgb, #FFFFFF 9%, transparent);
+  --a-teal: #2FB8B0;
+  --a-green: #4FBF7A;
+  --a-rose: #C9849A;
+  --a-blue: #2C5BA6;
+  --aurora-blend: screen;
+  --aurora-strength: 0.62;
+}

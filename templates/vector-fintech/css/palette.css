@@ -1,0 +1,90 @@
+/*
+  Palette: fernbank (template-local). Paper ground, forest ink and outlines, mint, butter and one coral
+  for actions. Light and dark use the engine roles (engine/tokens/base.css) plus the illustration fills
+  --mint, --butter, --coral, --paper, --sky, --leaf and --line (the one outline colour every drawing shares).
+  Button text on --accent is forest at 4.6:1 (AA).
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="fernbank"] {
+  color-scheme: light;
+  --bg: #F7F3E8;
+  --surface: #EFE8D6;
+  --surface-2: #E4DBC4;
+  --ink: #16382E;
+  --muted: #4C5F57;
+  --accent: #F0775A;
+  --accent-ink: #16382E;
+  --accent-text: #B8442A;
+  --field: #16382E;
+  --field-ink: #F7F3E8;
+  --border: #16382E;
+  --focus: #16382E;
+  --mint: #BDE6CF;
+  --butter: #F5CF55;
+  --coral: #F0775A;
+  --paper: #FFFCF4;
+  --line: #16382E;
+  --offset: #16382E;
+  --sky: #D6ECE6;
+  --leaf: #3E8E6A;
+  --band: #DCEFE2;
+  --foot: #16382E;
+  --foot-ink: #F7F3E8;
+}
+[data-palette="fernbank"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0F2620;
+  --surface: #163329;
+  --surface-2: #1F4236;
+  --ink: #F3EEDF;
+  --muted: #B5C4BC;
+  --accent: #F0775A;
+  --accent-ink: #0F2620;
+  --accent-text: #F59A80;
+  --field: #F5CF55;
+  --field-ink: #0F2620;
+  --border: #F3EEDF;
+  --focus: #F5CF55;
+  --mint: #8FD1AE;
+  --butter: #F5CF55;
+  --coral: #F0775A;
+  --paper: #FBF5E6;
+  --line: #08160F;
+  --offset: #06110C;
+  --sky: #25493D;
+  --leaf: #5DB38A;
+  --band: #163329;
+  --foot: #081a14;
+  --foot-ink: #F3EEDF;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="fernbank"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0F2620;
+    --surface: #163329;
+    --surface-2: #1F4236;
+    --ink: #F3EEDF;
+    --muted: #B5C4BC;
+    --accent: #F0775A;
+    --accent-ink: #0F2620;
+    --accent-text: #F59A80;
+    --field: #F5CF55;
+    --field-ink: #0F2620;
+    --border: #F3EEDF;
+    --focus: #F5CF55;
+    --mint: #8FD1AE;
+    --butter: #F5CF55;
+    --coral: #F0775A;
+    --paper: #FBF5E6;
+    --line: #08160F;
+    --offset: #06110C;
+    --sky: #25493D;
+    --leaf: #5DB38A;
+    --band: #163329;
+    --foot: #081a14;
+    --foot-ink: #F3EEDF;
+  --band: #163329;
+  --foot: #081a14;
+  --foot-ink: #F3EEDF;
+  }
+}

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltmarsh Radio: Weather for Two, out 14 November (sample band site)</title>
+<meta name="description" content="Saltmarsh Radio's second album, Weather for Two, and a twelve-night winter tour of the coast. Sample band site built with the Cut-up template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E9E1D2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");if(location.protocol!=="file:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ok");setTimeout(function(){document.documentElement.classList.add("motion-done")},4500)}</script>
+<link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/edges.css">
+<link rel="stylesheet" href="css/band.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/render.js"></script>
+<script type="module" src="js/enhance.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="wordmark" href="index.html" aria-label="Saltmarsh Radio, home"><span class="wordmark__strip torn-strip2">Saltmarsh Radio</span></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#tour">Tour</a>
+      <a href="#record">Record</a>
+      <a href="#live">Live</a>
+      <a href="#band">Band</a>
+      <a href="#merch">Merch</a>
+      <a href="tour.html">All dates</a>
+    </nav>
+    <a class="bag-link" href="#merch" data-bag-link>Bag <span data-bag-count>0</span></a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: a centred poster. The sleeve sits in the middle, the band name crosses it on two pasted strips. -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__stage">
+      <p class="hero__cat" aria-label="Catalogue number SMR-002, 33 rpm, stereo">Cat. SMR-002<br>33 rpm<br>Stereo</p>
+      <h1 class="hero__title" id="hero-title">
+        <span class="namestrip namestrip--a torn-strip1" data-hero-bit="name-a" data-rot="-2.6">Saltmarsh</span>
+        <span class="namestrip namestrip--b torn-strip3" data-hero-bit="name-b" data-rot="1.8">Radio</span>
+      </h1>
+
+      <img class="hero__radio torn-all3" src="assets/img/scrap-radio.webp" width="760" height="560" alt="" data-hero-bit="radio" data-rot="7">
+      <span class="hero__paper torn-all4" aria-hidden="true" data-hero-bit="paper" data-rot="5"></span>
+      <figure class="sleeve hero__sleeve" data-hero-sleeve aria-label="The Weather for Two sleeve: four photo strips of cloud, salt marsh, a radio dial and salt pans">
+        <div class="sleeve__strips">
+          <img class="sleeve__strip torn-strip1" style="--dx:-14px" src="assets/img/strip-cloud.webp" width="1040" height="280" alt="" data-strip>
+          <img class="sleeve__strip torn-strip2" style="--dx:12px" src="assets/img/strip-marsh.webp" width="1040" height="280" alt="" data-strip>
+          <img class="sleeve__strip torn-strip3" style="--dx:-6px" src="assets/img/strip-dial.webp" width="1040" height="280" alt="" data-strip>
+          <img class="sleeve__strip torn-strip4" style="--dx:18px" src="assets/img/strip-saltpans.webp" width="1040" height="280" alt="" data-strip>
+        </div>
+        <span class="sleeve__label">Weather for Two <em>LP, 10 songs</em></span>
+        <span class="tape tape--tl" data-hero-bit="tape" data-rot="-38" aria-hidden="true"></span>
+        <span class="tape tape--br" data-hero-bit="tape" data-rot="-34" aria-hidden="true"></span>
+      </figure>
+
+      <a class="stub hero__stub torn-all2" href="#tour" data-hero-bit="stub" data-rot="-5">
+        <span class="stub__k">Next show</span>
+        <span class="stub__d">Sat 08 Nov</span>
+        <span class="stub__v">The Net Loft, Wren Harbour</span>
+        <span class="stub__s">Few tickets left</span>
+      </a>
+
+      <p class="hero__note hand" data-hero-bit="note" data-rot="-3">ten songs about<br>one long winter on the coast</p>
+      <svg class="hero__arrow" viewBox="0 0 180 120" aria-hidden="true" data-hero-arrow><path d="M8 18c40-14 92-6 120 22 18 18 26 40 30 66" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M146 92l12 16 10-19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+      <div class="hero__foot">
+        <p class="hero__lede">The second record from a four-piece on the salt marsh coast. Out Friday 14 November on vinyl, cassette and download, then twelve nights on the road.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#record">Hear the album</a>
+          <a class="btn btn--line" href="#tour">Tour dates</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- On tour: the next six nights as strips of paper tape; all twelve on tour.html -->
+  <section class="tour" id="tour" aria-labelledby="tour-title">
+    <div class="wrap tour__grid">
+      <div class="tour__intro">
+        <p class="label">Side A / 01</p>
+        <h2 id="tour-title">On the road this winter</h2>
+        <p class="tour__lede">Twelve nights on the coast, from the harbour hall where we started to a ballroom on a pier. Small rooms first, then home.</p>
+        <figure class="scrap scrap--mic torn-all3" data-reveal="fade">
+          <img src="assets/img/scrap-mic.webp" width="560" height="700" alt="A microphone on a stand in front of warm stage lights" loading="lazy">
+          <span class="tape tape--tc" aria-hidden="true"></span>
+        </figure>
+        <p class="hand caption">the soundcheck mic at the Net Loft, waiting</p>
+      </div>
+      <div class="tour__list">
+        <ol class="dates" role="list" data-dates="6" aria-label="Next six shows"></ol>
+        <noscript><p class="dates__none">The dates list needs JavaScript. Every date is also on <a href="tour.html">the tour page</a>.</p></noscript>
+        <a class="btn btn--paper" href="tour.html">All twelve dates and past shows</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- The record: every song has its own cut of the sleeve; choose a song to re-cut it and read its words -->
+  <section class="record" id="record" aria-labelledby="record-title">
+    <div class="wrap record__grid">
+      <div class="record__art">
+        <figure class="sleeve record__sleeve" data-recut aria-live="polite">
+          <div class="sleeve__strips" data-recut-strips>
+            <img class="sleeve__strip torn-strip1" style="--dx:-14px" src="assets/img/strip-cloud.webp" width="1040" height="280" alt="" data-strip>
+            <img class="sleeve__strip torn-strip2" style="--dx:12px" src="assets/img/strip-marsh.webp" width="1040" height="280" alt="" data-strip>
+            <img class="sleeve__strip torn-strip3" style="--dx:-6px" src="assets/img/strip-dial.webp" width="1040" height="280" alt="" data-strip>
+            <img class="sleeve__strip torn-strip4" style="--dx:18px" src="assets/img/strip-saltpans.webp" width="1040" height="280" alt="" data-strip>
+          </div>
+          <figcaption class="sr-only" data-recut-caption>The sleeve cut for Low Water</figcaption>
+          <span class="tape tape--tr" aria-hidden="true"></span>
+        </figure>
+        <div class="lyric torn-bot1" data-lyric>
+          <p class="lyric__k"><span data-lyric-num>Side A / 01</span> <span data-lyric-title>Low Water</span></p>
+          <p class="lyric__words" data-lyric-words>The tide went out and took the road,<br>we waited where the reeds still showed,<br>two cups of tea, one radio,<br>and nowhere that we had to go.</p>
+        </div>
+      </div>
+      <div class="record__text">
+        <p class="label">Side A / 02</p>
+        <h2 id="record-title">Weather for Two</h2>
+        <p class="record__meta">LP, cassette and download. 10 songs, 41 minutes. Recorded in a lifeboat station over one long winter.</p>
+        <p class="record__how">Every song has its own cut of the sleeve. Pick one to re-cut it and read the first verse.</p>
+        <ol class="tracks" role="list" data-tracks aria-label="Tracklist"></ol>
+        <div class="record__actions">
+          <a class="btn" href="#merch">Pre-order the LP, 26 EUR</a>
+          <a class="btn btn--line" href="#letters">Tell me when it streams</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live: a film from the back of the room, with the setlist taped to the frame -->
+  <section class="live" id="live" aria-labelledby="live-title">
+    <div class="wrap live__grid">
+      <div class="live__head">
+        <p class="label">Side A / 03</p>
+        <h2 id="live-title">Heard from the back of the room</h2>
+      </div>
+      <figure class="film torn-all1">
+        <video class="film__video" src="assets/video/live.mp4" poster="assets/img/live-poster.webp" muted playsinline loop preload="none" width="960" height="540" data-film aria-label="Stage lights over a crowd seen from the back of a hall, no sound"></video>
+        <button class="film__toggle" type="button" data-film-toggle aria-pressed="false">Play the clip</button>
+      </figure>
+      <div class="setlist torn-all2" aria-label="Setlist from the night">
+        <p class="setlist__k">Harbour Hall, 19 April</p>
+        <ol role="list">
+          <li>Static</li><li>Low Water</li><li>Boardwalk</li><li>Salt in the Lock</li><li>Lantern Ferry</li><li>Small Hours</li><li>Reed Bed</li><li class="setlist__enc">Come Home Dry</li>
+        </ol>
+        <span class="tape tape--tc" aria-hidden="true"></span>
+      </div>
+      <p class="hand caption live__cap">filmed from the sound desk at Harbour Hall, the night the power held (sample clip, no sound)</p>
+    </div>
+  </section>
+
+  <!-- The band: instruments, not faces, each cut a different shape -->
+  <section class="band" id="band" aria-labelledby="band-title">
+    <div class="wrap">
+      <div class="band__head">
+        <p class="label">Side B / 01</p>
+        <h2 id="band-title">Four people, one van</h2>
+        <p class="band__lede">Met in a choir that only sang sea shanties. Left the choir, kept the van.</p>
+      </div>
+      <ul class="members" role="list" data-members></ul>
+    </div>
+  </section>
+
+  <!-- Merch: things on the table at every show -->
+  <section class="merch" id="merch" aria-labelledby="merch-title">
+    <div class="wrap">
+      <div class="merch__head">
+        <div><p class="label">Side B / 02</p>
+        <h2 id="merch-title">The merch table</h2></div>
+        <p class="merch__lede">Everything is packed by hand in Saltby and posted on Mondays. Prices in EUR, sample shop.</p>
+      </div>
+      <ul class="table" role="list" data-merch></ul>
+      <div class="bag" data-bag hidden>
+        <p class="bag__line"><strong data-bag-summary>Your bag is empty.</strong> <span class="muted">Sample shop: nothing is charged.</span></p>
+        <button class="btn btn--line btn--small" type="button" data-bag-clear>Empty the bag</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Letters from the van: the mailing list, on a torn envelope -->
+  <section class="letters" id="letters" aria-labelledby="letters-title">
+    <div class="wrap letters__grid">
+      <div class="letters__text">
+        <p class="label">Side B / 03</p>
+        <h2 id="letters-title">Letters from the van</h2>
+        <p>One email when we are near your town, one when the record is out. Written on the road, sent rarely.</p>
+      </div>
+      <form class="envelope" data-sample-form novalidate>
+        <div class="envelope__flap" aria-hidden="true"></div>
+        <div class="envelope__body">
+          <label for="lt-email">Email</label>
+          <input class="input" id="lt-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          <label for="lt-town">Nearest town (optional)</label>
+          <input class="input" id="lt-town" name="town" type="text" autocomplete="address-level2" placeholder="Saltby">
+          <p class="form-err" data-err hidden>That email looks unfinished. Check the part after the @.</p>
+          <button class="btn" type="submit">Post it</button>
+          <p class="form-done" data-form-done tabindex="-1" hidden>Posted. The first letter comes when we are near you. (Sample form: nothing was sent.)</p>
+        </div>
+        <span class="envelope__stamp" aria-hidden="true">SR</span>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__name" aria-hidden="true"><span class="namestrip torn-strip2">Saltmarsh</span> <span class="namestrip namestrip--light torn-strip4">Radio</span></p>
+    <div class="foot__row">
+      <p class="small">Saltmarsh Radio is a sample band. Every name, date, venue and price on this site is invented for the Cut-up template.</p>
+      <nav class="foot__nav" aria-label="Footer">
+        <a href="tour.html">Tour</a>
+        <a href="#record">Record</a>
+        <a href="#merch">Merch</a>
+        <a href="#letters">Letters</a>
+      </nav>
+      <p class="small">Booking: agent@saltmarsh.example (sample) &middot; <span data-year>2026</span></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

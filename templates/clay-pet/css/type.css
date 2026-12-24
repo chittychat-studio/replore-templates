@@ -1,0 +1,20 @@
+/*
+  Type pairing: crumb (template-local). Lilita One (heavy, rounded, set in caps for the big lines) for display,
+  DM Sans for reading and the interface. Both SIL Open Font License 1.1 (fonts/LICENSE-*.txt).
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+@font-face { font-family: "Lilita One"; src: url("../fonts/lilita-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../fonts/dm-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 1000; font-style: normal; font-display: swap; }
+[data-type="crumb"] {
+  --font-display: "Lilita One", ui-rounded, system-ui, sans-serif;
+  --font-text: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: 0.005em;
+  --display-leading: 0.92;
+  --heading-weight: 400;
+  --heading-tracking: 0.005em;
+  --text-weight: 420;
+  --strong-weight: 700;
+  --text-display: clamp(3rem, 1.1rem + 5.5vw, 6rem);
+  --text-heading: clamp(2.25rem, 1.4rem + 2.8vw, 3.9rem);
+}

@@ -1,0 +1,63 @@
+/*
+  Palette: anil (template-local). Day: bone paper, warm ink, indigo for the cloth and the night, saffron for the
+  booking action, rust for small marks, sand for quiet surfaces. Night: the house after the lanterns are lit,
+  on deep indigo, with the same saffron.
+  Text on --accent: ink on saffron 8.6:1. Bone on indigo 10.4:1.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="anil"] {
+  color-scheme: light;
+  --bg: #F7F1E6;
+  --surface: #EADBC4;
+  --surface-2: #E0CCAE;
+  --ink: #241D18;
+  --muted: #5E5248;
+  --accent: #D9A13B;
+  --accent-ink: #241D18;
+  --accent-text: #9A3E25;
+  --border: #241D18;
+  --focus: #2E3A5C;
+  --rule: rgba(36,29,24,.2);
+  --indigo: #2E3A5C;
+  --indigo-ink: #F7F1E6;
+  --rust: #A4472C;
+  --saffron: #D9A13B;
+  --bone: #F7F1E6;
+  --photo-filter: none;
+}
+[data-palette="anil"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #161B2C;
+  --surface: #1F2639;
+  --surface-2: #2A3249;
+  --ink: #F1E8D8;
+  --muted: #BDB2A2;
+  --accent: #E0AE4E;
+  --accent-ink: #161B2C;
+  --accent-text: #E9B865;
+  --border: #F1E8D8;
+  --focus: #E0AE4E;
+  --rule: rgba(241,232,216,.2);
+  --indigo: #232C47;
+  --indigo-ink: #F1E8D8;
+  --photo-filter: brightness(.66) saturate(.85);
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="anil"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #161B2C;
+    --surface: #1F2639;
+    --surface-2: #2A3249;
+    --ink: #F1E8D8;
+    --muted: #BDB2A2;
+    --accent: #E0AE4E;
+    --accent-ink: #161B2C;
+    --accent-text: #E9B865;
+    --border: #F1E8D8;
+    --focus: #E0AE4E;
+    --rule: rgba(241,232,216,.2);
+    --indigo: #232C47;
+    --indigo-ink: #F1E8D8;
+    --photo-filter: brightness(.66) saturate(.85);
+  }
+}

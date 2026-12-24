@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-palette="waymark" data-type="waymark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The coast line, four days: a sample trip on Waymark</title>
+<meta name="description" content="A sample four-day trip by train, ferry and bus: every leg with times, a drawn map per day, fares and a Plan B. Built with the Waymark template.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/trip.js"></script>
+</head>
+<body data-page="trip">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+<main id="main" tabindex="-1">
+  <!-- EDIT: trip header -->
+  <section class="trip-hero">
+    <div class="container trip-hero__grid">
+      <div class="stack">
+        <p class="pass__kicker" style="justify-content:flex-start;gap:16px"><span>Sample trip</span><span class="pass__sample">Copy it, then change anything</span></p>
+        <h1 class="display">The coast line, in four slow days</h1>
+        <p class="lead muted">Halden to Port Ess over the viaduct, a day on foot by the sea wall, a ferry to Skerry and the valley road home.</p>
+      </div>
+      <dl class="trip-facts">
+        <div><dt>Nights</dt><dd>4</dd></div>
+        <div><dt>Legs</dt><dd>11</dd></div>
+        <div><dt>Fares</dt><dd id="fare-total">$0</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- days are rendered from content.js (days) by js/trip.js -->
+  <section class="section">
+    <div class="container trip-days" id="trip-days" aria-label="The four days"></div>
+  </section>
+
+  <!-- EDIT: fares and offline -->
+  <section class="section planner">
+    <div class="container trip-tail">
+      <div class="stack">
+        <h2>What it costs to get around</h2>
+        <p class="muted">Sample fares for one adult, bought ahead. Walking is free, and so is the view.</p>
+        <div class="table-wrap">
+          <table class="fares">
+            <thead><tr><th scope="col">Leg</th><th scope="col">By</th><th scope="col">Fare</th></tr></thead>
+            <tbody id="fare-rows"></tbody>
+            <tfoot><tr><td colspan="2">Total</td><td id="fare-sum"></td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+      <div class="offline card-pop" id="offline">
+        <h2 style="font-size:clamp(1.7rem,1.2rem + 1.4vw,2.4rem)">Take it offline</h2>
+        <p>Maps, times and tickets for all four days, saved to this phone. About the size of a few photos.</p>
+        <div class="offline__bar" aria-hidden="true"><span id="off-bar"></span></div>
+        <p class="offline__state" id="off-state" role="status">Not saved yet.</p>
+        <button type="button" class="button" id="off-go" data-press>Save the trip offline</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

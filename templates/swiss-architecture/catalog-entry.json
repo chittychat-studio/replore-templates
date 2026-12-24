@@ -1,0 +1,23 @@
+{
+  "slug": "swiss-architecture",
+  "title": "Raster",
+  "category": "Architecture studio",
+  "style": "Swiss Design",
+  "family": "Clean and structured",
+  "tags": [
+    "architecture",
+    "studio",
+    "portfolio",
+    "swiss",
+    "grid",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Project",
+    "404"
+  ],
+  "signature": "A building section that draws itself line by line as you scroll, then the low sun's light swings in through its high window"
+}

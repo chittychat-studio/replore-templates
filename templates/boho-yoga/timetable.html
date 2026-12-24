@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-palette="fern" data-type="fern">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timetable | Clay and Fern</title>
+<meta name="description" content="This week's classes at Clay and Fern, with filters and booking. Sample site built with the Clay and Fern template.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/timetable.js"></script>
+</head>
+<body data-page="timetable">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+<main id="main" tabindex="-1">
+  <!-- EDIT: timetable header -->
+  <section class="container page-head">
+    <p class="label">This week</p>
+    <h1 class="display" style="font-size: clamp(2.8rem, 1.4rem + 4.4vw, 5.6rem)">Timetable</h1>
+    <p class="lead">Classes hold twelve people. Book a place, then come ten minutes early. Your first class is half price.</p>
+  </section>
+  <section class="container" style="padding-bottom: var(--space-3xl)">
+    <div class="filters" role="group" aria-label="Show classes" data-filters>
+      <button class="filter" type="button" data-f="all" aria-pressed="true">All</button>
+      <button class="filter" type="button" data-f="slow" aria-pressed="false">Slow Flow</button>
+      <button class="filter" type="button" data-f="yin" aria-pressed="false">Yin and Rest</button>
+      <button class="filter" type="button" data-f="clay" aria-pressed="false">Clay and Breath</button>
+      <button class="filter" type="button" data-f="beginners" aria-pressed="false">First Steps</button>
+    </div>
+    <table class="tt">
+      <caption class="sr-only">Classes this week</caption>
+      <thead><tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Teacher</th><th scope="col">Length</th><th scope="col"><span class="sr-only">Book</span></th></tr></thead>
+      <tbody data-tt></tbody>
+    </table>
+    <p class="tt__empty" data-tt-empty hidden>No classes of this kind this week. Try another filter.</p>
+    <p class="tt__status" role="status" aria-live="polite" data-tt-status></p>
+  </section>
+</main>
+<div class="weave" aria-hidden="true"></div>
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

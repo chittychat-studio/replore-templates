@@ -1,0 +1,24 @@
+{
+  "slug": "maximal-streetwear",
+  "title": "Loudmouth",
+  "category": "Streetwear shop",
+  "style": "Maximalism",
+  "family": "Bold and expressive",
+  "tags": [
+    "shop",
+    "ecommerce",
+    "streetwear",
+    "drop",
+    "countdown",
+    "maximal",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Product",
+    "404"
+  ],
+  "signature": "The colourway flip: pick a swatch and the hero repaints, a new ground wipes up, the drawn hoodie turns edge-on and springs back in the new colours, the words swap with a jolt"
+}

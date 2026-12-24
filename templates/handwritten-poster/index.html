@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-palette="paper" data-type="marker">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Hum: a one-night music session, Friday 14 November</title>
+<meta name="description" content="Low Hum: four bands, one back room, Friday 14 November at The Tin Shed. Sample site built with the Low Hum template.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBF7EE">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/permanent-marker-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+  <!-- EDIT: hero (the poster) -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="tag">One night only, room B</p>
+        <h1 class="hero__title" aria-label="Low Hum">
+          <span class="hero__word" aria-hidden="true">Low</span>
+          <span class="hero__word" aria-hidden="true">Hum</span>
+          <svg class="mark mark--under" viewBox="0 0 700 60" preserveAspectRatio="none" aria-hidden="true">
+            <path class="ink ink--red ink--fat" d="M6 38c90-14 210-22 330-20 120 2 230 8 356 2"/>
+            <path class="ink ink--red ink--thin" d="M40 50c120-10 260-14 420-10 80 2 150 6 214 4"/>
+          </svg>
+        </h1>
+        <p class="hero__lead">Four bands in a back room, for people who want to hear what happens next.</p>
+        <div class="hero__cta">
+          <span class="circled">
+            <a class="button" href="tickets.html">Get tickets £12</a>
+            <svg class="mark mark--circle" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
+              <path class="ink ink--red ink--fat" d="M168 10C92 6 18 22 12 58c-6 36 64 54 150 52 86-2 150-18 150-52 0-30-60-48-136-46-30 1-60 6-78 12"/>
+            </svg>
+          </span>
+          <span class="scrawl scrawl--cta">
+            <svg class="mark mark--arrow-l" viewBox="0 0 120 60" aria-hidden="true"><path class="ink ink--pencil" d="M116 34C86 30 54 30 14 32m14-16L12 32l16 14"/></svg>
+            only 140 tickets
+          </span>
+        </div>
+        <ul class="facts" role="list">
+          <li>Doors 7pm, first band 7:30</li>
+          <li>Bring your own or the bar</li>
+          <li>Finishes 11:30 for the last train</li>
+        </ul>
+      </div>
+
+      <div class="hero__side">
+        <p class="scrawl scrawl--when">Friday 14 November, doors 7pm<br><b>The Tin Shed, Dock Road</b></p>
+        <svg class="mark mark--arrow-d" viewBox="0 0 80 110" aria-hidden="true"><path class="ink ink--pencil" d="M14 4c40 14 56 46 46 92m-16-12 16 14 12-18"/></svg>
+        <figure class="polaroid polaroid--a"><img src="assets/photos/guitar.webp" width="700" height="860" alt="A guitar resting against an amplifier on a dark stage"><figcaption class="scrawl">soundcheck, 5:40</figcaption></figure>
+        <figure class="polaroid polaroid--b"><img src="assets/photos/crowd.webp" width="900" height="700" alt="Hands raised in front of a bright stage, all in silhouette"><figcaption class="scrawl">last time, room B</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: line-up (from content.js lineup) -->
+  <section class="section lineup" id="lineup" aria-labelledby="lineup-h">
+    <div class="container">
+      <div class="head">
+        <h2 id="lineup-h" class="marker-h">The line-up</h2>
+        <p class="scrawl scrawl--red">no clashes. every set start to finish.</p>
+      </div>
+      <div class="sheet taped" data-lineup></div>
+    </div>
+  </section>
+
+  <!-- EDIT: the night -->
+  <section class="section night" id="night" aria-labelledby="night-h">
+    <div class="container night__grid">
+      <article class="sheet taped taped--one night__card">
+        <h2 id="night-h" class="marker-h">What the night is</h2>
+        <p>A plain brick room, a good PA and four bands we like. No VIP area and no <span class="struck">twenty-pound drinks<svg class="mark mark--strike" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path class="ink ink--red ink--thin" d="M2 12c50-6 120-8 196-4"/></svg></span>. The room holds <span class="hl">140 people</span>, so everyone gets to see the stage.</p>
+        <p>Bring your own drinks or buy cold cans at the bar. Earplugs are free at the door, and the night ends at 11:30 so everyone can make the last train.</p>
+        <ul class="ticks" role="list"><li>Posters printed on the night</li><li>Records and tapes from the bands</li><li>Free earplugs</li></ul>
+      </article>
+      <aside class="margin" aria-label="Notes">
+        <p class="scrawl scrawl--red"><svg class="mark mark--arrow-l2" viewBox="0 0 90 50" aria-hidden="true"><path class="ink ink--red ink--thin" d="M86 30C60 22 36 24 8 30m12-14L6 30l14 12"/></svg>a real limit: when it is full, the door shuts</p>
+        <p class="scrawl scrawl--red"><svg class="mark mark--arrow-l2" viewBox="0 0 90 50" aria-hidden="true"><path class="ink ink--red ink--thin" d="M86 18C60 30 36 34 8 30m12-14L6 30l14 12"/></svg>cans £3, cash or card</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- EDIT: tickets (from content.js tickets) -->
+  <section class="section tickets" id="tickets" aria-labelledby="tickets-h">
+    <div class="container">
+      <div class="head head--center">
+        <h2 id="tickets-h" class="marker-h">Tickets</h2>
+        <p class="scrawl scrawl--red">real paper stubs at the door. no booking fee.</p>
+      </div>
+      <div class="stubs" data-stubs></div>
+      <p class="scrawl tickets__note">140 tickets in all. No door sales if we sell out.</p>
+    </div>
+  </section>
+
+  <!-- EDIT: getting there -->
+  <section class="section there" id="there" aria-labelledby="there-h">
+    <div class="container there__grid">
+      <div>
+        <h2 id="there-h" class="marker-h">Getting there</h2>
+        <figure class="sheet taped map">
+          <svg viewBox="0 0 560 360" role="img" aria-label="Hand-drawn map: The Tin Shed is on Dock Road, between Timber Lane and the canal path">
+            <path class="ink ink--pencil ink--road" d="M20 70c160-6 340-4 520 4"/>
+            <path class="ink ink--pencil ink--road" d="M170 70c-4 80-2 170 4 270"/>
+            <path class="ink ink--pencil ink--road" d="M380 74c10 90 14 180 8 270" stroke-dasharray="10 10"/>
+            <path class="ink ink--pencil" d="M20 300c180 10 360-6 520 6" stroke-dasharray="4 10"/>
+            <path class="ink ink--red ink--fat" d="M228 150h104v60H228z"/>
+            <text x="34" y="54" class="maptext">DOCK ROAD</text>
+            <text x="178" y="250" class="maptext" transform="rotate(88 178 250)">TIMBER LANE</text>
+            <text x="34" y="330" class="maptext">canal path</text>
+            <text x="238" y="186" class="maptext maptext--red">TIN SHED</text>
+            <circle cx="200" cy="70" r="7" class="dot"/>
+            <text x="212" y="96" class="maptext">bus 44</text>
+          </svg>
+          <figcaption class="scrawl scrawl--red">look for the red bulb over the sliding door</figcaption>
+        </figure>
+      </div>
+      <div class="cards">
+        <div class="card taped"><p class="card__k">Bus</p><p>Route 44 stops at the canal bridge. Walk down Timber Lane for three minutes.</p></div>
+        <div class="card card--yellow taped"><p class="card__k">Train</p><p>Central Station is a twelve-minute walk along the canal path. The last train leaves at 23:48.</p><p class="scrawl scrawl--red">we finish at 11:30 so you make it</p></div>
+        <div class="card"><p class="card__k">Parking</p><p>None at the venue. Street parking on Dock Road is free after 6:30pm.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: notes (from content.js notes) -->
+  <section class="section notes" id="notes" aria-labelledby="notes-h">
+    <div class="container">
+      <div class="head head--center">
+        <h2 id="notes-h" class="marker-h">Things people ask</h2>
+        <p class="scrawl scrawl--red">stuck to the wall by the door</p>
+      </div>
+      <div class="stickies" data-notes></div>
+    </div>
+  </section>
+
+  <!-- EDIT: sign-off -->
+  <section class="signoff" aria-label="Sign-off">
+    <p class="signoff__line">See you down the front.</p>
+    <svg class="mark mark--sign" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path class="ink ink--ink ink--fat" d="M10 24c120-10 300-14 580-6"/></svg>
+  </section>
+</main>
+
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

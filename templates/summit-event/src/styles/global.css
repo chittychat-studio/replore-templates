@@ -1,0 +1,230 @@
+/*
+  global.css: Quorum's layer on top of the engine (tokens/base.css, themes/graphite.css,
+  type/poster.css). Shared pieces only; each component keeps its own scoped styles.
+
+  Decisions, made once:
+    - palette graphite (signal orange on cool graphite), type pairing poster (Archivo condensed
+      capitals for h1 and h2, normal width for everything else)
+    - controls are pills, media is square; the only other shape is the ticket (notched sides)
+    - structure comes from space and tone steps, never from hairlines or outlined boxes
+    - one accent: the primary action, lit seats, "on now", and one colour field per page
+  Original work for Cardzo. MIT licence.
+*/
+
+:root {
+  --radius-control: var(--radius-pill);
+  --radius-media: 0;
+  --radius-card: 0;
+  --header-h: 4.25rem;
+  --scroll-offset: calc(var(--header-h) + 1rem);
+  --container: var(--container-xl);
+}
+
+/* Cross-document view transitions between pages (Chrome, Safari). Off under reduced motion. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 220ms; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+main { flex: 1 0 auto; }
+
+/* Headings: condensed capitals carry the poster voice; h3 stays at text width. */
+h1, h2 { text-wrap: balance; }
+h3 {
+  font-family: var(--font-text);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* Never let a long word push the layout wide (German compounds, long emails, URLs). */
+p, li, dd, h1, h2, h3, a { overflow-wrap: break-word; }
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+.section { padding-block: var(--space-3xl); }
+.section--tight { padding-block: var(--space-2xl); }
+.section + .section--continue { padding-top: 0; }
+
+/* A section's opening: heading on the left, a short line or a link on the right. */
+.section-head {
+  display: grid;
+  gap: var(--space-s) var(--space-xl);
+  align-items: end;
+  margin-bottom: var(--space-xl);
+}
+.section-head p { color: var(--muted); max-width: 40ch; }
+@media (min-width: 56em) {
+  .section-head { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .section-head > :last-child:not(:first-child) { justify-self: end; text-align: right; }
+}
+
+/* Page title block for inner pages. */
+.page-head {
+  padding-block: var(--space-2xl) var(--space-xl);
+}
+.page-head h1 {
+  font-size: var(--text-display);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  line-height: var(--display-leading);
+  max-width: 14ch;
+}
+.page-head .lead { margin-top: var(--space-m); color: var(--muted); max-width: 46ch; }
+
+/* Buttons beyond the engine's .button and .button--quiet. */
+.button { white-space: nowrap; }
+.button--ink { background: var(--ink); color: var(--bg); }
+.button--large { min-height: 3.5rem; padding: 0.9em 1.7em; font-size: var(--text-lead); }
+.button[aria-disabled="true"],
+.button:disabled {
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: not-allowed;
+  transform: none;
+}
+.button .icon { width: 1.15em; height: 1.15em; flex-shrink: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .button--ink:hover { background: color-mix(in srgb, var(--ink) 86%, var(--bg)); }
+  .button[aria-disabled="true"]:hover,
+  .button:disabled:hover { background: var(--surface-2); }
+}
+
+/* A plain text link with its action in the words. No arrow: on hover the underline slides in
+   under the label and the label nudges 2px. */
+.text-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-weight: var(--strong-weight);
+  color: var(--accent-text);
+  min-height: 2.75rem;
+}
+.text-link { text-decoration: none; transition: transform var(--dur-hover) var(--ease-out); }
+.text-link .icon { width: 1.1em; height: 1.1em; }
+.text-link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0.45rem;
+  height: 0.08em;
+  min-height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  transition: transform var(--dur-ui) var(--ease-out), opacity var(--dur-hover) var(--ease-out);
+}
+.text-link:focus-visible::after { transform: scaleX(1); opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .text-link:hover { transform: translate3d(calc(2px * var(--motion-travel)), 0, 0); }
+  .text-link:hover::after { transform: scaleX(1); opacity: 1; }
+}
+
+/* Small labels for track, format and status. Sentence case, readable size, a filled tone step. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 1.75rem;
+  padding: 0.15em 0.75em;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-small);
+  font-weight: 550;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.chip--accent { background: var(--accent); color: var(--accent-ink); }
+.chip--ink { background: var(--ink); color: var(--bg); }
+.chip--quiet { background: transparent; padding-inline: 0; color: var(--muted); }
+
+/* The ticket: notched on both long sides, like a stub. A filled shape, no outline. */
+.ticket {
+  --notch: 0.9rem;
+  --notch-at: 3.25rem;
+  background: var(--surface);
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 var(--notch-at), #0000 98%, #000) top left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% var(--notch-at), #0000 98%, #000) top right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 var(--notch-at), #0000 98%, #000) top left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% var(--notch-at), #0000 98%, #000) top right / 51% 100% no-repeat;
+}
+
+/* Lists with the bullet drawn as a seat dot, the site's one motif. */
+.seat-list { list-style: none; padding: 0; display: grid; gap: 0.55em; }
+.seat-list li {
+  position: relative;
+  padding-left: 1.4em;
+}
+.seat-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.15em;
+  top: 0.6em;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+}
+.seat-list--accent li::before { background: var(--accent); opacity: 1; }
+
+/* Definition rows: label then value, used for session and venue facts. */
+.facts { display: grid; gap: var(--space-s) var(--space-l); margin: 0; }
+.facts dt { color: var(--muted); font-size: var(--text-small); }
+.facts dd { margin: 0.15em 0 0; font-weight: var(--strong-weight); }
+
+/* Icons drawn in one stroke weight (src/components/Icon.astro). */
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+/* Form messages */
+.form-note { font-size: var(--text-small); color: var(--muted); }
+.form-error { font-size: var(--text-small); color: var(--accent-text); font-weight: var(--strong-weight); }
+
+/* Visible only without script; hidden once site.ts adds .js to <html>. */
+.js .no-js-only { display: none !important; }
+html:not(.js) .js-only { display: none !important; }
+
+/* Prose for long reading pages (code of conduct). */
+.prose { max-width: var(--measure); }
+.prose h2 {
+  font-size: var(--text-lead);
+  font-family: var(--font-text);
+  text-transform: none;
+  font-stretch: 100%;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: var(--leading-snug);
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-xs);
+}
+.prose p + p, .prose ul + p, .prose p + ul { margin-top: 0.9em; }
+.prose ul { padding-left: 1.2em; display: grid; gap: 0.4em; }
+
+/* Tabular figures anywhere time or money lines up. */
+.tnum { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .text-link::after { transform: scaleX(1); transition: opacity var(--dur-hover) var(--ease-out); }
+}

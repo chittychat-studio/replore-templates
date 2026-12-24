@@ -1,0 +1,78 @@
+---
+/*
+  FeaturedSpeakers: the home page line-up. The first featured speaker takes a double tile, the
+  rest fill a four-column grid, and the last cell links to everyone. Featured speakers are
+  chosen in speakers.ts.
+*/
+import { speakers } from "../data/speakers";
+import { home } from "../data/event";
+import { speakingSpeakers } from "../lib/content";
+import SpeakerCard from "./SpeakerCard.astro";
+
+const featured = speakers.filter((s) => s.featured).slice(0, 8);
+const [lead, ...rest] = featured;
+const total = speakingSpeakers().length;
+---
+<section class="section" aria-labelledby="speakers-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="speakers-title">{home.speakersHeading}</h2>
+      <p>Keynotes and talks from people who ship interfaces for hospitals, ferries, libraries and shops.</p>
+    </div>
+    <ul class="lineup" role="list" data-reveal-group>
+      {lead && (
+        <li class="lineup__lead" data-reveal><SpeakerCard speaker={lead} large /></li>
+      )}
+      {rest.map((s) => (
+        <li data-reveal><SpeakerCard speaker={s} /></li>
+      ))}
+      <li class="lineup__all" data-reveal>
+        <a href="/speakers/">
+          <span class="lineup__count">{total}</span>
+          <span class="lineup__more">See all {total} speakers</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .lineup {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl) var(--space-s);
+    margin: 0;
+  }
+  .lineup__lead { grid-column: 1 / -1; }
+  @media (min-width: 48em) {
+    .lineup { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .lineup__lead { grid-column: span 2; grid-row: span 2; }
+  }
+  @media (min-width: 64em) {
+    .lineup { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--space-m); }
+  }
+
+  .lineup__all a {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-m);
+    aspect-ratio: 4 / 5;
+    padding: var(--space-m);
+    background: var(--surface);
+    text-decoration: none;
+    transition: background-color var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out);
+  }
+  .lineup__all a:active { transform: scale(0.985); }
+  .lineup__count {
+    font-family: var(--font-display);
+    font-stretch: 68%;
+    font-weight: 850;
+    font-size: var(--text-display);
+    line-height: 0.85;
+  }
+  .lineup__more { display: inline-flex; align-items: center; gap: 0.4em; font-weight: 650; }
+  @media (hover: hover) and (pointer: fine) {
+    .lineup__all a:hover { background: var(--surface-2); }
+  }
+</style>

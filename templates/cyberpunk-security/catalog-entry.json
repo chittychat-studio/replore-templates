@@ -1,0 +1,22 @@
+{
+  "slug": "cyberpunk-security",
+  "title": "Nightjar",
+  "category": "Security product / SaaS",
+  "style": "Cyberpunk",
+  "family": "Tech and future",
+  "tags": [
+    "security",
+    "saas",
+    "b2b",
+    "three.js",
+    "dark",
+    "one-theme"
+  ],
+  "stack": "HTML, CSS, ES modules, three.js 0.186.1, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Sample report",
+    "404"
+  ],
+  "signature": "A 3D radar plate of the company's assets: an amber sweep turns over twelve towers, the first pass over the open one cuts in a critical alert card, and marking that finding fixed in the inbox closes the tower on the radar"
+}

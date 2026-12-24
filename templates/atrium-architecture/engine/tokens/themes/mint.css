@@ -1,0 +1,98 @@
+/*
+  Theme: mint
+  Fresh mint field with a deep bottle-green ink. Health, money, clean product.
+  Light and dark palettes as CSS custom properties. Flat colours only.
+  Contrast is checked by tokens/check_contrast.py (run: python tokens/check_contrast.py).
+
+  Use: <html data-palette="mint">            light, or dark when the OS asks for it
+       <html data-palette="mint" data-theme="dark">   always dark
+       <html data-palette="mint" data-theme="light">  always light
+  Any element can carry data-palette / data-theme to set a section in another palette.
+
+  Roles
+    --bg            the ground, most of the surface
+    --surface       one tone step from the ground: panels, inputs, tiles
+    --surface-2     a second step, for hover on a surface or a nested well
+    --ink           body text and the strongest marks
+    --muted         secondary text (AA on bg and surface)
+    --accent        the one accent, as a fill (buttons, the live thing)
+    --accent-ink    text on the accent fill
+    --accent-text   the accent when it is text on the ground (links)
+    --field         a whole-section colour field
+    --field-ink     text on the field
+    --border        input and control outlines (3:1 against the ground)
+    --focus         focus ring (3:1 against the ground)
+  Original work for the Cardzo template engine. MIT licence.
+*/
+
+/* light */
+[data-palette="mint"] {
+  color-scheme: light;
+  --bg: #F3F8F5;
+  --surface: #E5F0EA;
+  --surface-2: #D6E7DE;
+  --ink: #0E2620;
+  --muted: #46605A;
+  --accent: #3DDC97;
+  --accent-ink: #0E2620;
+  --accent-text: #0B6E47;
+  --field: #3DDC97;
+  --field-ink: #0E2620;
+  --border: #718D83;
+  --focus: #0B6E47;
+}
+
+/* dark, set explicitly */
+[data-palette="mint"][data-theme="dark"],
+[data-theme="dark"] [data-palette="mint"] {
+  color-scheme: dark;
+  --bg: #0A1613;
+  --surface: #11201B;
+  --surface-2: #192B25;
+  --ink: #E2F3EC;
+  --muted: #9CB8AD;
+  --accent: #3DDC97;
+  --accent-ink: #0E2620;
+  --accent-text: #5FE6AB;
+  --field: #3DDC97;
+  --field-ink: #0E2620;
+  --border: #55716A;
+  --focus: #5FE6AB;
+}
+
+/* dark, from the OS, unless light is set explicitly */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="mint"],
+    :root:not([data-theme="light"]) [data-palette="mint"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0A1613;
+    --surface: #11201B;
+    --surface-2: #192B25;
+    --ink: #E2F3EC;
+    --muted: #9CB8AD;
+    --accent: #3DDC97;
+    --accent-ink: #0E2620;
+    --accent-text: #5FE6AB;
+    --field: #3DDC97;
+    --field-ink: #0E2620;
+    --border: #55716A;
+    --focus: #5FE6AB;
+  }
+}
+
+/* light, set explicitly inside a dark page */
+[data-palette="mint"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #F3F8F5;
+  --surface: #E5F0EA;
+  --surface-2: #D6E7DE;
+  --ink: #0E2620;
+  --muted: #46605A;
+  --accent: #3DDC97;
+  --accent-ink: #0E2620;
+  --accent-text: #0B6E47;
+  --field: #3DDC97;
+  --field-ink: #0E2620;
+  --border: #718D83;
+  --focus: #0B6E47;
+}

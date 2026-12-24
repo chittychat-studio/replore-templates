@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starting school: Wren Lane School</title>
+<meta name="description" content="Starting at Wren Lane School: how to apply for a Reception place, the key dates, what to bring on the first day and the questions parents ask. Sample site built with the Wren Lane template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF8F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18202E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();</script>
+<link rel="preload" href="fonts/mali-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/admissions.js"></script>
+</head>
+<body data-page="admissions">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 1.7" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
+  <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2"/></filter>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead" id="masthead">
+  <div class="masthead__inner shell">
+    <a class="wordmark" href="index.html"><span class="wordmark__w" aria-hidden="true">W</span>Wren Lane School</a>
+    <nav class="nav" aria-label="Main">
+      <ul role="list">
+        <li><a href="index.html#day">A day</a></li>
+        <li><a href="index.html#classes">Classes</a></li>
+        <li><a href="index.html#lunch">Lunch</a></li>
+        <li><a href="index.html#dates">Term dates</a></li>
+        <li><a href="admissions.html">Starting school</a></li>
+      </ul>
+    </nav>
+    <div class="masthead__tools">
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="Switch between day and night">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-sun" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM12 1v3M12 20v3M1 12h3M20 12h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="i-moon" d="M12 3c-1 4 0 9 6 11-1 4-5 7-9 6.5A9 9 0 0 1 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+      <a class="btn btn--small masthead__cta" href="index.html#visit">Book a visit</a>
+      <button class="iconbtn menu-btn" type="button" data-menu aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="pagehead shell" aria-labelledby="adm-title">
+    <p class="note" data-rise>for families starting in September 2027 <span data-arrow></span></p>
+    <h1 id="adm-title" data-rise>Starting at <span class="ringed">Wren Lane<span data-ring></span></span></h1>
+    <p data-rise>Five steps from your first look round to your child's first morning. If anything here is unclear, ring the office and ask for Mrs Vance: she would rather you asked.</p>
+  </section>
+
+  <section class="adm-sec shell" aria-labelledby="steps-title">
+    <h2 id="steps-title" data-reveal>Five steps<span data-ruler></span></h2>
+    <ol class="steps" data-steps role="list" style="margin-top:2.5rem"></ol>
+  </section>
+
+  <section class="adm-sec shell" aria-labelledby="bring-title">
+    <div class="adm-two">
+      <header data-reveal>
+        <h2 id="bring-title">The first-day bag<span data-ruler></span></h2>
+        <p style="margin-top:2rem;max-width:30rem">Tick things off as you pack them. Your ticks stay on this device so you can come back to the list.</p>
+        <p class="note">name labels on everything, please <span data-arrow></span></p>
+      </header>
+      <div data-reveal>
+        <ul class="bring" role="list" data-bring></ul>
+        <p class="bring__count" data-bring-count aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="adm-sec shell" aria-labelledby="faq-title">
+    <h2 id="faq-title" data-reveal>Things parents ask<span data-ruler></span></h2>
+    <div class="faq" data-faq style="margin-top:2.5rem"></div>
+    <p style="margin-top:3rem" data-reveal><a class="btn" href="index.html#visit">Book a visit</a></p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner shell">
+    <div>
+      <p class="footer__name">Wren Lane School</p>
+      <p class="footer__addr" data-footer-addr></p>
+    </div>
+    <ul class="footer__links" role="list">
+      <li><a href="index.html#day">A day at school</a></li>
+      <li><a href="index.html#classes">Classes</a></li>
+      <li><a href="index.html#dates">Term dates</a></li>
+      <li><a href="admissions.html">Starting school</a></li>
+      <li><a href="index.html#visit">Book a visit</a></li>
+    </ul>
+    <p class="footer__small">Wren Lane School is an invented sample school; every name, time, menu and date is sample content. Photographs from Pixabay, drawings made in code.</p>
+  </div>
+</footer>
+</body>
+</html>

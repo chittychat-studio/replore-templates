@@ -1,0 +1,98 @@
+/*
+  Theme: forest
+  Deep conifer green on a pale moss white. Calm, outdoors, grown-up.
+  Light and dark palettes as CSS custom properties. Flat colours only.
+  Contrast is checked by tokens/check_contrast.py (run: python tokens/check_contrast.py).
+
+  Use: <html data-palette="forest">            light, or dark when the OS asks for it
+       <html data-palette="forest" data-theme="dark">   always dark
+       <html data-palette="forest" data-theme="light">  always light
+  Any element can carry data-palette / data-theme to set a section in another palette.
+
+  Roles
+    --bg            the ground, most of the surface
+    --surface       one tone step from the ground: panels, inputs, tiles
+    --surface-2     a second step, for hover on a surface or a nested well
+    --ink           body text and the strongest marks
+    --muted         secondary text (AA on bg and surface)
+    --accent        the one accent, as a fill (buttons, the live thing)
+    --accent-ink    text on the accent fill
+    --accent-text   the accent when it is text on the ground (links)
+    --field         a whole-section colour field
+    --field-ink     text on the field
+    --border        input and control outlines (3:1 against the ground)
+    --focus         focus ring (3:1 against the ground)
+  Original work for the Cardzo template engine. MIT licence.
+*/
+
+/* light */
+[data-palette="forest"] {
+  color-scheme: light;
+  --bg: #F1F4EF;
+  --surface: #E4EAE2;
+  --surface-2: #D6DFD3;
+  --ink: #0F2219;
+  --muted: #4B5C52;
+  --accent: #1E5C3A;
+  --accent-ink: #FFFFFF;
+  --accent-text: #1E5C3A;
+  --field: #1F3B2B;
+  --field-ink: #E8F0E5;
+  --border: #75897C;
+  --focus: #1E5C3A;
+}
+
+/* dark, set explicitly */
+[data-palette="forest"][data-theme="dark"],
+[data-theme="dark"] [data-palette="forest"] {
+  color-scheme: dark;
+  --bg: #0C1510;
+  --surface: #142019;
+  --surface-2: #1C2B22;
+  --ink: #E2ECE3;
+  --muted: #9FB3A5;
+  --accent: #6CC08F;
+  --accent-ink: #08170F;
+  --accent-text: #7FCB9E;
+  --field: #2B5A3E;
+  --field-ink: #E8F3EA;
+  --border: #56705F;
+  --focus: #7FCB9E;
+}
+
+/* dark, from the OS, unless light is set explicitly */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="forest"],
+    :root:not([data-theme="light"]) [data-palette="forest"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0C1510;
+    --surface: #142019;
+    --surface-2: #1C2B22;
+    --ink: #E2ECE3;
+    --muted: #9FB3A5;
+    --accent: #6CC08F;
+    --accent-ink: #08170F;
+    --accent-text: #7FCB9E;
+    --field: #2B5A3E;
+    --field-ink: #E8F3EA;
+    --border: #56705F;
+    --focus: #7FCB9E;
+  }
+}
+
+/* light, set explicitly inside a dark page */
+[data-palette="forest"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #F1F4EF;
+  --surface: #E4EAE2;
+  --surface-2: #D6DFD3;
+  --ink: #0F2219;
+  --muted: #4B5C52;
+  --accent: #1E5C3A;
+  --accent-ink: #FFFFFF;
+  --accent-text: #1E5C3A;
+  --field: #1F3B2B;
+  --field-ink: #E8F0E5;
+  --border: #75897C;
+  --focus: #1E5C3A;
+}

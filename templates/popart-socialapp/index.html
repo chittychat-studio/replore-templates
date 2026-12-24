@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dotty: one photo a day, printed in dots</title>
+<meta name="description" content="Dotty is a photo app for close friends: everyone posts one photo a day and the app screen-prints it in three inks with Ben-Day dots. Sample app site made with the Plates template by Cardzo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFF8EC">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="js/content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="logo" href="index.html">Dotty</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how">How it prints</a><a href="#try">Try a print</a><a href="#wall">Today's wall</a><a href="#leaves">What it leaves out</a><a href="#plans">Plans</a>
+    </nav>
+    <div class="bar__end">
+      <button class="toggle" type="button" data-theme-toggle aria-label="Dark room (dark theme)" aria-pressed="false"><span class="toggle__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="toggle__txt">Dark room</span></button>
+      <a class="btn btn--sun" href="#get">Get Dotty</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- Hero: the print comes off the press: three plates land one by one in register (Motion), reactions pop; the card tilts as you scroll (Motion scroll) -->
+<section class="hero" aria-labelledby="hero-title" data-hero>
+  <div class="wrap">
+    <div class="flood">
+      <span class="flood__circle" aria-hidden="true"></span>
+      <div class="flood__grid">
+        <div class="hero__copy">
+          <p class="plates-chip mono"><span class="pc pc--a"></span><span class="pc pc--b"></span><span class="pc pc--c"></span>Three plates: sunflower, pink, cobalt</p>
+          <h1 id="hero-title" class="hero__title"><span class="ln">One photo</span> <span class="ln">a day.</span> <span class="ln ln--box">Printed</span> <span class="ln ln--box">in dots.</span></h1>
+          <p class="hero__intro">A photo app for your close friends. Everyone posts one picture a day, and Dotty screen-prints it in three inks before it lands on their wall.</p>
+          <p class="hero__cta"><a class="btn btn--paper" href="#get">Get it for iPhone</a><a class="btn btn--sun" href="#get">Get it for Android</a></p>
+          <ul class="hero__facts mono" role="list"><li>One photo every 24 hours</li><li>Up to 25 friends</li><li>No ads, no public likes</li></ul>
+        </div>
+        <figure class="card card--hero" data-hero-card>
+          <p class="bubble mono" data-hero-bubble></p>
+          <div class="card__print"><canvas class="print" width="600" height="600" data-hero-print role="img" aria-label="Today's print from mo: a bus stop pole seen from above, in sunflower, pink and cobalt dots."></canvas><img class="print-fallback" src="assets/img/busstop.webp" alt="" aria-hidden="true"></div>
+          <figcaption class="card__foot"><span class="mono card__edition" data-hero-edition></span><span class="reacts" data-hero-reacts></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How a print is made (signature): pinned; the photo separates into three plates that slide down into register one by one as you scroll (Motion scroll), then it is posted -->
+<section class="how" id="how" aria-labelledby="how-title" data-how>
+  <div class="how__stick">
+    <div class="wrap how__head">
+      <p class="tag tag--pink">The three plate process</p>
+      <h2 id="how-title" class="h2">How a print <span class="box box--sun">is made</span></h2>
+    </div>
+    <div class="wrap how__grid">
+      <div class="press" aria-hidden="true">
+        <div class="press__bed" data-bed>
+          <img class="press__photo" src="assets/img/busstop.webp" alt="" data-photo>
+          <canvas class="press__plate" data-plate="0"></canvas>
+          <canvas class="press__plate" data-plate="1"></canvas>
+          <canvas class="press__plate" data-plate="2"></canvas>
+          <span class="press__stamp" data-stamp>Posted 18:42</span>
+        </div>
+        <ul class="press__inks" role="list" data-inks></ul>
+      </div>
+      <ol class="steps" role="list" data-steps></ol>
+    </div>
+  </div>
+</section>
+
+<!-- Try it: print your own photo in the browser (nothing uploaded) -->
+<section class="try" id="try" aria-labelledby="try-title" data-try>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tag tag--sun">Test bench</p>
+      <h2 id="try-title" class="h2">Try a <span class="box box--pink">print</span></h2>
+      <p class="sec-head__txt">Pick a photo from your device or use ours. It is printed here in your browser; nothing leaves your computer.</p>
+    </div>
+    <div class="bench">
+      <div class="bench__print">
+        <div class="card card--try"><canvas class="print" data-try-canvas width="600" height="600" role="img" aria-label="Your print"></canvas></div>
+        <p class="mono bench__status" data-try-status aria-live="polite">Printing the sample photo</p>
+      </div>
+      <form class="bench__ctl" data-try-form onsubmit="return false">
+        <fieldset class="ctl"><legend>1. Photo</legend>
+          <label class="btn btn--paper btn--file"><input type="file" accept="image/*" data-try-file>Choose a photo</label>
+          <div class="samples" data-samples></div>
+        </fieldset>
+        <fieldset class="ctl"><legend>2. Ink set</legend><div class="sets" data-sets></div></fieldset>
+        <fieldset class="ctl"><legend>3. Dot size</legend>
+          <div class="range"><span class="mono">Fine</span><input type="range" min="4" max="14" step="1" value="7" data-try-dot aria-label="Dot size"><span class="mono">Bold</span></div>
+        </fieldset>
+        <button class="btn btn--ink btn--block" type="button" data-try-save>Download the print</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Today's wall: friends' prints, filters, reaction dots; cards drift at alternating speeds (Motion scroll) -->
+<section class="wall" id="wall" aria-labelledby="wall-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tag tag--cobalt">Live edition</p>
+      <h2 id="wall-title" class="h2">Today's <span class="box box--sun">wall</span></h2>
+      <div class="sec-head__side tabs" role="group" aria-label="Show" data-groups>
+        <button type="button" aria-pressed="true" data-group="friends">Friends <span data-n="friends"></span></button><button type="button" aria-pressed="false" data-group="nearby">Nearby <span data-n="nearby"></span></button><button type="button" aria-pressed="false" data-group="all">Everyone</button>
+      </div>
+    </div>
+    <ol class="prints" role="list" data-wall></ol>
+    <p class="wall__end mono" data-wall-end>That's everyone for today. See you tomorrow.</p>
+  </div>
+</section>
+
+<!-- What it leaves out: four starbursts spin in (Motion inView) -->
+<section class="leaves" id="leaves" aria-labelledby="leaves-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tag tag--pink">House rules</p>
+      <h2 id="leaves-title" class="h2">What it <span class="box box--cobalt">leaves out</span></h2>
+    </div>
+    <ol class="bursts" role="list" data-leaves></ol>
+  </div>
+</section>
+
+<!-- Plans -->
+<section class="plans" id="plans" aria-labelledby="plans-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tag tag--sun">Membership</p>
+      <h2 id="plans-title" class="h2">Plans</h2>
+      <div class="sec-head__side tabs" role="group" aria-label="Billing" data-billing>
+        <button type="button" aria-pressed="true" data-bill="month">Monthly</button><button type="button" aria-pressed="false" data-bill="year">Yearly, 2 months free</button>
+      </div>
+    </div>
+    <div class="tiers" data-plans></div>
+    <p class="small muted">Sample prices in euros.</p>
+  </div>
+</section>
+
+<!-- Questions -->
+<section class="faq" aria-labelledby="faq-title">
+  <div class="wrap faq__in">
+    <div class="sec-head sec-head--stack">
+      <p class="tag tag--cobalt">Small print</p>
+      <h2 id="faq-title" class="h2">Questions</h2>
+    </div>
+    <div class="qs" data-faq></div>
+  </div>
+</section>
+
+<!-- Get: pink band -->
+<section class="get" id="get" aria-labelledby="get-title">
+  <div class="wrap get__in">
+    <h2 id="get-title" class="get__title">Ready to print <span>today?</span></h2>
+    <div class="get__side">
+      <p>Join your friends in the drying rack. Free on iPhone and Android (sample links).</p>
+      <p class="hero__cta"><a class="btn btn--paper" href="#get">Get it for iPhone</a><a class="btn btn--sun" href="#get">Get it for Android</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p class="logo logo--foot" aria-hidden="true">Dotty</p>
+    <nav class="foot__nav mono" aria-label="Footer"><a href="#how">How it prints</a><a href="#try">Try a print</a><a href="#wall">Today's wall</a><a href="print.html?p=p1">A print</a><a href="#plans">Plans</a></nav>
+    <p class="mono"><a data-email-link data-email href="#"></a></p>
+    <p class="small foot__note" data-footnote></p>
+  </div>
+</footer>
+</body>
+</html>

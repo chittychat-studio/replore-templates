@@ -1,0 +1,98 @@
+/*
+  Theme: coral
+  Coral as a flat field with a dark cocoa ink. Warm and social, for food, events and community.
+  Light and dark palettes as CSS custom properties. Flat colours only.
+  Contrast is checked by tokens/check_contrast.py (run: python tokens/check_contrast.py).
+
+  Use: <html data-palette="coral">            light, or dark when the OS asks for it
+       <html data-palette="coral" data-theme="dark">   always dark
+       <html data-palette="coral" data-theme="light">  always light
+  Any element can carry data-palette / data-theme to set a section in another palette.
+
+  Roles
+    --bg            the ground, most of the surface
+    --surface       one tone step from the ground: panels, inputs, tiles
+    --surface-2     a second step, for hover on a surface or a nested well
+    --ink           body text and the strongest marks
+    --muted         secondary text (AA on bg and surface)
+    --accent        the one accent, as a fill (buttons, the live thing)
+    --accent-ink    text on the accent fill
+    --accent-text   the accent when it is text on the ground (links)
+    --field         a whole-section colour field
+    --field-ink     text on the field
+    --border        input and control outlines (3:1 against the ground)
+    --focus         focus ring (3:1 against the ground)
+  Original work for the Cardzo template engine. MIT licence.
+*/
+
+/* light */
+[data-palette="coral"] {
+  color-scheme: light;
+  --bg: #FBF6F4;
+  --surface: #F3EAE6;
+  --surface-2: #EADDD7;
+  --ink: #2B1411;
+  --muted: #6A4F4A;
+  --accent: #FF6F5E;
+  --accent-ink: #2B1411;
+  --accent-text: #B13A2B;
+  --field: #FF6F5E;
+  --field-ink: #2B1411;
+  --border: #977F79;
+  --focus: #B13A2B;
+}
+
+/* dark, set explicitly */
+[data-palette="coral"][data-theme="dark"],
+[data-theme="dark"] [data-palette="coral"] {
+  color-scheme: dark;
+  --bg: #170D0B;
+  --surface: #231512;
+  --surface-2: #2F1D19;
+  --ink: #F7E9E5;
+  --muted: #C2A69F;
+  --accent: #FF7F6E;
+  --accent-ink: #2B1411;
+  --accent-text: #FF8F80;
+  --field: #FF7F6E;
+  --field-ink: #2B1411;
+  --border: #7A5F59;
+  --focus: #FF8F80;
+}
+
+/* dark, from the OS, unless light is set explicitly */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="coral"],
+    :root:not([data-theme="light"]) [data-palette="coral"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #170D0B;
+    --surface: #231512;
+    --surface-2: #2F1D19;
+    --ink: #F7E9E5;
+    --muted: #C2A69F;
+    --accent: #FF7F6E;
+    --accent-ink: #2B1411;
+    --accent-text: #FF8F80;
+    --field: #FF7F6E;
+    --field-ink: #2B1411;
+    --border: #7A5F59;
+    --focus: #FF8F80;
+  }
+}
+
+/* light, set explicitly inside a dark page */
+[data-palette="coral"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #FBF6F4;
+  --surface: #F3EAE6;
+  --surface-2: #EADDD7;
+  --ink: #2B1411;
+  --muted: #6A4F4A;
+  --accent: #FF6F5E;
+  --accent-ink: #2B1411;
+  --accent-text: #B13A2B;
+  --field: #FF6F5E;
+  --field-ink: #2B1411;
+  --border: #977F79;
+  --focus: #B13A2B;
+}

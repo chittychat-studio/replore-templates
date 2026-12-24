@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-palette="moss" data-type="moss">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code of conduct: Moss Club</title>
+<meta name="description" content="Moss Club's code of conduct: six house rules, how reporting works, when the volunteer mods are around, and a short check before you post feedback.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F1E7D0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B2420" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/dotgothic16-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/rules.js"></script>
+</head>
+<body data-page="rules">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+  <section class="rp" aria-labelledby="rp-title">
+    <div class="container">
+      <p class="chip-tag"><span class="sq" aria-hidden="true"></span>Code of conduct</p>
+      <h1 id="rp-title">Be kind. Be specific.</h1>
+      <div class="rp__grid">
+        <!-- EDIT: the rules come from content.js (rules) -->
+        <div class="win">
+          <div class="win__bar"><span class="win__title">moss club / house rules</span><span class="win__btns" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="win__pad"><ol class="rules" data-rules></ol></div>
+        </div>
+        <div class="rp__side" style="display:grid;gap:var(--space-l)">
+          <div class="win">
+            <div class="win__bar"><span class="win__title">help desk / reporting</span><span class="win__btns" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <div class="win__pad">
+              <h2 class="win-h" style="font-size:1.6rem;margin-bottom:1rem">How reporting works</h2>
+              <ol class="steps">
+                <li><b>1. Flag the message</b>Use the flag on the message. Only the mods see who flagged it.</li>
+                <li><b>2. A mod reads it</b>Within a day, usually sooner. They may ask you a question in a private thread.</li>
+                <li><b>3. Something happens</b>A note, a removed message or, for repeat problems, a break from the server.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="win">
+            <div class="win__bar"><span class="win__title">mods / when we are around</span><span class="win__btns" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <div class="win__pad">
+              <table class="hours">
+                <caption class="sr-only">Volunteer mod hours (sample)</caption>
+                <thead><tr><th scope="col">Days</th><th scope="col">Hours</th><th scope="col">Mods</th></tr></thead>
+                <tbody>
+                  <tr><td>Mon to Fri</td><td>17:00 to 23:00</td><td>pebblecat, glowmoth</td></tr>
+                  <tr><td>Sat and Sun</td><td>10:00 to 22:00</td><td>bramble, tidepool</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <!-- EDIT: a short check. Pick the most useful feedback -->
+          <div class="win">
+            <div class="win__bar"><span class="win__title">quick check / feedback</span><span class="win__btns" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <div class="win__pad quiz" data-quiz>
+              <p class="quiz__q">Someone posts a 16x16 mushroom in #feedback and asks about colour. Which reply helps most?</p>
+              <div class="quiz__opts" role="group" aria-label="Pick a reply">
+                <button type="button" class="button button--quiet button--sm" data-a="0">"Nice!"</button>
+                <button type="button" class="button button--quiet button--sm" data-a="1">"The cap and stem are the same value; try a darker stem."</button>
+                <button type="button" class="button button--quiet button--sm" data-a="2">"I would draw a tree instead."</button>
+              </div>
+              <p class="quiz__out" aria-live="polite" data-quiz-out></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot" id="footer"></footer>
+</body>
+</html>

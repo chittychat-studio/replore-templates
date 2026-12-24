@@ -1,0 +1,71 @@
+/*
+  Palette: elsewhere (template-local). Day: fog paper, slate ink, sand, plaster white; one burnt orange for actions
+  only. Night: the night sky the hero walks into becomes the page. Bands marked .night stay night in both themes.
+  Contrast: ink on fog 13.6:1; muted on fog 6.1:1; white on orange 4.6:1; night ink on night 15:1.
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="elsewhere"] {
+  color-scheme: light;
+  --bg: #E7E9E4;
+  --surface: #F4F1EA;
+  --surface-2: #DCDFD8;
+  --ink: #1C2530;
+  --muted: #525C66;
+  --accent: #B5551F;
+  --accent-ink: #FBF7F0;
+  --accent-text: #A04A1A;
+  --field: #1C2530;
+  --field-ink: #E7E9E4;
+  --border: #1C2530;
+  --focus: #A04A1A;
+  --rule: rgba(28,37,48,.16);
+  --night: #121A24;
+  --night-ink: #ECEAE3;
+  --night-muted: #AEB7C2;
+  --sand: #CBB89A;
+  --cell: #F4F1EA;
+}
+[data-palette="elsewhere"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11161D;
+  --surface: #18202A;
+  --surface-2: #212B37;
+  --ink: #ECEAE3;
+  --muted: #A7B0BA;
+  --accent: #E07A44;
+  --accent-ink: #11161D;
+  --accent-text: #EE915D;
+  --field: #ECEAE3;
+  --field-ink: #11161D;
+  --border: #ECEAE3;
+  --focus: #EE915D;
+  --rule: rgba(236,234,227,.14);
+  --night: #0A0E14;
+  --night-ink: #ECEAE3;
+  --night-muted: #A7B0BA;
+  --sand: #B8A383;
+  --cell: #18202A;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="elsewhere"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #11161D;
+    --surface: #18202A;
+    --surface-2: #212B37;
+    --ink: #ECEAE3;
+    --muted: #A7B0BA;
+    --accent: #E07A44;
+    --accent-ink: #11161D;
+    --accent-text: #EE915D;
+    --field: #ECEAE3;
+    --field-ink: #11161D;
+    --border: #ECEAE3;
+    --focus: #EE915D;
+    --rule: rgba(236,234,227,.14);
+    --night: #0A0E14;
+    --night-ink: #ECEAE3;
+    --night-muted: #A7B0BA;
+    --sand: #B8A383;
+    --cell: #18202A;
+  }
+}

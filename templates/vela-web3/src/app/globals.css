@@ -1,0 +1,649 @@
+@import "tailwindcss";
+
+/*
+  Engine layers. The engine's reset, type roles and the Vela palette go in Tailwind's base layer and
+  the motion and scene styles in the components layer, so any Tailwind utility on an element wins.
+*/
+@import "../engine/tokens/base.css" layer(base);
+@import "./vela-theme.css" layer(base);
+@import "../engine/motion/motion.css" layer(components);
+@import "../engine/three/scene.css" layer(components);
+
+/*
+  Type: the engine's "vela" pairing (Geologica over Onest, from engine/tokens/type/vela.css). The
+  faces are loaded with next/font/local in app/layout.tsx, which preloads them and sizes a
+  metric-matched fallback so the swap does not move text. Their variables are named here.
+
+  Sharpness (Geologica's SHRP axis, 0 = soft rounded joins, 100 = fully cut) is chosen on purpose,
+  the same two steps as the engine's vela pairing:
+    - "SHRP" 100 for display lines (.hero-title, .page-title, the footer wordmark): at 3rem and up
+      the cut joins read as crisp facets, like cleaved stone, which is the template's look.
+    - "SHRP" 60 for section and card headings (h1 to h3, .band-title): enough facet to match the
+      display lines, softer so the cuts do not turn into noise at 1.25rem to 3.5rem.
+    - Text (Onest) has no SHRP axis and stays soft; Geologica with no setting renders at SHRP 0.
+  Geologica runs wider and heavier than Bricolage did, so display tracking is -0.025em and headings
+  -0.02em: tight, but letters never touch.
+*/
+[data-type="vela"] {
+  --font-display: var(--font-geologica), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-text: var(--font-onest), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-code: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --display-weight: 800;
+  --display-tracking: -0.025em;
+  --display-leading: 0.94;
+  --display-settings: "SHRP" 100;
+  --heading-settings: "SHRP" 60;
+  --display-stretch: normal;
+  --heading-weight: 700;
+  --heading-tracking: -0.02em;
+  --text-weight: 400;
+  --strong-weight: 600;
+}
+
+/* Tailwind names for the roles. Components use only these. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-field: var(--field);
+  --color-field-ink: var(--field-ink);
+  --color-field-muted: var(--field-muted);
+  --color-field-accent: var(--field-accent);
+  --color-control: var(--border);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+
+  --font-heading: var(--font-display);
+  --font-body: var(--font-text);
+
+  /* Five sizes, far apart, from the engine's fluid scale. */
+  --text-caption: var(--text-small);
+  --text-copy: var(--text-body);
+  --text-intro: var(--text-lead);
+  --text-title: var(--text-heading);
+  --text-hero: var(--text-display);
+
+  --ease-swift: var(--ease-out);
+}
+
+/* ---------------------------------------------------------------------------------------- */
+
+@layer base {
+  html { background: var(--bg); }
+  body { overflow-x: clip; }
+  summary { cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  code, pre, kbd { font-family: var(--font-code); }
+  /* Headings take the softer sharpness step (see the type block at the top). */
+  h1, h2, h3, .heading { font-variation-settings: var(--heading-settings); }
+}
+
+@layer components {
+  /* The page frame (Tailwind 4's .container would override the engine's, so: .shell). */
+  .shell {
+    width: min(100% - 2 * var(--gutter), var(--shell, var(--container-l)));
+    margin-inline: auto;
+  }
+  .shell-narrow { --shell: var(--container-m); }
+
+  /* Two neighbouring bands add up to one generous gap. */
+  .band { padding-block: var(--space-3xl); }
+  .band-tight { padding-block: var(--space-2xl); }
+
+  /* The hero line: two lines at every width, capped at 7rem. */
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 1.2rem + 6.4vw, 7rem);
+    font-weight: var(--display-weight);
+    font-variation-settings: var(--display-settings);
+    line-height: var(--display-leading);
+    letter-spacing: var(--display-tracking);
+    text-wrap: balance;
+  }
+  .band-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.3rem + 2.4vw, 3.5rem);
+    font-weight: var(--heading-weight);
+    font-variation-settings: var(--heading-settings);
+    line-height: 1;
+    letter-spacing: var(--heading-tracking);
+    text-wrap: balance;
+    max-width: 22ch;
+  }
+  .page-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 1.4rem + 5vw, 6rem);
+    font-weight: var(--display-weight);
+    font-variation-settings: var(--display-settings);
+    line-height: var(--display-leading);
+    letter-spacing: var(--display-tracking);
+    text-wrap: balance;
+  }
+  .intro {
+    font-size: var(--text-lead);
+    line-height: 1.4;
+    max-width: 36ch;
+    text-wrap: pretty;
+  }
+
+  /* Buttons: pill controls, one press feedback for all. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55em;
+    min-height: 3rem;
+    padding: 0.7em 1.4em;
+    border: 0;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-text);
+    font-size: 1rem;
+    font-weight: var(--strong-weight);
+    line-height: 1.1;
+    white-space: nowrap;
+    text-decoration: none;
+    transition:
+      transform var(--dur-press) var(--ease-out),
+      background-color var(--dur-hover) ease,
+      color var(--dur-hover) ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn[disabled], .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+  .btn-sm { min-height: 2.5rem; padding: 0.55em 1.1em; font-size: 0.9375rem; }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-quiet { background: var(--surface); color: var(--ink); }
+  .btn-ink { background: var(--ink); color: var(--bg); }
+  .btn-on-field { background: var(--field-ink); color: var(--field); }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover { background: color-mix(in srgb, var(--accent) 86%, var(--ink)); }
+    .btn-quiet:hover { background: var(--surface-2); }
+    .btn-ink:hover { background: color-mix(in srgb, var(--ink) 84%, var(--bg)); }
+    .btn-on-field:hover { background: color-mix(in srgb, var(--field-ink) 86%, var(--field)); }
+  }
+
+  /* Nav and list links drop the engine's running-text underline until hovered. */
+  .link-quiet { text-decoration-line: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .link-quiet:hover { text-decoration-line: underline; }
+  }
+  /* A text link that names its destination. No arrow: a rule under it draws in from the left on
+     hover (transform only), and is simply shown under reduced motion. */
+  .link-arrow {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding-bottom: 0.15em;
+    font-weight: var(--strong-weight);
+    color: var(--accent-text);
+    text-decoration-line: none;
+  }
+  .link-arrow::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transform: scaleX(0.28);
+    transform-origin: left center;
+    transition: transform var(--dur-ui) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link-arrow:hover::after { transform: scaleX(1); }
+  }
+  .link-arrow:focus-visible::after { transform: scaleX(1); }
+  @media (prefers-reduced-motion: reduce) {
+    .link-arrow::after { transition: none; }
+  }
+
+  /* A whole band in the field colour: ink in light mode, the pale ink in dark mode. */
+  .on-field { background: var(--field); color: var(--field-ink); }
+  .on-field ::selection { background: var(--accent); color: var(--accent-ink); }
+  .on-field :focus-visible { outline-color: var(--field-accent); }
+
+  /* The hero: text column and the orbit scene, both inside the first screen at 1440 x 900. */
+  .hero {
+    display: grid;
+    gap: var(--space-l);
+    align-items: center;
+    padding-block: var(--space-l) var(--space-2xl);
+  }
+  @media (min-width: 60rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      min-height: calc(100svh - var(--header-h));
+      max-height: 62rem;
+      padding-block: var(--space-m) var(--space-l);
+    }
+  }
+  .hero-scene {
+    --scene-ratio: 5 / 4;
+    --scene-ground: var(--bg);
+    width: 100%;
+    max-width: min(100%, 46rem);
+    margin-inline: auto;
+  }
+  @media (min-width: 60rem) {
+    .hero-scene { max-width: min(100%, calc((100svh - var(--header-h) - 8rem) * 1.25)); }
+  }
+  /* Once the canvas is live, the drawn fallback leaves for good: under it, and invisible. */
+  .scene > .scene__fallback { z-index: 0; }
+  .scene > .scene__canvas { z-index: 1; }
+  .scene[data-scene-state="live"] > .scene__fallback {
+    visibility: hidden;
+    transition: opacity 600ms var(--ease-out) 120ms, visibility 0s linear 760ms;
+  }
+
+  /* Status figures under the hero copy: the text face, never tabular inside sentences. */
+  .status-list { display: flex; flex-wrap: wrap; gap: var(--space-s) var(--space-l); }
+  .status-list dd {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+    font-weight: var(--heading-weight);
+    letter-spacing: -0.015em;
+    line-height: 1.05;
+  }
+  .status-list dt { font-size: var(--text-small); color: var(--muted); margin-top: 0.3em; }
+  .status-dot {
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--accent);
+    vertical-align: middle;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .status-dot { animation: vela-beat 2.4s var(--ease-out) infinite; }
+  }
+  @keyframes vela-beat {
+    0%, 70%, 100% { transform: scale(1); }
+    80% { transform: scale(0.6); }
+  }
+
+  /* The live network panel under the hero buttons: a small block explorer. */
+  .pulse {
+    margin-top: var(--space-l);
+    padding: var(--space-s) var(--space-m);
+    border-radius: var(--radius-l);
+    background: var(--surface);
+    max-width: 40rem;
+  }
+  .pulse-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    font-size: var(--text-small);
+    font-weight: var(--strong-weight);
+    color: var(--muted);
+  }
+  .pulse-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-s) var(--space-m);
+    margin-top: var(--space-xs);
+  }
+  .pulse-grid > div:first-child { grid-column: 1 / -1; }
+  @media (min-width: 36rem) {
+    .pulse-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.2fr) minmax(0, 0.9fr); }
+    .pulse-grid > div:first-child { grid-column: auto; }
+  }
+  .pulse-grid dt { font-size: var(--text-small); color: var(--muted); }
+  .pulse-grid dd { margin-top: 0.2em; }
+  .pulse-figure {
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+    font-weight: var(--heading-weight);
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  /* The block number rolls inside a fixed line box; tabular digits only here, a standalone figure. */
+  .pulse-roll {
+    position: relative;
+    display: block;
+    height: 1.1em;
+    overflow: clip;
+    font-variant-numeric: tabular-nums;
+  }
+  .pulse-of { font-size: 0.6em; font-weight: var(--strong-weight); color: var(--muted); letter-spacing: 0; }
+  .spark { flex: none; overflow: visible; margin-bottom: 0.3em; }
+  .spark-line {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .spark-dot { fill: var(--accent); }
+  /* With script and motion, the line waits hidden for anime.js to draw it (see network-pulse.tsx). */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .spark-line, .js .spark-dot { opacity: 0; }
+  }
+  .pulse-receipt {
+    display: grid;
+    gap: 0.15em;
+    margin-top: var(--space-s);
+    padding-top: var(--space-xs);
+    border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+    font-size: 0.9375rem;
+  }
+  .pulse-receipt-label { font-size: var(--text-small); color: var(--muted); }
+  /* Two lines reserved on phones, one from 36rem: the receipts change without moving the page. */
+  .pulse-receipt-line { min-height: 3em; line-height: 1.5; overflow: clip; }
+  @media (min-width: 36rem) { .pulse-receipt-line { min-height: 1.5em; } }
+  .pulse-addr { font-family: var(--font-code); font-size: 0.9em; }
+  .pulse-final { font-weight: var(--strong-weight); color: var(--accent-text); white-space: nowrap; }
+
+  /* Featured apps: the card shuffle deck (app-deck.tsx). Room under the deck for the stack offset
+     and the fan's lower corners before the controls. */
+  .deck-wrap { display: grid; justify-items: center; gap: 5.5rem; padding-block: var(--space-s) 0; }
+  .deck { position: relative; width: min(22rem, 78vw); aspect-ratio: 4 / 5; }
+  .deck-card {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-l);
+    background: var(--bg);
+    border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent), 0 14px 30px -18px color-mix(in srgb, var(--ink) 45%, transparent);
+    overflow: clip;
+    transform-origin: 50% 120%;
+    will-change: transform;
+    user-select: none;
+  }
+  .deck-photo { position: relative; flex: 1 1 auto; min-height: 0; background: var(--surface-2); }
+  .deck-photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06); }
+  /* Grade: the greyscale photo multiplied by a light wash of the accent, so every photo sits in the
+     palette in light and dark. */
+  .deck-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--accent) 34%, #fff);
+    mix-blend-mode: multiply;
+  }
+  .deck-body { padding: var(--space-s) var(--space-s) var(--space-s); }
+  .deck-name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: var(--heading-weight);
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+  .deck-summary { margin-top: 0.4em; font-size: 0.9375rem; line-height: 1.4; color: var(--muted); }
+  .deck-figure { display: flex; align-items: baseline; gap: 0.6em; margin-top: var(--space-xs); max-width: none; }
+  .deck-figure-value {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: var(--heading-weight);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .deck-figure-label { font-size: var(--text-small); color: var(--muted); line-height: 1.3; }
+  .deck-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+  @media (prefers-reduced-motion: reduce) {
+    .deck-pause { display: none; }
+  }
+
+  /* Timeline of a settlement: a filled track with three stops placed by time. */
+  .track {
+    position: relative;
+    height: 0.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--surface-2);
+    overflow: clip;
+  }
+  .track-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--accent);
+    transform-origin: left center;
+    transform: scaleX(var(--fill, 1));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .track[data-armed] .track-fill { transform: scaleX(0); }
+    .js .track[data-armed][data-played] .track-fill {
+      transform: scaleX(1);
+      transition: transform 940ms cubic-bezier(0.65, 0, 0.35, 1);
+    }
+  }
+
+  /* Code sample: a real code block, in the field colour. */
+  .code-card {
+    background: var(--field);
+    color: var(--field-ink);
+    border-radius: var(--radius-l);
+    overflow: clip;
+  }
+  .code-card pre {
+    margin: 0;
+    padding: var(--space-m);
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    tab-size: 2;
+  }
+  .code-card pre:focus-visible { outline-offset: -4px; }
+  .tok-k { color: var(--field-accent); }
+  .tok-s { color: var(--field-ink); font-style: italic; }
+  .tok-c { color: var(--field-muted); }
+
+  .tab {
+    min-height: 2.5rem;
+    padding: 0.45em 1em;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--field-muted);
+    font-weight: var(--strong-weight);
+    font-size: 0.9375rem;
+    transition: background-color var(--dur-hover) ease, color var(--dur-hover) ease;
+  }
+  .tab[aria-selected="true"] { background: var(--field-ink); color: var(--field); }
+  @media (hover: hover) and (pointer: fine) {
+    .tab:not([aria-selected="true"]):hover { color: var(--field-ink); }
+  }
+
+  /* Filter chips on light ground (ecosystem, governance). */
+  .chip {
+    min-height: 2.5rem;
+    padding: 0.45em 1.05em;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: var(--strong-weight);
+    font-size: 0.9375rem;
+    transition: background-color var(--dur-hover) ease, color var(--dur-hover) ease, transform var(--dur-press) var(--ease-out);
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  @media (hover: hover) and (pointer: fine) {
+    .chip:not([aria-pressed="true"]):hover { background: var(--surface-2); }
+  }
+
+  /* Search field: the engine input, round to match the controls. */
+  .search {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7em 1.25em;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .search::placeholder { color: var(--muted); opacity: 1; }
+  .search::-webkit-search-cancel-button { cursor: pointer; }
+
+  /* Data tables: real tables keep their row lines. */
+  .data-table { width: 100%; font-size: 0.9375rem; }
+  .data-table th {
+    text-align: left;
+    font-weight: var(--strong-weight);
+    font-size: var(--text-small);
+    color: var(--muted);
+    padding: 0.75rem 1rem 0.75rem 0;
+    white-space: nowrap;
+  }
+  .data-table td {
+    padding: 0.95rem 1rem 0.95rem 0;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+    vertical-align: middle;
+  }
+  .data-table th[scope="row"] {
+    padding: 0.95rem 1rem 0.95rem 0;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+    font-size: 0.9375rem;
+    color: var(--ink);
+    white-space: normal;
+  }
+  .data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .data-table th.num { text-align: right; }
+  .sort-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    border: 0;
+    padding: 0.2em 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+  .sort-btn[data-active="true"] { color: var(--ink); }
+
+  /* Status pills on proposals and validators. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.2em 0.7em;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-small);
+    font-weight: var(--strong-weight);
+    background: var(--surface);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .pill-live { background: var(--accent); color: var(--accent-ink); }
+  .pill-ok { background: color-mix(in srgb, var(--ok) 18%, var(--bg)); color: var(--ink); }
+  .pill-bad { background: color-mix(in srgb, var(--danger) 16%, var(--bg)); color: var(--ink); }
+
+  /* Vote bar: yes in ink, no in surface-2 hatch-free, abstain in surface. */
+  .vote-bar {
+    display: flex;
+    height: 0.625rem;
+    border-radius: var(--radius-pill);
+    overflow: clip;
+    background: var(--surface);
+  }
+  .vote-yes { background: var(--ink); }
+  .vote-no { background: var(--accent); }
+
+  /* FAQ: details rows with a turning plus. */
+  .faq-item {
+    background: var(--surface);
+    border-radius: var(--radius-l);
+    padding-inline: var(--space-m);
+    transition: background-color var(--dur-hover) ease;
+  }
+  .faq-item[open] { background: var(--surface-2); }
+  .faq-item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-s);
+    padding-block: var(--space-s);
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    font-weight: var(--strong-weight);
+    line-height: 1.3;
+    list-style: none;
+  }
+  .faq-item summary:focus-visible { outline-offset: 6px; border-radius: var(--radius-m); }
+  .faq-plus { flex: none; transition: transform var(--dur-ui) var(--ease-out); }
+  .faq-item[open] .faq-plus { transform: rotate(45deg); }
+  .faq-item p { padding-bottom: var(--space-m); color: var(--ink); }
+
+  /* Form states. */
+  .form-input {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7em 1.2em;
+    border: 1px solid color-mix(in srgb, var(--field-ink) 45%, transparent);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--field-ink);
+  }
+  .form-input::placeholder { color: var(--field-muted); opacity: 1; }
+  .form-input[aria-invalid="true"] { border-color: var(--field-danger); }
+  .form-msg-error { color: var(--field-danger); }
+
+  /* Header. */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg);
+    transition: box-shadow var(--dur-ui) ease;
+  }
+  .site-header[data-scrolled="true"] { box-shadow: 0 8px 24px -18px color-mix(in srgb, var(--ink) 55%, transparent); }
+  .nav-link {
+    padding: 0.5em 0.85em;
+    border-radius: var(--radius-pill);
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration-line: none;
+    transition: background-color var(--dur-hover) ease;
+  }
+  .nav-link[aria-current="page"] { background: var(--surface); }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-link:hover { background: var(--surface); }
+  }
+
+  /* Phone menu sheet. */
+  .menu-sheet {
+    position: fixed;
+    inset: var(--header-h) 0 auto 0;
+    z-index: 39;
+    background: var(--bg);
+    padding: var(--space-s) var(--gutter) var(--space-l);
+    box-shadow: var(--shadow-overlay);
+    transform-origin: top center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-sheet[data-open="true"] { animation: sheet-in var(--dur-ui) var(--ease-out); }
+  }
+  @keyframes sheet-in {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Skeletons for the loading state: a tone step that breathes, no shimmer gradients. */
+  .skeleton { background: var(--surface); border-radius: var(--radius-m); }
+  @media (prefers-reduced-motion: no-preference) {
+    .skeleton { animation: breathe 1.6s ease-in-out infinite; }
+  }
+  @keyframes breathe { 50% { opacity: 0.55; } }
+
+  /* The footer's wordmark, at full width. */
+  .wordmark-xl {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-variation-settings: var(--display-settings);
+    font-size: min(40vw, 38rem);
+    line-height: 0.78;
+    letter-spacing: -0.025em;
+  }
+
+  /* Paragraph helpers: the engine caps p at --measure; bars and tables need the full width. */
+  .measure-none { max-width: none; }
+}

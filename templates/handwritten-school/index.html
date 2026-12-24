@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wren Lane School: come and see our school</title>
+<meta name="description" content="Wren Lane is a small village primary school for children aged 4 to 11: a day at school, our seven classes, lunch this week, term dates and open mornings. Sample site built with the Wren Lane template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF8F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18202E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();</script>
+<link rel="preload" href="fonts/mali-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 1.7" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
+  <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2"/></filter>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead" id="masthead">
+  <div class="masthead__inner shell">
+    <a class="wordmark" href="index.html"><span class="wordmark__w" aria-hidden="true">W</span>Wren Lane School</a>
+    <nav class="nav" aria-label="Main">
+      <ul role="list">
+        <li><a href="index.html#day">A day</a></li>
+        <li><a href="index.html#classes">Classes</a></li>
+        <li><a href="index.html#lunch">Lunch</a></li>
+        <li><a href="index.html#dates">Term dates</a></li>
+        <li><a href="admissions.html">Starting school</a></li>
+      </ul>
+    </nav>
+    <div class="masthead__tools">
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="Switch between day and night">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-sun" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM12 1v3M12 20v3M1 12h3M20 12h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="i-moon" d="M12 3c-1 4 0 9 6 11-1 4-5 7-9 6.5A9 9 0 0 1 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+      <a class="btn btn--small masthead__cta" href="index.html#visit">Book a visit</a>
+      <button class="iconbtn menu-btn" type="button" data-menu aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero: the headline beside a child's crayon drawing of the school, which draws itself. -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__grid shell">
+      <div class="hero__copy">
+        <p class="note note--up" data-rise>a small village school, ages 4 to 11 <span data-arrow></span></p>
+        <h1 class="hero__title" id="hero-title"><span data-rise>Come and see</span> <span data-rise><span class="ringed">our<span data-ring></span></span> school</span></h1>
+        <p class="hero__lead" data-rise>One class in every year, a garden the children dig themselves, and lunch cooked in our own kitchen. Come on an open morning and see a normal day.</p>
+        <div class="hero__cta" data-rise>
+          <a class="btn" href="#visit">Book a visit</a>
+          <a class="textlink" href="#dates">Term dates</a>
+        </div>
+        <ul class="hero__facts" role="list" data-rise>
+          <li><b>7</b> classes, Reception to Year 6</li>
+          <li><b>8:45</b> doors open, <b>3:15</b> home</li>
+          <li>breakfast club from <b>7:45</b></li>
+        </ul>
+      </div>
+      <figure class="frame hero__art">
+        <span class="tape tape--tl" aria-hidden="true"></span><span class="tape tape--br" aria-hidden="true"></span>
+        <div class="frame__paper" data-kid></div>
+        <figcaption class="note">drawn by a Year 2 (sample drawing)</figcaption>
+        <a class="sticky sticky--hero" href="#visit" data-sticky><span class="sticky__k">Open morning</span><span class="sticky__d" data-next-open>Thursday, 9:30</span><span class="sticky__go">book a place</span></a>
+      </figure>
+    </div>
+  </section>
+
+  <!-- A day at Wren Lane: a paper aeroplane flies down the dotted path as you scroll. -->
+  <section class="day" id="day" aria-labelledby="day-title">
+    <header class="sechead shell" data-reveal>
+      <h2 id="day-title">A day at Wren Lane<span data-ruler></span></h2>
+      <p class="note sechead__note">gates open at 8:30 for early birds <span data-arrow></span></p>
+    </header>
+    <div class="day__track shell">
+      <svg class="day__path" data-day-svg aria-hidden="true"><path class="day__line" data-day-line d=""/><path class="day__done" data-day-done d=""/></svg>
+      <div class="day__plane" data-plane aria-hidden="true"></div>
+      <ol class="stops" data-stops></ol>
+    </div>
+  </section>
+
+  <!-- Our classes: seven coats on seven pegs. -->
+  <section class="classes" id="classes" aria-labelledby="classes-title">
+    <header class="sechead shell" data-reveal>
+      <h2 id="classes-title">Our classes<span data-ruler></span></h2>
+      <p class="note sechead__note">pick a peg to see what that class is up to <span data-arrow></span></p>
+    </header>
+    <div class="shell">
+      <div class="rail" role="tablist" aria-label="Classes" data-pegs data-reveal></div>
+      <div class="classcard" role="tabpanel" data-classcard aria-live="polite" data-reveal></div>
+    </div>
+  </section>
+
+  <!-- On the fridge: photographs and children's work, taped up. -->
+  <section class="fridge" id="fridge" aria-labelledby="fridge-title">
+    <header class="sechead shell" data-reveal>
+      <h2 id="fridge-title">On the fridge this week<span data-ruler></span></h2>
+      <p class="note sechead__note">changed every Friday afternoon <span data-arrow></span></p>
+    </header>
+    <div class="fridge__board shell">
+      <figure class="snap snap--a" data-snap><span class="tape" aria-hidden="true"></span><img src="assets/img/paints.webp" width="1280" height="853" alt="A box of watercolour paints with a brush resting across it" loading="lazy"><figcaption class="note">Year 4's paint box, after the mosaic</figcaption></figure>
+      <figure class="snap snap--b" data-snap><span class="tape" aria-hidden="true"></span><img src="assets/img/garden.webp" width="1280" height="853" alt="A wooden raised bed full of lettuces and salad leaves" loading="lazy"><figcaption class="note">the first lettuces from the Hedgehogs' bed</figcaption></figure>
+      <article class="work work--poem" data-snap>
+        <span class="magnet magnet--blue" aria-hidden="true"></span>
+        <p class="work__k">Year 2 writing</p>
+        <p class="work__text">The snail goes slow<br>he has his house<br>he leaves a silver<br>ribbon on the path</p>
+        <p class="work__by">by Maisie, Year 2 (sample)</p>
+      </article>
+      <figure class="snap snap--c" data-snap><span class="tape" aria-hidden="true"></span><img src="assets/img/books.webp" width="1280" height="960" alt="Library shelves full of children's books" loading="lazy"><figcaption class="note">the library corner, now with beanbags</figcaption></figure>
+      <article class="work work--recipe" data-snap>
+        <span class="magnet magnet--sun" aria-hidden="true"></span>
+        <p class="work__k">Science notebook</p>
+        <p class="work__text">yellow + blue = green<br>red + yellow = orange<br>all of them = brown (oops)</p>
+        <p class="work__by">Year 1 colour mixing</p>
+      </article>
+      <figure class="snap snap--d" data-snap><span class="tape" aria-hidden="true"></span><img src="assets/img/drawing.webp" width="1280" height="853" alt="A child's hand drawing with a felt-tip pen on white paper" loading="lazy"><figcaption class="note">drawing club, Wednesdays</figcaption></figure>
+      <article class="headnote" data-snap>
+        <span class="magnet magnet--green" aria-hidden="true"></span>
+        <p class="headnote__k">From the head's desk</p>
+        <p class="headnote__text">Thank you for all the jars for the jam sale: we made enough for new wellies for the garden. Forest school is on Tuesday this week, so please send waterproofs.</p>
+        <p class="headnote__sign">Mrs Vance, head teacher</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Lunch this week. -->
+  <section class="lunch" id="lunch" aria-labelledby="lunch-title">
+    <div class="lunch__grid shell">
+      <header class="lunch__head" data-reveal>
+        <h2 id="lunch-title">Lunch this week<span data-ruler></span></h2>
+        <p class="lunch__lead">Cooked every morning by Mrs Patel and Jo in the school kitchen. Free for every infant; juniors can bring a packed lunch.</p>
+        <p class="note">the green ring means vegetarian</p>
+      </header>
+      <div class="menu" data-reveal>
+        <div class="menu__tabs" role="tablist" aria-label="Day of the week" data-lunch-tabs></div>
+        <div class="menu__card" role="tabpanel" data-lunch-card></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Term dates: a felt-tip year planner. -->
+  <section class="dates" id="dates" aria-labelledby="dates-title">
+    <header class="sechead shell" data-reveal>
+      <h2 id="dates-title">Term dates 2026 to 2027<span data-ruler></span></h2>
+      <p class="note sechead__note" data-next-break>next holiday</p>
+    </header>
+    <div class="shell">
+      <div class="planner" data-planner data-reveal></div>
+      <ul class="keydates" role="list" data-keydates></ul>
+    </div>
+  </section>
+
+  <!-- Book a visit. -->
+  <section class="visit" id="visit" aria-labelledby="visit-title">
+    <div class="visit__grid shell">
+      <header class="visit__head" data-reveal>
+        <h2 id="visit-title">Book a visit<span data-ruler></span></h2>
+        <p>Open mornings run every Thursday in term at 9:30 and last about forty-five minutes. Our Year 6 guides show you round while lessons carry on, and you finish with a cup of tea and the head.</p>
+        <p class="note">bring your child if you like <span data-arrow></span></p>
+        <address class="visit__addr" data-address></address>
+      </header>
+      <div class="sheet" data-reveal>
+        <span class="tape tape--tl" aria-hidden="true"></span>
+        <form class="visitform" data-visit novalidate>
+          <fieldset class="vf__mornings"><legend>Which Thursday?</legend><div class="chips" data-mornings></div></fieldset>
+          <label class="vf"><span>Your name</span><input name="name" autocomplete="name" required></label>
+          <label class="vf"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+          <label class="vf"><span>Your child would start in</span>
+            <select name="start"><option value="">Choose one</option><option>Reception, September 2027</option><option>Reception, September 2028</option><option>Another year group, as soon as possible</option></select></label>
+          <label class="vf vf--wide"><span>Anything we should know? (optional)</span><textarea name="notes" rows="3" placeholder="Access needs, questions, brothers or sisters already here"></textarea></label>
+          <div class="vf__foot vf--wide"><button class="btn" type="submit">Book my place</button><p class="vf__msg" data-visit-msg role="status"></p></div>
+        </form>
+        <div class="visitdone" data-visit-done hidden>
+          <p class="sticker" aria-hidden="true">thank you!</p>
+          <p class="visitdone__line" data-visit-summary></p>
+          <button class="textlink" type="button" data-visit-again>Change the booking</button>
+        </div>
+      </div>
+    </div>
+    <p class="shell caption">A sample form: it sends nothing. Connect it in <code>js/home.js</code>.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner shell">
+    <div>
+      <p class="footer__name">Wren Lane School</p>
+      <p class="footer__addr" data-footer-addr></p>
+    </div>
+    <ul class="footer__links" role="list">
+      <li><a href="index.html#day">A day at school</a></li>
+      <li><a href="index.html#classes">Classes</a></li>
+      <li><a href="index.html#dates">Term dates</a></li>
+      <li><a href="admissions.html">Starting school</a></li>
+      <li><a href="index.html#visit">Book a visit</a></li>
+    </ul>
+    <p class="footer__small">Wren Lane School is an invented sample school; every name, time, menu and date is sample content. Photographs from Pixabay, drawings made in code.</p>
+  </div>
+</footer>
+</body>
+</html>

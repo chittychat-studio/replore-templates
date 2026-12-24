@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-palette="crumb" data-type="crumb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a plan: Crumb</title>
+<meta name="description" content="Build a Crumb plan: your pet's name, weight, age and how active they are, and the recipe. See the grams a day, when refills ship and the price per day.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6EBDD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#221812" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/plan.js"></script>
+</head>
+<body data-page="plan">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+  <!-- EDIT: the plan builder. Maths in js/portion.js, prices and factors in content.js (feed) -->
+  <section class="plan-page" aria-labelledby="plan-title" data-own-motion>
+    <div class="container">
+      <div class="sec-head sec-head--left">
+        <p class="pill pill--butter">Three minutes</p>
+        <h1 id="plan-title" class="heading">Build your pet's plan</h1>
+        <p class="muted">A starting portion from weight, age and how busy they are. Adjust with your vet if they gain or lose weight.</p>
+      </div>
+      <div class="plan__grid">
+        <form class="card plan-form" data-plan novalidate>
+          <label class="fld"><span>Pet's name</span><input type="text" name="name" maxlength="20" autocomplete="off" placeholder="For example: Biscuit" aria-describedby="e-name"><span class="err" id="e-name" data-err="name" aria-live="polite"></span></label>
+          <fieldset class="fset"><legend>Dog or cat</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="sp" value="dog" checked><span>Dog</span></label>
+              <label class="opt"><input type="radio" name="sp" value="cat"><span>Cat</span></label>
+            </div>
+          </fieldset>
+          <label class="fld"><span>Weight in kg</span><input type="number" name="kg" min="1" max="80" step="0.5" value="12" inputmode="decimal" aria-describedby="e-kg"><span class="err" id="e-kg" data-err="kg" aria-live="polite"></span></label>
+          <fieldset class="fset"><legend>Age</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="age" value="young"><span data-young>Puppy</span></label>
+              <label class="opt"><input type="radio" name="age" value="adult" checked><span>Adult</span></label>
+              <label class="opt"><input type="radio" name="age" value="senior"><span>Senior</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="fset"><legend>How busy are they?</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="act" value="0" checked><span>Usual walks and naps</span></label>
+              <label class="opt"><input type="radio" name="act" value="1"><span>Very active</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="fset"><legend>Recipe</legend>
+            <div class="opts" data-recipes></div>
+            <p class="small muted" data-cat-note hidden>Cats get salmon and sweet potato, the recipe made for them.</p>
+          </fieldset>
+          <button class="button" type="submit" data-press>Save this plan</button>
+          <p class="plan-done" data-done aria-live="polite" hidden></p>
+        </form>
+
+        <aside class="card plan-sum" aria-labelledby="sum-title" aria-live="polite">
+          <h2 id="sum-title" data-sum-title>Your dog's plan</h2>
+          <img src="assets/recipe-salmon.webp" alt="" width="800" height="640" data-sum-img>
+          <dl>
+            <div><dt>A day</dt><dd data-s-g></dd></div>
+            <div><dt>Meals</dt><dd data-s-meals></dd></div>
+            <div><dt>A 2 kg tin lasts</dt><dd data-s-days></dd></div>
+            <div><dt>Each refill ships on</dt><dd data-s-every></dd></div>
+            <div><dt>Per refill</dt><dd data-s-tin></dd></div>
+          </dl>
+          <div class="plan-sum__total"><span>A day</span><strong data-s-day></strong></div>
+          <p class="small">Sample prices. Delivery is free, pause or cancel any time.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot" id="footer"></footer>
+</body>
+</html>

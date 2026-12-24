@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-palette="oblique" data-type="oblique">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found: Oblique</title>
+<meta name="description" content="This page does not exist. Sample site built with the Oblique template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFE6DA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11211D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/lost.js"></script>
+</head>
+<body data-page="lost">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+  <section class="lost">
+    <div class="container lost__grid">
+      <figure class="plate" id="plate">
+        <img class="plate__still" src="assets/img/stair-turned-light.webp" width="1400" height="1280" alt="">
+        <img class="plate__still plate__still--dark" src="assets/img/stair-turned-dark.webp" width="1400" height="1280" alt="">
+        <canvas class="plate__canvas" aria-hidden="true"></canvas>
+        <span class="tag tag--tl mono">Plate 404, seen from the wrong side</span>
+        <figcaption class="sr-only">The studio's endless staircase seen from the wrong angle, with a gap where the loop should close.</figcaption>
+      </figure>
+      <div data-rise="kids">
+        <p class="kicker mono">Error 404</p>
+        <h1 class="lost__title">This flight <em>leads nowhere.</em></h1>
+        <p>From here the stair has a gap in it. The page you were looking for has moved or never existed.</p>
+        <div class="lost__links"><a class="go mono" href="index.html">Back to the studio</a><a class="go mono" href="index.html#work">See the work</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot" id="footer"></footer>
+</body>
+</html>

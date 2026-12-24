@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-palette="fern" data-type="fern">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clay and Fern: slow yoga in an old pottery</title>
+<meta name="description" content="Clay and Fern is a small yoga studio in a converted pottery. Slow flow, yin and clay and breath classes. Sample site built with the Clay and Fern template.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F0E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F1A15" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preload" href="fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" tabindex="-1">
+  <!-- EDIT: hero -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="label">A yoga studio in Kiln Yard</p>
+        <h1 class="display hero__title">Slow yoga in an old pottery</h1>
+        <p class="lead hero__lead">Unhurried classes in a whitewashed kiln room. Small groups, long holds, warm blankets, and tea after.</p>
+        <div class="hero__actions">
+          <a class="button" href="timetable.html">Book a first class</a>
+          <a class="link-slide hero__link" href="#week">See the timetable</a>
+        </div>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <svg class="cut cut--rainbow" viewBox="0 0 300 160">
+          <path class="rb rb1" d="M20 160a130 130 0 0 1 260 0" />
+          <path class="rb rb2" d="M52 160a98 98 0 0 1 196 0" />
+          <path class="rb rb3" d="M84 160a66 66 0 0 1 132 0" />
+        </svg>
+        <figure class="arch arch--hero"><img src="assets/photos/arch-plant.webp" width="900" height="1200" alt=""></figure>
+        <svg class="cut cut--sun" viewBox="0 0 200 100"><path d="M0 100a100 100 0 0 1 200 0Z" fill="var(--terracotta)"/></svg>
+        <svg class="cut cut--leaf" viewBox="0 0 140 120"><path d="M8 116C14 58 56 14 134 6c-6 66-52 106-126 110Z" fill="var(--olive)"/><path d="M14 110C50 74 84 46 122 16" stroke="var(--bg)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <svg class="cut cut--pebble" viewBox="0 0 140 120"><path d="M66 6c40-4 70 26 66 62-4 34-40 54-76 46C20 106 2 80 10 50 16 24 36 8 66 6Z" fill="var(--clay)"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: three ways to practise -->
+  <section class="section ways" id="classes" aria-labelledby="ways-h">
+    <div class="container">
+      <div class="head">
+        <p class="label">Three ways to practise</p>
+        <h2 id="ways-h">Pick the pace you need this week</h2>
+      </div>
+      <div class="ways__grid">
+        <article class="way" data-rise="0">
+          <svg class="way__cut" viewBox="0 0 120 80" aria-hidden="true"><path d="M0 80a60 60 0 0 1 120 0Z" fill="var(--terracotta)"/></svg>
+          <h3>Slow Flow</h3>
+          <p>Long holds and steady breath, one pose melting into the next. Strong, but never rushed.</p>
+          <p class="way__len label">75 minutes</p>
+        </article>
+        <article class="way way--sand" data-rise="1">
+          <svg class="way__cut" viewBox="0 0 120 80" aria-hidden="true"><path d="M60 4c34 0 56 18 54 40-2 22-26 34-56 34S4 64 6 42C8 20 28 4 60 4Z" fill="var(--olive)"/></svg>
+          <h3>Yin and Rest</h3>
+          <p>Floor poses held for minutes at a time, then a long rest under a wool blanket.</p>
+          <p class="way__len label">60 minutes</p>
+        </article>
+        <article class="way" data-rise="2">
+          <svg class="way__cut" viewBox="0 0 120 80" aria-hidden="true"><path d="M16 76C22 40 48 10 104 4c-4 44-36 70-88 72Z" fill="var(--clay)"/></svg>
+          <h3>Clay and Breath</h3>
+          <p>Thirty minutes of breathing practice, then thirty at the potter's wheel in the old kiln room.</p>
+          <p class="way__len label">60 minutes</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: this week (rows from content.js week) -->
+  <section class="section week" id="week" aria-labelledby="week-h">
+    <div class="container">
+      <div class="head head--row">
+        <div><p class="label">This week</p><h2 id="week-h">The timetable</h2></div>
+        <a class="link-slide" href="timetable.html">Full timetable and booking</a>
+      </div>
+      <div class="weekgrid" data-week></div>
+    </div>
+  </section>
+
+  <!-- EDIT: the room -->
+  <section class="section room" aria-labelledby="room-h">
+    <div class="container room__grid">
+      <figure class="arch arch--a"><img src="assets/photos/room-window.webp" width="800" height="1000" alt="A deep window in a pink plaster wall with small potted plants on the sill" loading="lazy"></figure>
+      <div class="room__text">
+        <p class="label">The room</p>
+        <h2 id="room-h">A kiln room that kept its warmth</h2>
+        <p>The studio was a pottery for sixty years. The brick kiln still stands at one end; the floor is old oak, the walls are lime plaster, and the light comes in low through two deep windows.</p>
+        <p>Mats, blocks, bolsters and blankets are all here. Bring nothing but comfortable clothes.</p>
+      </div>
+      <figure class="arch arch--b"><img src="assets/photos/room-vase.webp" width="800" height="1000" alt="A pale vase of dried branches on a wooden table against a worn blue wall" loading="lazy"></figure>
+      <svg class="cut cut--room" viewBox="0 0 140 120" aria-hidden="true"><path d="M66 6c40-4 70 26 66 62-4 34-40 54-76 46C20 106 2 80 10 50 16 24 36 8 66 6Z" fill="var(--terracotta)"/></svg>
+    </div>
+  </section>
+
+  <!-- EDIT: teachers -->
+  <section class="section teachers" id="teachers" aria-labelledby="teachers-h">
+    <div class="container">
+      <div class="head"><p class="label">Teachers</p><h2 id="teachers-h">Three teachers, one pace</h2></div>
+      <div class="teachers__grid">
+        <figure class="teacher" data-rise="0"><div class="arch"><img src="assets/photos/teacher-clay.webp" width="600" height="750" alt="Hands shaping a bowl on a potter's wheel" loading="lazy"></div><figcaption><b>Mira</b><span>Slow Flow and Clay and Breath. Potter first, teacher second.</span></figcaption></figure>
+        <figure class="teacher" data-rise="1"><div class="arch"><img src="assets/photos/teacher-macrame.webp" width="600" height="750" alt="A macrame wall hanging of knotted leaves" loading="lazy"></div><figcaption><b>Ana</b><span>Yin and First Steps. Twelve years of teaching beginners.</span></figcaption></figure>
+        <figure class="teacher" data-rise="2"><div class="arch"><img src="assets/photos/teacher-vase.webp" width="600" height="750" alt="A white vase of dried flowers on a woven mat" loading="lazy"></div><figcaption><b>Joss</b><span>Early Slow Flow. Believes every class should end with tea.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: prices (from content.js prices) -->
+  <section class="prices" id="prices" aria-labelledby="prices-h">
+    <div class="container">
+      <div class="head"><p class="label">Prices</p><h2 id="prices-h">Simple, and your first class is half price</h2></div>
+      <div class="prices__grid" data-prices></div>
+    </div>
+  </section>
+
+  <!-- EDIT: visit -->
+  <section class="section visit" id="visit" aria-labelledby="visit-h">
+    <div class="container visit__grid">
+      <div>
+        <p class="label">Visit</p>
+        <h2 id="visit-h">9 Kiln Yard</h2>
+        <dl class="facts">
+          <div><dt>Getting here</dt><dd>Five minutes from the station. Bike racks in the yard.</dd></div>
+          <div><dt>Arrive</dt><dd>Ten minutes early for your first class.</dd></div>
+          <div><dt>Bring</dt><dd>Comfortable clothes. Everything else is here.</dd></div>
+          <div><dt>Access</dt><dd>Step-free entrance and toilet. Chairs for any class.</dd></div>
+        </dl>
+      </div>
+      <figure class="map" aria-label="Map: Kiln Yard is off Mill Lane, five minutes from the station">
+        <svg viewBox="0 0 520 400" role="img" aria-hidden="true">
+          <rect width="520" height="400" rx="24" fill="var(--sand)"/>
+          <path d="M40 300 C160 260 300 330 480 280" stroke="var(--clay)" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <path d="M260 40 V290" stroke="var(--clay)" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <path d="M320 150 A52 52 0 0 1 424 150 V210 H320Z" fill="var(--terracotta)"/>
+          <circle cx="110" cy="110" r="34" fill="var(--olive)"/>
+          <text x="330" y="245" fill="var(--ink)" font-family="Karla, sans-serif" font-size="15" letter-spacing="3">KILN YARD</text>
+          <text x="272" y="70" fill="var(--ink)" font-family="Karla, sans-serif" font-size="13" letter-spacing="3">MILL LANE</text>
+          <text x="60" y="340" fill="var(--ink)" font-family="Karla, sans-serif" font-size="13" letter-spacing="3">TO THE STATION</text>
+        </svg>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<div class="weave" aria-hidden="true"></div>
+<footer class="footer" id="footer"></footer>
+</body>
+</html>

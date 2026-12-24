@@ -1,0 +1,73 @@
+/*
+  Palette: okapi (template-local). Paper ground, navy ink, flat tomato, sunflower, teal and sky.
+  Light and dark, same roles as the engine themes (engine/tokens/themes/*.css), plus four
+  illustration fills (--sun, --teal, --sky, --paper) and --line for the drawn outlines.
+  Button text on --accent is set at 19px bold (large text, AA 3:1).
+  Original work for the Cardzo template gallery. MIT licence.
+*/
+[data-palette="okapi"] {
+  color-scheme: light;
+  --bg: #FBF7EF;
+  --surface: #F3EADB;
+  --surface-2: #E9DDC8;
+  --ink: #1D2B4F;
+  --muted: #4A5573;
+  --accent: #E2502B;
+  --accent-ink: #FFFFFF;
+  --accent-text: #B53A17;
+  --field: #1D2B4F;
+  --field-ink: #FBF7EF;
+  --border: #1D2B4F;
+  --focus: #1D2B4F;
+  --sun: #F7B733;
+  --teal: #1F9E8E;
+  --sky: #BFE0F2;
+  --paper: #FFFDF8;
+  --line: #1D2B4F;
+  --offset: #1D2B4F;
+}
+[data-palette="okapi"][data-theme="dark"],
+[data-theme="dark"] [data-palette="okapi"] {
+  color-scheme: dark;
+  --bg: #111A33;
+  --surface: #1A2546;
+  --surface-2: #24305A;
+  --ink: #F6EFE2;
+  --muted: #B9C0D6;
+  --accent: #F2683F;
+  --accent-ink: #111A33;
+  --accent-text: #FF9471;
+  --field: #F7B733;
+  --field-ink: #111A33;
+  --border: #F6EFE2;
+  --focus: #F7B733;
+  --sun: #F7B733;
+  --teal: #2BB5A3;
+  --sky: #9CCBE6;
+  --paper: #FFF8EC;
+  --line: #0B1124;
+  --offset: #050913;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="okapi"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #111A33;
+    --surface: #1A2546;
+    --surface-2: #24305A;
+    --ink: #F6EFE2;
+    --muted: #B9C0D6;
+    --accent: #F2683F;
+    --accent-ink: #111A33;
+    --accent-text: #FF9471;
+    --field: #F7B733;
+    --field-ink: #111A33;
+    --border: #F6EFE2;
+    --focus: #F7B733;
+    --sun: #F7B733;
+    --teal: #2BB5A3;
+    --sky: #9CCBE6;
+    --paper: #FFF8EC;
+    --line: #0B1124;
+    --offset: #050913;
+  }
+}

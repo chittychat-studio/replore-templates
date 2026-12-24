@@ -1,0 +1,24 @@
+{
+  "slug": "minimal-photographer",
+  "title": "Darkroom",
+  "category": "Portfolio",
+  "style": "Minimalism",
+  "family": "Clean and structured",
+  "tags": [
+    "photographer",
+    "portfolio",
+    "architecture",
+    "prints",
+    "commissions",
+    "minimal",
+    "light",
+    "dark"
+  ],
+  "stack": "HTML, CSS, ES modules, Motion 14.6.0, anime.js 4.5.0 (no build step)",
+  "pages": [
+    "Home",
+    "Series",
+    "404"
+  ],
+  "signature": "A framed print on the wall grows out of its mat as you scroll until the photograph fills the screen; then a pinned filmstrip of five series runs sideways, and a black contact sheet slides like negatives on a light box while grease-pencil rings draw around the picks"
+}

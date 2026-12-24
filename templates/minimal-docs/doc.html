@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-palette="index" data-type="index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick start, Pallet docs</title>
+<meta name="description" content="A page of the Pallet docs. Sample docs site made with the Index template by Cardzo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.protocol!=="file:")document.documentElement.classList.add("js");</script>
+<link rel="preload" href="engine/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/tokens/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="engine/motion/motion.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="content.js"></script>
+<script defer src="engine/vendor/motion/motion.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body data-page="doc">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="bar bar--doc" data-bar>
+  <div class="wrap wrap--wide bar__in">
+    <a class="mark" href="index.html" aria-label="Pallet docs, home">
+      <svg class="mark__glyph" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" fill="currentColor"/><rect x="2" y="8.5" width="16" height="3" fill="currentColor"/><rect x="2" y="14" width="3" height="3" fill="currentColor"/><rect x="8.5" y="14" width="3" height="3" fill="currentColor"/><rect x="15" y="14" width="3" height="3" fill="currentColor"/></svg>
+      <span class="mark__name">Pallet</span>
+    </a>
+    <label class="version"><span class="sr-only">Version</span>
+      <select data-version aria-label="Docs version"><option>v2.4</option><option>v2.3</option><option>v1.x</option></select>
+    </label>
+    <nav class="nav" aria-label="Main">
+      <a class="link-slide" href="doc.html?p=quick-start" aria-current="page">Docs</a>
+      <a class="link-slide" href="index.html#recipes">Guides</a>
+      <a class="link-slide" href="doc.html?p=api-enqueue">API</a>
+      <a class="link-slide" href="index.html#releases">Changelog</a>
+    </nav>
+    <button class="search-btn" type="button" data-search-open aria-haspopup="dialog">
+      <span class="search-btn__label">Search the docs</span>
+      <span class="keys" aria-hidden="true"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+    </button>
+    <button class="toggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap wrap--wide docs">
+  <nav class="side" aria-label="Docs" data-side>
+    <button class="side__toggle text-btn" type="button" aria-expanded="false" aria-controls="side-list" data-side-toggle>Menu</button>
+    <div class="side__list" id="side-list" data-side-list>
+      <!-- built from content.js sections -->
+      <p class="side__title">Guides</p>
+      <ul role="list"><li><a href="doc.html?p=quick-start" aria-current="page">Quick start</a></li></ul>
+    </div>
+  </nav>
+
+  <main id="main" class="article" tabindex="-1">
+    <p class="crumbs" data-crumbs><a href="index.html">Docs</a> <span aria-hidden="true">/</span> <span>Guides</span></p>
+    <h1 class="article__title" data-title>Quick start</h1>
+    <p class="article__lead" data-lead>Ten minutes from an empty folder to a job that runs, retries and finishes.</p>
+    <div class="prose" data-body>
+      <noscript><p>This page is built from content.js. Turn on JavaScript, or open the file to read it.</p></noscript>
+    </div>
+
+    <section class="helpful" aria-labelledby="helpful-q" data-helpful>
+      <p id="helpful-q" class="helpful__q">Was this page useful?</p>
+      <div class="helpful__btns" data-helpful-btns>
+        <button class="chip" type="button" data-vote="yes">Yes</button>
+        <button class="chip" type="button" data-vote="no">Not really</button>
+      </div>
+      <form class="helpful__form" data-helpful-form hidden>
+        <label for="helpful-why">What were you looking for?</label>
+        <textarea id="helpful-why" class="input" rows="3" maxlength="500" required></textarea>
+        <p class="helpful__err" data-helpful-err hidden>Write a few words first, so we know what to fix.</p>
+        <button class="button" type="submit">Send</button>
+      </form>
+      <p class="helpful__done" data-helpful-done hidden role="status"></p>
+    </section>
+
+    <nav class="pager" aria-label="Previous and next page" data-pager></nav>
+    <p class="article__meta muted" data-meta></p>
+  </main>
+
+  <aside class="onpage" aria-labelledby="onpage-title">
+    <p class="label" id="onpage-title">On this page</p>
+    <ol class="onpage__list" role="list" data-onpage></ol>
+    <p class="onpage__edit"><a class="link-slide" href="https://example.com/pallet/edit" data-edit>Edit this page</a></p>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="wrap wrap--wide foot__in">
+    <p class="foot__note" data-sample>Pallet is an invented library. Every page here is sample content for the Index template by Cardzo.</p>
+    <p class="foot__links"><a href="index.html">Docs home</a><a href="#main">Back to top</a></p>
+  </div>
+</footer>
+
+<div class="search" data-search hidden>
+  <div class="search__scrim" data-search-close></div>
+  <div class="search__box" role="dialog" aria-modal="true" aria-label="Search the docs">
+    <div class="search__field">
+      <label class="sr-only" for="search-q">Search the docs</label>
+      <input id="search-q" class="search__input" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" data-search-input aria-controls="search-results" aria-describedby="search-hint">
+      <button class="text-btn" type="button" data-search-close>Close</button>
+    </div>
+    <ul class="search__results" id="search-results" role="listbox" aria-label="Results" data-search-results></ul>
+    <p class="search__hint" id="search-hint"><span class="keys"><kbd>Up</kbd><kbd>Down</kbd></span> to move, <span class="keys"><kbd>Enter</kbd></span> to open, <span class="keys"><kbd>Esc</kbd></span> to close</p>
+  </div>
+</div>
+
+</body>
+</html>
