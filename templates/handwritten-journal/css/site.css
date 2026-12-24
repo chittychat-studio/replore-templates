@@ -273,3 +273,24 @@ section { scroll-margin-top: 5rem; }
 .notfound .writing__cover { background: var(--bg); }
 .final__title .word { display: inline-block; white-space: nowrap; }
 .pricing .caption { margin-top: 3.5rem; }
+.hero__grid { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 980px) { .hero__grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); } }
+.phone { aspect-ratio: 9 / 15.5; }
+.phone__bar { padding-right: 2.4rem; }
+.pencil.tryform__hint { color: var(--muted); }
+.billing__save { font-size: 1.7rem; }
+.wordmark { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.iconbtn { width: 2.75rem; height: 2.75rem; transition: background-color 200ms var(--ease-out); }
+.lib__copy { min-height: 2.75rem; padding-inline: 0.8rem; margin: -0.5rem -0.8rem -0.6rem 0; }
+@media (hover: hover) and (pointer: fine) {
+  .iconbtn:hover { background: color-mix(in srgb, var(--peach) 45%, transparent); }
+  .themes button:hover, .billing label:hover input:not(:checked) + span { color: var(--accent-text); }
+  .lib__copy:hover { color: var(--ink); }
+}
+@media (max-width: 640px) {
+  .billing { margin-bottom: 1.6rem; }
+  .billing__save { left: 50%; top: 100%; translate: -50% 0; margin: 0.3rem 0 0; rotate: -2deg; }
+  .footer__links { gap: 0 1.5rem; }
+  .footer__links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}
+.billing .billing__save { padding: 0; font-size: 1.5rem; line-height: 1.1; }
