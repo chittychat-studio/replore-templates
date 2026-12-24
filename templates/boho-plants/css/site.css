@@ -284,3 +284,6 @@ body { overflow-x: clip; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .room__beam { mix-blend-mode: screen; }
 }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 72px; }

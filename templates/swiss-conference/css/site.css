@@ -395,3 +395,6 @@ html.motion .hero__copy, html.motion .seats, html.motion .hero__top > * { opacit
   .foot__col a, .wordmark { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .foot__col ul { gap: 0; }
 }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 64px; }

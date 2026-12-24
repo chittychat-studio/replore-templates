@@ -306,3 +306,6 @@ select.fld__input option { color: #191714; }
 }
 .fld--set legend { margin-bottom: 0.7rem; padding: 0; }
 @media (max-width: 640px) { .stairmap { width: 84%; margin-left: 13%; } .stairmap .lbl { font-size: 1.1rem; letter-spacing: 0; } }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 73px; }

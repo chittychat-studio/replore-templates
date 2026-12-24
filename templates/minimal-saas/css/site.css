@@ -254,3 +254,7 @@ body { background: var(--bg); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .signup__msg.is-err, :root:not([data-theme="light"]) .signup input[aria-invalid="true"] { color: #FF9A8F; border-color: #FF9A8F; }
 }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 68px; }
+@media (max-width: 700px) { .masthead:empty { min-height: 96px; } }

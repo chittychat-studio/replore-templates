@@ -296,3 +296,6 @@ h1.lost__title { font-size: clamp(3rem, 1.2rem + 5vw, 6rem); line-height: 0.95; 
   .footer__col ul { gap: 0; }
   .footer__col a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 79px; }

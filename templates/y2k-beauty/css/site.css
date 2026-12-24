@@ -303,3 +303,6 @@ h1.lost__title { font-size: clamp(2.6rem, 1rem + 5vw, 5.5rem); letter-spacing: -
 .footer__word.chrome { -webkit-text-stroke: 0; }
 .wordmark, .bag-pill { white-space: nowrap; }
 @media (max-width: 760px) { .wordmark { font-size: 1.2rem; } .bag-pill { padding: 0 0.85rem; } .masthead__inner { gap: 0.6rem; } }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 73px; }

@@ -211,3 +211,6 @@ h2 { font-size: var(--text-heading); line-height: 0.98; max-width: 18ch; }
 .mast__brand { white-space: nowrap; }
 @media (max-width: 520px) { .mast__brand { letter-spacing: 0.12em; font-size: 0.85rem; } .pill--basket .pill__word { display: none; } }
 .letter .cap { max-width: 44ch; }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 76px; }

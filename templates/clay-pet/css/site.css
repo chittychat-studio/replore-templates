@@ -276,3 +276,6 @@ h2 { max-width: 17ch; }
   .mast__brand, .foot__brand, .foot__cols a { display: inline-flex; align-items: center; min-height: 40px; }
   .foot__cols ul { gap: 0; }
 }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 76px; }

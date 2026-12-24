@@ -149,3 +149,6 @@
 }
 @keyframes cut-safety { to { opacity: 1; } }
 .tt tbody:empty::after { content: ""; display: block; height: 100svh; }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 76px; }

@@ -276,3 +276,6 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-text); 
   .foot__cols a, .mast__brand, .foot__brand { display: inline-flex; align-items: center; min-height: 2.75rem; }
 }
 .role .badge-px { background: #FFFDF5; }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 72px; }

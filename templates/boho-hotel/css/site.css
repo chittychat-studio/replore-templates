@@ -314,3 +314,6 @@ h2 em, h1 em { font-weight: 400; }
   :root:not([data-theme="light"]) .seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
   :root:not([data-theme="light"]) .map__house path { fill: var(--accent); }
 }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 76px; }

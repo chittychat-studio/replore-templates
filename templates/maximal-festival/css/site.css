@@ -264,3 +264,7 @@ html.motion .hw, html.motion .sticker, html.motion .hero__over { opacity: 0; }
   .foot__links a:hover { color: var(--pink); }
 }
 @media (max-width: 900px) { .hero__over { bottom: -1em; } }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 106px; }
+@media (max-width: 700px) { .masthead:empty { min-height: 132px; } }

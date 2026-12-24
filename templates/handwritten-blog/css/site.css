@@ -192,3 +192,6 @@ h2 { font-size: var(--text-heading); line-height: 1.1; font-weight: 700; transfo
   .note, .go, .pager a { display: inline-flex; align-items: center; min-height: 44px; }
   .foot__cols { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: var(--space-m); }
 }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 72px; }

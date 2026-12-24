@@ -340,3 +340,6 @@ html:not(.js) .shutter--r { transform: rotateY(116deg); }
   .remind__input { min-height: 3rem; }
   .pc__nav a { max-width: 48%; }
 }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 73px; }
