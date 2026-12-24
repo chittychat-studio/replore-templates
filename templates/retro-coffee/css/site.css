@@ -281,3 +281,18 @@ h1.lost__title { font-size: clamp(3rem, 1.2rem + 5vw, 6rem); line-height: 0.95; 
 @media (prefers-reduced-motion: reduce) {
   .strip__track { animation: none; }
 }
+
+.strip { position: relative; z-index: 2; }
+.bag--orange, .order { background: #BC4C1C; }
+.order__demo { opacity: 1; }
+.wordmark { transition: color 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .wordmark:hover { color: var(--ink); }
+  .theme-toggle:hover { background: var(--marigold); color: #3A2016; }
+  .tab:not([aria-selected="true"]):hover { background: var(--marigold); color: #3A2016; }
+  .footer__col a:hover { color: var(--marigold); }
+}
+@media (max-width: 700px) {
+  .footer__col ul { gap: 0; }
+  .footer__col a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}
