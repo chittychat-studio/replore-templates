@@ -64,7 +64,7 @@ window.SITE = {
     line: "Slow-baked food for dogs and cats, in tins you keep. Sample brand.",
     columns: [
       { title: "Crumb", links: [{ label: "Recipes", href: "index.html#recipes" }, { label: "Build a plan", href: "plan.html" }, { label: "Prices", href: "index.html#prices" }] },
-      { title: "Help", links: [{ label: "Feeding guide", href: "plan.html" }, { label: "Delivery", href: "#" }, { label: "Contact", href: "#" }] }
+      { title: "Help", links: [{ label: "Feeding guide", href: "plan.html" }, { label: "Delivery", href: "index.html#tin" }, { label: "Contact", href: "mailto:hello@crumb.example" }] }
     ],
     small: "Crumb is a sample brand. Recipes, prices and the feeding guide are sample content, not veterinary advice."
   }
