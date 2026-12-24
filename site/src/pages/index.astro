@@ -3,10 +3,14 @@ import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Card from "../components/Card.astro";
 import leo from "../assets/packing.webp";
+import { withBase } from "../lib/base.mjs";
 import { getTemplates, mixed } from "../lib/catalog.mjs";
+import { picture } from "../lib/pictures";
 import { USE_GROUPS } from "../lib/use-groups.mjs";
 import { FAMILIES } from "../lib/styles.mjs";
 const all = mixed(getTemplates()), styles = FAMILIES.flatMap((f) => f.styles.map((s) => s.name)).filter((s) => all.some((t) => t.style === s));
+// three loud, very different designs open the page
+const fan = ["popart-comicshop", "glass-booking", "maximal-agency"].map((s) => all.find((t) => t.slug === s)).filter((t) => t?.home);
 ---
 <Base title="Free website templates with all the code | Replore" description={`${all.length} finished website designs, free and open source. Try one live, download it, and let your AI put your words in.`}>
   <section class="hero">
@@ -18,7 +22,10 @@ const all = mixed(getTemplates()), styles = FAMILIES.flatMap((f) => f.styles.map
         <input id="find" type="search" placeholder="Bakery, portfolio, SaaS, wedding" autocomplete="off" enterkeyhint="search" />
       </form>
     </div>
-    <Image src={leo} alt="" class="hero-leo" width={260} loading="eager" />
+    <div class="stage">
+      {fan.map((t) => <a href={withBase(`/t/${t.slug}/`)} aria-label={`${t.title}, ${t.category}`}><Image src={picture(t.home.key)} alt="" widths={[400, 760]} sizes="330px" quality={76} loading="eager" /></a>)}
+      <Image src={leo} alt="" class="hero-leo" width={230} loading="eager" />
+    </div>
   </section>
   <section class="wrap" aria-label="Templates">
     <div class="bar" data-bar hidden>
@@ -31,6 +38,14 @@ const all = mixed(getTemplates()), styles = FAMILIES.flatMap((f) => f.styles.map
     <p class="count" role="status" data-count></p>
     <ul class="grid" data-grid>{all.map((t, i) => <Card t={t} eager={i < 3} />)}</ul>
     <div class="more"><button type="button" class="btn" data-more hidden>Show more</button></div>
+  </section>
+  <section class="wrap" aria-labelledby="yours">
+    <h2 id="yours">Then make it yours</h2>
+    <ol class="steps">
+      <li><b>Download it</b><p>You get every file, with a short note on what is where.</p></li>
+      <li><b>Give it to your AI</b><p>Each design has a prompt to paste. Your AI asks about you, then puts in your words and pictures.</p></li>
+      <li><b>Put it online</b><p><a href="/guides#custom-domain-https">Follow the free guide</a> to get it on your own domain.</p></li>
+    </ol>
   </section>
   <script>import "../scripts/gallery";</script>
 </Base>

@@ -16,6 +16,17 @@ function rebase(root, base) {
     if (s !== before) fs.writeFileSync(f, s);
   }
 }
+// Next.js on Windows writes __next.a/b/c.txt where the pages ask for __next.a.b.c.txt: put those files where they are asked for.
+function flatten(root) {
+  for (const d of fs.readdirSync(root, { recursive: true, withFileTypes: true }).filter((x) => x.isDirectory() && x.name.startsWith("__next."))) {
+    const dir = path.join(d.parentPath, d.name);
+    for (const f of fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter((x) => x.isFile())) {
+      const from = path.join(f.parentPath, f.name);
+      fs.renameSync(from, path.join(d.parentPath, path.relative(d.parentPath, from).split(path.sep).join(".")));
+    }
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
 const slugs = process.argv.slice(2), KEEP = new Set(["node_modules", "package.json"]);
 const srcOf = (slug) => path.resolve("../templates", slug), pkg = (dir) => JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8"));
 const groups = { next: slugs.filter((s) => fs.existsSync(path.join(srcOf(s), "next.config.ts"))) };
@@ -56,6 +67,7 @@ for (const [kind, list] of Object.entries(groups)) {
         fs.rmSync(out, { recursive: true, force: true });
         fs.cpSync(made, out, { recursive: true, filter: (f) => !/\.map$|[\\/](cache|server|types)$/.test(f) });
         rebase(out, base);
+        flatten(out);
         console.log(slug, "ok");
       } catch (e) { console.log(slug, "FAILED", e.message); }
     }

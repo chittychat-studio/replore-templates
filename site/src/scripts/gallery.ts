@@ -18,6 +18,7 @@ function paint(moved: "filter" | "more" | "none") {
   cards.forEach((c) => { c.hidden = !show.has(c); });
   chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.group === group)));
   more.hidden = hits.length <= limit;
+  count.classList.toggle("sr-only", hits.length === cards.length);   // the headline already gives the full number
   count.textContent = hits.length ? `${hits.length} template${hits.length === 1 ? "" : "s"}` : "Nothing matches. Try one word, or choose All.";
   const p = new URLSearchParams();
   if (input.value.trim()) p.set("q", input.value.trim());
@@ -37,3 +38,5 @@ style.addEventListener("change", () => { limit = step; paint("filter"); });
 more.addEventListener("click", () => { limit += step; paint("more"); });
 $<HTMLElement>("[data-bar]").hidden = false;
 paint("none");
+// the three designs at the top are dealt from one stack
+if (!calm) document.querySelectorAll<HTMLElement>(".stage a").forEach((a, i) => { const at = getComputedStyle(a).transform; animate(a, { transform: ["translate(60px,30px) rotate(0deg)", at === "none" ? "none" : at], opacity: [0, 1] }, { duration: 0.7, delay: 0.08 * i, ease: [0.22, 1, 0.36, 1] }).then(() => { a.style.transform = ""; a.style.opacity = ""; }); });
