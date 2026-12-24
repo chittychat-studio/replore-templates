@@ -288,11 +288,11 @@ if (wipe) {
   sw.addEventListener("click", () => {
     const on = sw.getAttribute("aria-checked") === "true";
     sw.setAttribute("aria-checked", String(!on));
-    confirm.hidden = on;
-    st.textContent = on ? "Memory is on." : "Turn it off? Morrow will forget everything on every device.";
+    confirm.hidden = !on;
+    st.textContent = on ? "Turn it off? Morrow will forget everything on every device." : "Memory is on.";
   });
-  $("[data-wipe-yes]", wipe).addEventListener("click", () => { confirm.hidden = true; st.textContent = "Cleared. (Sample: nothing was deleted.)"; });
-  $("[data-wipe-no]", wipe).addEventListener("click", () => { confirm.hidden = true; sw.setAttribute("aria-checked", "false"); st.textContent = "Memory is on."; });
+  $("[data-wipe-yes]", wipe).addEventListener("click", () => { confirm.hidden = true; st.textContent = "Memory is off and cleared. (Sample: nothing was deleted.)"; sw.focus(); });
+  $("[data-wipe-no]", wipe).addEventListener("click", () => { confirm.hidden = true; sw.setAttribute("aria-checked", "true"); st.textContent = "Memory is on."; sw.focus(); });
 }
 
 /* 404: the curtains still drift; the answer streams. */
