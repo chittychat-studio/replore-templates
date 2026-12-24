@@ -126,7 +126,7 @@ section { scroll-margin-top: 5rem; }
 .tryform__foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.85rem; color: var(--muted); }
 .tryform__hint { font-size: 1.3rem; }
 .book { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--page); border: 1.5px solid var(--ink); border-radius: 6px 6px 10px 10px; box-shadow: 0 10px 0 -4px color-mix(in srgb, var(--ink) 12%, transparent); min-height: 18rem; }
-.book::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--rule); box-shadow: -6px 0 10px -6px color-mix(in srgb, var(--ink) 25%, transparent); }
+.book::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--rule); box-shadow: -6px 0 10px -6px color-mix(in srgb, #0b0d0e 25%, transparent); }
 .book__page { padding: 1.6rem 1.6rem 1.2rem; display: grid; grid-template-rows: auto 1fr auto; gap: 0.6rem; }
 .book__date { margin: 0; font-size: 0.82rem; color: var(--muted); }
 .book__date--today { color: var(--accent-text); font-weight: 600; }
