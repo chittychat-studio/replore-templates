@@ -1012,3 +1012,14 @@ main:focus { outline: none; }
   .feats .deck__card { position: static !important; transform: none !important; }
   .band, .proof, .share { background: none; color: #000; }
 }
+
+.waves__item:first-child { --muted: color-mix(in srgb, var(--field) 96%, #000); }
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover, .footer a:hover { color: var(--accent-text); }
+  .feats__pick:hover { background: color-mix(in srgb, var(--surface) 60%, transparent); }
+}
+@media (max-width: 860px) {
+  .nav { justify-self: stretch; width: auto; margin: 0; }
+  .nav__list { align-items: stretch; }
+  .brand, .text-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}
