@@ -248,3 +248,31 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-text); 
 @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
 
 @media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }
+
+/* names and figures: the club colours, a step darker on light paper */
+:root:not([data-theme="dark"]) { --teal-text: #226B7A; --coral-text: #A83C20; --moss-text: #3F6A2D; }
+[data-theme="dark"] { --teal-text: #7CC3C9; --coral-text: #F2A08A; --moss-text: #A9D184; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --teal-text: #7CC3C9; --coral-text: #F2A08A; --moss-text: #A9D184; } }
+.facts li b, :root .msg__who { color: var(--teal-text); }
+.facts li:nth-child(2) b, :root .msg:nth-child(3n+2) .msg__who { color: var(--coral-text); }
+.facts li:nth-child(3) b, :root .msg:nth-child(3n) .msg__who { color: var(--moss-text); }
+.day__now { background: #A83C20; }
+.remind { min-height: 2.75rem; }
+.foot__small { max-width: none; }
+.rp h1 { margin-block: .6rem 1.4rem; }
+@media (hover: hover) and (pointer: fine) {
+  .mast__theme:hover { background: var(--sun); color: #2A2433; }
+  .ch__btn:not([aria-selected="true"]):not([aria-pressed="true"]):hover { background: var(--surface-2); }
+  .remind:not([aria-pressed="true"]):hover { background: var(--ink); color: var(--bg); }
+  .sw:hover { transform: translateY(-2px); }
+}
+@media (max-width: 560px) {
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+  .facts li { padding-inline: .35rem; }
+  .day:last-child, .role:last-child { grid-column: 1 / -1; }
+  .sws, [role="radiogroup"]:has(> .sw) { display: grid; grid-template-columns: repeat(6, minmax(0, 44px)); gap: 6px; }
+  .sw { width: 100%; }
+  .foot__cols ul { gap: 0; }
+  .foot__cols a, .mast__brand, .foot__brand { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}
+.role .badge-px { background: #FFFDF5; }
