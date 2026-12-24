@@ -315,3 +315,27 @@ html.js .step { opacity: .62; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .ob-err { color: #FF9A85; }
 }
+
+/* small finishing: menu lines sit together, steps stay readable, success is not shown in the error colour */
+.mast__menu { align-content: center; }
+html.js .step { opacity: 1; }
+html.js .step:not(.is-on) h3 { color: var(--muted); }
+.plan__price small { margin-left: .3em; }
+.ob-err.is-ok, [data-theme="dark"] .ob-err.is-ok { color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .mast__brand:hover, .foot__brand:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+  .mast__theme:hover, .mast__menu:hover, .chip:not([aria-pressed="true"], [aria-selected="true"]):hover, .toggle button:not([aria-pressed="true"]):hover { background: var(--surface-2); }
+  .day:not(:disabled, .is-in, .is-edge):hover { background: var(--sky); color: #1E1B18; }
+  .pcard:hover { transform: translate(-2px, -2px); }
+  .linkish:hover { text-decoration-thickness: 2px; }
+}
+@media (max-width: 700px) {
+  .foot__cols ul { gap: 0; }
+  .foot__cols a, .linkish, .mast__brand, .foot__brand { display: inline-flex; align-items: center; min-height: 44px; }
+  .toggle { border-radius: 16px; }
+  .toggle button { min-height: 44px; border-radius: 12px; }
+  .day { aspect-ratio: 1 / 1.08; }
+}
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 79px; }
