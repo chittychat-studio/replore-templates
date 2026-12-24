@@ -496,3 +496,19 @@ li:last-child > .step { border-bottom: 1px solid var(--rule); }
 }
 .oldver .text-btn { margin-left: 0.5rem; color: var(--accent-text); }
 .onpage.is-empty .onpage__list::after { content: "No sections on this page yet."; font-size: 0.875rem; color: var(--muted); }
+
+.toggle { width: 2.75rem; height: 2.75rem; }
+@media (hover: hover) and (pointer: fine) {
+  .mark:hover { color: var(--accent-text); }
+  .toggle:hover { background: var(--surface); }
+}
+@media (max-width: 62em) {
+  :root { --bar-h: 6.5rem; }
+  .bar__in { flex-wrap: wrap; align-content: center; row-gap: 0; }
+  .nav { display: flex; order: 5; width: 100%; margin: 0; justify-content: flex-start; gap: 1.5rem; }
+  .nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .mark, .search-btn, .copy { min-height: 2.75rem; }
+  .side__toggle { min-height: 2.75rem; font-size: 0.875rem; color: var(--ink); }
+}
+.js .prose[data-body]:has(> noscript) { min-height: 100vh; }
+@media (max-width: 62em) { .nav .link-slide::after { bottom: 0.5rem; } }
