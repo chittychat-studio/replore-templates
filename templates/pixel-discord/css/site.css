@@ -246,3 +246,5 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-text); 
 .blink { animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
+
+@media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }

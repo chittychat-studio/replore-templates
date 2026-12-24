@@ -290,3 +290,5 @@ select.fld__input option { color: #191714; }
 @media (prefers-reduced-motion: reduce) {
   .room__arch img, .studio__photo img, .case__hero img { transform: none; height: 100%; }
 }
+
+@media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }

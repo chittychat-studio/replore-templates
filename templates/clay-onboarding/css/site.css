@@ -289,3 +289,5 @@ h2 { max-width: 16ch; }
   .lost__sign { animation: none; }
   .button, .chip, .track li, .box::after { transition: none; }
 }
+
+@media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }

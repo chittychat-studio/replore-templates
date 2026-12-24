@@ -257,3 +257,5 @@ body { overflow-x: clip; }
 @media (max-width: 560px) { .mast__brand { font-size: 1.2rem; } .mast__basket { padding: 0 0.75rem; } }
 [data-theme="dark"] .room__window rect { fill: #8A6F3E; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .room__window rect { fill: #8A6F3E; } }
+
+@media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }

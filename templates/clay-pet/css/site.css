@@ -256,3 +256,5 @@ h2 { max-width: 17ch; }
   .price-table td, .price-table th { padding-inline: .55rem; }
   .track__rail { margin-inline: 40px; }
 }
+
+@media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }

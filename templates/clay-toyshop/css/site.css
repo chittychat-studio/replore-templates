@@ -192,3 +192,5 @@ h2 { max-width: 16ch; }
 .lost p { margin-inline: auto; color: var(--muted); }
 .hero, .closer { overflow-x: clip; }
 @media (max-width: 520px) { .pill__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .pill--basket { padding-inline: 0.7em; } .mast__end { gap: 4px; } .mast__brand { font-size: 1.5rem; } }
+
+@media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }

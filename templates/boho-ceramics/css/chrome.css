@@ -70,3 +70,5 @@ img, svg, video { max-width: 100%; }
   .foot__col ul { gap: 0; }
   .foot__col a { overflow-wrap: anywhere; }
 }
+
+@media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }

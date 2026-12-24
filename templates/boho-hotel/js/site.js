@@ -37,6 +37,7 @@ function header() {
     menu.setAttribute("aria-expanded", String(open));
     el.classList.toggle("is-open", open);
   });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") { menu.click(); menu.focus(); } });
   const onScroll = () => el.classList.toggle("is-scrolled", window.scrollY > 8);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();

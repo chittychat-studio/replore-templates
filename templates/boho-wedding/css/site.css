@@ -262,3 +262,5 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .day__intro { margin-top: var(--space-m); max-width: 26rem; }
 .day .h2 { margin-top: 0.3rem; }
 .story__top .story__title { margin-bottom: var(--space-s); }
+
+@media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }

@@ -290,3 +290,5 @@ h2 { max-width: 18ch; }
   .lost__kite { animation: none; }
   .char, .crayon svg, .tick::after, .fmt__dot::after { transition: none; }
 }
+
+@media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }

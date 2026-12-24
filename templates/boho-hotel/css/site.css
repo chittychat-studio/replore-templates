@@ -294,3 +294,5 @@ h2 em, h1 em { font-weight: 400; }
 .cloth__body { transform-origin: 50% 0; }
 .table__photo, .house figure { overflow: hidden; }
 .table h2, .visit h2 { margin-bottom: var(--space-s); }
+
+@media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }

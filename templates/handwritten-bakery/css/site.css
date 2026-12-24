@@ -285,3 +285,5 @@ img { max-width: 100%; }
 .bag__name { font-family: var(--font-display); font-weight: 700; font-size: 34px; fill: var(--ink); }
 .bag__day { font-family: var(--font-hand); font-size: 17px; fill: var(--accent-text); }
 @media (max-width: 980px) { .bag { display: none; } }
+
+@media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }

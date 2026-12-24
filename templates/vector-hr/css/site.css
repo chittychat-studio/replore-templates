@@ -308,3 +308,5 @@ html.js .step { opacity: .62; }
 @keyframes chair-drift { 0%, 100% { transform: translateX(0) rotate(0deg); } 50% { transform: translateX(-10px) rotate(-4deg); } }
 @media (prefers-reduced-motion: reduce) { .lost__chair { animation: none; } }
 @media (max-width: 700px) { .close__grid { grid-template-columns: 1fr; } .close .door { width: min(220px, 60vw); justify-self: center; } }
+
+@media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }

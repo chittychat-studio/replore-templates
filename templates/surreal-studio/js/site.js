@@ -48,6 +48,7 @@ function header() {
     menu.setAttribute("aria-expanded", String(open));
     el.classList.toggle("is-open", open);
   });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") { menu.click(); menu.focus(); } });
   el.querySelectorAll(".mast__nav a").forEach((a) => a.addEventListener("click", () => {
     menu.setAttribute("aria-expanded", "false");
     el.classList.remove("is-open");

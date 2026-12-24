@@ -62,3 +62,13 @@ img, svg, video { max-width: 100%; }
 
 .notfound { min-height: 70vh; display: grid; place-items: center; text-align: center; padding-block: var(--space-2xl); }
 .notfound p { margin-inline: auto; }
+
+/* Long addresses wrap, and links are easy to tap on a phone. */
+@media (min-width: 701px) { .foot__cols { display: flex; flex-wrap: wrap; justify-content: space-between; } .foot__col { min-width: 110px; } }
+@media (max-width: 700px) {
+  .mast__brand, .foot__col a { min-height: 44px; display: inline-flex; align-items: center; }
+  .foot__col ul { gap: 0; }
+  .foot__col a { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }
