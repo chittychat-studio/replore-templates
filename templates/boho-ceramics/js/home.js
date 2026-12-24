@@ -164,8 +164,8 @@ function signup() {
 /* ---------- scroll story: never on the frames or chips (their own inView), the cuts or the vessel ---------- */
 function scrollStory() {
   rise(".shelves .head, .glazes .head, .workshops__grid > div, .letter__grid", { children: true, y: 22, stagger: 0.07 });
-  linked('.shelf[data-shelf="1"]', { x: [32, -32] }, { target: ".shelves" });
-  linked(".shelf--2", { x: [-32, 32] }, { target: ".shelves" });
+  if (innerWidth > 800) linked('.shelf[data-shelf="1"]', { x: [32, -32] }, { target: ".shelves" });
+  if (innerWidth > 800) linked(".shelf--2", { x: [-32, 32] }, { target: ".shelves" });
   linked(".workshops__photo img", { rotate: [-4, 2] }, { target: ".workshops" });
 }
 

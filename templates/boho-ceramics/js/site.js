@@ -55,6 +55,9 @@ function header() {
     menu.setAttribute("aria-expanded", String(open));
     el.classList.toggle("is-open", open);
   });
+  const shut = () => { menu.setAttribute("aria-expanded", "false"); el.classList.remove("is-open"); };
+  el.querySelectorAll(".mast__nav a").forEach((a) => a.addEventListener("click", shut));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && el.classList.contains("is-open")) { shut(); menu.focus(); } });
   const dlg = el.querySelector("#basket");
   el.querySelector("#basket-open").addEventListener("click", () => { renderBasket(); dlg.showModal(); });
   dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
