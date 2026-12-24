@@ -54,7 +54,7 @@ h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.35re
 
 /* Header --------------------------------------------------------------------------------------- */
 .masthead { position: sticky; top: 0; z-index: 30; transition: background-color 240ms var(--ease-out), box-shadow 240ms var(--ease-out); }
-.masthead.is-solid { background: color-mix(in srgb, var(--bg) 92%, transparent); box-shadow: 0 1px 0 var(--border); }
+.masthead.is-solid { background: color-mix(in srgb, var(--bg) 97%, transparent); box-shadow: 0 1px 0 var(--border); }
 .masthead__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-m); min-height: 4.5rem; }
 .wordmark { font-family: var(--font-display); font-size: 1.85rem; letter-spacing: -0.02em; text-decoration: none; line-height: 1; }
 .nav__list { display: flex; gap: clamp(1rem, 2vw, 2.25rem); }
@@ -191,12 +191,12 @@ h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.35re
 .bottle__media { position: relative; display: block; overflow: hidden; border-radius: 999px 999px 4px 4px; background: var(--c); height: calc(13rem + var(--rise) * 2.6rem); }
 .bottle__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .bottle:hover .bottle__media img { transform: scale(1.04); } }
-.bottle__size { position: absolute; right: 0.75rem; bottom: 0.75rem; padding: 0.3em 0.7em; border-radius: 999px; background: color-mix(in srgb, var(--bg) 88%, transparent); color: var(--ink); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.12em; }
-.bottle__kind { margin-top: 0.6rem; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); }
+.bottle__size { position: absolute; right: 0.75rem; bottom: 0.75rem; padding: 0.3em 0.7em; border-radius: 999px; background: color-mix(in srgb, var(--bg) 88%, transparent); color: var(--ink); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; }
+.bottle__kind { margin-top: 0.6rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); }
 .bottle__name { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.1; }
 .bottle__name a { text-decoration: none; }
 .bottle__row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.7rem; }
-.add { border: 0; background: none; padding: 0.4em 0; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 0.4em; }
+.add { border: 0; background: none; padding: 0.4em 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 0.4em; }
 .add.is-added { text-decoration: none; color: var(--accent-text); }
 .shelf__empty { margin-top: var(--space-l); }
 
@@ -312,7 +312,7 @@ h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.35re
 @media (max-width: 600px) {
   .arches { gap: 0.5rem; }
   .arch__cap span { display: none; }
-  .arch__cap b { font-size: 0.625rem; letter-spacing: 0.08em; }
+  .arch__cap b { font-size: 0.75rem; letter-spacing: 0.02em; text-transform: none; }
   .arch__light { inset: -10% -8% -4%; }
 }
 .index, .journal { isolation: isolate; overflow: clip; }
@@ -322,3 +322,16 @@ h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.35re
 .lost { padding-top: calc(4.5rem + var(--space-3xl)); }
 .pdp__price .small, .plan__price .small { font-family: var(--font-text); }
 .pdp__form { display: grid; gap: var(--space-s); }
+.toast { width: max-content; max-width: calc(100vw - 2rem); }
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover, .bag-link:hover, .text-button:hover, .add:hover, .bottle__name:hover, .seg button:not([aria-checked="true"]):hover, .crumbs a:hover, .footer a:hover { color: var(--accent-text); }
+  .footer a:hover, .bottle__name:hover, .crumbs a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+}
+@media (max-width: 600px) {
+  .wordmark, .footer ul a, .text-button, .add, .seg button { min-height: 40px; }
+  .wordmark, .footer ul a, .text-button { display: inline-flex; align-items: center; }
+  .footer ul { gap: 0; }
+  /* Five bottles in two columns: the last one takes the full row. */
+  .bottle:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .bottle:last-child:nth-child(odd) .bottle__media { height: 15rem; border-radius: 50% 50% 4px 4px / 60% 60% 4px 4px; }
+}
