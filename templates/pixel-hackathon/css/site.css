@@ -349,3 +349,19 @@ input[aria-invalid="true"] { border-color: var(--tomato); box-shadow: 4px 4px 0 
 }
 .lost__boat svg { width: 100%; height: 100%; }
 .page-head .stage { margin-bottom: 0; }
+
+.sec-head .stage { justify-self: start; }
+.iconbtn { width: 2.75rem; height: 2.75rem; }
+@media (hover: hover) and (pointer: fine) {
+  .iconbtn:hover { background: var(--sun); color: var(--navy); }
+  .tabs button:not([aria-selected="true"]):not([aria-pressed="true"]):hover, .chips button:not([aria-pressed="true"]):hover { background: var(--sun); color: var(--navy); }
+  .slot:hover { outline: 3px solid var(--sun); outline-offset: -3px; }
+}
+@media (max-width: 960px) { .masthead__tools { margin-left: auto; } }
+@media (max-width: 700px) {
+  .hero__title { margin-top: 0.9rem; }
+  .fact b { font-size: 3rem; white-space: nowrap; }
+  .fact--big b { font-size: 7rem; }
+  .plan__map text { font-size: 4.2px; }
+  .wordmark, .footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}
