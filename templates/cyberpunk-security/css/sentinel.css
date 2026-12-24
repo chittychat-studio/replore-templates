@@ -211,7 +211,7 @@ h2 { font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem); line-height: 0.98; text-tran
 .never__list li { position: relative; display: grid; grid-template-columns: 5rem 1fr; align-items: baseline; padding: 1.1rem 0; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-weight: 500; font-size: clamp(1.25rem, 0.6rem + 2.3vw, 2.6rem); text-transform: uppercase; color: #7D898E; line-height: 1.1; counter-increment: nv; }
 .never__list li::before { content: "NO." counter(nv, decimal-leading-zero); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em; color: var(--red); }
 .never__list li span { position: relative; display: inline-block; justify-self: start; }
-.never__list li span::after { content: ""; position: absolute; left: -0.08em; right: -0.08em; top: 50%; height: 2px; background: var(--red); transform-origin: left; transform: scaleX(var(--strike, 1)); }
+.never__list li span::after { content: ""; position: absolute; left: -0.08em; right: -0.08em; top: 54%; height: 2px; background: color-mix(in srgb, var(--red) 65%, transparent); transform-origin: left; transform: scaleX(var(--strike, 1)); }
 
 /* ---------- 07 free sweep ---------- */
 .free { padding-block: var(--space-3xl); border-top: 1px solid var(--line); }
@@ -265,7 +265,7 @@ h2 { font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem); line-height: 0.98; text-tran
 .rtable { width: 100%; min-width: 44rem; }
 .rtable th { text-align: left; padding: 0 1rem 0.8rem 0; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line-2); }
 .rtable th button { border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; padding: 0; }
-.rtable th button::after { content: " ^v"; color: #4E5A5F; }
+.rtable th button::after { content: " ^v"; color: var(--muted); }
 .rtable td { padding: 0.95rem 1rem 0.95rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .rtable td:first-child { font-family: var(--font-mono); font-size: 0.875rem; }
 .rtable td:nth-child(2), .rtable td:nth-child(4) { color: var(--muted); font-size: 0.9375rem; }
@@ -309,7 +309,7 @@ h2 { font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem); line-height: 0.98; text-tran
   .tag:not(.tag--hot) { opacity: 0.6; font-size: 0.75rem; }
   .callout { position: relative; right: auto; top: auto; width: auto; margin: 0 var(--gutter); }
   .never__list li span::after { display: none; }
-  .never__list li span { text-decoration: line-through 2px var(--red); }
+  .never__list li span { text-decoration: line-through 1.5px color-mix(in srgb, var(--red) 65%, transparent); }
   .ctable { min-width: 0; }
   .ctable thead { display: none; }
   .ctable tr { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
@@ -338,3 +338,14 @@ h2 { font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem); line-height: 0.98; text-tran
   .summary div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .report-tools .input { width: 100%; }
 }
+@media (max-width: 760px) {
+  .rtable { min-width: 0; }
+  .rtable th:nth-child(2), .rtable td:nth-child(2), .rtable th:nth-child(5), .rtable td:nth-child(5) { display: none; }
+  .rtable th, .rtable td { padding-right: 0.6rem; }
+  .rtable th:nth-child(4), .rtable td:nth-child(4) { padding-right: 0; text-align: right; }
+  .rtable th button { min-height: 40px; }
+  .logo, .foot__nav a { display: inline-flex; align-items: center; min-height: 40px; }
+  .foot__nav ul { gap: 0 1.5rem; }
+  .never__list li span { color: var(--ink); }
+}
+@media (max-width: 760px) { .rtable th button { white-space: nowrap; letter-spacing: 0.04em; } }
