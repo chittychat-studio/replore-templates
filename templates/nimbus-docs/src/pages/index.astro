@@ -457,7 +457,7 @@ const leadSteps = (() => {
   }
 
   /* Example ------------------------------------------------------------------------------- */
-  .example { display: grid; gap: var(--space-l); align-items: center; }
+  .example { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-l); align-items: center; }
   .example__words { display: grid; gap: var(--space-s); justify-items: start; }
   .example__code :global(.code pre.astro-code) { font-size: 0.9375rem; min-height: 20rem; }
   @media (min-width: 64em) {
