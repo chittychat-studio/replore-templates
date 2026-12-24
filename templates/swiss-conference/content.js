@@ -10,15 +10,15 @@
 */
 window.CONTENT = {
   site: {
-    name: "Grid 26",
+    name: "Grid 27",
     edition: "Edition 04",
     tagline: "Typography and code, two days in Zurich",
     city: "Zurich",
-    dates: "24 to 25 October 2026",
-    datesShort: "Oct 24-25",
+    dates: "22 to 23 October 2027",
+    datesShort: "Oct 22-23",
     venue: "Halle 7, Zurich-West",
-    email: "hello@grid26.example",
-    sampleNote: "Sample content: Grid 26 is an invented conference for this template.",
+    email: "hello@grid27.example",
+    sampleNote: "Sample content: Grid 27 is an invented conference for this template.",
   },
 
   nav: [
@@ -35,8 +35,8 @@ window.CONTENT = {
     coords: "47.3891 N, 8.5172 E",
     title: ["Grids, type", "and the code", "between."],
     dateLabel: "Two days",
-    date: "24.10 to 25.10",
-    year: "2026",
+    date: "22.10 to 23.10",
+    year: "2027",
     place: "Zurich, Switzerland",
     intro:
       "Sixteen talks and four workshops on layout systems, variable type and the tools that put them on screen. One room, one track, no parallel sessions to choose between.",
@@ -62,7 +62,7 @@ window.CONTENT = {
     label: "Why one track",
     words: ["One room", "one track"],
     text:
-      "Nobody at Grid 26 has to choose between two talks. Every session happens once, in front of everyone, so the conversation at lunch is about the same ideas.",
+      "Nobody at Grid 27 has to choose between two talks. Every session happens once, in front of everyone, so the conversation at lunch is about the same ideas.",
     note: "Seats are unreserved. Come early for the front rows.",
   },
 
@@ -70,7 +70,7 @@ window.CONTENT = {
     "Talks run 40 minutes with 5 for questions. Mornings are for ideas, afternoons for the work itself. Times are Central European Summer Time.",
   days: [
     {
-      id: "day1", label: "Day 01", date: "Fri 24 Oct", title: "Systems",
+      id: "day1", label: "Day 01", date: "Fri 22 Oct", title: "Systems",
       note: "Grids, rhythm and the rules behind a layout.",
       slots: [
         { time: "08:30", kind: "Doors", title: "Registration and coffee", who: "Ground floor, Halle 7" },
@@ -83,7 +83,7 @@ window.CONTENT = {
       ],
     },
     {
-      id: "day2", label: "Day 02", date: "Sat 25 Oct", title: "Code",
+      id: "day2", label: "Day 02", date: "Sat 23 Oct", title: "Code",
       note: "Type engines, layout solvers and shipping it.",
       slots: [
         { time: "09:00", kind: "Talk", title: "One file, eleven weights, zero layout shift", who: "Jun Aebischer" },
@@ -125,7 +125,7 @@ window.CONTENT = {
     },
     {
       tier: "Tier 02", name: "Standard", price: "680", note: "For working designers and engineers", featured: true, flag: "Most chosen",
-      items: ["Everything in Student", "One workshop seat of your choice", "Closing evening by the river", "Grid 26 poster, printed in two colours"],
+      items: ["Everything in Student", "One workshop seat of your choice", "Closing evening by the river", "Grid 27 poster, printed in two colours"],
       cta: "Choose Standard",
     },
     {
@@ -156,9 +156,9 @@ window.CONTENT = {
     columns: [
       { title: "Programme", links: [["Speakers", "index.html#speakers"], ["Timetable", "index.html#timetable"], ["Full programme", "programme.html"]] },
       { title: "Visit", links: [["Venue", "index.html#venue"], ["Tickets", "index.html#tickets"], ["FAQ", "index.html#faq"]] },
-      { title: "Contact", links: [["hello@grid26.example", "mailto:hello@grid26.example"], ["Code of conduct", "programme.html#conduct"]] },
+      { title: "Contact", links: [["hello@grid27.example", "mailto:hello@grid27.example"], ["Code of conduct", "programme.html#conduct"]] },
     ],
-    legal: "Grid 26. Sample content. Template by Cardzo.",
+    legal: "Grid 27. Sample content. Template by Cardzo.",
   },
 
   programme: {
@@ -179,7 +179,7 @@ window.CONTENT = {
     },
     conductTitle: "Code of conduct",
     conduct:
-      "Grid 26 is for everyone who cares about type and layout. Harassment of any kind is not accepted. A named person at the front desk takes reports in confidence, and we will act on them during the event.",
+      "Grid 27 is for everyone who cares about type and layout. Harassment of any kind is not accepted. A named person at the front desk takes reports in confidence, and we will act on them during the event.",
   },
 
   notFound: {
