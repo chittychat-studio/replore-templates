@@ -8,7 +8,7 @@ h3 { line-height: 1.05; }
 .label { font-size: 0.85rem; color: var(--accent-text); margin-bottom: var(--space-s); font-weight: 700; }
 .muted { color: var(--muted); }
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: var(--bg);
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 24px 24px;
