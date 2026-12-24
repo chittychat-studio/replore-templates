@@ -49,7 +49,9 @@ const head = $("[data-head]");
 const hero = $("[data-hero]");
 const darkTop = hero || $(".fl-pagehead") || $(".fl-404");
 if (head && darkTop) {
-  new IntersectionObserver((e) => head.classList.toggle("is-solid", !e[0].isIntersecting), { rootMargin: "-72px 0px 0px 0px" }).observe(darkTop);
+  const solid = () => head.classList.toggle("is-solid", scrollY > 24);
+  addEventListener("scroll", solid, { passive: true });
+  solid();
 } else if (head) head.classList.add("is-solid");
 const menu = $("[data-menu]");
 menu?.addEventListener("click", () => {
@@ -57,6 +59,7 @@ menu?.addEventListener("click", () => {
   menu.setAttribute("aria-expanded", String(open));
   head.classList.toggle("is-open", open);
 });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && menu?.getAttribute("aria-expanded") === "true") { menu.click(); menu.focus(); } });
 $$("#fl-nav a").forEach((a) => a.addEventListener("click", () => { menu?.setAttribute("aria-expanded", "false"); head?.classList.remove("is-open"); }));
 
 /* ---------- hero: the sky and the console ---------- */
