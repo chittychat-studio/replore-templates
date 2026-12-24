@@ -34,7 +34,7 @@ h2 { max-width: 16ch; }
 .tag { display: inline-block; font: 800 0.8rem/1 var(--font-text); letter-spacing: 0.02em; padding: 7px 11px 6px; border-radius: 999px; background: rgba(255,255,255,.65); color: #1E2A2A; }
 
 /* header */
-.masthead { background: color-mix(in srgb, var(--bg) 92%, transparent); }
+.masthead { background: color-mix(in srgb, var(--bg) 98%, transparent); }
 .mast { min-height: 84px; }
 .mast__brand { font-family: var(--font-display); font-weight: 800; font-size: 1.75rem; letter-spacing: -0.02em; }
 .mast__brand svg { width: 38px; height: 38px; }
@@ -79,7 +79,7 @@ h2 { max-width: 16ch; }
 .deco { position: absolute; pointer-events: none; height: auto; }
 .deco--ring { width: clamp(110px, 12vw, 190px); left: -4%; bottom: -10%; }
 .deco--tri { width: clamp(90px, 9vw, 150px); right: -3%; top: -9%; }
-@media (max-width: 959px) { .deco--ring { left: -2%; bottom: auto; top: 40%; width: 80px; } .deco--tri { right: -1%; top: -4%; width: 70px; } }
+@media (max-width: 959px) { .deco--ring { left: auto; right: -4%; bottom: -3%; width: 80px; } .deco--tri { right: -1%; top: -4%; width: 70px; } }
 
 /* section heads */
 .head { display: grid; gap: var(--space-s); margin-bottom: var(--space-xl); }
@@ -194,3 +194,7 @@ h2 { max-width: 16ch; }
 @media (max-width: 520px) { .pill__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .pill--basket { padding-inline: 0.7em; } .mast__end { gap: 4px; } .mast__brand { font-size: 1.5rem; } }
 
 @media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }
+@media (min-width: 1240px) {
+  .shelf-grid { grid-template-columns: repeat(5, 1fr); gap: var(--space-s); }
+  .shelf-grid button { white-space: nowrap; font-size: 0.8125rem; padding-inline: 0.85rem; }
+}
