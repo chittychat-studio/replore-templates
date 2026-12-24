@@ -200,8 +200,8 @@ function scrollStory() {
     linked(".pn__dots", { y: [0, 48] }, { target: hero, offset: ["start start", "end start"] });
   }
   linked(".rack__list", { x: [36, -36] }, { target: "#rack" });
-  linked(".longbox", { y: [70, 0] }, { target: ".box-sec", offset: ["start end", "center center"] });
-  linked(".evt__sfx", { scale: [0.55, 1.08], rotate: [-18, -8], opacity: [0.3, 1] }, { each: true, offset: ["start end", "center center"] });
+  linked(".longbox", { y: [70, 0] }, { target: ".box-sec", offset: ["start end", "center 72%"] });
+  linked(".evt__sfx", { scale: [0.55, 1.08], rotate: [-18, -8], opacity: [0.3, 1] }, { each: true, offset: ["start end", "center 72%"] });
   linked(".pick__box", { y: [28, -14] }, { each: true });
   parallax(".visit__pic", { y: [36, -36] });
 }

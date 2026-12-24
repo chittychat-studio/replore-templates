@@ -115,11 +115,11 @@ function finder() {
    the drifting hero shapes ---------- */
 function scrollStory() {
   rise(".head, .finder .choice, .workshop__copy, .closer__card > div", { children: true, y: 20, stagger: 0.07 });
-  linked(".stair__age", { y: [28, 0] }, { each: true, offset: ["start end", "center center"] });
-  linked("#bento .prod__img", { rotate: [-8, 0], scale: [0.9, 1] }, { each: true, offset: ["start end", "center center"] });
-  linked(".finder__result", { y: [44, 0] }, { target: ".finder", offset: ["start end", "center center"] });
-  linked(".workshop__photo img", { rotate: [-2.5, 0] }, { target: ".workshop", offset: ["start end", "center center"] });
-  linked(".deco--closer", { x: [70, 0], rotate: [60, 0] }, { target: ".closer", offset: ["start end", "center center"] });
+  linked(".stair__age", { y: [28, 0] }, { each: true, offset: ["start end", "center 72%"] });
+  linked("#bento .prod__img", { rotate: [-8, 0], scale: [0.9, 1] }, { each: true, offset: ["start end", "center 72%"] });
+  linked(".finder__result", { y: [44, 0] }, { target: ".finder", offset: ["start end", "center 72%"] });
+  linked(".workshop__photo img", { rotate: [-2.5, 0] }, { target: ".workshop", offset: ["start end", "center 72%"] });
+  linked(".deco--closer", { x: [70, 0], rotate: [60, 0] }, { target: ".closer", offset: ["start end", "center 72%"] });
 }
 
 /* ---------- sign-up ---------- */

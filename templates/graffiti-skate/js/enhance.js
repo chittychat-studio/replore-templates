@@ -66,15 +66,15 @@ function scrollStory() {
     linked(".hero__ghost", { x: [0, -120] }, leave);
   }
   linked(".rail", { x: [36, -36] }, { target: "#drop" });
-  linked(".look__frame", { scale: [0.93, 1] }, { target: "#edit", offset: ["start end", "center center"] });
-  if (matchMedia("(min-width: 761px)").matches) linked(".panel", { rotate: [7, 1.5], y: [40, 0] }, { target: "#tag", offset: ["start end", "center center"] });
-  linked(".spot__map svg", { scale: [0.86, 1] }, { each: true, offset: ["start end", "center center"] });
-  linked("#crew-title", { x: [-48, 0] }, { target: "#crew", offset: ["start end", "center center"] });
+  linked(".look__frame", { scale: [0.93, 1] }, { target: "#edit", offset: ["start end", "center 72%"] });
+  if (matchMedia("(min-width: 761px)").matches) linked(".panel", { rotate: [7, 1.5], y: [40, 0] }, { target: "#tag", offset: ["start end", "center 72%"] });
+  linked(".spot__map svg", { scale: [0.86, 1] }, { each: true, offset: ["start end", "center 72%"] });
+  linked("#crew-title", { x: [-48, 0] }, { target: "#crew", offset: ["start end", "center 72%"] });
   linked(".footer__mark", { x: [-80, 0] }, { target: ".footer", offset: ["start end", "end end"] });
   const head = document.querySelector(".shop-head");
   if (head) {
     linked("#shop-title", { y: [0, 40] }, { target: "#shop-title", offset: ["start 30%", "end start"] });
-    linked(".grid-shop .price", { rotate: [-14, -4] }, { each: true, offset: ["start end", "center center"] });
+    linked(".grid-shop .price", { rotate: [-14, -4] }, { each: true, offset: ["start end", "center 72%"] });
   }
   linked(".lost__art .disc", { rotate: [0, 40] }, { target: ".lost", offset: ["start start", "end start"] });
 }

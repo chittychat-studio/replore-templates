@@ -86,14 +86,14 @@ function scrollStory() {
   const hero = document.querySelector(".hero");
   if (hero) linked(".hero__demo", { y: [0, -60] }, { target: hero, offset: ["start start", "end start"] });
   parallax(".steps__n", { y: [20, -20] });
-  linked(".reviewers li", { x: [28, 0], opacity: [0.3, 1] }, { each: true, offset: ["start end", "center center"] });
+  linked(".reviewers li", { x: [28, 0], opacity: [0.3, 1] }, { each: true, offset: ["start end", "center 72%"] });
   parallax(".quote blockquote", { y: [30, -30] });
-  linked(".pcol.is-featured", { y: [28, 0] }, { target: ".ptable", offset: ["start end", "center center"] });
-  linked(".faq__list", { y: [40, 0] }, { target: ".faq", offset: ["start end", "center center"] });
-  linked(".signup", { y: [30, 0] }, { target: ".start", offset: ["start end", "center center"] });
+  linked(".pcol.is-featured", { y: [28, 0] }, { target: ".ptable", offset: ["start end", "center 72%"] });
+  linked(".faq__list", { y: [40, 0] }, { target: ".faq", offset: ["start end", "center 72%"] });
+  linked(".signup", { y: [30, 0] }, { target: ".start", offset: ["start end", "center 72%"] });
   /* Changelog and 404 */
   rise(".month__h", { y: 18 });
-  linked(".log__item .row__date", { x: [24, 0], opacity: [0.35, 1] }, { each: true, offset: ["start end", "center center"] });
+  linked(".log__item .row__date", { x: [24, 0], opacity: [0.35, 1] }, { each: true, offset: ["start end", "center 72%"] });
   linked(".nf__code", { y: [0, -36] }, { target: ".nf", offset: ["start start", "end start"] });
 }
 

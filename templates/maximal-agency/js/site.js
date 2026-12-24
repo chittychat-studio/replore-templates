@@ -154,7 +154,7 @@ function casePage() {
 /* Scroll story: one behaviour per section, never on a sticker (anime.js drags them), a [data-reveal]
    element, the peek (Motion hover) or anything with a hover transform; headings, lists and inner parts move. */
 function scrollStory() {
-  const settle = { offset: ["start end", "center center"] };
+  const settle = { offset: ["start end", "center 72%"] };
   const leave = (t) => ({ target: t, offset: ["start start", "end start"] });
   linked(".hero__in", { y: [0, -60] }, leave("[data-hero]"));
   linked(".work__head", { x: [-56, 0] }, { target: "#work", ...settle });

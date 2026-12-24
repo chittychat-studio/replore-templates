@@ -233,7 +233,7 @@ if (join) {
    the float, the bubbles, the ticker or a CSS transform already moves. */
 function scrollStory() {
   const leave = (t) => ({ target: t, offset: ["start start", "end start"] });
-  const arrive = (t) => ({ target: t, offset: ["start end", "center center"] });
+  const arrive = (t) => ({ target: t, offset: ["start end", "center 72%"] });
   rise(".info__bar, .join__inner", { children: true, y: 20, stagger: 0.07 });
   if ($(".hero")) linked(".hero__stage", { y: [0, -60] }, leave(".hero"));
   linked(".phone-svg--studio", { rotate: [-5, 0], y: [40, 0] }, arrive("#studio"));

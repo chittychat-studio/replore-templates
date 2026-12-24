@@ -114,7 +114,7 @@ function pins() {
 
 /* Scroll story: one purposeful scroll behaviour per section (Motion). */
 function scrollStory() {
-  const mid = ["start end", "center center"];
+  const mid = ["start end", "center 72%"];
   rise(".block__head", { children: true, y: 20, stagger: 0.06 });
   rise(".toc tbody", { children: true, y: 16, stagger: 0.05 });
   const hero = document.querySelector(".hero");

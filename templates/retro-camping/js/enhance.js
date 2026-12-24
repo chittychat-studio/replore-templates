@@ -66,11 +66,11 @@ function sections() {
   rise(".sec-head", { y: 22, children: true, stagger: 0.06 });
   $$("[data-range-img]").forEach((img) => { img.style.height = "112%"; linked(img, { y: ["-8%", "0%"] }, { target: img.closest(".range") }); });
   rise(".range__body", { y: 20 });
-  linked("[data-tent-img]", { scale: [1.14, 1] }, { target: "#tent", offset: ["start end", "center center"] });
+  linked("[data-tent-img]", { scale: [1.14, 1] }, { target: "#tent", offset: ["start end", "center 72%"] });
   rise(".tent__specs", { y: 24 });
   rise("[data-pack] > li", { y: 16 });
   rise(".pack__side", { y: 24 });
-  linked("[data-recipe-img]", { scale: [1.12, 1] }, { target: "#recipes", offset: ["start end", "center center"] });
+  linked("[data-recipe-img]", { scale: [1.12, 1] }, { target: "#recipes", offset: ["start end", "center 72%"] });
   rise("[data-recipes] > li", { y: 22 });
   const pins = $$("[data-map-pins] > g circle");
   if (pins.length) {

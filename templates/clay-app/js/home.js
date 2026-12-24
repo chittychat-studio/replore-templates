@@ -99,6 +99,6 @@ function scrollStory() {
   linked(".phone--flat", { y: [56, -24], rotate: [-4, 1] }, { target: ".feature" });
   rise("[data-week-rows]", { children: true, y: 18, stagger: 0.06 });
   linked(".cairn", { rotate: [-5, 4] }, { target: ".widgets" });
-  linked(".closing__card", { scale: [0.94, 1], y: [40, 0] }, { target: ".closing", offset: ["start end", "center center"] });
+  linked(".closing__card", { scale: [0.94, 1], y: [40, 0] }, { target: ".closing", offset: ["start end", "center 72%"] });
 }
 scrollStory();

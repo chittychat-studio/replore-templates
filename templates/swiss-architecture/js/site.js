@@ -114,13 +114,13 @@ function plates() {
 function scrollStory() {
   const hero = document.querySelector(".hero");
   if (hero) linked(".hero__fig", { y: [0, -60] }, { target: hero, offset: ["start start", "end start"] });
-  const head = { each: true, offset: ["start end", "center center"] };
+  const head = { each: true, offset: ["start end", "center 72%"] };
   linked(".rowhead__t", { x: [-36, 0] }, head);
   linked(".rowhead__r", { x: [36, 0] }, head);
   rise(".position__label, .foot__in", { y: 16 });
   rise(".works tbody, .p-spec tbody", { children: true, y: 14, stagger: 0.06 });
-  linked(".close__title span", { y: [-50, 0] }, { target: ".close", offset: ["start end", "center center"] });
-  linked(".p-cols", { y: [50, 0] }, { target: ".p-text", offset: ["start end", "center center"] });
+  linked(".close__title span", { y: [-50, 0] }, { target: ".close", offset: ["start end", "center 72%"] });
+  linked(".p-cols", { y: [50, 0] }, { target: ".p-text", offset: ["start end", "center 72%"] });
   linked(".lost__n", { y: [0, 40] }, { target: ".lost", offset: ["start start", "end start"] });
 }
 

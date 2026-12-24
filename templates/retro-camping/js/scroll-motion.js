@@ -79,6 +79,10 @@ export function rise(target, { y = 20, duration = 0.42, stagger = 0.06, children
 /* Scroll-linked keyframes on one element (or each match), tied to a target's progress through the view. */
 export function linked(target, keyframes, { target: t, offset = ["start end", "end start"], each = false } = {}) {
   if (!ok) return;
+  /* On a phone the page margin is narrow: keep sideways arrivals inside it, so no word leaves the screen. */
+  if (innerWidth < 700 && Array.isArray(keyframes.x) && keyframes.x.at(-1) === 0) {
+    keyframes = { ...keyframes, x: keyframes.x.map((v) => Math.max(-12, Math.min(12, v))) };
+  }
   for (const el of els(target)) {
     const tr = t === "self" || each ? el : one(t) || el;
     M.scroll(M.animate(el, keyframes, { ease: "linear" }), { target: tr, offset });

@@ -51,7 +51,7 @@ render();
 if (motionOk) {
   const head = document.querySelector(".spage .head > div");
   if (head) M.scroll(M.animate(head, { transform: ["translateY(0px)", "translateY(-48px)"] }, { ease: "linear" }), { target: head, offset: ["start start", "end start"] });
-  list.querySelectorAll(".srow__maps").forEach((el) => M.scroll(M.animate(el, { transform: ["translateX(32px)", "translateX(0px)"] }, { ease: "linear" }), { target: el, offset: ["start end", "center center"] }));
+  list.querySelectorAll(".srow__maps").forEach((el) => M.scroll(M.animate(el, { transform: ["translateX(32px)", "translateX(0px)"] }, { ease: "linear" }), { target: el, offset: ["start end", "center 72%"] }));
 }
 
 /* the page head arrives once (Motion inView), rise and fade, children staggered */

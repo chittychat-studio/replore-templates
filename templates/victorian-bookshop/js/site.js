@@ -52,12 +52,12 @@ else $$("[data-reveal]").forEach((el) => show(el));
 function scrollStory() {
   const desk = $(".desk");
   if (desk) linked(".book", { y: [0, -50] }, { target: desk, offset: ["start start", "end start"] });
-  linked(".shelf-sec .shelf", { y: [50, 0] }, { target: "#shelf", offset: ["start end", "center center"] });
+  linked(".shelf-sec .shelf", { y: [50, 0] }, { target: "#shelf", offset: ["start end", "center 72%"] });
   linked(".plate:not(.plate--mid) figure", { y: [40, -20] }, { target: "#rare" });
   linked(".plate--mid figure", { y: [90, -50] }, { target: "#rare" });
-  linked(".programme", { rotate: [-2.5, 0], y: [50, 0] }, { target: "#room", offset: ["start end", "center center"] });
-  linked(".letter", { rotate: [-3.5, -0.6], y: [50, 0] }, { target: "#find", offset: ["start end", "center center"] });
-  linked(".visit__photo img", { scale: [0.93, 1] }, { target: "#visit", offset: ["start end", "center center"] });
+  linked(".programme", { rotate: [-2.5, 0], y: [50, 0] }, { target: "#room", offset: ["start end", "center 72%"] });
+  linked(".letter", { rotate: [-3.5, -0.6], y: [50, 0] }, { target: "#find", offset: ["start end", "center 72%"] });
+  linked(".visit__photo img", { scale: [0.93, 1] }, { target: "#visit", offset: ["start end", "center 72%"] });
   linked(".bookplate", { rotate: [-4, 0], y: [30, 0] }, { target: ".footer", offset: ["start end", "end end"] });
   const cat = $(".cat-head");
   if (cat) linked(cat, { y: [0, -40] }, { target: cat, offset: ["start start", "end start"] });

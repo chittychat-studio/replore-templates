@@ -216,11 +216,11 @@ function scrollStory() {
   const leave = (t) => ({ target: t, offset: ["start start", "end start"] });
   linked(".hero__video", { scale: [1, 1.12], y: [0, 40] }, leave(".hero__media"));
   linked(".hero__ring", { y: [0, -36] }, leave(".hero__media"));
-  linked(".practice__stage .ring", { scale: [0.86, 1] }, { target: ".practice__stage", offset: ["start end", "center center"] });
+  linked(".practice__stage .ring", { scale: [0.86, 1] }, { target: ".practice__stage", offset: ["start end", "center 72%"] });
   linked(".mode__media img", { scale: [1.14, 1.04], y: [-24, 24] }, { each: true });
-  linked(".log__row", { x: [28, 0], opacity: [0.35, 1] }, { each: true, offset: ["start end", "center center"] });
+  linked(".log__row", { x: [28, 0], opacity: [0.35, 1] }, { each: true, offset: ["start end", "center 72%"] });
   linked(".quote__text", { y: [40, -20] }, { target: ".quote" });
-  linked(".plan__features", { y: [28, 0] }, { each: true, offset: ["start end", "center center"] });
+  linked(".plan__features", { y: [28, 0] }, { each: true, offset: ["start end", "center 72%"] });
   linked(".footer__word", { x: [-64, 0] }, { target: ".footer", offset: ["start end", "end end"] });
   linked(".lib-hero__media img", { scale: [1.04, 1.14], y: [0, 36] }, leave(".lib-hero__media"));
   linked(".lost__ring .ring", { y: [0, -44] }, leave(".lost__ring"));

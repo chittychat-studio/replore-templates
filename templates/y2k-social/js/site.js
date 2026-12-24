@@ -326,7 +326,7 @@ if (!reduced && M()) {
 /* ---------- scroll story (Motion scroll) ----------
    One behaviour per section, never on an element anime.js, the entrances above or the preview pop move. */
 function scrollStory() {
-  const arrive = (t) => ({ target: t, offset: ["start end", "center center"] });
+  const arrive = (t) => ({ target: t, offset: ["start end", "center 72%"] });
   rise(".gp-compose__grid > div:first-child, .gp-faq__grid > div:first-child, .gp-beta__in > div", { children: true, y: 20, stagger: 0.06 });
   linked(".gp-awaycard", { y: [0, -50] }, { target: ".gp-hero", offset: ["start start", "end start"] });
   linked(".gp-buddies > .gp-shell", { scale: [0.95, 1] }, arrive(".gp-buddies"));

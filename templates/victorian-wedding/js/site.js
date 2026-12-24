@@ -106,7 +106,7 @@ function scrollLinks() {
   if (arch) M.scroll(M.animate(arch, { y: [50, -50] }, { ease: "linear" }), { target: $(".day"), offset: through });
   // invitation: the card stage settles into place as the section arrives
   const stage = $(".invite__stage");
-  if (stage && window.matchMedia("(min-width: 960px)").matches) M.scroll(M.animate(stage, { y: [60, 0] }, { ease: "linear" }), { target: stage, offset: ["start end", "center center"] });
+  if (stage && window.matchMedia("(min-width: 960px)").matches) M.scroll(M.animate(stage, { y: [60, 0] }, { ease: "linear" }), { target: stage, offset: ["start end", "center 72%"] });
   // tariff: the estimate card slides in from the side as the table comes into view
   const est = $(".estimate");
   if (est && window.matchMedia("(min-width: 1000px)").matches) M.scroll(M.animate(est, { x: [40, 0] }, { ease: "linear" }), { target: $(".tariff"), offset: ["start end", "start 30%"] });
@@ -116,7 +116,7 @@ function scrollLinks() {
   // section heads and the visit chapter rise once (nothing else animates them)
   rise(".sec-head, .visit__grid", { children: true, y: 20, stagger: 0.06 });
   // visit: the address card slides in beside the hours
-  if (window.matchMedia("(min-width: 960px)").matches) linked(".visit__addr", { x: [40, 0] }, { target: "#visit", offset: ["start end", "center center"] });
+  if (window.matchMedia("(min-width: 960px)").matches) linked(".visit__addr", { x: [40, 0] }, { target: "#visit", offset: ["start end", "center 72%"] });
   // footer: the fern unfurls upright as the footer arrives
   linked(".footer__fern", { rotate: [-12, 0], y: [20, 0] }, { target: ".footer", offset: ["start end", "end end"] });
   // dates: the page head lifts away as the calendar comes up

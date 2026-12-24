@@ -303,10 +303,10 @@ if (!reduced && M()) {
    anime.js intro, the ray meters or the filters already move ---------- */
 function scrollStory() {
   const leave = (t) => ({ target: t, offset: ["start start", "end start"] });
-  const arrive = (t) => ({ target: t, offset: ["start end", "center center"] });
+  const arrive = (t) => ({ target: t, offset: ["start end", "center 72%"] });
   rise(".fl-release__stick, .fl-killgrid > div:first-child, .fl-flags__head, .fl-code__grid > div:first-child, .fl-price__calc", { children: true, y: 20, stagger: 0.06 });
   linked(".fl-sky", { y: [0, 64] }, leave(".fl-hero"));
-  linked(".fl-stop__time", { x: [-28, 0], opacity: [0.4, 1] }, { each: true, offset: ["start end", "center center"] });
+  linked(".fl-stop__time", { x: [-28, 0], opacity: [0.4, 1] }, { each: true, offset: ["start end", "center 72%"] });
   linked(".fl-rays--band", { y: [-56, 0] }, arrive(".fl-kill-band"));
   linked(".fl-table-wrap", { y: [48, 0] }, arrive(".fl-table-wrap"));
   linked(".fl-editor", { y: [56, -8], rotate: [-1.5, 0] }, { target: ".fl-code" });

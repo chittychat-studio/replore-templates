@@ -121,7 +121,7 @@ function video() {
 /* Scroll story: one purposeful scroll behaviour per section (Motion). Never on an element anime.js or the
    reveal already moves: the node text, not the node (its dot sits on the circuit). */
 function scrollStory() {
-  const mid = ["start end", "center center"];
+  const mid = ["start end", "center 72%"];
   rise(".tonight__head, .sect-head, .night__head, .price__head, .never__grid > div:first-child, .free__head", { children: true, y: 20, stagger: 0.06 });
   document.querySelectorAll(".barcode, .foot__bar").forEach((el) => { el.style.transformOrigin = "0 50%"; });
   linked(".barcode", { scaleX: [0.2, 1] }, { target: ".tonight", offset: ["start end", "start start"] });

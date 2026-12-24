@@ -174,7 +174,7 @@ function framed(sel) {
   });
 }
 function scrollStory() {
-  const mid = ["start end", "center center"];
+  const mid = ["start end", "center 72%"];
   const hero = $(".hero");
   if (hero) linked("[data-stage]", { y: [0, 64] }, { target: hero, offset: ["start start", "end start"] });
   linked(".quote__q p", { x: [-40, 0] }, { target: ".quote", offset: mid });

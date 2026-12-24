@@ -58,7 +58,7 @@ function arrivals() {
 /* Scroll story: one purposeful scroll behaviour per section (Motion). Never on an element anime.js, a
    [data-arrive] arrival or a hover transition moves: the image inside the band, the title inside the card. */
 function scrollStory() {
-  const mid = ["start end", "center center"];
+  const mid = ["start end", "center 72%"];
   const hero = document.querySelector(".hero");
   if (hero && document.querySelector("[data-mask]")) sceneProgress((p) => { scrollState.hero = p; }, hero);
   rise(".head", { children: true, y: 20, stagger: 0.06 });

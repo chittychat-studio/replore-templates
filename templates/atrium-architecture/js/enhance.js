@@ -57,7 +57,7 @@ function mountModels() {
 function scrollStory() {
   rise(".section-head > :not([data-split]), .page-head .lead, .project-head__lead, .careers > div, .notfound__copy > :not(h1)", { y: 20 });
   const leave = (t) => ({ target: t, offset: ["start start", "end start"] });
-  const settle = { offset: ["start end", "center center"] };
+  const settle = { offset: ["start end", "center 72%"] };
   linked(".hero__copy", { y: [0, -60] }, leave(".hero"));
   linked(".page-head", { y: [0, -40] }, leave(".page-head"));
   linked(".numbers__list", { x: [48, 0] }, { target: ".numbers", ...settle });

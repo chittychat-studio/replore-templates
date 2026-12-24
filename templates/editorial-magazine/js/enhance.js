@@ -72,7 +72,7 @@ function progress() {
 /* One purposeful scroll behaviour per section. Never on an element the reveal, the load or a hover moves:
    the figure round the cover image, the column round the side stories, the number inside a contents line. */
 function scrollStory() {
-  const mid = ["start end", "center center"];
+  const mid = ["start end", "center 72%"];
   rise(".rowhead, .essay__head, .art__next", { children: true, y: 20, stagger: 0.06 });
   const cover = document.querySelector(".cover");
   if (cover) linked(".cover__fig", { y: [0, 60] }, { target: cover, offset: ["start start", "end start"] });

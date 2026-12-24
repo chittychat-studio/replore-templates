@@ -100,8 +100,8 @@ function scrollStory() {
   linked(".poster", { scale: [0.94, 1] }, { target: "#lineup", offset: ["start end", "start start"] });
   linked(".stage__img img", { scale: [1.14, 1.14], y: [-22, 22] }, { each: true });
   linked(".cl figcaption", { x: [36, 0], rotate: [-8, 0] }, { each: true, offset: ["start end", "end 70%"] });
-  linked(".stub__flag", { rotate: [40, 12] }, { each: true, offset: ["start end", "center center"] });
-  linked(".drop__t", { x: [-60, 0] }, { target: ".drop", offset: ["start end", "center center"] });
+  linked(".stub__flag", { rotate: [40, 12] }, { each: true, offset: ["start end", "center 72%"] });
+  linked(".drop__t", { x: [-60, 0] }, { target: ".drop", offset: ["start end", "center 72%"] });
   linked(".foot__big", { x: ["-12%", "0%"] }, { target: ".footer", offset: ["start end", "end end"] });
   linked(".lpage__t", { y: [0, 40] }, { target: ".lpage__t", offset: ["start start", "end start"] });
   linked(".nf__code", { y: [0, -40] }, { target: ".nf", offset: ["start start", "end start"] });

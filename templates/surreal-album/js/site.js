@@ -122,8 +122,8 @@ function scrollStory() {
   }
   rise(".statement .kicker, .statement__meta, .tracks__head, .editions, .tour__head, .letter__grid > div, .letter__form, .essay, .tbt-wrap .section-head, .credits", { y: 20 });
   linked(".side:nth-child(2)", { y: [50, -30] }, { target: ".tracks" });
-  linked(".sleeve__front img", { scale: [1.14, 1] }, { target: ".sleeve", offset: ["start end", "center center"] });
-  linked(".notes-teaser__photo", { x: [-70, 0] }, { target: ".notes-teaser", offset: ["start end", "center center"] });
+  linked(".sleeve__front img", { scale: [1.14, 1] }, { target: ".sleeve", offset: ["start end", "center 72%"] });
+  linked(".notes-teaser__photo", { x: [-70, 0] }, { target: ".notes-teaser", offset: ["start end", "center 72%"] });
   rise("#dates", { children: true, y: 16, stagger: 0.05 });
   linked(".lyric img", { scale: [1.16, 1] }, { target: ".lyric" });
   linked(".lyric__q", { y: [40, -40] }, { target: ".lyric" });

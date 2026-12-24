@@ -107,7 +107,7 @@ function fillLine(box, vertical) {
 
 /* Scroll story: one purposeful scroll behaviour per section (Motion). */
 function scrollStory() {
-  const mid = ["start end", "center center"];
+  const mid = ["start end", "center 72%"];
   rise(".head", { children: true, y: 20, stagger: 0.06 });
   rise(".matrix tbody", { children: true, y: 14, stagger: 0.05 });
   rise(".docs__body > h2, .docs__body > .codeblock, .docs__body > .callout", { y: 20 });

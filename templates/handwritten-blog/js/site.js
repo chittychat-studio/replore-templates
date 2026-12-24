@@ -102,7 +102,7 @@ function entrances() {
 function scrollStory() {
   rise(".latest__text, .contents__head, .now, .about, .letter__grid > div, .article > p", { y: 20 });
   rise(".toc", { children: true, y: 16, stagger: 0.05 });
-  const settle = { offset: ["start end", "center center"] };
+  const settle = { offset: ["start end", "center 72%"] };
   const leave = (t) => ({ target: t, offset: ["start start", "end start"] });
   linked(".hero__stage", { y: [0, -60] }, leave(".hero"));
   linked(".latest .taped", { rotate: [7, 2], y: [48, 0] }, { target: ".latest", ...settle });

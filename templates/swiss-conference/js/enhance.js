@@ -99,13 +99,13 @@ function band() {
 function scrollStory() {
   const hero = document.querySelector(".hero");
   if (hero) linked(".hero__title", { y: [0, 60] }, { target: hero, offset: ["start start", "end start"] });
-  linked(".shead__n", { x: [-32, 0] }, { each: true, offset: ["start end", "center center"] });
-  linked(".spk__art .portrait", { scale: [0.88, 1] }, { each: true, offset: ["start end", "center center"] });
+  linked(".shead__n", { x: [-32, 0] }, { each: true, offset: ["start end", "center 72%"] });
+  linked(".spk__art .portrait", { scale: [0.88, 1] }, { each: true, offset: ["start end", "center 72%"] });
   rise(".slots", { children: true, y: 14, stagger: 0.05 });
-  linked(".venue__map svg", { scale: [0.92, 1] }, { target: ".venue__map", offset: ["start end", "center center"] });
+  linked(".venue__map svg", { scale: [0.92, 1] }, { target: ".venue__map", offset: ["start end", "center 72%"] });
   rise(".tier__items", { children: true, y: 10, stagger: 0.05 });
   linked(".foot__mark", { x: [-60, 0] }, { target: "#footer", offset: ["start end", "end end"] });
-  linked(".prow__when", { x: [-24, 0] }, { each: true, offset: ["start end", "center center"] });
+  linked(".prow__when", { x: [-24, 0] }, { each: true, offset: ["start end", "center 72%"] });
   rise(".conduct", { children: true, y: 18 });
   linked(".nf__art", { y: [0, -40] }, { target: ".nf", offset: ["start start", "end start"] });
 }

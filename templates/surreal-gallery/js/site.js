@@ -107,7 +107,7 @@ function scrollStory() {
   rise("#works-h, #next-h, #visit-h, #members-h, .letter__h, .letter__form, .foot__lead", { y: 20 });
   if (matchMedia("(min-width: 900px)").matches) linked(".hang .work:nth-child(even) > a", { y: [70, -40] }, { each: true });
   linked(".scene-band__img", { scale: [1.15, 1] }, { target: ".scene-band" });
-  linked(".map circle", { y: [-60, 0] }, { target: ".map", offset: ["start end", "center center"] });
+  linked(".map circle", { y: [-60, 0] }, { target: ".map", offset: ["start end", "center 72%"] });
   linked(".room__text", { y: [40, -20] }, { each: true });
   const lost = document.querySelector(".lost");
   if (lost) {
