@@ -235,3 +235,8 @@ body { font-feature-settings: "ss01"; }
 /* graph paper behind diagrams (a detail taken from the second Stitch pass) */
 .tile__art, .panel, .fr { background-image: url("../assets/grid.svg"); background-size: 24px 24px; }
 .hero__art { background-image: url("../assets/grid.svg"); background-size: 28px 28px; }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .footer { background: #0B1124; }
+}

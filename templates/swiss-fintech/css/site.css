@@ -334,3 +334,8 @@ table { width: 100%; }
   .alert form { grid-template-columns: 1fr; }
   .label span:last-child { grid-column: 3 / -1; }
 }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ball--c .ball__code { fill: var(--ink); }
+}

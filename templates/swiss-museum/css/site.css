@@ -340,3 +340,8 @@ html.no-motion .ex::before { transform: none; }
   .js .ex::before { transform: none; }
   .obj__img img { transition: none; }
 }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tix__err { color: #FF8A7A; }
+}

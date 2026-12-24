@@ -307,3 +307,10 @@ h2 em, h1 em { font-weight: 400; }
 }
 #suites:empty { min-height: 200svh; }
 .request h2 { margin-bottom: var(--space-s); }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mast__brand svg { color: var(--accent); }
+  :root:not([data-theme="light"]) .seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  :root:not([data-theme="light"]) .map__house path { fill: var(--accent); }
+}

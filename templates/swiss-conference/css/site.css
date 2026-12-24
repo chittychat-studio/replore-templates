@@ -371,3 +371,8 @@ html.motion .hero__copy, html.motion .seats, html.motion .hero__top > * { opacit
 .statement__text { grid-column: 5 / span 7; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 1rem + 1.6vw, 2.5rem); line-height: 1.12; letter-spacing: -0.03em; max-width: 30ch; }
 .statement__note { grid-column: 5 / span 6; }
 @media (max-width: 960px) { .statement__text, .statement__note { grid-column: 1 / -1; } }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .venue__notes .red-on-dark { color: var(--accent); }
+}

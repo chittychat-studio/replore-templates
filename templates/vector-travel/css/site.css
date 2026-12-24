@@ -299,3 +299,8 @@ h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em
   .tag__name { font-size: 1.2rem; }
   .tag__legs { font-size: 0.9rem; }
 }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .moonbite { opacity: 1; }
+}

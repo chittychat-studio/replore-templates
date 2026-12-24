@@ -311,3 +311,9 @@ html.no-motion [data-rise] { opacity: 1 !important; transform: none !important; 
   .foot__nav a:hover { color: var(--yellow); }
 }
 .wo__list { min-height: 100vh; }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .bar__cta, :root:not([data-theme="light"]) .btn--green, :root:not([data-theme="light"]) .btn--line { box-shadow: var(--sh) var(--sh) 0 var(--yellow); }
+  @media (hover: hover) and (pointer: fine) { :root:not([data-theme="light"]) .btn--line:hover, :root:not([data-theme="light"]) .btn--green:hover { --btn-shadow: var(--yellow); } }
+}

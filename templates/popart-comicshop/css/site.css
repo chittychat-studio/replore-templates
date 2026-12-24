@@ -280,3 +280,9 @@ h2 { font-family: var(--font-display); font-weight: 900; text-transform: upperca
 .btn[aria-pressed="true"] { color: var(--inkc); }
 @media (max-width: 62em) { .box--cta { background: #0B6A6C; } }
 @media (max-width: 40em) { .head h2 { line-height: 1.12; } .pl__grid .btn { padding-inline: 0.5rem; width: 100%; } }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .page__ink polygon { stroke: #050407; }
+  :root:not([data-theme="light"]) .box-sec { background: radial-gradient(rgb(243 234 211 / 0.08) 1.6px, transparent 1.9px) 0 0 / 12px 12px, var(--surface); }
+}

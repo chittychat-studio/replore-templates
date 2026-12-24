@@ -396,3 +396,10 @@ main, .foot { overflow-x: clip; }
   .icon-btn:hover { background: var(--ink); color: var(--bg); }
   .chip:not([aria-pressed="true"]):hover { background: var(--yellow); color: #141414; }
 }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tape { mix-blend-mode: normal; opacity: 0.9; }
+  :root:not([data-theme="light"]) .block--dark { background: #0C0B0A; }
+  :root:not([data-theme="light"]) .foot { background: #0C0B0A; }
+}

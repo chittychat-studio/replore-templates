@@ -318,3 +318,8 @@ main, .foot, .topbar { position: relative; z-index: 1; }
   .day__pin { position: static; min-height: 0; }
   .field { transition: none; }
 }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .lamp__cone { mix-blend-mode: screen; }
+}

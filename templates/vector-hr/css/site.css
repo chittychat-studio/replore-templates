@@ -310,3 +310,8 @@ html.js .step { opacity: .62; }
 @media (max-width: 700px) { .close__grid { grid-template-columns: 1fr; } .close .door { width: min(220px, 60vw); justify-self: center; } }
 
 @media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ob-err { color: #FF9A85; }
+}

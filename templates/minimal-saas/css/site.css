@@ -249,3 +249,8 @@ body { background: var(--bg); }
   .prow > .prow__label { grid-column: 1 / -1; padding-block: 0.9rem 0.1rem; background: none; font-size: 0.875rem; }
 }
 @media (max-width: 760px) { .plan__text { min-height: 2.7em; } }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .signup__msg.is-err, :root:not([data-theme="light"]) .signup input[aria-invalid="true"] { color: #FF9A8F; border-color: #FF9A8F; }
+}

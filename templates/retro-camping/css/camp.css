@@ -310,3 +310,12 @@ h1, h2 { position: relative; z-index: 0; }
   .letter__form { border-radius: 1.4rem; }
   .letter__form .btn { width: 100%; }
 }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .swipe { color: var(--mustard); }
+  :root:not([data-theme="light"]) .swipe::after { background: var(--rust); }
+  :root:not([data-theme="light"]) .section-block--paper { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14'><circle cx='2' cy='2' r='1.1' fill='%23F3E6CC' fill-opacity='.07'/></svg>"); }
+  :root:not([data-theme="light"]) .sec-head { border-bottom-color: var(--rule); }
+  :root:not([data-theme="light"]) .toolbar { border-color: var(--rule); }
+}

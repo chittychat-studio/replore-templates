@@ -279,3 +279,8 @@ body { overflow-x: clip; }
   .add, .check { min-height: 40px; }
   .mast__brand, .foot a { display: inline-flex; align-items: center; min-height: 40px; }
 }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .room__beam { mix-blend-mode: screen; }
+}

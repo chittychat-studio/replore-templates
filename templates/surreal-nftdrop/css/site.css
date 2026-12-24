@@ -317,3 +317,8 @@ html:not(.js) .shutter--l { transform: rotateY(-116deg); }
 html:not(.js) .shutter--r { transform: rotateY(116deg); }
 
 @media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero__copy, :root:not([data-theme="light"]) .hero__cue { color: #ECEAE3; }
+}

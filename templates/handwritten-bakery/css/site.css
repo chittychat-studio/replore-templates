@@ -323,3 +323,9 @@ main { min-height: 100vh; }
   .mi__ring { inset: -8px -12px; width: calc(100% + 24px); height: calc(100% + 16px); }
 }
 @media (max-width: 560px) { .mi__ring { inset: -8px -7px; width: calc(100% + 14px); } }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .loaf { background: transparent; }
+  :root:not([data-theme="light"]) .step__art { background: var(--bg); }
+}
