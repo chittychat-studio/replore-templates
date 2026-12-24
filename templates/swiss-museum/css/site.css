@@ -98,8 +98,8 @@ a { text-decoration-thickness: 1px; }
 .room__no { padding-top: 0.2rem; }
 .room__name { font-weight: 700; font-size: 1.125rem; letter-spacing: -0.015em; }
 .room__text { grid-column: 2; font-size: 0.9375rem; color: var(--muted); line-height: 1.45; }
-.js .plan.is-live .room { opacity: 0.35; }
-.js .plan.is-live .room.is-on { opacity: 1; }
+.js .plan.is-live .room .room__name { color: var(--muted); transition: color 240ms var(--ease-out); }
+.js .plan.is-live .room.is-on .room__name, .js .plan.is-live .room.is-on .room__text { color: var(--ink); }
 .room.is-on .room__no { background: var(--accent); color: var(--accent-ink); text-align: center; align-self: start; padding: 0.15rem 0; }
 
 /* What's on ----------------------------------------------------------------------------- */
@@ -213,7 +213,7 @@ a.ex:hover .ex__title { text-decoration: underline; text-decoration-thickness: 2
 
 /* Friends ------------------------------------------------------------------------------- */
 .friends { background: var(--accent); color: var(--accent-ink); padding-block: var(--space-2xl) 0; }
-.friends .sec { color: inherit; opacity: 0.8; }
+.friends .sec { color: inherit; }
 .friends__grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: start; padding-bottom: var(--space-2xl); }
 .friends__head { grid-column: 1 / span 5; }
 .friends__head .sec { margin-bottom: 0.75rem; }
@@ -344,4 +344,25 @@ html.no-motion .ex::before { transform: none; }
 /* the same dark rules for visitors whose device asks for dark */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .tix__err { color: #FF8A7A; }
+}
+
+/* Pointer feedback and touch sizes ------------------------------------------------------ */
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):hover { background: color-mix(in srgb, var(--ink) 82%, var(--bg)); }
+  .tier .btn:not(:disabled):hover { background: color-mix(in srgb, var(--accent-ink) 88%, var(--accent)); }
+  .btn--line:hover { background: var(--surface); }
+  .bar__tickets:hover { background: color-mix(in srgb, var(--ink) 82%, var(--bg)); }
+  .toggle:hover, .tab:not([aria-selected="true"]):hover, .step button:not(:disabled):hover { background: var(--surface); }
+  .mark:hover, .link:hover { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+}
+@media (max-width: 860px) {
+  :root { --bar-h: 100px; --scroll-offset: 112px; }
+  .bar__in { flex-wrap: wrap; align-content: stretch; }
+  .mark, .toggle, .bar__tickets { height: 55px; }
+  .nav { display: flex; order: 5; width: calc(100% + 2 * var(--gutter)); height: 44px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); gap: 0; justify-content: space-between; border-top: 1px solid var(--rule); }
+  .nav a, .nav a:nth-child(n + 4) { display: inline-flex; align-items: center; height: 43px; padding: 0; font: 500 0.875rem var(--font-text); letter-spacing: 0; text-transform: none; }
+  .tab, .step button { min-height: 44px; }
+  .step button { min-width: 44px; }
+  .foot__nav { gap: 0 1.5rem; }
+  .foot__nav a, .foot__grid a, .link, .linkbtn { display: inline-flex; align-items: center; min-height: 44px; }
 }
