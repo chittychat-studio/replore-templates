@@ -18,8 +18,7 @@ const range = (a: string, b: string) => `${a} to ${b}`;
     {site.hours.map((d) => (
       <tr class:list={["hours__row", d.services.length === 0 && "hours__row--closed"]} data-day={d.day}>
         <th scope="row" class="hours__day">
-          {compact ? d.name.slice(0, 3) : d.name}
-          <span class="hours__today" hidden>, today</span>
+          {compact ? d.name.slice(0, 3) : d.name}<span class="hours__today" hidden>, today</span>
         </th>
         <td class="hours__times">
           {d.services.length === 0 ? (

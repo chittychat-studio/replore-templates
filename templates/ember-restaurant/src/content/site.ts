@@ -428,7 +428,7 @@ export const site = {
         name: "The fire counter",
         seats: "Up to 10 seated",
         description: "Ten stools facing the oven. The chef cooks and serves each course across the counter.",
-        minimum: "Minimum spend from 600",
+        minimum: "Minimum spend from £600",
         shot: { art: "counter", alt: "Drawing from above of a counter with ten stools facing the oven.", brief: "The fire counter from above or from behind the stools, oven glowing at the far end." },
       },
       {
@@ -436,7 +436,7 @@ export const site = {
         name: "The long table",
         seats: "Up to 16 seated",
         description: "One oak table in the back room by the woodstore, with its own door to the courtyard.",
-        minimum: "Minimum spend from 1,200",
+        minimum: "Minimum spend from £1,200",
         shot: { art: "table", alt: "Drawing from above of a long table set for sixteen.", brief: "The long table set for sixteen, from above, candles lit, late evening." },
       },
       {
@@ -444,7 +444,7 @@ export const site = {
         name: "The whole restaurant",
         seats: "Up to 38 seated, 60 standing",
         description: "Every table and the counter, for a dinner, a party or a wedding meal.",
-        minimum: "From 4,500",
+        minimum: "From £4,500",
         shot: { art: "room", alt: "Drawing from above of the whole dining room with its tables and the counter.", brief: "The whole dining room from the mezzanine, tables set, before guests arrive." },
       },
     ] as Space[],
