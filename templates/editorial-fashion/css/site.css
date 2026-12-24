@@ -256,8 +256,15 @@ html.no-motion [data-rise] { opacity: 1 !important; transform: none !important; 
 /* Responsive ---------------------------------------------------------------------------- */
 @media (max-width: 1100px) { .nav { gap: 1rem; } .bar__issue { display: none; } }
 @media (max-width: 860px) {
-  .nav { display: none; }
-  .bar__in { justify-content: space-between; gap: 0.75rem; }
+  /* Phones keep every link: the menu becomes a second row. */
+  :root { --bar-h: 100px; --scroll-offset: 112px; }
+  .bar__in { flex-wrap: wrap; justify-content: space-between; gap: 0 0.75rem; align-content: stretch; }
+  .nav { order: 5; width: 100%; height: 44px; margin: 0; justify-content: space-between; gap: 1rem; overflow-x: auto; border-top: 1px solid var(--hair); }
+  .nav a { display: inline-flex; align-items: center; letter-spacing: 0.08em; }
+  .toggle, .bar__cta, .chips button, .pick label { min-height: 40px; }
+  .bar__cta, .foot__nav a { display: inline-flex; align-items: center; min-height: 40px; }
+  .foot__nav { row-gap: 0; }
+  .lkstack__item { display: block; }
   .bar__issue { display: block; }
   .bar__more { display: none; }
   .bar__cta { padding: 0.5rem 0.7rem; }
@@ -293,4 +300,11 @@ html.no-motion [data-rise] { opacity: 1 !important; transform: none !important; 
 @media (prefers-reduced-motion: reduce) {
   .js [data-rise] { opacity: 1; transform: none; }
   .line__t { transition: none; }
+}
+[data-look-page] { min-height: 100svh; }
+.pc.is-out .pc__name { text-decoration-thickness: 1px; }
+@media (hover: hover) and (pointer: fine) {
+  .toggle:hover, .chips button:not([aria-pressed="true"]):hover, .pick label:hover { border-color: var(--ink); }
+  .bar__cta:hover, .btn:not(.btn--line):hover { background: var(--accent); color: #fff; }
+  .foot__nav a:hover, .tick:hover { text-decoration: underline; text-underline-offset: 0.3em; }
 }
