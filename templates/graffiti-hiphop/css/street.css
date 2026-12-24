@@ -186,7 +186,7 @@ main, .foot { overflow-x: clip; }
   rotate: -5deg; border-radius: 4px; transition: transform var(--dur-press) var(--ease-out);
 }
 .poster--black .poster__stk { background: var(--yellow); color: var(--tar); }
-.stk--out { background: var(--poster); color: var(--tar); border: 3px solid var(--tar); text-decoration: line-through; }
+.stk--out { background: var(--poster); color: var(--tar); border: 3px solid var(--tar); }
 .poster--white .stk--out { background: var(--red); }
 .stk--low { background: var(--yellow); color: var(--tar); }
 @media (hover: hover) and (pointer: fine) { .poster__stk:hover { transform: scale(1.06) rotate(3deg); } }
@@ -232,7 +232,7 @@ main, .foot { overflow-x: clip; }
 
 /* Footer */
 .foot { padding-block: clamp(3rem, 6vw, 5rem) 2rem; background: var(--tar) url("../assets/img/wall.webp") center / cover; border-top: 14px solid var(--red); }
-.foot__tag { font-family: var(--font-tag); color: var(--red); font-size: clamp(5rem, 1rem + 17vw, 17rem); line-height: 0.85; rotate: -3deg; max-width: none; white-space: nowrap; }
+.foot__tag { font-family: var(--font-tag); color: var(--red); font-size: clamp(3.2rem, 17vw, 17rem); line-height: 0.85; rotate: -3deg; max-width: none; white-space: nowrap; }
 .foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 3rem; margin-top: 2.5rem; padding-top: 1.4rem; border-top: 2px solid var(--poster); }
 .foot__nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; }
 .foot__nav a { font-weight: 700; font-size: 0.875rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; }
@@ -307,3 +307,9 @@ main, .foot { overflow-x: clip; }
   .tape-band__track { animation: none; }
   .btn, .play, .chip, .poster__stk { transition: none; }
 }
+.bag { display: inline-flex; align-items: center; min-height: 44px; }
+.foot__nav { row-gap: 0; }
+.foot__nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.lost p:not(.ghost-tag) { margin-top: 1.4rem; }
+.lost .lost__sign { margin-top: 0; }
+@media (hover: hover) and (pointer: fine) { .bag:hover { color: var(--yellow); } .chip:not([aria-pressed="true"]):hover { background: var(--poster); color: var(--tar); } }
