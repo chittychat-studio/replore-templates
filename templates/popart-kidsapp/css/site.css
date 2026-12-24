@@ -278,3 +278,22 @@
 .tile__l { align-self: end; }
 .tile__ph { position: relative; padding: 0.1rem 0.55rem; background: #FFFBF0; color: #111111; border: 3px solid #111111; border-radius: 0.5rem; font-family: var(--font-display); font-weight: 900; font-size: 0.9375rem; }
 @media (max-width: 640px) { .sticker--trial { display: none; } .hero__t { font-size: 13.6vw; } }
+
+/* the price sits on paper, not on the dots */
+.plan--family h3, .plan--family .plan__price { justify-self: start; width: max-content; max-width: 100%; }
+.plan--family .plan__price { padding: 0.5rem 1rem 0.6rem; background: var(--paper); border: 3px solid #111111; border-radius: 1.2rem; }
+.plan--family h3 { padding: 0 0.7rem 0.1rem; margin-left: -0.2rem; background: var(--cyan); border-radius: 0.6rem; }
+.brand__bubble { transition: transform var(--dur-ui) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover .brand__bubble { transform: rotate(-3deg) scale(1.03); }
+  .toggle:hover { transform: rotate(-30deg); }
+  .toggle[aria-pressed="true"]:hover { transform: none; }
+  .q summary:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.25em; }
+}
+@media (max-width: 640px) {
+  .top__in { flex-wrap: wrap; row-gap: 0; padding-top: 0.75rem; }
+  .nav { display: flex; order: 5; width: 100%; margin: 0; justify-content: space-between; }
+  .nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; }
+  .foot__nav { margin-left: 0; gap: 0 1.5rem; }
+  .foot__nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}
