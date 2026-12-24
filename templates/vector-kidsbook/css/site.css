@@ -115,8 +115,8 @@ h2 { max-width: 18ch; }
 .reader__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
 .reader__tab { border: 2.5px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 10px; padding: .5rem .85rem; font: 700 .9rem var(--font-text); box-shadow: 3px 3px 0 var(--shadow); cursor: pointer; }
 .reader__tab span { color: var(--muted); margin-right: .35rem; font-variant-numeric: tabular-nums; }
-.reader__tab[aria-current="true"] { background: var(--kite); color: #FFFFFF; }
-.reader__tab[aria-current="true"] span { color: #FFE5DF; }
+.reader__tab[aria-current="true"] { background: #C4382A; color: #FFFFFF; }
+.reader__tab[aria-current="true"] span { color: #FFFFFF; }
 @media (max-width: 720px) {
   .spread { grid-template-columns: 1fr; }
   .page--l { border-right: 0; border-bottom: 1.5px dashed var(--line); border-radius: 10px 10px 0 0; }
@@ -292,3 +292,21 @@ h2 { max-width: 18ch; }
 }
 
 @media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }
+
+/* small finishing: menu lines sit together, pointer feedback, touch sizes, crayons on one row */
+.mast__menu { align-content: center; }
+@media (hover: hover) and (pointer: fine) {
+  .mast__brand:hover, .foot__brand:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+  .mast__theme:hover, .mast__menu:hover, .round:hover, .reader__tab:not([aria-selected="true"], [aria-pressed="true"], [aria-current="true"]):hover, .char__hint:hover { background: var(--sun); color: #26243A; }
+  .crayon:not([aria-checked="true"]):hover svg { transform: translateY(-5px); }
+}
+@media (max-width: 700px) {
+  .foot__cols ul { gap: 0; }
+  .foot__cols a, .mast__brand, .foot__brand { display: inline-flex; align-items: center; min-height: 44px; }
+  .reader__tab, .char__hint { min-height: 44px; }
+  .crayons { flex-wrap: nowrap; gap: .5rem; width: 100%; }
+  .crayons .crayon { flex: 1 1 0; min-width: 0; max-width: 52px; }
+}
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 79px; }

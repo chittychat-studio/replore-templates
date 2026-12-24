@@ -11,7 +11,7 @@
 :root {
   --seafoam: #9ED9C8;
   --seafoam-deep: #4FA592;
-  --cherry: #D7342A;
+  --cherry: #C82C22;
   --cherry-deep: #A8231C;
   --cream: #F7EEDD;
   --navy: #1D2B3A;
@@ -336,4 +336,21 @@ body { font-family: var(--font-text); font-size: var(--text-body); background: v
 /* 15. Reduced motion ----------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .dn-slice { transition: none; }
+}
+
+.dn-item__name em { display: inline-block; white-space: nowrap; }
+.dn-ticket + h1, .dn-ticket + h2 { margin-top: .9rem; }
+.dn-btn:disabled { opacity: .62; }
+.dn-foot ul { gap: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .dn-logo:hover { color: var(--cherry-deep); }
+  [data-theme="dark"] .dn-logo:hover { color: var(--cream); }
+  .dn-filters button:not([aria-pressed="true"]):hover { background: var(--butter); color: #1F2C3B; }
+}
+@media (max-width: 700px) {
+  .dn-table th, .dn-table td { padding-inline: 0 .5rem; }
+  .dn-table td, .dn-table th:not(:first-child) { white-space: nowrap; font-size: .9375rem; }
+  .dn-foot ul a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .dn-logo { padding-block: .45rem; }
+  .dn-table small { display: inline-block; margin-left: 0; }
 }

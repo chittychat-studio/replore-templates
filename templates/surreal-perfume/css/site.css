@@ -171,3 +171,14 @@ h2 { font-family: var(--font-display); font-weight: 400; text-transform: upperca
 .lost h1 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.2em; font-size: clamp(2rem, 1rem + 4vw, 4.5rem); }
 .lost p { color: var(--muted); font-family: var(--font-display); font-style: italic; font-size: 1.3rem; }
 .lost .moon { position: relative; width: 70px; }
+
+.mast__brand, .foot__brand { transition: opacity 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .mast__brand:hover, .foot__brand:hover { opacity: .7; } }
+@media (max-width: 900px) {
+  .foot__brand, a.link-slide { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  a.link-slide::after { bottom: .6rem; }
+  .foot__cols { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
+}
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 73px; }

@@ -292,3 +292,9 @@ main > .menu:empty, main [data-menu-list]:empty { min-height: 60svh; }
   .seg button:not([aria-pressed="true"]):hover { color: var(--accent-text); }
 }
 @media (max-width: 40em) { .bar__side:first-child a::after { bottom: 0.65rem; } }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .line__v[aria-invalid="true"] { color: #F08C70; }
+  :root:not([data-theme="light"]) .card__status.is-err { color: #F08C70; }
+}

@@ -6,7 +6,7 @@
 
 /* ---------- page and paper grain ---------- */
 html { background: var(--bg); }
-body { background: var(--bg); overflow-x: hidden; position: relative; }
+body { background: var(--bg); overflow-x: clip; position: relative; }
 body::before {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: var(--grain-opacity);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");

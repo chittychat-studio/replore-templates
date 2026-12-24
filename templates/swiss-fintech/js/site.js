@@ -241,9 +241,9 @@ function ratesPage() {
     const Y = (v) => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
     const ticks = [0, 1, 2, 3, 4].map((k) => y0 + (k / 4) * (y1 - y0));
     const d = s.map((v, k) => `${k ? "L" : "M"}${X(k).toFixed(1)} ${Y(v).toFixed(1)}`).join(" ");
-    chart.innerHTML = `${ticks.map((t) => `<line class="gridl" x1="${L}" x2="${W}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}"/><text x="${L - 10}" y="${(Y(t) + 4).toFixed(1)}" text-anchor="end">${nf4.format(t)}</text>`).join("")}
+    chart.innerHTML = `${ticks.map((t) => `<line class="gridl" x1="${L}" x2="${W}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}"/><text x="${L - 10}" y="${(Y(t) + 4).toFixed(1)}" text-anchor="end" data-tick="y">${nf4.format(t)}</text>`).join("")}
       <line class="axis" x1="${L}" x2="${W}" y1="${H - B}" y2="${H - B}"/>
-      ${[0, 7, 14, 21, 29].map((k) => `<text x="${X(k).toFixed(1)}" y="${H - 8}" text-anchor="middle">${k === 29 ? "Today" : `${29 - k} days ago`}</text>`).join("")}
+      ${[0, 7, 14, 21, 29].map((k) => `<text x="${X(k).toFixed(1)}" y="${H - 8}" text-anchor="${k === 0 ? "start" : k === 29 ? "end" : "middle"}"${k === 7 || k === 21 ? " data-skip" : ""}>${k === 29 ? "Today" : `${29 - k} days ago`}</text>`).join("")}
       <path class="line" d="${d}"/><circle class="last" cx="${X(29).toFixed(1)}" cy="${Y(s[29]).toFixed(1)}" r="5"/>
       <text class="big" x="${(X(29) - 10).toFixed(1)}" y="${(Y(s[29]) - 14).toFixed(1)}" text-anchor="end">${nf4.format(s[29])}</text>`;
     chart.setAttribute("aria-label", `${r.pair}, thirty days of sample closes, from ${nf4.format(s[0])} to ${nf4.format(s[29])}`);

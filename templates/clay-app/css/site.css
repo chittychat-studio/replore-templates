@@ -231,3 +231,6 @@
   .weektray { padding-inline: var(--space-s); }
 }
 .phone--flat .phone__screen { grid-template-rows: auto auto auto auto auto 1fr; }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 78px; }

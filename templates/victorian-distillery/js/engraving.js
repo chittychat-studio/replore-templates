@@ -86,7 +86,7 @@ export function bottle(b) {
     <text class="label__n" x="80" y="180" text-anchor="middle">${b.label}</text>
     <text class="label__name" x="80" y="206" text-anchor="middle">${b.name.split(" ")[0].toUpperCase()}</text>
     <text class="label__name label__name--2" x="80" y="224" text-anchor="middle">${b.name.split(" ").slice(1).join(" ").toUpperCase()}</text>
-    <text class="label__small" x="80" y="246" text-anchor="middle">${b.abv}% vol  ${b.cl} cl</text>
+    <text class="label__small" x="80" y="246" text-anchor="middle">${b.abv}% vol</text>
     <path class="ln ln--hatch" d="${hatch(30, 312, 130, 318, 3, 0)}"/>
   </svg>`;
 }

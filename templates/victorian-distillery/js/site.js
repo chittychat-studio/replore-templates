@@ -78,7 +78,7 @@ function renderCart() {
   $("[data-cart-total]").textContent = money(cart.reduce((s, i) => s + i.price * i.qty, 0));
 }
 export function addToCart(item) {
-  if (!ageOk()) { toast("Please confirm you are 18 or over first (the strip at the top)."); if (agebar) { agebar.hidden = false; window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); } return false; }
+  if (!ageOk()) { toast("Please confirm you are 18 or over first."); if (agebar) { agebar.hidden = false; $("[data-age-ok]").focus(); } return false; }
   const same = cart.find((i) => i.key === item.key);
   if (same) same.qty += 1; else cart.push({ ...item, qty: 1 });
   store.set("kd-cart", cart); renderCart();

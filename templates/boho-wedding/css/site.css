@@ -283,3 +283,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
   .compare tbody th { grid-column: 1 / -1; padding-block: 0 0.1rem; font-size: 0.9375rem; }
   .compare tbody td { padding-top: 0.2rem; }
 }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 72px; }
+
+/* Narrow phones (360px): the email address fits */
+@media (max-width: 400px) { .foot__cols { gap: 1.25rem; justify-content: space-between; } .foot__cols a { overflow-wrap: anywhere; } }

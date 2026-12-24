@@ -32,7 +32,7 @@ shuffle loop.
 
 ## The prompt deck
 
-The owner's card shuffle pattern: the deck fans out, closes, then the top card slides off and tucks under, three
+The card shuffle pattern: the deck fans out, closes, then the top card slides off and tucks under, three
 times, on a calm loop. It pauses when off screen, when the tab is hidden, under the pointer or with focus inside;
 Previous, Pause and Next always work; only the top card is exposed to screen readers.
 

@@ -195,3 +195,6 @@ body { background-color: var(--bg); background-image: url("../assets/dots.svg");
 .scrawl--red, .sticky__aside { color: var(--accent-text); }
 @media (max-width: 640px) { .set { row-gap: 2px; } }
 @media (hover: hover) and (pointer: fine) { .qty button:hover { background: var(--marker); } }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 78px; }

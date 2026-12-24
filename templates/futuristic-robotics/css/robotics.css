@@ -318,3 +318,6 @@ h2 {
   .foot__nav a:hover, .faq summary:hover { color: var(--accent-text); }
 }
 @media (max-width: 760px) { .logo, .foot__nav a { display: inline-flex; align-items: center; min-height: 40px; } }
+
+/* Narrow phones (360px): twelve gaps would be wider than the screen */
+@media (max-width: 400px) { .hero__grid, .sees__grid, .cell__grid, .faq__grid, .visit__grid { column-gap: 0.75rem; } }

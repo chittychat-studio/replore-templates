@@ -2,7 +2,7 @@
 
 Grid is a one-track conference site in the Swiss (International Typographic) style: a strict 12-column grid,
 flush-left grotesk type at poster size, red and black on paper, numbered sections and no divider lines.
-The sample event, Grid 26, is invented: every name, time, price and figure is sample content.
+The sample event, Grid 27, is invented: every name, time, price and figure is sample content.
 
 ## What you get
 

@@ -47,7 +47,7 @@ h2 { font-size: var(--text-heading); max-width: 18ch; }
 .hero h1.hero__title { font-size: var(--text-display); max-width: 11.5ch; grid-column: 1 / -1; }
 @media (min-width: 1000px) { .hero__copy { grid-template-columns: 1fr auto; align-items: center; column-gap: var(--space-xl); } .hero h1.hero__title { max-width: none; } .hero__actions { margin-top: 0; } }
 .hero__mark { position: relative; white-space: nowrap; z-index: 0; }
-.hero__mark::before { content: ""; position: absolute; z-index: -1; inset: 0.6em -0.1em 0.02em -0.08em; background: var(--butter); border: var(--outline) solid var(--line); border-radius: 8px; transform: rotate(-1deg); transform-origin: left center; }
+.hero__mark::before { content: ""; position: absolute; z-index: -1; inset: 0.08em -0.1em -0.04em -0.08em; background: var(--butter); border: var(--outline) solid var(--line); border-radius: 8px; transform: rotate(-1deg); transform-origin: left center; }
 .hero__lead { color: var(--muted); max-width: 36rem; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-s); margin-top: var(--space-2xs); }
 .pano { margin: clamp(-3rem, -3vw, 0rem) 0 0; }
@@ -254,3 +254,27 @@ h2 { font-size: var(--text-heading); max-width: 18ch; }
 .fund__jar { margin: 0; width: min(220px, 50vw); }
 .fund__fill { transform-box: view-box; }
 @media (min-width: 900px) { .page-head__grid { grid-template-columns: 1fr auto; } }
+
+/* small finishing: space after the price, pointer feedback, touch sizes, and the lesson road on narrow screens */
+.hero__lead { margin-top: var(--space-2xs); }
+.plan__price small { margin-left: 0.35em; }
+@media (max-width: 999px) {
+  .road__stops { padding-left: 58px; }
+  .road__stops::before { left: 20px; }
+  .stop__n { left: -58px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .mast__brand:hover, .foot__col a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; text-decoration-color: var(--accent); }
+  .yr:not([aria-pressed="true"]):hover { background: var(--butter); color: #16382E; }
+  .faq summary:hover { background: var(--butter); color: #16382E; }
+}
+@media (max-width: 640px) {
+  .fund__track { grid-template-columns: repeat(6, 1fr); max-width: 18rem; }
+  .splitter input[type="range"] { height: 44px; }
+  .link-slide, .foot__brand { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 79px; }
+.hero__mark { display: inline-block; margin-top: 0.14em; line-height: 1; }
+.jar__tag rect { fill: var(--paper); }

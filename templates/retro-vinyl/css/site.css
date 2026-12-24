@@ -5,7 +5,7 @@
 h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
 h2 { font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.6rem); line-height: 0.95; letter-spacing: -0.01em; }
 h3 { letter-spacing: 0; }
-body { position: relative; overflow-x: hidden; }
+body { position: relative; overflow-x: clip; }
 
 /* Paper grain over everything, and the thin inset frame around the page. */
 body::before {
@@ -328,4 +328,34 @@ body::before {
   .gig__day { font-size: 3rem; }
   .steps li { grid-template-columns: 3.6rem 1fr; }
   .deck__play { width: 3.6rem; height: 3.6rem; font-size: 0.9rem; }
+}
+
+.sell__photo figcaption { margin-top: 2.4rem; }
+.tracks li .n { color: color-mix(in srgb, var(--teal-ink) 80%, transparent); }
+.theme-toggle, .menu-button { width: 2.75rem; height: 2.75rem; }
+.rec__add { min-height: 2.6rem; }
+.basket-pill { min-height: 2.75rem; }
+@media (hover: hover) and (pointer: fine) {
+  .wordmark:hover { color: var(--accent-text); }
+  .basket-pill:hover, .rec__add:not([aria-pressed="true"]):hover, .chip:not([aria-pressed="true"]):hover { background: var(--mustard); color: #1C1A17; border-color: #1C1A17; }
+  .pile__item:hover { transform: translateY(-3px); }
+}
+@media (max-width: 720px) {
+  .masthead__actions { margin-inline-start: auto; }
+  .nav { position: absolute; inset: 100% 0 auto; z-index: -1; padding: var(--space-m) calc(var(--gutter) + 6px); }
+  .nav:not(.is-open) { opacity: 0; }
+  .rec:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .toolbar { position: static; }
+  .footer__links { row-gap: 0; }
+  .footer__links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  /* the grading table becomes a stack of cards */
+  .grades { min-width: 0; display: block; border: 0; background: none; }
+  .grades caption, .grades tbody { display: block; }
+  .grades thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .grades tbody { border: 2.5px solid var(--ink); border-radius: 8px; background: var(--card); }
+  .grades tr { display: grid; gap: 0.15rem; padding: 0.9rem 1rem; border-bottom: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+  .grades tr:last-child { border-bottom: 0; }
+  .grades tbody th, .grades td { padding: 0; border: 0; }
+  .grades tbody th { margin-bottom: 0.3rem; font-size: 1.05rem; }
+  .grades td:last-child::before { content: "We pay: "; font-weight: 620; }
 }

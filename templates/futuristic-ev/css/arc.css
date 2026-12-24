@@ -311,3 +311,6 @@ select.inp option { color: #0E1013; }
   .models__row--head > span { font-family: var(--font-mono); font-size: 0.75rem; }
   .models__row--cta .btn { padding-inline: 0.1rem; }
 }
+
+/* Narrow phones (360px): the header buttons stay inside the page */
+@media (max-width: 400px) { .topbar__row { gap: 0.5rem; } }

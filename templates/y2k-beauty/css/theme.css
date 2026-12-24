@@ -2,7 +2,7 @@
   theme.css: the Gloss Lab palette (light "candy" and dark "after party") and the type pairing.
   Template-local, on the engine's colour roles. The boot script in each page's <head> always sets
   data-theme="light" or "dark" (remembered choice first, then the OS).
-  Y2K: chrome, bubbles and pastel gradients are allowed here (owner's style list). No neon glows.
+  Y2K: chrome, bubbles and pastel gradients are allowed here. No neon glows.
 */
 
 @font-face {

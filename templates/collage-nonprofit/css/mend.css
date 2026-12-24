@@ -554,3 +554,11 @@ main, .foot, .topbar { position: relative; z-index: 1; }
   .foot__nav { gap: 0 1.6rem; }
   .foot__nav a { display: inline-flex; align-items: center; min-height: 40px; }
 }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn { border-color: #05070A; box-shadow: 4px 4px 0 #05070A; }
+  :root:not([data-theme="light"]) .check__answer[data-verdict="yes"] .check__stamp { color: #8FD4A1; }
+  :root:not([data-theme="light"]) .check__answer[data-verdict="no"] .check__stamp { color: #FF8A80; }
+  :root:not([data-theme="light"]) .foot { background: var(--denim-2); }
+}

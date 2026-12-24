@@ -27,7 +27,7 @@ http://localhost:8080. Deploy the folder as it is to any static host.
 
 Everything lives in `content.js` (`window.SITE`):
 
-- `drop`: the dates (UTC), the length of the open window in hours, the per-person limit, the price and currency.
+- `drop`: the dates (UTC; set `sampleDates` to `false` so your own dates stop moving forward), the length of the open window in hours, the per-person limit, the price and currency.
   The page works out which stage is live and what the countdown and the button say from the visitor's clock.
 - `works`: the previewed windows. Each one names a ground photo, a sky photo (files in `assets/img/`), a frame
   (`white`, `oak`, `charcoal`) and a shape (`tall`, `square`, `wide`, `arch`). If your artist's works are finished

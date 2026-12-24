@@ -2,7 +2,7 @@
   theme.css: the Morrow palette (light "daylight" and dark "polar night") and the type pairing.
   Template-local, on the engine's colour roles. The boot script in each page's <head> sets
   data-theme="light" or "dark" (remembered choice first, then the OS).
-  Aurora style: soft light curtains are allowed here (owner's style list). Never purple or pink.
+  Aurora style: soft light curtains are allowed here. Never purple or pink.
 */
 @font-face {
   font-family: "Bricolage Grotesque";

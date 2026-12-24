@@ -942,3 +942,6 @@ html[data-vt="theme"]::view-transition-new(root) { animation: none; mix-blend-mo
 html[data-vt="theme"]::view-transition-old(root) { z-index: 0; }
 html[data-vt="theme"]::view-transition-new(root) { z-index: 1; }
 .footer__col p, .footer__base p { margin-block: 0; }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 72px; }

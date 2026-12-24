@@ -278,3 +278,33 @@ html.no-motion [data-rise] { opacity: 1 !important; transform: none !important; 
   .js [data-rise] { opacity: 1; transform: none; }
   .btn, .react, .step { transition: none; }
 }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .lost__no span { mix-blend-mode: screen; }
+}
+
+.how.is-live .step { opacity: 0.68; }
+.how.is-live .step.is-done { opacity: 0.88; }
+.how.is-live .step.is-on { opacity: 1; }
+.logo--foot, .pp__side .tag { justify-self: start; }
+.pp__side { align-self: start; position: static; }
+.toggle { min-height: 2.75rem; }
+@media (hover: hover) and (pointer: fine) {
+  .logo:hover { background: var(--pink); }
+  .toggle:hover { background: var(--sun); color: var(--ink); }
+  .pp__nav a:hover { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 0.15em; }
+}
+@media (max-width: 1000px) {
+  :root { --bar-h: 112px; --scroll-offset: 124px; }
+  .bar__in { flex-wrap: wrap; align-content: center; gap: 0 1rem; }
+  .nav { display: flex; order: 5; width: 100%; margin: 0; justify-content: space-between; gap: 0.5rem; }
+  .nav a { display: inline-flex; align-items: center; min-height: 2.75rem; letter-spacing: 0; }
+}
+@media (max-width: 860px) {
+  :root { --bar-h: 108px; }
+  .bar__end .btn { min-height: 2.75rem; }
+  .nav a:nth-child(4) { display: none; }
+  .foot__nav { row-gap: 0; }
+  .foot__nav a, .foot__in p a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}

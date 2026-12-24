@@ -199,3 +199,11 @@ h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em
   .shelf__canvas { transition: none; }
 }
 @media (max-width: 560px) { .days > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--space-s) / 2); } }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .day__num { filter: brightness(1.5); }
+}
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 76px; }

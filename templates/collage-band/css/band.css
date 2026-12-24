@@ -478,3 +478,6 @@ h2 {
   .page-title { font-size: clamp(1.4rem, 0.35rem + 5.6vw, 2.9rem); }
   .namestrip--page { font-size: 1em; }
 }
+
+/* Narrow phones (360px): the track list stays inside the page */
+.tracks > *, .track > * { min-width: 0; }

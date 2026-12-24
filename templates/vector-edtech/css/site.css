@@ -88,7 +88,7 @@ body { font-feature-settings: "ss01"; }
 }
 .tile { padding: var(--space-m); display: grid; gap: var(--space-m); align-content: space-between; color: #1D2B4F; }
 .tile--sky { background: var(--sky); } .tile--sun { background: var(--sun); } .tile--paper { background: var(--paper); }
-.tile--teal { background: var(--teal); color: #fff; } .tile--accent { background: var(--accent); color: #fff; }
+.tile--teal { background: #157A6E; color: #fff; } .tile--accent { background: var(--accent); color: var(--accent-ink); }
 .tile__text { display: grid; gap: 10px; justify-items: start; }
 .tile h3 { font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem); }
 .tile p { max-width: 34rem; }
@@ -235,3 +235,20 @@ body { font-feature-settings: "ss01"; }
 /* graph paper behind diagrams (a detail taken from the second Stitch pass) */
 .tile__art, .panel, .fr { background-image: url("../assets/grid.svg"); background-size: 24px 24px; }
 .hero__art { background-image: url("../assets/grid.svg"); background-size: 28px 28px; }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .footer { background: #0B1124; }
+}
+
+/* small finishing: space after the price, pointer feedback, touch size */
+.plan__price span { margin-right: 0.12em; }
+@media (hover: hover) and (pointer: fine) {
+  .mast__brand:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--accent); }
+  .faq summary:hover { background: var(--sky); color: #1D2B4F; }
+  .foot__col a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+}
+@media (max-width: 760px) { .link-slide { display: inline-flex; align-items: center; min-height: 44px; } }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 78px; }

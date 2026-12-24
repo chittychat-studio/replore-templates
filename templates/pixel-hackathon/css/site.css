@@ -5,7 +5,7 @@
 :root { --deep: #1B1F3B; --deep-ink: #FFF3D6; --band-sky: #8FD3FF; --scroll-offset: 5.5rem; }
 [data-theme="dark"] { --deep: #0B0E22; --deep-ink: #FFF3D6; --band-sky: #1D2347; }
 
-body { background: var(--bg); overflow-x: hidden; }
+body { background: var(--bg); overflow-x: clip; }
 .shell { width: min(100% - 2 * var(--gutter), 80rem); margin-inline: auto; }
 .mono { font-family: var(--font-mono); font-size: 0.875rem; letter-spacing: 0.02em; }
 .defs { position: absolute; width: 0; height: 0; }

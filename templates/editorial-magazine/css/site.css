@@ -224,3 +224,7 @@ html.motion .cover__img img { transform: scale(1.08); opacity: 0; }
   .iconbtn:hover { opacity: 0.7; }
   .readlink:hover { color: var(--ink); }
 }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 306px; }
+@media (max-width: 700px) { .masthead:empty { min-height: 209px; } }

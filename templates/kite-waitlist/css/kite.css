@@ -1023,3 +1023,6 @@ main:focus { outline: none; }
   .nav__list { align-items: stretch; }
   .brand, .text-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
 }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 72px; }

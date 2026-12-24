@@ -11,7 +11,7 @@
   --shell: 88rem;
   --scroll-offset: 5.5rem;
   --radius-control: 0;
-  --mono-size: 0.72rem;
+  --mono-size: 0.75rem;
 }
 
 body { background: var(--bg); }
@@ -371,3 +371,30 @@ html.motion .hero__copy, html.motion .seats, html.motion .hero__top > * { opacit
 .statement__text { grid-column: 5 / span 7; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 1rem + 1.6vw, 2.5rem); line-height: 1.12; letter-spacing: -0.03em; max-width: 30ch; }
 .statement__note { grid-column: 5 / span 6; }
 @media (max-width: 960px) { .statement__text, .statement__note { grid-column: 1 / -1; } }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .venue__notes .red-on-dark { color: var(--accent); }
+}
+
+[data-theme="dark"] .red-on-dark { color: var(--red-deep, #B3170F); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .red-on-dark { color: var(--red-deep, #B3170F); } }
+.wordmark { transition: color var(--dur-press) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .wordmark:hover { color: var(--accent-text); }
+  .iconbtn:hover { background: var(--surface); }
+  .chip:not([aria-pressed="true"]):hover { background: var(--ink); color: var(--bg); }
+}
+@media (max-width: 760px) {
+  .venue__map text { font-size: 18px; letter-spacing: -0.02em; }
+}
+.statement__body { padding-bottom: clamp(3rem, 6vw, 6rem); }
+.foot__col { align-self: start; padding-top: 0.6rem; }
+@media (max-width: 760px) {
+  .foot__col { grid-column: span 6; }
+  .foot__col a, .wordmark { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .foot__col ul { gap: 0; }
+}
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 64px; }

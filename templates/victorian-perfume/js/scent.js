@@ -26,7 +26,7 @@ $("[data-wear]").innerHTML = NIGHT_ROSE.wear.map(([k, v]) => `<div data-reveal><
 $("[data-formula]").innerHTML = NIGHT_ROSE.formula.map(([k, v]) => `<div data-reveal><dt>${esc(k)}</dt><span class="dots" aria-hidden="true"></span><dd>${esc(v)}</dd></div>`).join("");
 $("[data-compare]").innerHTML = `<caption class="visually-hidden">The three scents compared</caption>
   <thead><tr><th scope="col">Scent</th><th scope="col">Top</th><th scope="col">Heart</th><th scope="col">Base</th><th scope="col">30 ml</th><th scope="col">50 ml</th><th scope="col">100 ml</th></tr></thead>
-  <tbody>${SCENTS.map((x) => `<tr${x.house ? ' class="is-this"' : ""}><th scope="row">${esc(x.name)}</th>${x.notes.map((n) => `<td>${esc(n)}</td>`).join("")}${[30, 50, 100].map((m) => `<td>${money(x.prices[m])}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  <tbody>${SCENTS.map((x) => `<tr${x.house ? ' class="is-this"' : ""}><th scope="row">${esc(x.name)}</th>${x.notes.map((n) => `<td>${esc(n)}</td>`).join("")}${[30, 50, 100].map((m) => `<td><span class="compare__ml">${m} ml</span> ${money(x.prices[m])}</td>`).join("")}</tr>`).join("")}</tbody>`;
 
 watch();
 

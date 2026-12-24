@@ -291,3 +291,8 @@ p.label { max-width: none; }
   .foot__cols div { gap: 0; }
   .foot__cols a { display: inline-flex; align-items: center; min-height: 2.5rem; }
 }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero::before { opacity: 0.25; }
+}

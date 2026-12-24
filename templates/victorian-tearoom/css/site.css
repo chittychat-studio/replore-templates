@@ -200,7 +200,7 @@ h2 { font-family: var(--font-fat); text-transform: uppercase; letter-spacing: 0.
 @media (max-width: 1080px) {
   .tins { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .merchant { grid-template-columns: 1fr; }
-  .basket { position: static; }
+  .basket { position: relative; top: auto; }
 }
 @media (max-width: 960px) {
   .fare__grid, .room__grid, .visit__grid, .page-head__grid { grid-template-columns: 1fr; }
@@ -222,3 +222,28 @@ h2 { font-family: var(--font-fat); text-transform: uppercase; letter-spacing: 0.
 }
 .basket__title { font-size: 1.35rem; margin-top: 0.6rem; }
 @media (max-width: 760px) { .orn--sprig { display: none; } .brand span { white-space: nowrap; } }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 77px; }
+
+/* Pointer feedback, touch sizes and phone tidying */
+.menu-card, .basket { padding-bottom: 4.5rem; }
+.brand .orn--mono { flex: none; }
+.basket-link { white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover { color: var(--oxblood); }
+  .basket-link:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+  .tab:not([aria-pressed="true"]):hover { background: var(--paper-2); }
+}
+@media (max-width: 760px) {
+  .masthead__inner { gap: 0.7rem; }
+  .brand { gap: 0.5rem; }
+  .brand .orn--mono { width: 34px; height: 34px; }
+  .brand span { font-size: 1.05rem; }
+  .basket-link { margin-left: auto; }
+  .menu-button { margin-left: 0; padding: 0 0.7rem; }
+  .basket-link, .footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .hero__foot { display: block; line-height: 1.7; }
+  .hero__foot span { display: block; height: 0; overflow: hidden; }
+  .frame--head { padding-top: 3.4rem; }
+}

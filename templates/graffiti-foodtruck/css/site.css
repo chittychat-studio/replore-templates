@@ -3,7 +3,7 @@
   Original work for Cardzo. MIT licence.
 */
 html { background: var(--bg); }
-body { background: var(--bg); overflow-x: hidden; }
+body { background: var(--bg); overflow-x: clip; }
 .nr-wrap { width: min(100% - 2 * var(--gutter), 82rem); margin-inline: auto; }
 .nr-mono, .nr-fine { font-family: var(--font-menu); }
 .nr-fine { font-size: .8125rem; color: var(--muted); margin-top: 1.25rem; }

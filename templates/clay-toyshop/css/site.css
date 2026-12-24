@@ -198,3 +198,6 @@ h2 { max-width: 16ch; }
   .shelf-grid { grid-template-columns: repeat(5, 1fr); gap: var(--space-s); }
   .shelf-grid button { white-space: nowrap; font-size: 0.8125rem; padding-inline: 0.85rem; }
 }
+
+/* js/site.js fills the header in: hold its height until then, so the page does not jump */
+.masthead:empty { min-height: 84px; }

@@ -349,3 +349,6 @@ h2 { font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem); line-height: 0.98; text-tran
   .never__list li span { color: var(--ink); }
 }
 @media (max-width: 760px) { .rtable th button { white-space: nowrap; letter-spacing: 0.04em; } }
+
+/* Narrow phones (360px): twelve gaps would be wider than the screen */
+@media (max-width: 400px) { .hero__grid, .tonight__grid, .night__grid, .price__grid, .free__grid, .lost { column-gap: 0.75rem; } }

@@ -104,6 +104,7 @@ form.addEventListener("submit", (e) => {
   const text = input.value.trim();
   if (text.length < 3) {
     input.setAttribute("aria-invalid", "true");
+    err.classList.remove("is-ok");
     err.textContent = text ? "A few more words, please: at least three letters." : "Write the task first.";
     input.focus();
     return;
@@ -117,6 +118,7 @@ form.addEventListener("submit", (e) => {
   if (filter === "done") document.querySelector('[data-f="all"]').click(); else render();
   const li = groupsEl.querySelector(`[data-id="${t.id}"]`);
   if (li && M && !reduce) M.animate(li, { opacity: [0, 1], transform: ["translateX(-12px)", "translateX(0px)"] }, { duration: 0.3 });
+  err.classList.add("is-ok");
   err.textContent = `Added to ${owner}'s list.`;
 });
 input.addEventListener("input", () => { input.removeAttribute("aria-invalid"); err.textContent = ""; });

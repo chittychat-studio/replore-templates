@@ -2,7 +2,7 @@
   Palette: okapi (template-local). Paper ground, navy ink, flat tomato, sunflower, teal and sky.
   Light and dark, same roles as the engine themes (engine/tokens/themes/*.css), plus four
   illustration fills (--sun, --teal, --sky, --paper) and --line for the drawn outlines.
-  Button text on --accent is set at 19px bold (large text, AA 3:1).
+  White on --accent passes AA at any size (4.7:1).
   Original work for the Cardzo template gallery. MIT licence.
 */
 [data-palette="okapi"] {
@@ -12,7 +12,7 @@
   --surface-2: #E9DDC8;
   --ink: #1D2B4F;
   --muted: #4A5573;
-  --accent: #E2502B;
+  --accent: #CC4521;
   --accent-ink: #FFFFFF;
   --accent-text: #B53A17;
   --field: #1D2B4F;

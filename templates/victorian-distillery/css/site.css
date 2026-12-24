@@ -3,7 +3,7 @@
   capitals stacked in mixed sizes, thin rules and double rules, corner pieces, "Fig." and "Plate" numbering, italic
   captions under every image, prices in small capitals, hatched line engraving in soot with flat copper.
 */
-body { background: var(--bg); color: var(--ink); overflow-x: hidden; }
+body { background: var(--bg); color: var(--ink); overflow-x: clip; }
 .shell { width: min(100% - 2 * var(--gutter), 80rem); margin-inline: auto; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 60; background: var(--ink); color: var(--bg); padding: 0.6rem 1rem; }
@@ -188,7 +188,7 @@ path.label { stroke: #1C1A17; stroke-width: 1; }
 .label__name { font-family: "Ultra", serif; font-size: 15px; fill: #1C1A17; }
 .ink--green .label__name { fill: #1F3A2E; } .ink--red .label__name { fill: #8E2F25; } .ink--copper .label__name { fill: #8A4F22; }
 .label__name--2 { font-size: 0.75rem; }
-.label__small { font-family: var(--font-text); font-size: 0.75rem; letter-spacing: 0.1em; fill: #5B5449; }
+.label__small { font-family: var(--font-text); font-size: 0.85rem; letter-spacing: 0.1em; fill: #5B5449; }
 .bottles .caption { text-align: center; margin-top: 2.5rem; }
 
 /* Tours. */
@@ -298,3 +298,38 @@ path.label { stroke: #1C1A17; stroke-width: 1; }
 .ticket form { display: grid; gap: 1rem; }
 .bill__top { flex-wrap: wrap; gap: 0.3rem 1rem; }
 @media (max-width: 899px) { .gin .art--bottle { width: 8.5rem; } }
+
+/* The age notice sits at the foot of the window, so it never pushes the page down ------------- */
+.agebar { position: fixed; inset: auto 0 0; z-index: 60; border-top: 3px double #EFE6D2; }
+
+/* Readable while waiting: a cut that is not running is paler, not faint ----------------------- */
+.cut { opacity: 1; }
+.cut .cut__n, .cut h3 { transition: color 240ms var(--ease-out); }
+.cut:not(.is-on) h3, .cut:not(.is-on) .cut__n { color: var(--muted); }
+.cut.is-on p { color: var(--ink); }
+
+/* Pointer feedback, touch sizes and phone tidying --------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  .wordmark:hover { color: var(--accent-text); }
+  .iconbtn:hover, .cartbtn:hover, .stepper button:hover { background-color: color-mix(in srgb, var(--copper) 18%, transparent); }
+  .slot:not(:disabled, [aria-pressed="true"]):hover { background-color: color-mix(in srgb, var(--copper) 18%, transparent); }
+  .drawer:hover { filter: brightness(0.97); }
+}
+@media (max-width: 899px) {
+  .cut:not(.is-on) h3 { color: var(--ink); }
+  .cut:not(.is-on) .cut__n { color: var(--accent-text); }
+}
+@media (max-width: 700px) {
+  .wordmark, .footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .bill__top { letter-spacing: 0.08em; font-size: 0.75rem; flex-wrap: nowrap; }
+  .ledger__grid > * { min-width: 0; }
+  .lookup input { min-height: 44px; }
+  .ledger__t { background-image: none; font-size: 0.875rem; }
+  .ledger__t th, .ledger__t td { padding: 0.55rem 0.4rem; height: auto; line-height: 1.3; }
+  .ledger__t td { border-bottom: 1px solid color-mix(in srgb, var(--line) 30%, transparent); }
+  .ledger__t th { font-size: 0.75rem; letter-spacing: 0; text-transform: none; }
+}
+.js .toast { bottom: 6.5rem; }
+.lookup input { width: 100%; min-width: 0; }
+.label__name { font-size: 13.5px; }
+.label__name--2 { font-size: 11px; }

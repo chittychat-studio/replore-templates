@@ -258,3 +258,8 @@ mark.mk.is-split { background: none; color: inherit; padding: 0; }
   .readon { padding-top: 0.8rem; }
 }
 @media (hover: hover) and (pointer: fine) { .tabs button:not([aria-pressed="true"]):hover { background: var(--accent); color: #141414; } }
+
+/* the same dark rules for visitors whose device asks for dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .signup.is-error .signup__msg, :root:not([data-theme="light"]) .signup.is-error .signup__in { color: #FF8A80; border-color: #FF8A80; }
+}

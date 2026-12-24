@@ -1,6 +1,6 @@
 /*
   theme.css: Signal Candy's palette (light "sky" and dark "midnight modem") and type.
-  Y2K aero: gloss, bubbles and soft sky gradients are allowed for this style (owner's list). No purple, no pink fades.
+  Y2K aero: gloss, bubbles and soft sky gradients are allowed for this style. No purple, no pink fades.
 */
 @font-face { font-family: "Michroma"; src: url("../fonts/michroma-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Rubik"; src: url("../fonts/rubik-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
