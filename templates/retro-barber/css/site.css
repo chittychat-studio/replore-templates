@@ -61,7 +61,7 @@ h3 { font-family: var(--font-display); text-transform: uppercase; font-weight: 6
 .hero__copy { position: relative; }
 .zig { color: var(--oxblood); }
 .zig--a { margin-bottom: var(--space-s); }
-.hero__title { font-size: clamp(3.75rem, 0.8rem + 9.4vw, 8.4rem); font-weight: 700; line-height: 0.88; text-transform: uppercase; letter-spacing: -0.005em; }
+.hero__title { font-size: clamp(3.75rem, 0.8rem + 8.6vw, 7.8rem); font-weight: 700; line-height: 0.88; text-transform: uppercase; letter-spacing: -0.005em; }
 .hero__title .ln { display: block; }
 .swipe { position: relative; background: none; color: inherit; z-index: 0; }
 .swipe::before { content: ""; position: absolute; left: -0.06em; right: -0.06em; bottom: 0.08em; height: 0.34em; background: var(--mustard); z-index: -1; transform-origin: left center; transform: scaleX(var(--swipe, 1)); }
@@ -257,3 +257,19 @@ h3 { font-family: var(--font-display); text-transform: uppercase; font-weight: 6
 .svc-table { table-layout: fixed; }
 .svc-table th[scope="col"]:nth-child(1) { width: 30%; }
 .svc-table th[scope="col"]:nth-child(3), .svc-table th[scope="col"]:nth-child(4) { width: 12%; }
+
+:root:not([data-theme="dark"]) { --sign: #3F6E61; }
+.sign:not(.is-closed) { background: var(--sign, var(--teal)); box-shadow: 0 0 0 1.5px var(--ink), 8px 8px 0 var(--ink), inset 0 0 0 7px var(--sign, var(--teal)), inset 0 0 0 8.5px rgb(243 236 221 / 0.6); }
+.hero__lead { margin-top: calc(var(--space-m) + 0.6rem); }
+.theme-toggle { width: 2.75rem; height: 2.75rem; }
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover { background: var(--mustard); color: #2B2522; }
+  .footer__grid a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+}
+@media (max-width: 600px) {
+  .openstrip { min-height: 3.6rem; }
+  .ticket-wrap { min-height: 0; }
+  .footer__grid a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .wordmark { padding-block: 0.4rem; }
+}
+[data-svc-tables]:empty { min-height: 100rem; }
