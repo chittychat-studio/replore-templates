@@ -367,7 +367,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .gp-awaycard { left: 0; bottom: 0; }
   .gp-sechead { grid-template-columns: 1fr; }
   .gp-sechead__aside, .gp-sechead .gp-switch { grid-column: 1; grid-row: auto; margin-top: 1rem; justify-self: start; }
-  .gp-window__body { grid-template-columns: 1fr; }
+  .gp-window__body { grid-template-columns: minmax(0, 1fr); }
   .gp-list { border-right: 0; border-bottom: 2px solid var(--ink); }
   .gp-compose__grid, .gp-rooms__grid, .gp-faq__grid, .gp-beta__in, .gp-planrow { grid-template-columns: 1fr; }
   .gp-preview { position: relative; top: 0; }

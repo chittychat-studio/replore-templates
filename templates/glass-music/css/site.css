@@ -240,6 +240,7 @@ html:not(.motion-ok) .lyr__panel li { opacity: 1; transform: none; }
 }
 .field__layer { transition: opacity 1100ms var(--ease-out); }
 @media (prefers-reduced-motion: reduce) { .field__layer { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .shelf__rail { overflow-x: auto; } }
 @media (max-width: 760px) {
   .get__cover { display: none; }
   .logo, .foot__row a { display: inline-flex; align-items: center; min-height: 40px; }
