@@ -195,7 +195,7 @@ if (M && M.scroll && !reduced) {
         <svg class="planner__half" style="left:calc(${pct(h0)} - 14px);width:calc(${pct(h1 - h0)} + 28px)" viewBox="0 0 100 46" preserveAspectRatio="none" aria-hidden="true"><path class="ft ft--blue draw" pathLength="1" d="M10 26C4 10 40 3 60 4s38 10 34 24-40 16-62 14S2 32 20 10"/></svg>
       </div>`;
     }).join("")}
-    ${(() => { const t = iso(today); if (t < "2026-09-01" || t > "2027-07-31") return ""; return `<span class="planner__today" style="left:calc(8.5rem + (100% - 8.5rem) * ${pos(t).toFixed(4)})"><span>today</span></span>`; })()}
+    ${(() => { const t = iso(today); if (t < "2026-09-01" || t > "2027-07-31") return ""; return `<span class="planner__today" style="left:calc(var(--name-w) + (100% - var(--name-w)) * ${pos(t).toFixed(4)})"><span>today</span></span>`; })()}
   </div>
   <p class="planner__key"><span><i></i>in school</span><span><em></em>half-term holiday, ringed</span><span>Training days (no children): ${INSET.map((d) => nice(parse(d), { day: "numeric", month: "short" })).join(", ")}</span></p>`;
   // key dates and the next break
