@@ -92,14 +92,14 @@
 .teacher span { color: var(--muted); }
 
 /* prices: the one clay-brown band */
-.prices { background: var(--field); color: var(--field-ink); padding-block: clamp(4.5rem, 3rem + 5vw, 8rem); position: relative; overflow: hidden; }
-.prices .label { color: color-mix(in srgb, var(--field-ink) 75%, transparent); }
+.prices { background: color-mix(in srgb, var(--field) 92%, #000); color: var(--field-ink); padding-block: clamp(4.5rem, 3rem + 5vw, 8rem); position: relative; overflow: hidden; }
+.prices .label { color: var(--field-ink); }
 .prices__grid { display: grid; gap: var(--space-l); }
 @media (min-width: 860px) { .prices__grid { grid-template-columns: repeat(3, 1fr); } }
 .price { border-top: 1px solid color-mix(in srgb, var(--field-ink) 40%, transparent); padding-top: var(--space-m); display: grid; gap: 6px; }
 .price__name { font-size: .82rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; margin: 0; }
 .price__amt { font-family: var(--font-display); font-size: clamp(3rem, 2rem + 3vw, 4.6rem); line-height: 1; margin: 0; }
-.price__note { opacity: .85; margin: 0; }
+.price__note { margin: 0; }
 
 /* visit */
 .visit__grid { display: grid; gap: var(--space-xl); align-items: center; }
@@ -148,3 +148,4 @@
   .js .hero__art .arch--hero, .js .hero__art .cut--sun, .js .hero__art .cut--leaf, .js .hero__art .cut--pebble { opacity: 0; animation: cut-safety 0s linear 3s forwards; }
 }
 @keyframes cut-safety { to { opacity: 1; } }
+.tt tbody:empty::after { content: ""; display: block; height: 100svh; }
