@@ -519,6 +519,8 @@ html:not(.js) .copy { display: none; }
     inset: auto 0 0 0;
     height: 52%;
     aspect-ratio: auto;
+    /* the field fades out under the copy, so the figures there stay readable */
+    mask-image: linear-gradient(90deg, transparent 34%, #000 62%);
   }
   .console { margin-top: var(--space-xs); }
 }
@@ -609,8 +611,9 @@ html:not(.js) .copy { display: none; }
 .search__key { flex: none; padding: 0.1rem 0.4rem; border-radius: var(--radius-s); background: var(--surface-2); color: var(--muted); font-size: 0.75rem; font-weight: 700; }
 .rows { width: 100%; margin-top: var(--space-s); }
 .rows th { text-align: left; font-family: var(--font-text); font-size: var(--text-small); color: var(--muted); font-weight: var(--strong-weight); padding: 0.4rem 0; }
-.rows td { padding: 0.6rem 0; box-shadow: inset 0 1px 0 var(--surface-2); }
-.rows td:last-child, .rows th:last-child { text-align: right; }
+.rows td { padding: 0.6rem 0.75rem 0.6rem 0; box-shadow: inset 0 1px 0 var(--surface-2); }
+.rows td:last-child, .rows th:last-child { text-align: right; padding-right: 0; }
+@media (max-width: 40em) { .rows td { font-size: 0.75rem; letter-spacing: -0.02em; padding-right: 0.5rem; } }
 .pill { display: inline-block; padding: 0.15rem 0.5rem; border-radius: var(--radius-pill); font-weight: 700; font-size: 0.8125rem; }
 .pill--ok { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
 .pill--bad { background: color-mix(in srgb, var(--down) 14%, transparent); color: var(--down); }
@@ -753,7 +756,7 @@ html:not(.js) .copy { display: none; }
 .chart__bar i { display: block; width: 100%; border-radius: 2px 2px 0 0; background: var(--ink); transform-origin: 50% 100%; }
 .chart__held { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 3px; height: 0.5rem; }
 .chart__held span { border-radius: 1px; background: var(--warn); }
-.chart__axis { display: flex; justify-content: space-between; color: var(--muted); font-family: var(--font-mono); font-size: 0.6875rem; }
+.chart__axis { display: flex; justify-content: space-between; color: var(--muted); font-family: var(--font-mono); font-size: 0.75rem; }
 
 .app__events { margin-top: 0; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: -0.01em; }
 .app__events th, .app__events td { padding-inline: 0 0.75rem; white-space: nowrap; }
@@ -917,6 +920,8 @@ html:not(.js) .calc { display: none; }
   background: var(--surface);
   transition: box-shadow var(--dur-ui) ease;
 }
+/* the quiet button would vanish on the plan card, which has the same ground */
+.plan:not([data-featured]) .button--quiet { background: var(--bg); }
 .plan[data-featured] { background: var(--ink); color: var(--bg); }
 .plan[data-featured] .plan__blurb, .plan[data-featured] .plan__per { color: color-mix(in srgb, var(--bg) 72%, var(--ink)); }
 .plan[data-featured] ::selection { background: var(--accent); color: var(--accent-ink); }
