@@ -1,8 +1,9 @@
 // Search, filters and "Show more". Without JavaScript every template is simply listed.
 import { animate, stagger } from "motion";
+import { calm, soft } from "./smooth";
 const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
 const cards = [...document.querySelectorAll<HTMLElement>(".card")];
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, step = matchMedia("(max-width: 640px)").matches ? 8 : 18;
+const step = matchMedia("(max-width: 640px)").matches ? 8 : 18;
 const input = $<HTMLInputElement>("#find"), style = $<HTMLSelectElement>("[data-style-pick]"), more = $<HTMLButtonElement>("[data-more]"), count = $("[data-count]");
 const chips = [...document.querySelectorAll<HTMLButtonElement>(".chip")];
 const start = new URLSearchParams(location.search);
@@ -27,7 +28,7 @@ function paint(moved: "filter" | "more" | "none") {
   if (limit > step) p.set("show", String(limit));   // so Back returns to the same place
   history.replaceState(null, "", location.pathname + (p.size ? "?" + p : ""));
   const fresh = [...show].filter((c) => moved === "filter" || !was.has(c)).slice(0, 12);
-  if (!calm && moved !== "none" && fresh.length) animate(fresh, { opacity: [0, 1], transform: ["translateY(14px)", "translateY(0px)"] }, { duration: 0.35, delay: stagger(0.03), ease: [0.22, 1, 0.36, 1] });
+  if (!calm && moved !== "none" && fresh.length) animate(fresh, { opacity: [0, 1], transform: ["translateY(14px)", "translateY(0px)"] }, { ...soft, visualDuration: 0.42, delay: stagger(0.03) });
   if (moved === "more") [...show].find((c) => !was.has(c))?.querySelector("a")?.focus({ preventScroll: true });
 }
 let wait = 0;
@@ -39,4 +40,4 @@ more.addEventListener("click", () => { limit += step; paint("more"); });
 $<HTMLElement>("[data-bar]").hidden = false;
 paint("none");
 // the three designs at the top are dealt from one stack
-if (!calm) document.querySelectorAll<HTMLElement>(".stage a").forEach((a, i) => { const at = getComputedStyle(a).transform; animate(a, { transform: ["translate(60px,30px) rotate(0deg)", at === "none" ? "none" : at], opacity: [0, 1] }, { duration: 0.7, delay: 0.08 * i, ease: [0.22, 1, 0.36, 1] }).then(() => { a.style.transform = ""; a.style.opacity = ""; }); });
+if (!calm) document.querySelectorAll<HTMLElement>(".stage a").forEach((a, i) => { const at = getComputedStyle(a).transform; animate(a, { transform: ["translate(60px,30px) rotate(0deg)", at === "none" ? "none" : at], opacity: [0, 1] }, { ...soft, visualDuration: 0.75, delay: 0.12 + 0.09 * i }).then(() => { a.style.transform = ""; a.style.opacity = ""; }); });
