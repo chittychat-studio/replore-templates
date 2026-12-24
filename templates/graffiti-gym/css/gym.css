@@ -329,8 +329,8 @@ h2 {
 .lost { min-height: calc(100svh - 4.6rem); display: grid; align-content: center; gap: var(--space-m); padding-block: var(--space-2xl); }
 .lost__code { font-family: var(--font-tag); font-size: clamp(8rem, 3rem + 22vw, 22rem); line-height: 0.85; color: var(--accent); transform: rotate(-3deg); max-width: none; }
 .lost h1 { font-size: clamp(2.4rem, 1rem + 4vw, 4.6rem); line-height: 0.9; text-transform: uppercase; }
-.lost p { font-size: 1.1875rem; max-width: 46ch; }
-.lost__actions { display: flex; gap: var(--space-xs); flex-wrap: wrap; }
+.lost p:not(.lost__code) { margin-top: var(--space-s); font-size: 1.1875rem; max-width: 46ch; }
+.lost__actions { margin-top: var(--space-m); display: flex; gap: var(--space-xs); flex-wrap: wrap; }
 
 /* ---------- motion states (set only by script, so content shows without it) ---------- */
 .motion-ok:not(.motion-done) [data-hero-bit] { opacity: 0; }
@@ -377,3 +377,14 @@ h2 {
 
 /* the engine reveal leaves clip-path: inset(0) on arrived items; drop it so tilted shadows, flags and paint offsets are not cut */
 [data-reveal-state="in"]:not([class*="torn-"]) { clip-path: none; }
+
+.lost h1 { margin-top: var(--space-s); }
+.foot__nav { flex-wrap: wrap; row-gap: 0; }
+.foot__nav a { white-space: nowrap; padding-block: 0.55em; }
+.icon-btn { transition: background-color .2s var(--ease-out), color .2s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .icon-btn:hover { background: var(--ink); color: var(--bg); }
+  .foot__nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.3em; text-decoration-color: var(--pink); }
+}
+@media (max-width: 1100px) { .nav { left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); } }
+@media (hover: hover) and (pointer: fine) { .chips button:not([aria-pressed="true"]):hover, .switch button:not([aria-pressed="true"]):hover { background: var(--pink); color: var(--rubber); } }
