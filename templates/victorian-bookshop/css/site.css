@@ -270,3 +270,28 @@ i { font-style: italic; }
   .entry { grid-template-columns: 2.5rem 1fr; }
   .entry__price { grid-column: 2; text-align: left; }
 }
+
+/* Pointer feedback, touch sizes and phone tidying ------------------------------------------- */
+.desk .book__controls .sc { color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .wordmark:hover { color: var(--accent-text); }
+  .theme-toggle:hover, .menu-button:hover { background: color-mix(in srgb, var(--rule) 30%, transparent); }
+  .btn--solid:not([disabled]):hover { filter: brightness(1.14); }
+  .btn--line:not([disabled]):hover { background-color: color-mix(in srgb, var(--rule) 30%, transparent); }
+  .page__link:hover, .contents a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+  .spine:not([aria-selected="true"]):hover { transform: translateY(-0.7rem); }
+}
+@media (max-width: 760px) {
+  .letter__stop { display: none; }
+  .btn, .letter input, .cat-tools input, .cat-tools select, .link-slide { min-height: 44px; }
+  .cat-tools label, .cat-tools input, .cat-tools select { width: 100%; }
+  .footer__links { gap: 0 var(--space-m); }
+  .footer__links a, .wordmark { display: inline-flex; align-items: center; min-height: 44px; }
+  .wordmark { gap: 0.25em; }
+}
+@media (max-width: 720px) {
+  .masthead__actions { margin-inline-start: auto; }
+  .nav__link { display: flex; align-items: center; min-height: 44px; }
+  .nav__list { gap: 0; }
+}
+.entries:empty { min-height: 100vh; }
