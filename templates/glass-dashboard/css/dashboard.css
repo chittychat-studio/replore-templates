@@ -219,7 +219,7 @@ h2 { font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.6rem); letter-spacing: -0.02em
 .mini--row dd { text-align: left; font-size: 1.3rem; margin-top: 0.2rem; letter-spacing: -0.02em; }
 .heat-wrap, .aday { padding: 0.8rem 1.6rem 1rem; }
 .heat { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 3px; margin-top: 0.7rem; }
-.cell { aspect-ratio: 1.6; border-radius: 3px; background: var(--sun); opacity: calc(0.12 + var(--v) * 0.88); }
+.cell { aspect-ratio: 1.6; border-radius: 3px; background: color-mix(in srgb, var(--sun) calc(8% + var(--v) * 92%), var(--muted)); }
 .heat__key { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.6rem; font-size: 0.75rem; color: var(--muted); }
 .heat__grad { flex: 0 0 6rem; height: 6px; border-radius: 3px; background: linear-gradient(90deg, rgba(255, 181, 71, 0.12), var(--sun)); }
 .aday__bars { display: flex; align-items: flex-end; gap: 3px; height: 130px; margin-top: 0.7rem; border-bottom: 1px solid var(--grid); }
@@ -242,7 +242,7 @@ h2 { font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.6rem); letter-spacing: -0.02em
 /* small screens */
 @media (max-width: 1100px) {
   .tabs-nav { display: none; position: absolute; }
-  .tabs-nav[data-open] { display: flex; flex-direction: column; position: fixed; left: var(--gutter); right: var(--gutter); top: 76px; padding: 0.6rem; border-radius: 20px; background: var(--glass-solid); box-shadow: var(--glass-shadow); }
+  .tabs-nav[data-open] { display: flex; flex-direction: column; position: fixed; left: var(--gutter); right: var(--gutter); top: 76px; padding: 0.6rem; border-radius: 20px; background: var(--bg); box-shadow: var(--glass-shadow); }
   .menu-btn { display: inline-grid; }
   .topbar { overflow: visible; }
   .curve, .flow, .battery, .arrays, .queue, .members, .alist, .adetail { grid-column: 1 / -1; }
@@ -277,3 +277,4 @@ h2 { font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.6rem); letter-spacing: -0.02em
   .heat-wrap, .aday, .adet__head, .adet__act { padding-inline: 1.2rem; }
   .lost { grid-column: 1 / -1; padding: 2rem 1.2rem; }
 }
+@media (max-width: 760px) { .logo, footer a { display: inline-flex; align-items: center; min-height: 40px; } }
