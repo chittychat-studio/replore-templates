@@ -249,7 +249,7 @@ select.inp option { color: #0E1013; }
 .lost .wordmark { top: 50%; color: var(--wordmark); }
 .lost__inner { position: relative; z-index: 1; max-width: 40rem; }
 .lost h1 { margin-top: 1rem; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(2rem, 1rem + 3vw, 3.6rem); line-height: 1.08; }
-.lost p:not(.kicker) { margin-top: 1rem; color: var(--muted); }
+.lost__inner p:not(.kicker) { margin-top: 1rem; color: var(--muted); }
 .lost .hero__ctas { margin-top: 2rem; }
 
 @media (max-width: 1080px) {
@@ -271,7 +271,7 @@ select.inp option { color: #0E1013; }
   .logo { margin-right: auto; }
   .hide-s { display: none; }
   .models { overflow-x: auto; }
-  .models__row { min-width: 640px; }
+  .models__row { min-width: 0; }
   .gauge__facts { grid-template-columns: 1fr; }
   .gauge__facts div + div { padding-left: 0; border-left: 0; }
   .timeline__stops { grid-template-columns: 1fr; gap: 1.6rem; }
@@ -289,4 +289,25 @@ select.inp option { color: #0E1013; }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn, .icon-btn, .paint__dot, .choice { transition: none; }
+}
+.icon-btn { flex: none; }
+@media (max-width: 860px) {
+  /* Three versions side by side on a phone: each question sits above its answers. */
+  .models__row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .models__row > span { padding: 0.35rem 0.6rem 0.8rem; font-size: 0.875rem; overflow-wrap: anywhere; }
+  .models__row > span:first-child { grid-column: 1 / -1; padding: 0.8rem 0 0.2rem; }
+  .models__row .big { font-size: 1rem; }
+  .models__row--head > span { font-size: 0.8125rem; letter-spacing: 0; padding-top: 0.9rem; }
+  .models__row--head > span:first-child, .models__row--cta > span:first-child { display: none; }
+  .models__row--cta .btn { width: 100%; padding-inline: 0.4rem; font-size: 0.75rem; letter-spacing: 0; text-align: center; white-space: normal; }
+  .foot__mark { font-size: 13.5vw; letter-spacing: 0.04em; }
+  .logo, .foot__nav a { min-height: 40px; align-items: center; display: inline-flex; }
+  .foot__nav { row-gap: 0; }
+}
+@media (max-width: 480px) { .logo small, .logo span { display: none; } }
+@media (hover: hover) and (pointer: fine) { .icon-btn:hover { background: var(--ink); color: var(--bg); } }
+@media (max-width: 860px) {
+  .models__row > span { padding-inline: 0.35rem; }
+  .models__row--head > span { font-family: var(--font-mono); font-size: 0.75rem; }
+  .models__row--cta .btn { padding-inline: 0.1rem; }
 }
