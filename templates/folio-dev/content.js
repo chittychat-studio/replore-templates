@@ -103,7 +103,7 @@ window.FOLIO = {
 
   experience: [
     {
-      period: "2024 – now",
+      period: "2024 to now",
       current: true,
       role: "Independent product engineer",
       company: "Self-employed",
@@ -115,7 +115,7 @@ window.FOLIO = {
       ]
     },
     {
-      period: "2021 – 2024",
+      period: "2021 to 2024",
       role: "Staff engineer, realtime platform",
       company: "Maasline Transit",
       place: "Rotterdam",
@@ -126,7 +126,7 @@ window.FOLIO = {
       ]
     },
     {
-      period: "2019 – 2021",
+      period: "2019 to 2021",
       role: "Senior frontend engineer",
       company: "Kade Labs",
       place: "Amsterdam",
@@ -137,7 +137,7 @@ window.FOLIO = {
       ]
     },
     {
-      period: "2017 – 2019",
+      period: "2017 to 2019",
       role: "Software engineer",
       company: "Polder Health",
       place: "Utrecht",
@@ -159,7 +159,7 @@ window.FOLIO = {
       slug: "tidepool",
       title: "Tidepool",
       summary: "An open-source sync engine that lets web and mobile apps work offline and merge cleanly when they reconnect.",
-      year: "2021 – now",
+      year: "2021 to now",
       tags: ["Open source", "Offline-first", "Developer tools"],
       cover: { src: "assets/covers/tidepool.svg", alt: "Tidepool's conflict view: two device timelines merging into one shared log" },
       facts: [
@@ -211,7 +211,7 @@ window.FOLIO = {
       slug: "maasline-departures",
       title: "Maasline departures",
       summary: "A push pipeline that gets live departure times onto 1,900 tram, bus and ferry stop displays in under a second.",
-      year: "2021 – 2024",
+      year: "2021 to 2024",
       tags: ["Realtime", "Performance"],
       cover: { src: "assets/covers/maasline.svg", alt: "A Maasline stop display listing the next trams with minutes to departure" },
       facts: [
@@ -366,7 +366,7 @@ window.FOLIO = {
       slug: "inkwell",
       title: "Inkwell",
       summary: "A small library for collaborative rich text on top of Tidepool, with cursors, comments and undo per person.",
-      year: "2023 – now",
+      year: "2023 to now",
       tags: ["Open source", "Realtime", "Developer tools"],
       cover: { src: "assets/covers/inkwell.svg", alt: "Two people editing one paragraph, each with a named cursor" },
       facts: [
