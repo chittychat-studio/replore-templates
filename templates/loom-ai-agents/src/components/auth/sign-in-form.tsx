@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { auth } from "@/config/site";
+import { auth, site } from "@/config/site";
 
 type Errors = { email?: string; password?: string; form?: string };
 
@@ -93,7 +93,7 @@ export function SignInForm() {
           <label htmlFor={passwordId} className="font-semibold">
             {auth.password}
           </label>
-          <a href="#" className="link-quiet text-caption text-muted hover:text-ink">
+          <a href={`mailto:${site.email}?subject=${encodeURIComponent(auth.forgot)}`} className="link-quiet text-caption text-muted hover:text-ink">
             {auth.forgot}
           </a>
         </div>

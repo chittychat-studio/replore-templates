@@ -1,4 +1,5 @@
 /* LegalPage: a starter legal text from site.legal, set for reading. */
+import { MotionRoot } from "@/components/motion-root";
 import { site } from "@/config/site";
 
 type Doc = { title: string; updated: string; sections: { h: string; p: string }[] };
@@ -17,6 +18,7 @@ export function LegalPage({ doc }: { doc: Doc }) {
           <p>{s.p}</p>
         </section>
       ))}
+      <MotionRoot />
     </article>
   );
 }

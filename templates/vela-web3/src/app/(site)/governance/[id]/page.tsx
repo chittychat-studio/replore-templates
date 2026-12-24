@@ -5,6 +5,7 @@ import { proposals } from "@/content/site";
 import { formatDay, formatPercent } from "@/lib/format";
 import { ProposalStatusPill, VoteBar } from "@/components/proposal-row";
 import { SampleNote } from "@/components/sample-note";
+import { MotionRoot } from "@/components/motion-root";
 
 type Params = { id: string };
 
@@ -118,14 +119,15 @@ export default async function ProposalPage({ params }: { params: Promise<Params>
               </div>
             </dl>
             {p.status === "Voting" ? (
-              <a href="#" className="btn btn-primary mt-(--space-m) w-full">
-                Vote with your stake
-              </a>
+              <Link href="/validators" className="btn btn-primary mt-(--space-m) w-full">
+                Choose a validator to vote
+              </Link>
             ) : null}
           </div>
           <SampleNote className="mt-(--space-s)" text="Sample proposal and vote figures." />
         </aside>
       </div>
+      <MotionRoot />
     </article>
   );
 }

@@ -4,6 +4,7 @@ import { Plans } from "@/components/pricing/plans";
 import { Compare } from "@/components/pricing/compare";
 import { Faq } from "@/components/home/faq";
 import { Cta } from "@/components/home/cta";
+import { MotionRoot } from "@/components/motion-root";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -27,6 +28,7 @@ export default function PricingPage() {
       <Compare />
       <Faq id="billing-faq" title="Billing questions" items={pricing.faqs} />
       <Cta />
+      <MotionRoot />
     </>
   );
 }

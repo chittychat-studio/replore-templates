@@ -59,7 +59,7 @@ export function dateRangeLabel(): string {
     : `${fmt(a, { day: "numeric", month: "long" })} to ${fmt(b, { day: "numeric", month: "long", year: "numeric" })}`;
 }
 
-/** "15–16 Apr" style short range for tight spots (uses an en dash, as typography wants). */
+/** "15 to 16 April" style short range for tight spots. */
 export function dateRangeShort(): string {
   const first = event.days[0];
   const last = event.days[event.days.length - 1];
@@ -68,7 +68,7 @@ export function dateRangeShort(): string {
   const b = new Date(`${last.date}T12:00:00${event.utcOffset}`);
   const day = (d: Date) => new Intl.DateTimeFormat("en-GB", { day: "numeric", timeZone: event.timezone }).format(d);
   const month = new Intl.DateTimeFormat("en-GB", { month: "long", timeZone: event.timezone }).format(b);
-  return `${day(a)}–${day(b)} ${month}`;
+  return `${day(a)} to ${day(b)} ${month}`;
 }
 
 /* Lookups -------------------------------------------------------------------------------- */

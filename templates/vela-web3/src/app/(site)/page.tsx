@@ -8,6 +8,7 @@ import { Security } from "@/components/home/security";
 import { GovernancePreview } from "@/components/home/governance-preview";
 import { Faq } from "@/components/home/faq";
 import { Closing } from "@/components/home/closing";
+import { MotionRoot } from "@/components/motion-root";
 
 export default function HomePage() {
   return (
@@ -22,6 +23,7 @@ export default function HomePage() {
       <GovernancePreview />
       <Faq />
       <Closing />
+      <MotionRoot />
     </>
   );
 }

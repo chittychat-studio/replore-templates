@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { agentsPage } from "@/config/site";
 import { AgentLibrary } from "@/components/agents/agent-library";
 import { Cta } from "@/components/home/cta";
+import { MotionRoot } from "@/components/motion-root";
 
 export const metadata: Metadata = {
   title: "Agents",
@@ -23,6 +24,7 @@ export default function AgentsPage() {
         </div>
       </section>
       <Cta />
+      <MotionRoot />
     </>
   );
 }

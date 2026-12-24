@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/config/site";
+import { MotionRoot } from "@/components/motion-root";
 
 export const metadata: Metadata = {
   title: "Security",
@@ -46,6 +47,7 @@ export default function SecurityPage() {
           </div>
         </div>
       </section>
+      <MotionRoot />
     </>
   );
 }

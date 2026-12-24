@@ -39,9 +39,7 @@ export function Security() {
                 {security.audits.map((a) => (
                   <tr key={a.scope}>
                     <th scope="row" className="font-semibold">
-                      <a href="#" className="link-quiet text-ink">
-                        {a.scope}
-                      </a>
+                      {a.scope}
                     </th>
                     <td>{a.firm}</td>
                     <td>{a.findings}</td>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { site } from "@/config/site";
 import { PricingPlans } from "@/components/pricing-plans";
 import { FaqList } from "@/components/faq";
+import { MotionRoot } from "@/components/motion-root";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -84,6 +85,7 @@ export default function PricingPage() {
           <FaqList items={p.faq} />
         </div>
       </section>
+      <MotionRoot />
     </>
   );
 }

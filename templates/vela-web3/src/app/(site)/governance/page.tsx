@@ -3,6 +3,7 @@ import { pages, proposals } from "@/content/site";
 import { PageIntro } from "@/components/page-intro";
 import { ProposalList } from "@/components/proposal-list";
 import { SampleNote } from "@/components/sample-note";
+import { MotionRoot } from "@/components/motion-root";
 
 export const metadata: Metadata = { title: pages.governance.title, description: pages.governance.intro };
 
@@ -34,6 +35,7 @@ export default function GovernancePage() {
         <ProposalList proposals={proposals} />
         <SampleNote className="mt-(--space-m)" text="Sample proposals. Replace them in src/content/site.ts." />
       </section>
+      <MotionRoot />
     </>
   );
 }

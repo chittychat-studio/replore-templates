@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { agents } from "@/config/site";
 import { AgentCard } from "@/components/agents/agent-card";
 import { formatCount, formatSeconds } from "@/lib/cn";
+import { MotionRoot } from "@/components/motion-root";
 
 type Params = { slug: string };
 
@@ -154,6 +155,7 @@ export default async function AgentPage({ params }: { params: Promise<Params> })
           </div>
         </section>
       ) : null}
+      <MotionRoot />
     </>
   );
 }

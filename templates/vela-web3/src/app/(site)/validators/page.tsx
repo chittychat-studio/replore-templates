@@ -4,6 +4,7 @@ import { PageIntro } from "@/components/page-intro";
 import { ValidatorTable } from "@/components/validator-table";
 import { SeatMap } from "@/components/seat-map";
 import { SampleNote } from "@/components/sample-note";
+import { MotionRoot } from "@/components/motion-root";
 
 export const metadata: Metadata = { title: pages.validators.title, description: pages.validators.intro };
 
@@ -19,6 +20,7 @@ export default function ValidatorsPage() {
         <ValidatorTable validators={validators} />
         <SampleNote className="mt-(--space-m)" />
       </section>
+      <MotionRoot />
     </>
   );
 }
