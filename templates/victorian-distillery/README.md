@@ -33,7 +33,7 @@ still band pushes in, the ledger rises.
 
 ## Working parts
 
-- Age strip above the header (not over the page): buying is blocked until a visitor confirms they are 18 or over,
+- Age strip along the foot of the window (it never moves the page): buying is blocked until a visitor confirms they are 18 or over,
   remembered on this device.
 - Botanical cabinet: eight drawers as an accessible tab list (arrow keys); the opened drawer's engraving draws and its
   share of the recipe fills a bar.
