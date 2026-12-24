@@ -394,3 +394,21 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .gp-caret, .gp-msg.is-new, .gp-plan__price b.is-new { animation: none; }
   .gp-gloss, .gp-chrome { transition: none; }
 }
+
+/* Phone tidying, touch sizes and pointer feedback */
+.gp-list, .gp-profile, .gp-group { min-width: 0; }
+@media (max-width: 900px) {
+  .gp-window__body { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .gp-logo:hover { color: var(--cherry); }
+  .gp-tabs button:not([aria-selected="true"]):hover { background: var(--surface-2); }
+}
+@media (max-width: 640px) {
+  .gp-tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; border-radius: 22px; }
+  .gp-tabs button { padding: 0 .6rem; line-height: 1.2; border-radius: 16px; }
+  .gp-logo, .gp-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+  .gp-foot a { overflow-wrap: anywhere; word-break: break-word; }
+  .gp-posterbox__in { padding-left: clamp(3rem, 5vw, 4.5rem); }
+  .gp-textbtn, .gp-video__toggle { min-height: 44px; }
+}
