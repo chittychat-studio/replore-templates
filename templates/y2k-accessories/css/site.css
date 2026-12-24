@@ -264,3 +264,5 @@ h3 { font-family: var(--font-text); font-weight: 600; letter-spacing: 0; }
   .footer ul { gap: 0; }
   .chips button, .select { min-height: 44px; }
 }
+@media (max-width: 380px) { .wordmark { font-size: 0.8rem; } .wordmark svg { display: none; } .bag { padding-inline: 0.65em; } }
+.window__bar > * { position: relative; z-index: 1; }
