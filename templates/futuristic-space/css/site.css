@@ -342,3 +342,4 @@ body { overflow-x: clip; }
   .foot__nav { gap: 0; }
 }
 @media (hover: hover) and (pointer: fine) { .icon-btn:hover { background: var(--ink); color: var(--bg); } }
+@media (max-width: 380px) { .tele__row { flex-wrap: wrap; padding-block: 0.35rem; row-gap: 0.15rem; } }

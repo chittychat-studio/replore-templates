@@ -285,3 +285,4 @@ main, .foot { overflow-x: clip; }
 }
 @media (hover: hover) and (pointer: fine) { .tab:not([aria-selected="true"]):hover { color: var(--cyan); } }
 @media (max-width: 860px) { .sheet li { width: 100%; grid-template-columns: minmax(0, 1fr) auto; } }
+@media (max-width: 380px) { .cells__row { gap: 0.75rem; letter-spacing: 0; } }
