@@ -48,11 +48,11 @@ body { background: var(--bg); font-optical-sizing: auto; }
 
 /* Ticker: this issue's stories, a slow CSS marquee (paused on hover, still under reduced motion) */
 .tk { display: flex; align-items: stretch; background: var(--field); color: var(--field-ink); font-family: var(--font-label); font-size: 0.8rem; }
-.tk__label { flex: none; padding: 0.55rem 0.9rem; background: var(--accent); color: var(--accent-ink); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; display: grid; place-items: center; }
+.tk__label { flex: none; padding: 0.55rem 0.9rem; background: var(--accent); color: var(--accent-ink); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; display: grid; place-items: center; }
 .tk__win { overflow: hidden; flex: 1; display: flex; align-items: center; }
 .tk__track { display: inline-flex; white-space: nowrap; animation: tk 60s linear infinite; }
 .tk__i { padding: 0 1.5rem; }
-.tk__s { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; opacity: 0.7; margin-right: 0.4rem; }
+.tk__s { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; opacity: 0.7; margin-right: 0.4rem; }
 .tk:hover .tk__track { animation-play-state: paused; }
 @keyframes tk { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .tk__track { animation: none; } }

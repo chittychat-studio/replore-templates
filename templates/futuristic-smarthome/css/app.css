@@ -4,10 +4,10 @@
 .app__head .eyebrow { grid-column: 1 / -1; }
 .app__title { font-family: var(--font-display); font-stretch: 125%; font-weight: 650; text-transform: uppercase; font-size: clamp(2.2rem, 1rem + 3.4vw, 4rem); line-height: .96; }
 .app__time { display: grid; gap: .5rem; }
-.app__time label { font-size: .6875rem; letter-spacing: .14em; color: var(--muted); }
+.app__time label { font-size: 0.75rem; letter-spacing: .14em; color: var(--muted); }
 .app__time b { color: var(--ink); font-weight: 500; font-size: 1rem; margin-left: .5rem; }
 .app__time input { accent-color: var(--cyan); width: 100%; }
-.app__lbl { font-size: .6875rem; letter-spacing: .14em; color: var(--muted); max-width: none; }
+.app__lbl { font-size: 0.75rem; letter-spacing: .14em; color: var(--muted); max-width: none; }
 .app__grid { display: grid; grid-template-columns: 18rem 1fr; }
 .app__rooms { border-right: 1px solid var(--line); padding: 1.2rem 0; }
 .app__rooms .app__lbl { padding: 0 1.2rem .6rem; }
@@ -16,7 +16,7 @@
 .app__rooms button:hover { background: var(--on-bg); }
 .app__rooms button[aria-current="true"] { border-left-color: var(--cyan); background: var(--on-bg); }
 .app__rooms b { font-weight: 600; }
-.app__rooms small { grid-column: 1; font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .08em; color: var(--muted); }
+.app__rooms small { grid-column: 1; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: .08em; color: var(--muted); }
 .app__rooms i { grid-row: span 2; align-self: center; width: .7rem; height: .7rem; border: 1px solid var(--ink); }
 .app__rooms i.is-lit { background: var(--amber); border-color: var(--amber); }
 .panel { padding: clamp(1.4rem, 3vw, 2.4rem); display: grid; gap: 1.8rem; align-content: start; }
@@ -27,7 +27,7 @@
 .panel__temp b { font-family: var(--font-display); font-stretch: 125%; font-size: 3.4rem; color: var(--ink); font-weight: 600; }
 .ctrls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .ctrl { background: var(--bg); padding: 1rem 1.1rem 1.2rem; display: grid; gap: .8rem; align-content: start; }
-.ctrl > span { font-size: .6875rem; letter-spacing: .14em; color: var(--muted); display: flex; justify-content: space-between; }
+.ctrl > span { font-size: 0.75rem; letter-spacing: .14em; color: var(--muted); display: flex; justify-content: space-between; }
 .ctrl > span b { color: var(--ink); font-weight: 500; }
 .ctrl input[type="range"] { width: 100%; accent-color: var(--cyan); }
 .step { display: grid; grid-template-columns: 2.6rem 1fr 2.6rem; border: 1px solid var(--ink); }
@@ -35,13 +35,13 @@
 .step button:hover { background: var(--on-bg); }
 .step button:active { transform: scale(.94); }
 .step output { display: grid; place-items: center; border-inline: 1px solid var(--line); font-size: 1.05rem; }
-.panel__hold { font-size: .6875rem; letter-spacing: .14em; color: var(--cyan-ink); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; max-width: none; }
-.panel__hold button { font: 500 .6875rem/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; background: none; border: 1px solid currentColor; color: inherit; padding: .5rem .7rem; cursor: pointer; }
+.panel__hold { font-size: 0.75rem; letter-spacing: .14em; color: var(--cyan-ink); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; max-width: none; }
+.panel__hold button { font: 500 0.75rem/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; background: none; border: 1px solid currentColor; color: inherit; padding: .5rem .7rem; cursor: pointer; }
 .tl { display: grid; gap: .6rem; }
 .tl__bar { position: relative; height: 2.6rem; border: 1px solid var(--line); display: flex; overflow: hidden; background: var(--bg); }
 .tl__bar span { height: 100%; background: var(--amber); }
 .tl__now { position: absolute; top: -1px; bottom: -1px; width: 2px; background: var(--cyan); left: 0; z-index: 2; }
-.tl__ticks { display: flex; justify-content: space-between; font-size: .6875rem; color: var(--muted); max-width: none; }
+.tl__ticks { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); max-width: none; }
 
 .dayplan { margin-top: clamp(4rem, 8vw, 6rem); }
 .dayplan__h { font-family: var(--font-display); font-stretch: 125%; font-weight: 600; text-transform: uppercase; font-size: clamp(1.6rem, 1rem + 1.6vw, 2.4rem); }

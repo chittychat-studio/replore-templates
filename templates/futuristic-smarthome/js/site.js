@@ -56,3 +56,10 @@
   }
   window.AUX = { mins: mins, hhmm: hhmm, stateAt: stateAt, outsideAt: outsideAt, sunText: sunText, isDark: isDark, onTheme: function (fn) { listeners.push(fn); } };
 })();
+
+/* Esc closes the open phone menu and gives focus back to its button. */
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "Escape") return;
+  var b = document.querySelector('header button[aria-expanded="true"]');
+  if (b) { b.click(); b.focus(); }
+});

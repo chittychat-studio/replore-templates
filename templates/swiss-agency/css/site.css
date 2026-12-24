@@ -107,7 +107,7 @@ h2 { font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem); line-height: 0.95; }
 .tabs button + button { border-left: 1px solid var(--rule); }
 .tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
 .chart { --label: clamp(7rem, 4rem + 10vw, 16rem); }
-.chart__weeks { display: grid; margin-left: var(--label); font-size: 0.6875rem; color: var(--muted); font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--rule); }
+.chart__weeks { display: grid; margin-left: var(--label); font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--rule); }
 .chart__weeks span { padding: 0 0 0.4rem 0.3rem; border-left: 1px solid var(--rule-soft); }
 .chart__rows { margin: 0; }
 .chart__row { display: grid; grid-template-columns: var(--label) 1fr; align-items: center; min-height: 4.5rem; border-bottom: 1px solid var(--rule-soft); }

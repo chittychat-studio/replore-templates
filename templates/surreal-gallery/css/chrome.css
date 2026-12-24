@@ -72,3 +72,5 @@ img, svg, video { max-width: 100%; }
 }
 
 @media (max-width: 900px) { .mast__end { margin-inline-start: auto; } }
+.foot__line { text-wrap: balance; }
+@media (max-width: 700px) { .foot__col:last-child:nth-child(odd) { grid-column: 1 / -1; } }

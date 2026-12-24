@@ -8,7 +8,7 @@
 :root { --bar-h: 56px; --scroll-offset: 72px; --wrap: 85rem; --gap: 1.5rem; }
 body { overflow-x: clip; }
 .wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
-.lbl { font-family: var(--font-text); font-size: 0.6875rem; line-height: 1.5; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; }
+.lbl { font-family: var(--font-text); font-size: 0.75rem; line-height: 1.5; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; }
 .red { color: var(--accent-text); }
 .muted { color: var(--muted); }
 em { font-style: italic; }
@@ -170,7 +170,7 @@ a { text-decoration-thickness: 1px; }
 .units button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .sizes { grid-column: 1 / -1; width: 100%; border-top: 1px solid var(--rule); }
 .sizes th, .sizes td { text-align: left; padding: 0.5rem 0; border-bottom: 1px solid var(--hair); font-weight: 400; }
-.sizes th { font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.sizes th { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 
 /* Fittings ------------------------------------------------------------------------------ */
 .fit { padding-block: var(--space-2xl) var(--space-3xl); border-top: 1px solid var(--rule); background: var(--surface); }
@@ -191,7 +191,7 @@ a { text-decoration-thickness: 1px; }
 .pick span { position: relative; }
 .pick input { position: absolute; opacity: 0; inset: 0; margin: 0; }
 .pick label { display: block; border: 1px solid var(--hair); padding: 0.5rem 0.75rem; cursor: pointer; font-size: 0.875rem; line-height: 1.25; text-align: center; transition: border-color var(--dur-hover) var(--ease-out), background-color var(--dur-hover) var(--ease-out); }
-.pick label small { display: block; font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.pick label small { display: block; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .pick input:checked + label { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .pick input:checked + label small { color: inherit; }
 .pick input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: 2px; }

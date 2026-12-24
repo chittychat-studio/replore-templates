@@ -79,3 +79,10 @@
   }
   window.SBX = { nf: nf, addDays: addDays, shortDate: shortDate, longDate: longDate, dorm: dorm, price: price, money: money, trip: trip, save: save, legs: legs };
 })();
+
+/* Esc closes the open phone menu and gives focus back to its button. */
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "Escape") return;
+  var b = document.querySelector('header button[aria-expanded="true"]');
+  if (b) { b.click(); b.focus(); }
+});

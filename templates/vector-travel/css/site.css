@@ -84,7 +84,7 @@ h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em
 @media (hover: hover) and (pointer: fine) { .pass__tabs button[aria-selected="false"]:hover { background: #EEDCB8; } }
 .pass__grid { display: grid; grid-template-columns: repeat(4, auto); gap: 14px 22px; margin: 0; padding-top: var(--space-s); border-top: 2.5px dashed #1B2A4A; justify-content: start; }
 .pass__grid div { display: grid; gap: 4px; }
-.pass__grid dt { font: 700 0.72rem/1 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; color: #4A5672; }
+.pass__grid dt { font: 700 0.75rem/1 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; color: #4A5672; }
 .pass__grid dd { margin: 0; font: 650 1.05rem/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
 .pass__ft { grid-column: span 2; }
 .pass__ft dd { font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem); font-weight: 750; letter-spacing: -0.03em; }
@@ -103,9 +103,9 @@ h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em
   .pass__stub::before, .pass__stub::after { content: ""; position: absolute; left: -15px; width: 28px; height: 28px; border-radius: 50%; background: var(--sky); border: var(--outline) solid var(--line); }
   .pass__stub::before { top: -16px; clip-path: inset(50% 0 0 0); }
   .pass__stub::after { bottom: -16px; clip-path: inset(0 0 50% 0); }
-  .pass__stubk { font: 700 0.72rem/1 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; color: #4A5672; writing-mode: vertical-rl; transform: rotate(180deg); }
+  .pass__stubk { font: 700 0.75rem/1 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; color: #4A5672; writing-mode: vertical-rl; transform: rotate(180deg); }
   .pass__stubv { font: 700 1rem/1.15 var(--font-display); writing-mode: vertical-rl; transform: rotate(180deg); }
-  .pass__stamp { font: 700 0.7rem/1.1 var(--font-display); letter-spacing: 0.12em; text-transform: uppercase; color: #C2462A; border: 2.5px solid #C2462A; border-radius: 8px; padding: 8px 6px; transform: rotate(-12deg); }
+  .pass__stamp { font: 700 0.75rem/1.1 var(--font-display); letter-spacing: 0.12em; text-transform: uppercase; color: #C2462A; border: 2.5px solid #C2462A; border-radius: 8px; padding: 8px 6px; transform: rotate(-12deg); }
 }
 @media (max-width: 999px) {
   .hero { display: flex; flex-direction: column-reverse; }
@@ -258,7 +258,7 @@ h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em
 .trip-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0; border: var(--outline) solid var(--line); border-radius: 16px; background: var(--paper); color: #1B2A4A; box-shadow: var(--pop) var(--pop) 0 0 var(--offset); overflow: hidden; }
 .trip-facts div { padding: 16px; display: grid; gap: 6px; }
 .trip-facts div + div { border-left: 2.5px dashed #1B2A4A; }
-.trip-facts dt { font: 700 0.72rem/1 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; color: #4A5672; }
+.trip-facts dt { font: 700 0.75rem/1 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; color: #4A5672; }
 .trip-facts dd { margin: 0; font: 750 1.5rem/1 var(--font-display); letter-spacing: -0.03em; }
 .trip-days { display: grid; gap: var(--space-2xl); }
 .tday { display: grid; gap: var(--space-l); padding-top: var(--space-l); border-top: var(--outline) solid var(--ink); align-items: start; }

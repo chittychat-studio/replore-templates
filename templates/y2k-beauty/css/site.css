@@ -73,7 +73,7 @@ h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em
 :root[data-theme="dark"] .globe { stroke: #7CC8FF; }
 .infobar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0 auto var(--space-xl); padding: 4px; border-radius: 22px; background: #1E1B2E; }
 .infobar > div { padding: 0.9rem 1.1rem; border-radius: 18px; background: #2A2640; color: #FBEFF7; }
-.infobar dt { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; color: #FF94C6; }
+.infobar dt { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: #FF94C6; }
 .infobar dd { margin: 0.2rem 0 0; font-family: var(--font-display); font-weight: 600; font-size: 0.9375rem; }
 
 /* Hero -------------------------------------------------------------------------------------- */

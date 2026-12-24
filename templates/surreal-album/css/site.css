@@ -118,7 +118,7 @@ body[data-page="home"] .masthead--over:not(.is-scrolled):not(.is-open) .mast__ct
 .disc__grooves circle { fill: none; stroke: rgba(255,255,255,0.08); stroke-width: 0.6; }
 .disc__marble { display: none; }
 .disc__label { fill: #C9715A; }
-.disc__t { font-family: var(--font-display); font-style: italic; font-size: 11px; fill: var(--salt); }
+.disc__t { font-family: var(--font-display); font-style: italic; font-size: 0.75rem; fill: var(--salt); }
 .disc__m { font-family: var(--font-mono); font-size: 4.6px; letter-spacing: 1.4px; fill: var(--salt); }
 .disc__hole { fill: var(--bg); }
 .sleeve[data-ed="salt"] .disc__vinyl { fill: #EEE8DF; }

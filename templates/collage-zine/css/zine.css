@@ -102,7 +102,7 @@ main, .foot { overflow-x: clip; }
 .ticket {
   position: absolute; z-index: 5; top: 13%; right: -7%; rotate: 11deg; display: grid; gap: 0.1rem;
   padding: 0.5rem 0.8rem 0.55rem; background: var(--paper); color: var(--xerox); border: 1.5px dashed var(--xerox);
-  font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.3;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.3;
   box-shadow: 3px 4px 0 rgba(20, 20, 20, 0.2);
 }
 .ticket__v { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; letter-spacing: 0.02em; }

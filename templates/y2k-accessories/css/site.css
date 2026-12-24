@@ -114,7 +114,7 @@ h3 { font-family: var(--font-text); font-weight: 600; letter-spacing: 0; }
 .tray__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
 .bead-btn { display: grid; justify-items: center; gap: 0.2rem; padding: 0.55rem 0.2rem 0.45rem; border: 0; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--rule); transition: transform 150ms var(--ease-out), box-shadow 150ms var(--ease-out); }
 .bead-btn svg { width: 2.4rem; height: 2.4rem; overflow: visible; }
-.bead-btn span { font-size: 0.6875rem; font-family: var(--font-mono); color: var(--muted); }
+.bead-btn span { font-size: 0.75rem; font-family: var(--font-mono); color: var(--muted); }
 .bead-btn:active { transform: scale(0.94); }
 .bead-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 @media (hover: hover) and (pointer: fine) { .bead-btn:not(:disabled):hover { box-shadow: inset 0 0 0 1.5px var(--ink); } }

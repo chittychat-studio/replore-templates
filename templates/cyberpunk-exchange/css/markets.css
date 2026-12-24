@@ -17,7 +17,7 @@
 .mk--all th[aria-sort="ascending"] button::after { border-bottom-color: var(--up); transform: translateY(-3px); }
 .mk--all th[aria-sort="descending"] button { color: var(--up); }
 .mk--all th[aria-sort="descending"] button::after { border-top-color: var(--up); transform: translateY(2px); }
-.mk .tagnew { font-family: var(--font-mono); font-size: .625rem; letter-spacing: .14em; color: var(--up); border: 1px solid rgba(61, 255, 162, .4); padding: 0 .3rem; margin-left: .5rem; vertical-align: middle; }
+.mk .tagnew { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: .14em; color: var(--up); border: 1px solid rgba(61, 255, 162, .4); padding: 0 .3rem; margin-left: .5rem; vertical-align: middle; }
 .mkp__empty { padding: 3rem 1.4rem; text-align: center; display: grid; justify-items: center; gap: .8rem; color: var(--muted); }
 .mkp__empty .mono { color: var(--ink); letter-spacing: .12em; }
 .mkp__progress { position: fixed; left: 0; right: 0; top: 0; height: 2px; background: var(--up); transform-origin: 0 50%; transform: scaleX(0); z-index: 40; box-shadow: var(--up-glow); }

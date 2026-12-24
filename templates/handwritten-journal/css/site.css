@@ -171,7 +171,7 @@ section { scroll-margin-top: 5rem; }
 .screen { position: relative; background: var(--page); border: 2px solid var(--ink); border-radius: 14px; padding: 1.4rem 1.5rem 1.1rem; display: grid; gap: 1.1rem; box-shadow: 12px 14px 0 -2px color-mix(in srgb, var(--ink) 12%, transparent); }
 .tape--b { top: -14px; left: -26px; rotate: -32deg; } .tape--c { bottom: -14px; right: -26px; rotate: -32deg; background: var(--tape2); }
 .screen__prompt { border: 1px solid var(--rule); border-radius: 8px; padding: 0.7rem 0.9rem; font-size: 0.95rem; }
-.screen__k { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-text); font-weight: 600; margin-right: 0.4rem; }
+.screen__k { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-text); font-weight: 600; margin-right: 0.4rem; }
 .screen__row { display: grid; grid-template-columns: 1fr 9rem; gap: 1.2rem; align-items: start; }
 .screen__date { margin: 0; font-size: 0.8rem; color: var(--muted); }
 .screen__line { margin: 0.4rem 0 0; font-family: var(--font-hand); font-size: 2.1rem; line-height: 36px; background-image: repeating-linear-gradient(transparent 0 35px, var(--line-blue) 35px 36px); }
@@ -262,7 +262,7 @@ section { scroll-margin-top: 5rem; }
 .themes button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .lib { list-style: none; padding: 0; margin: 0; columns: 3 18rem; column-gap: 2rem; }
 .lib li { break-inside: avoid; margin-bottom: 1.4rem; background: var(--page); border: 1.5px solid var(--ink); border-radius: 8px; padding: 1rem 1.1rem 0.8rem; display: grid; gap: 0.5rem; }
-.lib__theme { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; margin: 0; }
+.lib__theme { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; margin: 0; }
 .lib__q { font-family: var(--font-hand); font-size: 1.9rem; line-height: 1.05; margin: 0; }
 .lib__copy { justify-self: end; font: inherit; font-size: 0.85rem; background: none; border: 0; color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; padding: 0.2rem; }
 .lib__empty { font-family: var(--font-hand); font-size: 1.6rem; color: var(--pencil); }

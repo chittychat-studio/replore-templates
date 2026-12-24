@@ -85,7 +85,7 @@ h3 { font-family: var(--font-display); font-size: 2rem; line-height: 0.95; lette
 .countdown__cells { display: flex; align-items: flex-end; gap: 0.35rem; margin-top: 0.2rem; }
 .countdown__cells > span:not(.cursor) { display: grid; justify-items: center; min-width: 3.4rem; }
 .countdown__cells b { font-family: var(--font-display); font-weight: 400; font-size: 3.4rem; line-height: 0.8; font-variant-numeric: tabular-nums; }
-.countdown__cells i { font-style: normal; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; }
+.countdown__cells i { font-style: normal; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; }
 .cursor { width: 0.9rem; height: 2.4rem; background: var(--tomato); margin-bottom: 1.1rem; animation: blink 1s steps(1, end) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 @media (max-width: 700px) {
@@ -149,7 +149,7 @@ h3 { font-family: var(--font-display); font-size: 2rem; line-height: 0.95; lette
 .tl__time { font-family: var(--font-display); font-size: 1.9rem; line-height: 0.9; color: var(--sun); text-transform: uppercase; grid-row: span 2; }
 .tl__title { font-weight: 600; font-size: 1.1rem; line-height: 1.3; }
 .tl__where { font-family: var(--font-mono); font-size: 0.8rem; color: #C9C6DC; }
-.tl__kind { display: inline-block; margin-left: 0.4rem; padding: 0 0.35rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--navy); background: var(--grass); vertical-align: 0.15em; }
+.tl__kind { display: inline-block; margin-left: 0.4rem; padding: 0 0.35rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--navy); background: var(--grass); vertical-align: 0.15em; }
 .tl__kind--deadline { background: var(--tomato); }
 .tl__kind--meal { background: var(--sun); }
 .tl__kind--talk { background: var(--sky); }

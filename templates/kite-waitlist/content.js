@@ -19,8 +19,8 @@ window.KITE = {
     year: 2026,
     social: [
       { label: "Newsletter archive", href: "updates.html" },
-      { label: "Mastodon", href: "#" },
-      { label: "Bluesky", href: "#" },
+      { label: "Mastodon", href: "https://example.com/mastodon" },
+      { label: "Bluesky", href: "https://example.com/bluesky" },
     ],
   },
 

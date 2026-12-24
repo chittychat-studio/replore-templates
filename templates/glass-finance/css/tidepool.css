@@ -49,7 +49,7 @@ body { position: relative; background: var(--bg); overflow-x: clip; }
 .tab { font-variant-numeric: tabular-nums; }
 .shell { width: min(100% - 2 * var(--gutter), 80rem); margin-inline: auto; }
 .kicker { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mint-text); }
-.sample { font-size: 0.72rem; color: var(--muted); font-weight: 400; }
+.sample { font-size: 0.75rem; color: var(--muted); font-weight: 400; }
 
 /* the colour fields: fixed behind everything, drifting slowly */
 .fields { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
@@ -226,7 +226,7 @@ body { position: relative; background: var(--bg); overflow-x: clip; }
 .plan--lead { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
 .plan__head { display: flex; justify-content: space-between; align-items: center; }
 .plan h3 { font-size: 1.4rem; }
-.plan__tag { font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 99px; background: var(--glass-2); border: 1px solid var(--glass-edge); }
+.plan__tag { font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 99px; background: var(--glass-2); border: 1px solid var(--glass-edge); }
 .plan__price { font-size: clamp(2.2rem, 1rem + 2vw, 3rem); font-weight: 600; letter-spacing: -0.03em; margin-top: 1rem; }
 .plan__price small { font-size: 0.85rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
 .plan ul { list-style: none; padding: 0; margin: 1.2rem 0 1.6rem; display: grid; gap: 0.6rem; }
@@ -249,7 +249,7 @@ body { position: relative; background: var(--bg); overflow-x: clip; }
 .final p { margin: 1rem auto 0; color: var(--muted); max-width: 40ch; }
 .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: var(--space-l); }
 .stores .btn { flex-direction: column; gap: 0; line-height: 1.15; min-height: 3.6rem; padding: 0.4rem 1.5rem; }
-.stores small { font-size: 0.7rem; font-weight: 400; color: var(--muted); }
+.stores small { font-size: 0.75rem; font-weight: 400; color: var(--muted); }
 
 .footer { padding-block: var(--space-xl) var(--space-l); }
 .footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.2rem 1.6rem; }

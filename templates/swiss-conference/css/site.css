@@ -38,7 +38,7 @@ body { background: var(--bg); }
   text-decoration: none; border: 2px solid transparent; border-radius: 0;
   transition: background-color var(--dur-hover) ease, color var(--dur-hover) ease, transform var(--dur-press) var(--ease-out);
 }
-.button .mono { font-size: 0.7rem; opacity: 0.75; }
+.button .mono { font-size: 0.75rem; opacity: 0.75; }
 .button:active { transform: scale(0.97); }
 .button--ink { background: var(--ink); color: var(--bg); }
 .button--accent { background: var(--accent); color: var(--accent-ink); }
@@ -228,7 +228,7 @@ html.show-grid .hero__guides span { opacity: 1; }
 .m-tram { fill: var(--muted); }
 .m-hall { fill: var(--accent); }
 .m-hall-in { fill: var(--accent-ink); opacity: 0.18; }
-.m-labels text { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; fill: var(--muted); letter-spacing: 0.02em; }
+.m-labels text { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; fill: var(--muted); letter-spacing: 0.02em; }
 .m-labels .m-on-red { fill: var(--accent-ink); font-weight: 600; }
 .travel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); margin-top: 1.25rem; }
 .travel__v { font-weight: 650; font-size: 0.98rem; line-height: 1.3; margin-top: 0.2rem; }

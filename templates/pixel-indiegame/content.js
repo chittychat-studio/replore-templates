@@ -99,7 +99,7 @@ window.HOLLOW = {
     links: [
       { label: "Devlog", href: "devlog.html" },
       { label: "Press kit", href: "mailto:hello@pinecone.example" },
-      { label: "Privacy", href: "#" },
+      { label: "Privacy", href: "https://example.com/privacy" },
     ],
   },
 

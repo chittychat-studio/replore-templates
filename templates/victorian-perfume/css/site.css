@@ -22,8 +22,8 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; }
 .bead { fill: var(--line); }
 .dots { fill: none; stroke: var(--line); stroke-width: 1.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .etch { font-family: var(--font-display); font-size: 15px; fill: var(--line); letter-spacing: 0.06em; }
-.etch--small { font-family: var(--font-sc); font-size: 9px; letter-spacing: 0.2em; }
-.etch--vial { font-size: 11px; }
+.etch--small { font-family: var(--font-sc); font-size: 0.75rem; letter-spacing: 0.2em; }
+.etch--vial { font-size: 0.75rem; }
 .art { display: block; width: 100%; height: auto; overflow: visible; }
 
 /* Corner pieces on framed panels. */

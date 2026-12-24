@@ -231,7 +231,7 @@ main:focus { outline: none; }
   margin-inline-start: -0.4rem;
   border: 2px solid var(--bg);
   border-radius: var(--radius-pill);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   background: var(--ink);
@@ -463,7 +463,7 @@ main:focus { outline: none; }
   margin-inline-start: -0.5rem;
   border: 3px solid var(--surface);
   border-radius: var(--radius-pill);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   background: var(--ink);
@@ -634,7 +634,7 @@ main:focus { outline: none; }
   width: 2rem;
   height: 2rem;
   border-radius: var(--radius-pill);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   background: var(--ink);

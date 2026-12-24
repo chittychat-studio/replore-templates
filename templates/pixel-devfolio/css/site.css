@@ -58,7 +58,7 @@ a { text-underline-offset: 0.25em; }
 .facts { display: flex; flex-wrap: wrap; gap: 0; list-style: none; padding: 0; margin: var(--space-m) 0 0; border: 2px solid var(--deep); width: fit-content; }
 .facts li { padding: 0.5rem 0.9rem; border-right: 2px solid var(--deep); font-size: 0.95rem; }
 .facts li:last-child { border-right: 0; }
-.facts span { display: block; font-family: var(--font-display); font-size: 0.7rem; color: var(--amber); text-transform: uppercase; }
+.facts span { display: block; font-family: var(--font-display); font-size: 0.75rem; color: var(--amber); text-transform: uppercase; }
 .hero__actions { display: flex; gap: var(--space-s); flex-wrap: wrap; margin-top: var(--space-l); }
 .screen { grid-column: 7 / span 6; border: 2px solid var(--accent); background: var(--bg); padding: 10px; box-shadow: 8px 8px 0 var(--deep); }
 .screen canvas { width: 100%; height: auto; aspect-ratio: 96 / 64; }
@@ -80,7 +80,7 @@ a { text-underline-offset: 0.25em; }
 .levels__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-l); align-items: start; }
 .map { grid-column: 1 / span 8; }
 .map__frame { position: relative; }
-.map__tag { position: absolute; transform: translateX(-50%); font-family: var(--font-display); font-weight: 700; font-size: 0.72rem; line-height: 1; background: var(--bg); color: var(--amber); border: 1px solid var(--amber); padding: 0.12rem 0.3rem; pointer-events: none; }
+.map__tag { position: absolute; transform: translateX(-50%); font-family: var(--font-display); font-weight: 700; font-size: 0.75rem; line-height: 1; background: var(--bg); color: var(--amber); border: 1px solid var(--amber); padding: 0.12rem 0.3rem; pointer-events: none; }
 .map__canvas { width: 100%; height: auto; aspect-ratio: 2 / 1; border: 2px solid var(--accent); background: #0E3B1F; cursor: pointer; box-shadow: 8px 8px 0 var(--deep); }
 .map__list { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: var(--space-m) 0 0; }
 .lvl { font-family: var(--font-display); font-size: 0.85rem; text-transform: uppercase; color: var(--muted); background: var(--bg); border: 2px solid var(--deep); padding: 0.45rem 0.7rem; cursor: pointer; transition: color var(--dur-hover) steps(2), border-color var(--dur-hover) steps(2); }

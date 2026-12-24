@@ -48,7 +48,7 @@ body { background: var(--asphalt); color: var(--ink); overflow-x: clip; }
 .shell { width: min(100% - 2 * var(--gutter), 84rem); margin-inline: auto; }
 h1, h2, h3, .display { text-transform: uppercase; }
 .tag { font-family: var(--font-tag); text-transform: uppercase; letter-spacing: 0.02em; }
-.micro { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.micro { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 .outline { color: transparent; -webkit-text-stroke: 2px var(--ink); }
 
 /* sections: black street, chalk wall */

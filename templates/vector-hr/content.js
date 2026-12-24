@@ -105,7 +105,7 @@ window.SITE = {
     line: "HR for companies of ten to two hundred people. Sample brand.",
     columns: [
       { title: "Product", links: [{ label: "Onboarding", href: "onboarding.html" }, { label: "Time off", href: "index.html#timeoff" }, { label: "Payroll", href: "index.html#payroll" }, { label: "Pricing", href: "index.html#pricing" }] },
-      { title: "Company", links: [{ label: "About", href: "#" }, { label: "Security", href: "#" }, { label: "Contact", href: "#" }] }
+      { title: "Company", links: [{ label: "About", href: "https://example.com/about" }, { label: "Security", href: "https://example.com/security" }, { label: "Contact", href: "https://example.com/contact" }] }
     ],
     small: "Teamhouse is a sample brand. Names, prices and dates are sample content."
   }
