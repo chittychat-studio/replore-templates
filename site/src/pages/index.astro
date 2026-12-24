@@ -2,7 +2,6 @@
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Card from "../components/Card.astro";
-import leo from "../assets/packing.webp";
 import { withBase } from "../lib/base.mjs";
 import { getTemplates, mixed } from "../lib/catalog.mjs";
 import { picture } from "../lib/pictures";
@@ -24,7 +23,6 @@ const fan = ["popart-comicshop", "glass-booking", "maximal-agency"].map((s) => a
     </div>
     <div class="stage">
       {fan.map((t) => <a href={withBase(`/t/${t.slug}/`)} aria-label={`${t.title}, ${t.category}`}><Image src={picture(t.home.key)} alt="" widths={[400, 760]} sizes="330px" quality={76} loading="eager" /></a>)}
-      <Image src={leo} alt="" class="hero-leo" width={230} loading="eager" />
     </div>
   </section>
   <section class="wrap" aria-label="Templates">
