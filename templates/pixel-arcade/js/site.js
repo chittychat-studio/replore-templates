@@ -12,7 +12,7 @@
   Transform and opacity only. Reduced motion: no loops, the demo shows one still frame, every end state at once.
   Original work for Cardzo. MIT licence.
 */
-import { animate as aAnimate, stagger as aStagger, createTimeline } from "../engine/vendor/anime/anime.esm.min.js";
+import { animate as aAnimate, stagger as aStagger, createTimeline, steps } from "../engine/vendor/anime/anime.esm.min.js";
 import { GAMES, GENRES, MENU, SCORES, WEEK, HOURS, ADULTS_FROM, TOKEN_PRICE, BONUS, PACKAGES } from "./content.js";
 import { $, $$, reduced, M, esc, iconSVG, fmtH, openState, pixelScroll, snap } from "./shell.js";
 
@@ -92,7 +92,7 @@ const select = (i) => { sel = (i + items.length) % items.length; items.forEach((
 const showMenu = (on) => {
   attract.hidden = on; menuScr.hidden = !on;
   press.textContent = on ? "PLAYER 1" : "PRESS START";
-  if (on && !reduced) aAnimate(menuScr, { opacity: [0, 1, 0.3, 1], duration: 360, ease: "steps(4)" });
+  if (on && !reduced) aAnimate(menuScr, { opacity: [0, 1, 0.3, 1], duration: 360, ease: steps(4) });
 };
 $("[data-insert]").addEventListener("click", () => {
   credit = Math.min(99, credit + 1);
@@ -100,8 +100,8 @@ $("[data-insert]").addEventListener("click", () => {
   if (reduced) { done(); return; }
   createTimeline({ onComplete: done })
     .add(coin, { opacity: [0, 1], translateY: [-46, -46], duration: 1 })
-    .add(coin, { translateY: [-46, 6], duration: 420, ease: "steps(6)" })
-    .add(coin, { opacity: [1, 0], duration: 80, ease: "steps(1)" });
+    .add(coin, { translateY: [-46, 6], duration: 420, ease: steps(6) })
+    .add(coin, { opacity: [1, 0], duration: 80, ease: steps(1) });
 });
 const nudgeStick = (dir) => {
   if (reduced || !M()) return;
