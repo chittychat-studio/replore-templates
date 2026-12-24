@@ -1,7 +1,7 @@
 "use client";
 
 import { useDeferredValue, useMemo, useState } from "react";
-import { pages, type Validator } from "@/content/site";
+import { network, pages, type Validator } from "@/content/site";
 import { formatWhole } from "@/lib/format";
 import { ValidatorRow } from "./validator-row";
 import { SearchField } from "./search-field";
@@ -25,7 +25,7 @@ export function ValidatorTable({ validators }: { validators: Validator[] }) {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortState>({ key: "stake", dir: "desc" });
   const q = useDeferredValue(query.trim().toLowerCase());
-  const total = useMemo(() => validators.reduce((s, v) => s + v.stake, 0), [validators]);
+  const total = network.totalStake;
 
   const rows = useMemo(() => {
     const list = validators.filter((v) => !q || v.name.toLowerCase().includes(q) || v.region.toLowerCase().includes(q));
@@ -50,7 +50,7 @@ export function ValidatorTable({ validators }: { validators: Validator[] }) {
         />
         <p className="text-caption text-muted" aria-live="polite">
           {rows.length === validators.length
-            ? `${validators.length} listed, ${active} active, ${formatWhole(total)} VLA staked`
+            ? `${validators.length} listed, ${active} active, ${formatWhole(total)} VLA staked across the network`
             : `${rows.length} of ${validators.length} shown`}
         </p>
       </div>

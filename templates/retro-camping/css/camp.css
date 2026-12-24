@@ -336,3 +336,6 @@ h1, h2 { position: relative; z-index: 0; }
   .range__link, .footer a, .wordmark { display: inline-flex; align-items: center; min-height: 2.75rem; flex-wrap: wrap; align-content: center; }
 }
 [data-grid]:empty { min-height: 90rem; }
+
+/* Narrow phones (360px): the header buttons stay inside the page */
+@media (max-width: 400px) { .topbar__row { gap: 0.6rem; } .wordmark { font-size: 1rem; } }

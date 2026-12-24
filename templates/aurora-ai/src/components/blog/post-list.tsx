@@ -33,7 +33,7 @@ export function PostList({ posts }: { posts: Post[] }) {
       </p>
 
       {shown.length ? (
-        <ul key={topic ?? "all"} className="arrive mt-(--space-l) grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        <ul key={topic ?? "all"} className={`arrive mt-(--space-l) grid gap-x-8 gap-y-14 sm:grid-cols-2 ${shown.length === 4 ? "" : "lg:grid-cols-3"}`}>
           {shown.map((p) => (
             <li key={p.slug}>
               <PostCard post={p} />

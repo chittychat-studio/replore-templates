@@ -4,6 +4,7 @@ import { ecosystem, pages, projects } from "@/content/site";
 import { PageIntro } from "@/components/page-intro";
 import { EcosystemBrowser } from "@/components/ecosystem-browser";
 import { SampleNote } from "@/components/sample-note";
+import { MotionRoot } from "@/components/motion-root";
 
 export const metadata: Metadata = { title: pages.ecosystem.title, description: pages.ecosystem.intro };
 
@@ -29,6 +30,7 @@ export default function EcosystemPage() {
           </Link>
         </div>
       </section>
+      <MotionRoot />
     </>
   );
 }

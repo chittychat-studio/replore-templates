@@ -249,3 +249,4 @@ a.plate .caprow span:first-child { text-decoration: underline; text-decoration-t
   .section-draw .labels text:nth-child(-n+3) { font-size: 1.1rem; }
 }
 @media (max-width: 680px) { .section-draw svg { max-width: none; } .p-num { text-align: left; justify-self: start; } }
+@media (max-width: 480px) { .works th, .works td { padding-right: 0.5rem; } .works tbody th { font-size: 1.125rem; width: auto; } .phase::before { width: 1.5rem; background-image: linear-gradient(90deg, var(--accent) calc(100% * var(--p)), transparent 0); box-shadow: none; } }

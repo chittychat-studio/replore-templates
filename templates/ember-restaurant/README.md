@@ -25,7 +25,7 @@ quote is sample content for you to replace.
 - **Light and dark** themes that follow the visitor's system, with a toggle. Phone, tablet and
   desktop layouts.
 - **Picture slots that look finished before you have photos:** drawn placeholders in the
-  palette, each captioned with the photograph it is waiting for. `IMAGES.md` is the shot list.
+  palette. `IMAGES.md` is the shot list, naming the photograph each one is waiting for.
 - **Fast and accessible:** static HTML, self-hosted fonts, no trackers, no runtime CDN,
   semantic markup, visible focus, keyboard and screen reader friendly patterns, AA contrast.
 - **One file to edit:** `src/content/site.ts` holds every word, price, hour and picture.

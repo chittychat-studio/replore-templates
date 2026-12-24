@@ -399,6 +399,11 @@
     transition: visibility 0s linear var(--dur-scene-fade, 400ms);
   }
 
+  /* Story: the stage is as wide as its column; without this the scene takes its width from its
+     height (16:10) and runs over the text, or off the side of a phone */
+  .story .pinned__stage { grid-template-columns: minmax(0, 1fr); }
+  .story .scene { aspect-ratio: auto; min-width: 0; }
+
   /* Story: keep the pinned stage under the sticky header on phones */
   @media (max-width: 47.99em) {
     .story.pinned { --pinned-top: var(--header-h); --pinned-height: 44svh; }

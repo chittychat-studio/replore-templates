@@ -200,6 +200,8 @@ export const network = {
   intro:
     "Seats are spread across 41 countries and 9 hosting providers. No operator may hold more than 2% of the stake, and the set rotates every epoch.",
   link: { label: "All validators", href: "/validators" },
+  // All VLA staked across the 512 seats (sample). Each operator's share is worked out from this.
+  totalStake: 252_000_000,
 };
 
 // Sample validator set (names and figures invented).

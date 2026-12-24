@@ -27,7 +27,7 @@ export function SiteHeader() {
       <p className="block w-full max-w-none bg-field px-(--gutter) py-2 text-center text-caption text-field-ink">{store.announcement}</p>
       <header className="sticky top-0 z-40 bg-bg">
         <div className="shell flex h-(--header-h) items-center gap-6">
-          <Link href="/" className="wordmark text-[1.75rem]" aria-label={`${store.name}, home`}>
+          <Link href="/" className="wordmark inline-flex min-h-11 items-center text-[1.75rem]" aria-label={`${store.name}, home`}>
             {store.name}
           </Link>
           <nav aria-label="Main" className="hidden md:block">

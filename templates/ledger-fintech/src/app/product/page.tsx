@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/config/site";
 import { AccountPreview } from "@/components/account-preview";
+import { MotionRoot } from "@/components/motion-root";
 
 export const metadata: Metadata = {
   title: "Product",
@@ -68,6 +69,7 @@ export default function ProductPage() {
           <AccountPreview />
         </div>
       </section>
+      <MotionRoot />
     </>
   );
 }

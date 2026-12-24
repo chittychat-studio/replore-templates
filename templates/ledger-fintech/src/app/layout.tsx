@@ -15,7 +15,6 @@ import { site } from "@/config/site";
 import { themeBootScript } from "@/engine/motion/view-transitions.js";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { MotionRoot } from "@/components/motion-root";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -62,7 +61,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <Footer />
-        <MotionRoot />
       </body>
     </html>
   );

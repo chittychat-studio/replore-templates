@@ -1581,6 +1581,10 @@ textarea {
 .plan__cta {
   width: 100%;
 }
+/* the quiet button would vanish on the plan card, which has the same ground */
+.plan .btn--quiet {
+  background: var(--bg);
+}
 .plan--featured .btn--ink {
   background: var(--field-ink);
   color: var(--field);

@@ -310,3 +310,4 @@ h2 { max-width: 18ch; }
 
 /* js/site.js fills the header in: hold its height until then, so the page does not jump */
 .masthead:empty { min-height: 79px; }
+@media (max-width: 400px) { .crayons { gap: .25rem; } .crayons .crayon { width: 44px; flex: 0 1 44px; } }

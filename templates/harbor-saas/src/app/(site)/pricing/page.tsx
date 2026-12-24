@@ -28,7 +28,7 @@ export default function PricingPage() {
           <CompareTable />
         </div>
       </section>
-      <Faq title="Billing questions" />
+      <Faq title="Before you start" />
       <Cta />
     </>
   );

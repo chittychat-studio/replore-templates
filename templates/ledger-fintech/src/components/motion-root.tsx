@@ -4,6 +4,9 @@
   route changes: once-only entrances ([data-reveal]), figures that count up ([data-count]) and
   in-page links that glide and move focus. All of them leave content visible if script fails,
   and drop travel under reduced motion.
+
+  It sits at the end of each page, not in the layout: loading.tsx makes the page its own hydration
+  boundary, and helpers started from the layout could rewrite a figure before React had read it.
 */
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";

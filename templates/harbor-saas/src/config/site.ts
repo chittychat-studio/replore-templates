@@ -264,7 +264,7 @@ export const footer = {
 
 export const signIn = {
   title: "Sign in to Harbor",
-  lead: "Use your work email. We will send a one-time code.",
+  lead: "Use your work email and password.",
   emailLabel: "Work email",
   emailPlaceholder: "you@company.com",
   passwordLabel: "Password",

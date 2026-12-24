@@ -64,7 +64,7 @@ export function countUp(target = "[data-count]", options = {}) {
     const { spec, fmt, visual } = item;
     const start = performance.now();
     const step = (now) => {
-      const t = Math.min(1, (now - start) / duration);
+      const t = Math.min(1, Math.max(0, now - start) / duration);
       const e = 1 - Math.pow(2, -10 * t); // expo out: fast start, long settle
       const v = spec.from + (spec.to - spec.from) * (t === 1 ? 1 : e);
       visual.textContent = spec.prefix + fmt.format(v) + spec.suffix;

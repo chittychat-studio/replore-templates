@@ -67,7 +67,7 @@ export function AgentLibrary() {
       </p>
 
       {shown.length ? (
-        <ul role="list" className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul role="list" className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:[&>li:last-child:nth-child(3n+1)]:col-span-3">
           {shown.map((a) => (
             <li key={a.slug} className="arrive">
               <AgentCard agent={a} />

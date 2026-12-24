@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { site } from "@/config/site";
 import { OpenAccountForm, PlanFromQuery } from "@/components/open-account-form";
+import { MotionRoot } from "@/components/motion-root";
 
 export const metadata: Metadata = {
   title: "Open an account",
@@ -33,6 +34,7 @@ export default function OpenAccountPage() {
           <PlanFromQuery />
         </Suspense>
       </div>
+      <MotionRoot />
     </div>
   );
 }

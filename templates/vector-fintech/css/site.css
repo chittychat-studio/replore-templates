@@ -278,3 +278,4 @@ h2 { font-size: var(--text-heading); max-width: 18ch; }
 .masthead:empty { min-height: 79px; }
 .hero__mark { display: inline-block; margin-top: 0.14em; line-height: 1; }
 .jar__tag rect { fill: var(--paper); }
+.fund > *, .fund__out > * { min-width: 0; }

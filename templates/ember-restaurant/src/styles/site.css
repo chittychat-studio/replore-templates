@@ -348,7 +348,7 @@ h2 { max-width: 18ch; }
 .dish-card__name { font-size: var(--text-lead); }
 .dish-card__desc { color: var(--muted); }
 .dish-card__meta { display: flex; align-items: center; gap: var(--space-xs); flex-wrap: wrap; }
-.dishes__note { margin-top: var(--space-xl); font-size: var(--text-small); color: var(--muted); }
+.surface .button--quiet { background: var(--bg); }
 @media (min-width: 64em) {
   .dishes__grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: start; }
   .dish-list { padding-top: var(--space-2xl); }

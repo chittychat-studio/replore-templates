@@ -62,8 +62,9 @@ const statusText = (t: TicketTier) =>
     gap: var(--space-s);
     margin: 0;
   }
+  @media (min-width: 40em) and (max-width: 77em) { .tiers { grid-template-columns: 1fr 1fr; } }
   .tier {
-    --notch-at: 10.5rem;
+    --notch-at: 13.25rem;
     display: grid;
     grid-template-rows: var(--notch-at) 1fr;
     background: var(--surface);
@@ -79,7 +80,7 @@ const statusText = (t: TicketTier) =>
     align-content: space-between;
     padding: var(--space-m) var(--space-m) var(--space-s);
   }
-  .tier__top { display: flex; justify-content: space-between; align-items: start; gap: var(--space-2xs); }
+  .tier__top { display: flex; flex-wrap: wrap-reverse; justify-content: space-between; align-items: start; gap: var(--space-2xs); }
   .tier__name {
     font-size: var(--text-lead);
     font-family: var(--font-text);

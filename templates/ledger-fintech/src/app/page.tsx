@@ -15,6 +15,7 @@ import { PricingPlans } from "@/components/pricing-plans";
 import { FaqList } from "@/components/faq";
 import { HeroPayment } from "@/components/hero-payment";
 import { Audience } from "@/components/audience";
+import { MotionRoot } from "@/components/motion-root";
 
 export default function Home() {
   const h = site.hero;
@@ -185,6 +186,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <MotionRoot />
     </>
   );
 }

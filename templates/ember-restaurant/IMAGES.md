@@ -25,7 +25,7 @@ the shot list: one row per slot, with the photograph each placeholder was design
 1. Put the file in `public/images/`, for example `public/images/trout.webp`.
 2. In `src/content/site.ts`, on that slot's `shot`, set `src: "/images/trout.webp"`, its
    `width` and `height` in pixels, and rewrite `alt` to describe the actual photo.
-3. The caption "Photo to come" disappears and the photo takes the placeholder's exact place.
+3. The photo takes the placeholder's exact place.
 
 ## The slots
 

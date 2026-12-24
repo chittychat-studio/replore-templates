@@ -26,7 +26,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <Link
       href="/"
-      className={cn("inline-flex items-center gap-2.5 text-ink no-underline", className)}
+      className={cn("inline-flex min-h-11 items-center gap-2.5 text-ink no-underline", className)}
       aria-label={`${site.name}, home`}
     >
       <Mark />

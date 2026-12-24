@@ -10,6 +10,7 @@ import { Testimonials } from "@/components/home/testimonials";
 import { PricingTeaser } from "@/components/home/pricing-teaser";
 import { Faq } from "@/components/home/faq";
 import { Cta } from "@/components/home/cta";
+import { MotionRoot } from "@/components/motion-root";
 
 /*
   The argument, in order: what it is (hero, the crew at work); that it works (figures); see it
@@ -30,6 +31,7 @@ export default function HomePage() {
       <PricingTeaser />
       <Faq title={faqs.title} items={faqs.items} />
       <Cta />
+      <MotionRoot />
     </>
   );
 }

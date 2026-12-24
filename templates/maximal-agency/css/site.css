@@ -366,3 +366,8 @@ body {
   :root:not([data-theme="light"]) .contact { background: var(--surface); }
   :root:not([data-theme="light"]) .panel:nth-child(4) { background: var(--mint); }
 }
+
+/* Narrow phones (360px): swatches in threes, fields never wider than the page */
+@media (max-width: 400px) { .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.inp { min-width: 0; max-width: 100%; }
+@media (max-width: 400px) { .panels, .bubbles, .contact__in, .case-body { column-gap: 0.75rem; } }

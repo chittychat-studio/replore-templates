@@ -24,7 +24,7 @@ type Phase = "rest" | "fan" | "slide";
 const EASE = [0.22, 1, 0.36, 1] as const;
 const T = { fan: 700, hold: 900, close: 550, gap: 650, slide: 420, tuck: 480 };
 const TUCKS = 3;
-const SPREAD = 44;
+const SPREAD = 26;
 
 export function QuoteDeck() {
   const n = quotes.length;
@@ -221,7 +221,7 @@ export function QuoteDeck() {
         })}
       </div>
 
-      <div className="mt-[88px] flex flex-wrap items-center gap-2">
+      <div className="relative z-10 mt-[88px] flex flex-wrap items-center gap-2">
         <button type="button" className="btn btn-quiet btn-sm bg-bg" onClick={previous}>
           {quoteDeck.previous}
         </button>

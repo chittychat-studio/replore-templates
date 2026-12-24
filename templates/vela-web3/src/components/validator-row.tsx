@@ -12,7 +12,7 @@ export function ValidatorStatusPill({ status }: { status: Validator["status"] })
   return <span className={`pill ${s.cls}`}>{s.label}</span>;
 }
 
-/** One validator as a table row. `share` is its share of the listed stake, in percent. */
+/** One validator as a table row. `share` is its share of all staked VLA, in percent. */
 export function ValidatorRow({ v, share, compact = false }: { v: Validator; share: number; compact?: boolean }) {
   return (
     <tr>

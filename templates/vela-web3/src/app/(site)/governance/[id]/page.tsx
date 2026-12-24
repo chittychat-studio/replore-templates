@@ -5,6 +5,7 @@ import { proposals } from "@/content/site";
 import { formatDay, formatPercent } from "@/lib/format";
 import { ProposalStatusPill, VoteBar } from "@/components/proposal-row";
 import { SampleNote } from "@/components/sample-note";
+import { MotionRoot } from "@/components/motion-root";
 
 type Params = { id: string };
 
@@ -47,7 +48,7 @@ export default async function ProposalPage({ params }: { params: Promise<Params>
         <p className="intro mt-(--space-m) max-w-[44ch]">{p.summary}</p>
       </header>
 
-      <div className="mt-(--space-2xl) grid gap-x-12 gap-y-12 lg:grid-cols-12">
+      <div className="mt-(--space-2xl) grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-12 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <h2 className="text-[1.5rem] font-semibold tracking-[-0.02em]">The case for it</h2>
           <div className="mt-(--space-s)">
@@ -58,7 +59,7 @@ export default async function ProposalPage({ params }: { params: Promise<Params>
 
           <h2 className="mt-(--space-xl) text-[1.5rem] font-semibold tracking-[-0.02em]">What changes</h2>
           <div className="mt-(--space-s) overflow-x-auto" tabIndex={0} role="region" aria-label="Setting changes, scrollable">
-            <table className="data-table min-w-[28rem]">
+            <table className="data-table sm:min-w-[28rem]">
               <caption className="sr-only">Network settings this proposal changes</caption>
               <thead>
                 <tr>
@@ -118,14 +119,15 @@ export default async function ProposalPage({ params }: { params: Promise<Params>
               </div>
             </dl>
             {p.status === "Voting" ? (
-              <a href="#" className="btn btn-primary mt-(--space-m) w-full">
-                Vote with your stake
-              </a>
+              <Link href="/validators" className="btn btn-primary mt-(--space-m) w-full">
+                Choose a validator to vote
+              </Link>
             ) : null}
           </div>
           <SampleNote className="mt-(--space-s)" text="Sample proposal and vote figures." />
         </aside>
       </div>
+      <MotionRoot />
     </article>
   );
 }
